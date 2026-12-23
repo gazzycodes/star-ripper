@@ -16,8 +16,9 @@ cat > "$T/gen/BuildConfig.kt" <<K
 package $PKG
 object BuildConfig { const val DEBUG = $([ -n "$DEBUG" ] && echo true || echo false); const val VERSION_NAME = "0.1.$N" }
 K
+cp "$BACK" "$T/back.jar"; zip -qd "$T/back.jar" "com/badlogic/gdx/backends/android/keyboardheight/AndroidXKeyboardHeightProvider*" "com/badlogic/gdx/backends/android/AndroidFragmentApplication*"; BACK=$T/back.jar
 java -Xmx2g -cp "$KC" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -Xjdk-release=8 -jvm-target 1.8 -Xlambdas=class -Xsam-conversions=class -Xstring-concat=inline -nowarn \
-  -cp "$STD:$GDX:$FT:$BACK:$ALL" -d "$T/cls" "$ROOT/core/src/main/kotlin" "$ROOT/android/src/main/kotlin" "$T/gen" 2>&1 | grep -v "JAVA_TOOL" || true
+  -cp "$STD:$GDX:$FT:$BACK:$ALL" -d "$T/cls" "$ROOT/core/src/main/kotlin" "$ROOT/android/src/main/kotlin" "$ROOT/tools/no_androidx" "$T/gen" 2>&1 | grep -v "JAVA_TOOL" || true
 [ -f "$T/cls/com/uruj/starripper/android/MainActivity.class" ]
 cp "$STD" "$T/std.jar"; zip -qd "$T/std.jar" "META-INF/*"
 dalvik-exchange --dex --min-sdk-version=26 --output="$T/apk/classes.dex" "$T/cls" "$T/std.jar" "$GDX" "$FT" "$BACK" $JNI 2>&1 | grep -vE "JAVA_TOOL|^$" || true
