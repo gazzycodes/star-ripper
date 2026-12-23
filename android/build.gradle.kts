@@ -4,7 +4,7 @@ plugins {
 }
 val gdx = property("gdxVersion")
 val natives: Configuration by configurations.creating
-val build = (System.getenv("BUILD_NUMBER") ?: "1").toInt()
+val build = file("BUILD").readText().trim().toInt()      // raise by one for every APK handed out
 
 android {
     namespace = "com.uruj.starripper"

@@ -26,8 +26,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.14.3" }
       - name: Test and build
-        env:
-          BUILD_NUMBER: ${{ github.run_number }}
         run: gradle --no-daemon :core:test :android:assembleRelease :android:assembleDebug
       - name: Collect
         run: |
@@ -39,7 +37,7 @@ jobs:
         with: { name: apk, path: out/, retention-days: 14 }
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          echo "${{ github.sha }} ${{ github.run_number }}" > out/built-from.txt
+          echo "${{ github.sha }} build $(cat android/BUILD)" > out/built-from.txt
           bash tools/keep.sh results-unsigned out/StarRipper-unsigned.apk out/built-from.txt
 
   emulator:
