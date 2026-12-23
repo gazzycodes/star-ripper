@@ -32,6 +32,8 @@ class MainActivity : AndroidApplication(), Platform {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Crash.install(this)
+        Crash.step(this, "window")
         volumeControlStream = AudioManager.STREAM_MUSIC
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= 28) {
@@ -82,6 +84,7 @@ class MainActivity : AndroidApplication(), Platform {
     }
 
     override val refresh get() = hz
+    override fun step(s: String) = if (s.isEmpty()) { Crash.opened(this); Log.i("StarRipper", "SR open and drawing"); Unit } else Crash.step(this, s)
     override val versionName: String get() = BuildConfig.VERSION_NAME
     override fun graphicsId() = EGL14.eglGetCurrentContext().nativeHandle
 

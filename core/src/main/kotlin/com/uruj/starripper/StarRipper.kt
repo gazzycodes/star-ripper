@@ -72,7 +72,9 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         save = Save()
         fun ideal() = min(1f, kotlin.math.sqrt(1_650_000f / (Gdx.graphics.backBufferWidth.toFloat() * Gdx.graphics.backBufferHeight)))
         guard = FrameGuard(if (save.sharp in 50..100) save.sharp / 100f else ideal())
+        phone.step("shaders on ${Gdx.graphics.glVersion.rendererString}, ${Gdx.graphics.glVersion.majorVersion}.${Gdx.graphics.glVersion.minorVersion}")
         r = Renderer(); ui = Ui(); fx = Fx(r.particles)
+        phone.step("sound and title")
         fx.shakeOn = save.shake
         phone.openAudio()?.let { audio = AudioEngine(it).apply { musicOn = save.music; soundOn = save.sound; start() } }
         Gdx.input.setCatchKey(Input.Keys.BACK, true)
@@ -191,9 +193,12 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     // ------------------------------------------------------------------ the frame
 
+    private var drawn = 0
     override fun render() {
+        if (drawn == 0) phone.step("first frame")
         val raw = Gdx.graphics.deltaTime
         frame(raw)
+        if (drawn < 20 && ++drawn == 20) phone.step("")
     }
 
     /** One frame of [raw] real seconds. The test bench calls this with a fixed step. */

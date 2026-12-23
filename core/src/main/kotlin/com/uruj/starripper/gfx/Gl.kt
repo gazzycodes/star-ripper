@@ -24,6 +24,8 @@ object Gl {
         else "#version 330 core\n"
 
     fun shader(vert: String, frag: String): ShaderProgram {
+        // Drivers may drop an input they find unused. By default libGDX then throws when we set it, so a harmless difference becomes a crash.
+        ShaderProgram.pedantic = false
         val h = head()
         val p = ShaderProgram(h + Gdx.files.internal("shaders/$vert.vert").readString(), h + Gdx.files.internal("shaders/$frag.frag").readString())
         if (!p.isCompiled) throw IllegalStateException("shader $vert/$frag: ${p.log}")

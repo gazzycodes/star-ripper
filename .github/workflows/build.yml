@@ -7,10 +7,9 @@ on:
     branches: [main]
     paths-ignore: ["README.md"]
   workflow_dispatch:
-  public:            # GitHub gives public repositories free machines, so the first run starts the moment this one is made public
 
 permissions:
-  contents: read
+  contents: write     # the unsigned APK, screenshots and logs go to result branches
 
 concurrency:
   group: build-${{ github.ref }}
@@ -18,7 +17,6 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -39,6 +37,10 @@ jobs:
           ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: out/, retention-days: 14 }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          echo "${{ github.sha }} ${{ github.run_number }}" > out/built-from.txt
+          bash tools/keep.sh results-unsigned out/StarRipper-unsigned.apk out/built-from.txt
 
   emulator:
     needs: build
@@ -63,6 +65,6 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash tools/emulator.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: emulator, path: shots/, retention-days: 14 }
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash tools/keep.sh results-debug shots
