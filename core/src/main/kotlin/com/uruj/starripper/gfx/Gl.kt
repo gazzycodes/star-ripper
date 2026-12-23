@@ -120,7 +120,7 @@ object Noise {
         val p = Pixmap(N, N, Pixmap.Format.RGBA8888)
         val buf = p.pixels
         for (i in 0 until N * N) { buf.put(byte(r[i])); buf.put(byte(g[i])); buf.put(byte(b[i])); buf.put(byte(a[i])) }
-        buf.position(0)
+        (buf as java.nio.Buffer).position(0)      // plain Buffer: older Androids lack the newer return type
         val t = Texture(p, true)
         t.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear)
         t.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat)
@@ -133,7 +133,7 @@ object Noise {
         val rnd = java.util.Random(4242)
         val p = Pixmap(n, n, Pixmap.Format.RGBA8888)
         val bytes = ByteArray(n * n * 4); rnd.nextBytes(bytes)
-        p.pixels.put(bytes); p.pixels.position(0)
+        val buf = p.pixels; buf.put(bytes); (buf as java.nio.Buffer).position(0)
         val t = Texture(p)
         t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
         t.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat)

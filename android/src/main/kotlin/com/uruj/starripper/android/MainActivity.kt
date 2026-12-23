@@ -16,7 +16,6 @@ import android.util.Log
 import android.view.Surface
 import android.view.SurfaceView
 import android.view.WindowManager
-import androidx.core.content.FileProvider
 import com.badlogic.gdx.backends.android.AndroidApplication
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration
 import com.badlogic.gdx.files.FileHandle
@@ -89,14 +88,14 @@ class MainActivity : AndroidApplication(), Platform {
     override fun buzz(millis: Int, strength: Float) {
         val v = vibrator ?: return
         try {
-            val a = if (v.hasAmplitudeControl()) (strength * 255).toInt().coerceIn(1, 255) else VibrationEffect.DEFAULT_AMPLITUDE
+            val a: Int = if (v.hasAmplitudeControl()) (strength * 255).toInt().coerceIn(1, 255) else VibrationEffect.DEFAULT_AMPLITUDE
             if (a == VibrationEffect.DEFAULT_AMPLITUDE && strength < 0.5f) return     // a weak motor can't whisper, so stay quiet
             v.vibrate(VibrationEffect.createOneShot(millis.toLong(), a))
         } catch (e: Exception) { Log.w("StarRipper", "vibration: $e") }
     }
 
     override fun share(png: FileHandle, text: String) = runOnUiThread {
-        val uri = FileProvider.getUriForFile(this, "$packageName.files", png.file())
+        val uri = PaintingProvider.uri(this)
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_TEXT, text)
             clipData = ClipData.newRawUri(null, uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

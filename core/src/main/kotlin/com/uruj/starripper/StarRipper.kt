@@ -79,7 +79,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         Gdx.input.inputProcessor = Touch()
         contextId = phone.graphicsId()
         toTitle()
-        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} hdr=0x${Integer.toHexString(com.uruj.starripper.gfx.Gl.hdrFormat)} gl=${Gdx.graphics.glVersion.rendererString}")
+        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString}")
     }
 
     /** The graphics context died while the app was away: build the drawing side again, keep the run. */
@@ -100,6 +100,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         ui.resize(w, h, Gdx.graphics.safeInsetTop, Gdx.graphics.safeInsetBottom)
         guard.settle()
         Gdx.graphics.requestRendering()
+        Gdx.app.log("StarRipper", "SR picture ${w}x$h light=0x${Integer.toHexString(com.uruj.starripper.gfx.Gl.hdrFormat)} screen=${phone.refresh}Hz")
     }
 
     private inner class Touch : InputAdapter() {
@@ -168,16 +169,19 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         save.flush()
         painting = Painting(r).also { it.build(sim) }
         shownScore = 0f; draw = 0f
-        go(Mode.RESULT)
+        go(Mode.RESULT); hush(0.5f)
         phone.wantFps(60)
         Gdx.app.log("StarRipper", "SR result score=$sc time=${sim.time} ripped=${sim.rippedTotal} starved=${sim.causeStarved}")
     }
+
+    /** Off the playing field: only the pad, and a little pulse if asked. */
+    private fun hush(beat: Float) { audio?.apply { rip = 0f; wind = 0f; rumble = 0f; drums = 0f; sky = 0f; pulse = beat; pad = 0.9f; speed = 1f } }
 
     fun setPaused(p: Boolean) {
         if (mode != Mode.PLAY && p) return
         paused = p; settings = false; fingers.clear()
         if (!p) { awake(); guard.settle() }
-        audio?.apply { rip = 0f; wind = 0f; rumble = 0f }
+        if (p) hush(0.25f)
     }
 
     override fun pause() { save.flush(); if (mode == Mode.PLAY && !sim.dead) setPaused(true); fingers.clear(); audio?.sleep() }

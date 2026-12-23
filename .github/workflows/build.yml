@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths-ignore: ["README.md"]
   workflow_dispatch:
+  public:            # GitHub gives public repositories free machines, so the first run starts the moment this one is made public
 
 permissions:
   contents: read
@@ -17,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

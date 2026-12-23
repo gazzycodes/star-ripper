@@ -44,7 +44,6 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 dependencies {
     implementation(project(":core"))
     implementation("com.badlogicgames.gdx:gdx-backend-android:$gdx")
-    implementation("androidx.core:core:1.16.0")
     for (abi in listOf("arm64-v8a", "armeabi-v7a", "x86_64")) {
         natives("com.badlogicgames.gdx:gdx-platform:$gdx:natives-$abi")
         natives("com.badlogicgames.gdx:gdx-freetype-platform:$gdx:natives-$abi")
