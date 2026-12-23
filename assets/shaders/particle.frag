@@ -24,7 +24,7 @@ void main() {
         float ring = exp(-pow((r - 0.90) * 26.0, 2.0)) * 1.3 + smoothstep(0.25, 0.92, r) * (1.0 - smoothstep(0.90, 0.99, r)) * pow(n, 2.5) * 1.1;
         o = vec4(mix(v_c, vec3(1.0), ring * 0.35) * ring * (0.35 + n2) * v_b.w, 0.0);
     } else if (kind < 3.5) {                // flash with four glints
-        float g = pow(w, 3.0) * 0.6 + exp(-r2 * 40.0) * 2.0;
+        float g = pow(w, 3.0) * 0.30 + exp(-r2 * 40.0) * 2.0;
         vec2 q = abs(v_uv);
         float gl = (exp(-q.y * 60.0) * exp(-q.x * 3.4) + exp(-q.x * 60.0) * exp(-q.y * 3.4)) * w;
         o = vec4((mix(v_c, vec3(1.0), 0.45) * g + v_c * gl * 1.3) * v_b.w, 0.0);
