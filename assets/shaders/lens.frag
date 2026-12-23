@@ -1,0 +1,104 @@
+// Bends light. Shock waves push it, and near you a real black hole traces it:
+// each pixel's ray is marched through curved space, may cross the glowing disk, may never come back.
+in vec2 v_uv;
+out vec4 o;
+uniform sampler2D u_scene;
+uniform sampler2D u_noise;
+uniform vec2 u_view;      // world size of the screen
+uniform vec2 u_you;       // your place on screen, world units from the centre
+uniform float u_rs;       // horizon radius in world units (0 when there is none)
+uniform float u_bend;     // how deep the background lies behind the hole
+uniform float u_disk;     // brightness of the disk
+uniform vec3 u_color;
+uniform vec3 u_normal;    // axis of the disk
+uniform float u_time;
+uniform vec4 u_shock[4];  // x, y, radius, strength (world units)
+
+vec3 diskLight(vec3 h, float r, vec3 rayDir) {
+    float inner = 2.2, outer = 8.4;
+    float x = (r - inner) / (outer - inner);
+    if (x < 0.0 || x > 1.0) return vec3(0.0);
+    // angle inside the disk plane
+    vec3 e1 = normalize(abs(u_normal.z) < 0.99 ? cross(u_normal, vec3(0.0, 0.0, 1.0)) : vec3(1.0, 0.0, 0.0));
+    vec3 e2 = cross(u_normal, e1);
+    float a = atan(dot(h, e2), dot(h, e1)) * 0.159155;
+    float spin = u_time * 1.15 / pow(r * 0.42, 1.5);
+    float n1 = texture(u_noise, vec2(a * 2.0 + spin * 0.5, r * 0.085)).r;
+    float n2 = texture(u_noise, vec2(a * 4.0 + spin * 0.9, r * 0.30 + 0.3)).g;
+    float rings = 0.55 + 0.45 * sin(r * 7.5 + n1 * 5.0);
+    float dens = (0.30 + 1.25 * n1 * n1 + 1.5 * pow(n2, 3.0)) * (0.65 + 0.35 * rings);
+    dens *= smoothstep(0.0, 0.07, x) * pow(1.0 - x, 1.5);
+    // one side races toward you and burns brighter
+    vec3 vel = normalize(cross(u_normal, h)) * 0.52 / sqrt(r * 0.42);
+    float dop = 1.0 / (1.0 + dot(vel, rayDir) * 1.35);
+    float hot = pow(1.0 - x, 2.4);
+    vec3 c = mix(u_color * u_color * 1.2 + u_color * 0.15, mix(u_color, vec3(1.0, 0.84, 0.62), 0.55), clamp(hot * 1.1, 0.0, 1.0));
+    c = mix(c, vec3(0.85, 0.93, 1.0), clamp((dop - 1.15) * 0.9, 0.0, 0.7) * hot);
+    return c * dens * dop * dop * dop * (0.9 + 2.3 * hot);
+}
+
+void main() {
+    vec2 w = (v_uv - 0.5) * u_view;
+    vec2 off = vec2(0.0);
+    float ca = 0.0;
+    for (int i = 0; i < 4; i++) {
+        vec4 s = u_shock[i];
+        if (s.w <= 0.001) continue;
+        vec2 d = w - s.xy; float r = length(d) + 1e-3;
+        float x = (r - s.z) / (0.55 + s.z * 0.16);
+        float b = exp(-x * x) * s.w;
+        off -= d / r * b * (x * 0.9 + 0.55);
+        ca += b;
+    }
+    vec3 light = vec3(0.0);
+    float through = 1.0;
+    if (u_rs > 0.001) {
+        vec2 d = w - u_you;
+        float b = length(d) / u_rs;
+        vec2 dir = d / (length(d) + 1e-4);
+        // far field: every ray leans a little toward the hole
+        float weak = u_bend * 2.0 / max(b, 1.2) * (1.0 - smoothstep(9.0, 26.0, b));
+        vec2 bend = -dir * weak * u_rs;
+        if (b < 10.0) {
+            vec3 p = vec3(d / u_rs, 11.0), v = vec3(0.0, 0.0, -1.0);
+            vec3 L = cross(p, v); float h2 = dot(L, L);
+            float side = dot(p, u_normal);
+            bool fell = false;
+            for (int i = 0; i < 44; i++) {
+                float r2 = dot(p, p), r = sqrt(r2);
+                if (r < 1.0) { fell = true; break; }
+                if (p.z < -9.0 || r > 15.0) break;
+                float st = clamp(r * 0.17, 0.09, 1.4);
+                vec3 acc = -1.5 * h2 * p / (r2 * r2 * r);
+                v += acc * st;
+                vec3 np = p + v * st;
+                float ns = dot(np, u_normal);
+                if (side * ns < 0.0) {
+                    vec3 hit = mix(p, np, side / (side - ns));
+                    vec3 e = diskLight(hit, length(hit), normalize(v)) * u_disk;
+                    light += e * through;
+                    through *= 1.0 - clamp(dot(e, vec3(0.33)) * 0.55, 0.0, 0.88);
+                }
+                side = ns; p = np;
+            }
+            if (fell) { through = 0.0; }
+            else {
+                vec2 ex = (p.xy + v.xy / max(-v.z, 0.12) * max(u_bend - 3.0, 0.5)) * u_rs - d;
+                bend = mix(ex, bend, smoothstep(6.0, 10.0, b));
+            }
+            // the photon ring
+            float ring = exp(-pow((b - 2.63) * 9.0, 2.0));
+            light += mix(u_color, vec3(1.0, 0.92, 0.82), 0.65) * ring * 1.3 * u_disk;
+        }
+        off += bend;
+    }
+    vec2 uv = v_uv + off / u_view;
+    // mirror at the edges so bent light always finds sky
+    uv = 1.0 - abs(1.0 - abs(uv));
+    vec3 c;
+    if (ca > 0.02) {
+        vec2 k = off / u_view * 0.18 * min(ca, 1.0);
+        c = vec3(texture(u_scene, uv + k).r, texture(u_scene, uv).g, texture(u_scene, uv - k).b);
+    } else c = texture(u_scene, uv).rgb;
+    o = vec4(c * through + light, 1.0);
+}

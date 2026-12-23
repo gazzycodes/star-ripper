@@ -1,0 +1,126 @@
+package com.uruj.starripper.android
+
+import android.content.ClipData
+import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioTrack
+import android.opengl.EGL14
+import android.os.Build
+import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.util.Log
+import android.view.Surface
+import android.view.SurfaceView
+import android.view.WindowManager
+import androidx.core.content.FileProvider
+import com.badlogic.gdx.backends.android.AndroidApplication
+import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration
+import com.badlogic.gdx.files.FileHandle
+import com.uruj.starripper.BuildConfig
+import com.uruj.starripper.PcmOut
+import com.uruj.starripper.Platform
+import com.uruj.starripper.StarRipper
+import com.uruj.starripper.sim.Bot
+
+class MainActivity : AndroidApplication(), Platform {
+    private var vibrator: Vibrator? = null
+    private var view: SurfaceView? = null
+    @Volatile private var hz = 60f
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        volumeControlStream = AudioManager.STREAM_MUSIC
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (Build.VERSION.SDK_INT >= 28) {
+            window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
+        }
+        vibrator = if (Build.VERSION.SDK_INT >= 31) (getSystemService(VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
+                   else @Suppress("DEPRECATION") (getSystemService(VIBRATOR_SERVICE) as Vibrator)
+        val config = AndroidApplicationConfiguration().apply {
+            useGL30 = true
+            useImmersiveMode = true
+            useAccelerometer = false; useCompass = false; useGyroscope = false
+            disableAudio = true              // the game brings its own mixer
+            r = 8; g = 8; b = 8; a = 0; depth = 0; stencil = 0; numSamples = 0
+        }
+        val game = if (BuildConfig.DEBUG && intent.getBooleanExtra("autoplay", false)) AutoPlay(this) else StarRipper(this)
+        view = initializeForView(game, config) as? SurfaceView
+        setContentView(view)
+        hz = currentHz()
+    }
+
+    /** Debug builds only: plays by itself so an emulator can show real play. */
+    private class AutoPlay(p: Platform) : StarRipper(p) {
+        private var next = 0f
+        override fun render() {
+            super.render()
+            next += com.badlogic.gdx.Gdx.graphics.deltaTime
+            if (next > 3f && (mode == Mode.TITLE || mode == Mode.RESULT && next > 12f)) { next = 0f; begin(0); useBot(Bot(7, 0.8f)) }
+        }
+    }
+
+    private fun currentHz(): Float {
+        val d = if (Build.VERSION.SDK_INT >= 30) display else @Suppress("DEPRECATION") windowManager.defaultDisplay
+        return d?.refreshRate ?: 60f
+    }
+
+    override fun wantFps(fps: Int) = runOnUiThread {
+        try {
+            val d = (if (Build.VERSION.SDK_INT >= 30) display else @Suppress("DEPRECATION") windowManager.defaultDisplay) ?: return@runOnUiThread
+            val now = d.mode
+            val modes = d.supportedModes.filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }
+            // 120 is as fast as the picture needs to be; past that only heat grows
+            val pick = if (fps == 0) (modes.filter { it.refreshRate <= 121f }.maxByOrNull { it.refreshRate } ?: now)
+                       else modes.filter { it.refreshRate >= fps - 1f }.minByOrNull { it.refreshRate } ?: now
+            window.attributes = window.attributes.apply { preferredDisplayModeId = pick.modeId }
+            if (Build.VERSION.SDK_INT >= 30) view?.holder?.surface?.takeIf { it.isValid }?.setFrameRate(pick.refreshRate, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT)
+            view?.postDelayed({ hz = currentHz() }, 700)
+        } catch (e: Exception) { Log.w("StarRipper", "display mode: $e") }
+    }
+
+    override val refresh get() = hz
+    override val version: String get() = BuildConfig.VERSION_NAME
+    override fun graphicsId() = EGL14.eglGetCurrentContext().nativeHandle
+
+    override fun buzz(millis: Int, strength: Float) {
+        val v = vibrator ?: return
+        try {
+            val a = if (v.hasAmplitudeControl()) (strength * 255).toInt().coerceIn(1, 255) else VibrationEffect.DEFAULT_AMPLITUDE
+            if (a == VibrationEffect.DEFAULT_AMPLITUDE && strength < 0.5f) return     // a weak motor can't whisper, so stay quiet
+            v.vibrate(VibrationEffect.createOneShot(millis.toLong(), a))
+        } catch (e: Exception) { Log.w("StarRipper", "vibration: $e") }
+    }
+
+    override fun share(png: FileHandle, text: String) = runOnUiThread {
+        val uri = FileProvider.getUriForFile(this, "$packageName.files", png.file())
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "image/png"; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_TEXT, text)
+            clipData = ClipData.newRawUri(null, uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(send, "Share your painting"))
+    }
+
+    override fun openAudio(): PcmOut? = try {
+        val am = getSystemService(AUDIO_SERVICE) as AudioManager
+        val best = am.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)?.toIntOrNull() ?: 48000
+        val min = AudioTrack.getMinBufferSize(best, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_16BIT)
+        val t = AudioTrack.Builder()
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+            .setAudioFormat(AudioFormat.Builder().setSampleRate(best).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
+            .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
+            .setTransferMode(AudioTrack.MODE_STREAM)
+            .setBufferSizeInBytes(maxOf(min, 384 * 4 * 3)).build()
+        t.play()
+        object : PcmOut {
+            override val rate = best
+            override fun write(stereo: ShortArray, samples: Int) { if (t.write(stereo, 0, samples) < 0) Thread.sleep(8) }
+            override fun pause() { t.pause(); t.flush() }
+            override fun resume() { t.play() }
+            override fun close() { try { t.stop() } catch (_: Exception) {}; t.release() }
+        }
+    } catch (e: Exception) { Log.e("StarRipper", "no sound", e); null }
+}
