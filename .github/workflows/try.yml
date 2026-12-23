@@ -5,8 +5,10 @@ on:
   push:
     branches: [apk]
 
+concurrency: { group: try, cancel-in-progress: true }
+
 permissions:
-  contents: read
+  contents: write     # screenshots and logs go to a results branch
 
 jobs:
   play:
@@ -37,6 +39,6 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash tools/try_signed.sh StarRipper.apk
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "api-${{ matrix.api }}", path: shots/, retention-days: 14 }
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash tools/keep.sh results-api-${{ matrix.api }} shots
