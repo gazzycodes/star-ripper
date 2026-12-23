@@ -98,6 +98,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     override fun resize(width: Int, height: Int) {
         val w = Gdx.graphics.backBufferWidth; val h = Gdx.graphics.backBufferHeight
         if (w < 2 || h < 2) return
+        // Android calls this on every return to the game; the same size needs nothing new, so coming back is instant
+        if (r.outW == w && r.outH == h) { guard.settle(); awake(); return }
         r.resize(w, h, guard.scale)
         ui.resize(w, h, Gdx.graphics.safeInsetTop, Gdx.graphics.safeInsetBottom)
         guard.settle()
