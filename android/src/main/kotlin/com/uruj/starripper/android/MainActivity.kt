@@ -82,7 +82,7 @@ class MainActivity : AndroidApplication(), Platform {
     }
 
     override val refresh get() = hz
-    override val version: String get() = BuildConfig.VERSION_NAME
+    override val versionName: String get() = BuildConfig.VERSION_NAME
     override fun graphicsId() = EGL14.eglGetCurrentContext().nativeHandle
 
     override fun buzz(millis: Int, strength: Float) {

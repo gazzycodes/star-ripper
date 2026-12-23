@@ -12,7 +12,7 @@ android {
     defaultConfig {
         applicationId = "com.uruj.starripper"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 35      // 36 stops sending the Back key; move once the game listens the new way
         versionCode = build
         versionName = "0.1.$build"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }

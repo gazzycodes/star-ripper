@@ -459,7 +459,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (ui.toggle("Battery saver", "Keeps the game at 60 frames a second", save.saver, rx, y, rw, rh)) { save.saver = !save.saver; if (mode == Mode.PLAY) phone.wantFps(if (save.saver) 60 else 0); click() }; y -= rh + gap
         if (ui.toggle("Show frame rate", "", save.fps, rx, y, rw, rh)) { save.fps = !save.fps; click() }
         if (ui.primary("DONE", x + pw / 2 - 210f * u, y0 + 96f * u, 420f * u, 118f * u)) { settings = false; click() }
-        ui.text("Star Ripper ${phone.version}", ui.small, x, y0 + 62f * u, pw, Align.center, 0.60f, 0.57f, 0.76f, 1f, 0.75f)
+        ui.text("Star Ripper ${phone.versionName}", ui.small, x, y0 + 62f * u, pw, Align.center, 0.60f, 0.57f, 0.76f, 1f, 0.75f)
     }
 
     private fun readout() {

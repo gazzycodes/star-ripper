@@ -23,7 +23,7 @@ class DesktopPlatform(private val sound: Boolean) : Platform {
     override fun share(png: FileHandle, text: String) { Gdx.app.log("share", "${png.file().absolutePath} $text") }
     override val refresh get() = 60f
     override fun wantFps(fps: Int) {}
-    override val version = "desktop"
+    override val versionName = "desktop"
 }
 
 /** Play on a computer: mouse button or space bar. */

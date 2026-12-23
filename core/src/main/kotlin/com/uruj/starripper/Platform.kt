@@ -21,7 +21,7 @@ interface Platform {
     val refresh: Float
     /** 0 asks for the fastest the screen can do. */
     fun wantFps(fps: Int)
-    val version: String
+    val versionName: String
     /** Changes when Android throws the graphics context away while the app is in the background. */
     fun graphicsId(): Long = 0L
 }

@@ -23,8 +23,8 @@ cp "$STD" "$T/std.jar"; zip -qd "$T/std.jar" "META-INF/*"
 dalvik-exchange --dex --min-sdk-version=26 --output="$T/apk/classes.dex" "$T/cls" "$T/std.jar" "$GDX" "$FT" "$BACK" $JNI 2>&1 | grep -vE "JAVA_TOOL|^$" || true
 [ -f "$T/apk/classes.dex" ]
 sed -e '/android:appCategory/d' -e 's/|density"/"/' -e "s/\${applicationId}/$ID/g" -e "s/android:name=\"\.android/android:name=\"$PKG.android/g" -e "s#<manifest #<manifest package=\"$ID\" android:versionCode=\"$N\" android:versionName=\"0.1.$N\" #" \
-    -e "s#<application#<uses-sdk android:minSdkVersion=\"26\" android:targetSdkVersion=\"36\" />\n    <application android:extractNativeLibs=\"true\" $([ -n "$DEBUG" ] && echo 'android:debuggable=\"true\"')#" "$ROOT/android/src/main/AndroidManifest.xml" > "$T/AndroidManifest.xml"
-aapt package -f -M "$T/AndroidManifest.xml" -S "$ROOT/android/src/main/res" -A "$ROOT/assets" -I "${FRAMEWORK:-/usr/lib/android-sdk/platforms/android-23/android.jar}" -F "$T/base.apk" -0 sra -0 ttf
+    -e "s#<application#<uses-sdk android:minSdkVersion=\"26\" android:targetSdkVersion=\"35\" />\n    <application android:extractNativeLibs=\"true\" $([ -n "$DEBUG" ] && echo 'android:debuggable=\"true\"')#" "$ROOT/android/src/main/AndroidManifest.xml" > "$T/AndroidManifest.xml"
+aapt package -f -M "$T/AndroidManifest.xml" -S "$ROOT/android/src/main/res" -A "$ROOT/assets" -I "${FRAMEWORK:-/usr/lib/android-sdk/platforms/android-23/android.jar}" -F "$T/base.apk" -0 sra -0 ttf -0 arsc
 for a in arm64-v8a armeabi-v7a x86_64; do mkdir -p "$T/apk/lib/$a"; for j in gdx-platform gdx-freetype-platform; do unzip -qoj "$L/$j-$V-natives-$a.jar" '*.so' -d "$T/apk/lib/$a"; done; done
 (cd "$T/apk" && zip -qr "$T/base.apk" classes.dex lib)
 zipalign -f 4 "$T/base.apk" "$T/aligned.apk"
