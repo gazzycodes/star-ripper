@@ -6,7 +6,7 @@ An Android game in Kotlin on [libGDX](https://libgdx.com), drawn with its own Op
 
 ## Install
 
-Open the newest release on your phone, download `StarRipper-buildN.apk`, open it, and allow installs from your browser when Android asks. Later builds install over the top and keep your scores.
+Put the newest `StarRipper-buildN.apk` on your phone, open it, and allow installs when Android asks. Every build is signed with the same key, so later ones install over the top and keep your scores.
 
 Needs Android 8 or newer. The game asks for one permission, vibration, and never goes online.
 
@@ -37,6 +37,7 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 gradle :desktop:run                 # play on a computer, mouse or space bar
 gradle :core:test                   # the rules, checked with bots
 gradle :android:assembleRelease     # needs the Android SDK
+tools/local_apk.sh                  # the same APK without the SDK, signed
 ```
 
 `desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone.
