@@ -1049,7 +1049,7 @@ class Sim(val setup: Setup) {
         fed = max(0f, fed - dt)
         if ((calm && time < 12f) || safe > 0f || fed > 0f) return
         if (training && !drill.hungry) return
-        val harder = if (training) 0.7f else (if (Twist.THIN in galaxy.twists) 1.33f else 1f) * (1f + Tuning.HUNGER_DEPTH * depth * (1f + Tuning.HUNGER_CURVE * depth) + galaxyTime * Tuning.HUNGER_GROWS + time * Tuning.HUNGER_TIME)
+        val harder = if (training) 0.7f else (if (Twist.THIN in galaxy.twists) 1.33f else 1f) * (1f + Tuning.hungry(depth) + galaxyTime * Tuning.HUNGER_GROWS + time * Tuning.HUNGER_TIME + max(0f, time - 240f) * Tuning.HUNGER_LONG)
         var rate = (Tuning.HUNGER_BASE + Tuning.HUNGER_SHARE * mass) * harder * (1f - 0.30f * has(Power.CALM))
         if (ripping > 0.1f) rate *= 0.35f
         if (giant != null) rate *= 0.80f                 // a fight leaves little time to eat

@@ -28,4 +28,5 @@ adb logcat -d > shots/logcat.txt; adb logcat -d -b crash > shots/crash.txt
 grep -E "StarRipper|AndroidRuntime|FATAL|libEGL|GLSL" shots/logcat.txt > shots/game.txt || true
 tail -40 shots/game.txt; cat shots/memory.txt shots/threads.txt; head -40 shots/crash.txt
 grep -q $P shots/crash.txt && { echo CRASHED; exit 1; }
+for g in 1 2 3 4 5 6 7; do grep -q "ways_$g" scenes.txt || { echo "GALAXY $g NOT SEEN TO ITS END"; exit 1; }; done
 grep -q "all done" scenes.txt || { echo "NOT EVERY SCENE CAME"; exit 1; }

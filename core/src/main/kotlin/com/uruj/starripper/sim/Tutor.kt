@@ -6,8 +6,8 @@ class Tutor(seed: Long) {
 
     companion object {
         val lessons = listOf(
-            Lesson("HOLD", "Keep your thumb down near a star. You swing around it, fall closer and tear it apart.", 1, "star", Drill()),
-            Lesson("FLING", "When a star breaks, let go. The dots show where you fly. Hold again near the next star.", 3, "stars", Drill()),
+            Lesson("HOLD", "Put your thumb down anywhere and keep it there. You swing around the marked star, fall closer and tear it apart.", 1, "star", Drill()),
+            Lesson("FLING", "When a star breaks, lift your thumb and you fly on along the dots. Hold again as soon as the next star gets its ring.", 3, "stars", Drill()),
             Lesson("LET GO ON THE RING", "Orange ring: this star is armored. Never hold on to the end. Let go when the closing ring meets yours.", 2, "times", Drill(armored = 1f)),
             Lesson("LATER IS BETTER", "The later you let go, the more you tear off. Wait for the ring to turn red, then let go for a GREAT or a PERFECT.", 2, "times", Drill(armored = 1f)),
             Lesson("BEAT A GIANT", "The same thing, only bigger. Dive in, let go on the ring, turn back and dive again until its layers are gone.", 1, "giant", Drill(), layers = 2, mass = 30f),

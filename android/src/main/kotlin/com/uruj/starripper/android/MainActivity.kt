@@ -81,20 +81,20 @@ class MainActivity : AndroidApplication(), Platform {
     /** Debug builds only: visits every galaxy's giant, its gifts, both ways on and the tutorial, skipping the flying in between. */
     private class Scenes(p: Platform) : StarRipper(p) {
         private fun log(s: String) = Log.i("StarRipper", "SR scene $s")
-        private fun wait(name: String, secs: Float) = sequence { drawing = true; var t = -0.3f; while (t < secs) { t += com.badlogic.gdx.Gdx.graphics.deltaTime.coerceAtMost(0.5f); if (t >= 0f && t - 0.5f < 0f && !said) { said = true; log(name) }; yield(Unit) }; said = false }
+        private fun wait(name: String, secs: Float) = sequence { drawing = true; var t = -0.3f; while (t < secs) { t += com.badlogic.gdx.Gdx.graphics.deltaTime.coerceAtMost(0.5f); if (mode == Mode.PLAY && tutor == null && sim.mass < 70f && !sim.dead) sim.mass = 70f; if (t >= 0f && t - 0.5f < 0f && !said) { said = true; log(name) }; yield(Unit) }; said = false }
         private var said = false
         private fun until(limit: Float, done: () -> Boolean) = sequence { drawing = false; var t = 0f; while (t < limit && !done()) { repeat(30) { if (!done()) { t += 1 / 60f; if (sim.mass < 70f) sim.mass = 70f; frame(1 / 60f) } }; yield(Unit) }; drawing = true }
         private val script = sequence {
             yieldAll(wait("title", 3f))
-            for (d in 0..6) {
-                begin(d); while (sim.offer != null) sim.choose(0); repeat(3) { sim.powers += Power.SPARE }
-                useBot(Bot(7L + d, Thumb.SHARP)); var layer = false; var gift = false
+            for (d in 0..6) for (go in 0..3) {
+                begin(d); while (sim.offer != null) sim.choose(0); sim.events.clear(); repeat(3) { sim.powers += Power.SPARE }
+                useBot(Bot(7L + d + go * 31, Thumb.SHARP)); var layer = false; var gift = false
                 watch = { e -> if (e.type == Ev.GIANT_LAYER) layer = true; if (e.type == Ev.OFFER) { gift = true; useBot(null) } }
-                yieldAll(until(200f) { layer || gift || mode != Mode.PLAY }); if (!gift) yieldAll(wait("giant_${d + 1}", 5f))
-                yieldAll(until(200f) { gift || mode != Mode.PLAY }); useBot(null)
-                if (sim.offer == null) { log("missed_${d + 1}"); continue }
+                yieldAll(until(300f) { layer || gift || mode != Mode.PLAY }); if (layer && !gift) yieldAll(wait("giant_${d + 1}", 5f))
+                yieldAll(until(300f) { gift || mode != Mode.PLAY }); useBot(null)
+                if (sim.offer == null) { log("again_${d + 1}"); continue }
                 yieldAll(wait("gift_${d + 1}", 4f)); while (sim.offer != null) sim.choose(0)
-                yieldAll(wait("ways_${d + 1}", 4f)); sim.take(d % 2); useBot(Bot(3L + d, Thumb.SHARP)); yieldAll(wait("galaxy_${d + 2}", 6f))
+                yieldAll(wait("ways_${d + 1}", 4f)); sim.take(d % 2); useBot(Bot(3L + d, Thumb.SHARP)); yieldAll(wait("galaxy_${d + 2}", 6f)); break
             }
             watch = null; learn(); useBot(Bot(4, Thumb.LATE)); yieldAll(wait("tutorial", 8f)); yieldAll(until(200f) { tutor?.done != false }); yieldAll(wait("tutorial_end", 5f)); useBot(null)
             begin(0); useBot(Bot(3, Thumb.HOLDER)); drawing = false; yieldAll(sequence { while (mode != Mode.RESULT) { repeat(30) { if (mode != Mode.RESULT) frame(1 / 60f) }; yield(Unit) } }); yieldAll(wait("result", 8f)); log("all done")
