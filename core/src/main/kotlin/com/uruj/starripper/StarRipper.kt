@@ -709,7 +709,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             }
         }
         bannerTime += real
-        if (sim.waiting) bannerTime = 99f          // the cards have the floor
+        if (sim.waiting || lessonNow != null && lessonNow.cheer < 1.1f) bannerTime = 99f          // the cards have the floor, and so does the cheer
         else if (bannerTime >= bannerLong && later != null && mode == Mode.PLAY) { say(later!!.first, later!!.second, 2.4f); later = null }
         if (bannerTime < bannerLong && mode == Mode.PLAY) {
             val a = min(1f, bannerTime * 8f) * min(1f, (bannerLong - bannerTime) * 4f)
@@ -725,10 +725,11 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             if (sim.routes != null) { ways(real); return }
             if (lessonNow != null) { lecture(lessonNow, real); return }
             // good news slides in under the chain
-            if (toastTime > 2.6f && toasts.isNotEmpty()) { toastNow = toasts.removeAt(0); toastTime = 0f; audio?.play("power", 0.5f, 4f) }
+            val busy = bannerTime < bannerLong; toastWait = if (busy) toastWait + real else 0f
+            if (toastTime > 2.6f && toasts.isNotEmpty() && (!busy || toastWait > 5f)) { toastLow = 0f; toastNow = toasts.removeAt(0); toastTime = 0f; audio?.play("power", 0.5f, 4f) }
             if (toastTime < 2.6f) {
-                toastTime += real
-                val a = min(1f, toastTime * 6f) * min(1f, (2.6f - toastTime) * 4f); val (t, n) = toastNow.split("\n"); val pw = min(w - 80f * u, max(ui.width(t, ui.mid), ui.width(n, ui.small)) + 90f * u); val ty = top - 524f * u + (1f - min(1f, toastTime * 6f)) * 40f * u
+                toastTime += real; if (busy) toastLow = min(1f, toastLow + real * 5f)          // big words need that place: slide below them
+                val a = min(1f, toastTime * 6f) * min(1f, (2.6f - toastTime) * 4f); val (t, n) = toastNow.split("\n"); val pw = min(w - 80f * u, max(ui.width(t, ui.mid), ui.width(n, ui.small)) + 90f * u); val ty = (top - 524f * u) * (1f - toastLow) + (ui.h * 0.735f - 330f * u) * toastLow + (1f - min(1f, toastTime * 6f)) * 40f * u
                 ui.panel((w - pw) / 2, ty, pw, 124f * u, 40f * u, 0.10f, 0.06f, 0.18f, 0.88f * a, 1f, 0.72f, 0.35f, a, 3f * u, 16f * u * a)
                 ui.center(t, ui.mid, ty + 98f * u, 1f, 0.80f, 0.42f, a); ui.center(n, ui.small, ty + 48f * u, 0.95f, 0.93f, 1f, a, min(0.92f, (pw - 40f * u) / (ui.width(n, ui.small) + 1f)))
             }
@@ -738,7 +739,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         }
     }
 
-    private var toastNow = "\n"
+    private var toastNow = "\n"; private var toastLow = 0f; private var toastWait = 0f
 
     /** The tutorial's words: what to do now, how far along you are, and what went wrong. */
     private fun lecture(l: Tutor, real: Float) {
