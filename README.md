@@ -26,9 +26,11 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 - **Galaxies:** Emberveil, Twinfall (twin stars), Pulse Deep (pulsars that fire beams), Frostwake (comets), Hollow Sea (rogue holes) and Ghostlight (stars that fade). Beating the sixth giant finishes the journey and opens hard mode. Behind it the galaxies come back in new colours, each lap with one more twist, without end.
 - **Journey map:** where you have been and what comes next. Start from any galaxy you reached, with a power or more for the giants you skip.
 - **Rare events:** a rain of sparks, a golden star with a power inside, an eclipse, a wormhole.
-- **What stays:** missions, a rank that adds new powers to the gifts of giants, and tail looks. Everything is earned by playing and kept on the phone.
+- **What stays:** missions that never run out (swap one you don't like after each run), a rank that adds new powers to the gifts of giants, and tail looks. Everything is earned by playing and kept on the phone.
 - **Daily sky:** one map a day, the same for everyone, made from the date. No server, and missing a day costs nothing.
-- **Learning:** a playable tutorial that starts by itself the first time, and a guide to every star, danger, giant and power.
+- **Fair:** whatever can hurt you is on the screen before it does. Something you are about to fly into lights up red, and so do the dots when letting go now would fling you into something.
+- **Learning:** a playable tutorial that starts by itself the first time. After that the sky all but stops the first time you ever meet something, and one line says what to do. The guide knows every star, danger, giant and power, and has a safe practice sky for each one.
+- **Your last moment:** after a crash that ends a run you see it again in slow motion, with whatever hit you marked. AGAIN works right through it.
 
 ## Where things are
 
@@ -50,7 +52,7 @@ gradle :core:test                   # the rules, checked with bots
 gradle :android:assembleRelease     # needs the Android SDK
 ```
 
-`desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Walk`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone. `Buttons` presses every button through the real touch input and then throws random fingers at the game. `Cost` measures what a frame costs to draw.
+`desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Walk`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone. `Buttons` presses every button through the real touch input and then throws random fingers at the game. `Cost` measures what a frame costs to draw. `Fair` goes back to just before every hit and tries 32 thumbs to see whether there was a way out. `Career` plays people's first hundred runs and counts how often something good happens. `Practice` times every practice sky.
 
 ## Smoothness
 

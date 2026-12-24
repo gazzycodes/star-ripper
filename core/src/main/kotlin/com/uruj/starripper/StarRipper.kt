@@ -133,7 +133,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         Gdx.input.inputProcessor = Touch()
         contextId = phone.graphicsId()
         toTitle()
-        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString} best=${save.best} points=${progress.points} missions=${progress.missionsDone} runs=${save.runs} reached=${save.reached} asked=${progress.active.joinToString(",") { it.id }}")
+        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString} best=${save.best} points=${progress.points} missions=${progress.missionsDone} runs=${save.runs} reached=${save.reached} met=${java.lang.Long.bitCount(save.met)} asked=${progress.active.joinToString(",") { it.id }}")
     }
 
     /** The graphics context died while the app was away: build the drawing side again, keep the run. */
@@ -365,6 +365,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     // ------------------------------------------------------------------ first meetings
 
     private var meet: Meet? = null; private var focus: Focus? = null; private var meetTime = 0f; private var meetWait = 2f; private var meetN = 0; private var meetShut = false; private var meetScan = 0f
+    /** Something new is being explained right now. */
+    val explaining get() = meet != null && !meetShut
     private fun endMeet() { meet = null; focus = null; fx.meet = 0f }
     /** Will this still be explained when it shows up? Someone who already played a lot gets at most a few in one run. */
     private fun pending(id: Int) = save.hints && tutor == null && save.met shr id and 1L == 0L && meetN < (if (save.vet) 3 else 8)
@@ -375,14 +377,14 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (m != null) {
             meetTime += real; val f = focus!!
             val long = 1.5f + 0.034f * m.line.length
-            if (!meetShut && (meetTime > long || f.gone && meetTime > 1f || sim.waiting || tapped && meetTime > long * 0.55f)) { meetShut = true; meetTime = max(meetTime, long) }
+            if (!meetShut && (meetTime > long || f.gone && meetTime > 1f || sim.waiting || hitGlow > 1.5f || tapped && meetTime > long * 0.55f)) { meetShut = true; meetTime = max(meetTime, long) }
             if (meetTime > long + 0.45f) { meet = null; focus = null; meetWait = 9f }
         } else {
             meetWait -= real; meetScan -= real
             if (meetWait <= 0f && meetScan <= 0f && save.hints && !sim.waiting && bannerTime >= bannerLong && later == null && sim.safe < 0.3f && calmNow()) {
                 meetScan = 0.1f
                 for (q in Meets.all) if (pending(q.id)) { val f = q.find(sim, ::plain) ?: continue
-                    meet = q; focus = f; meetTime = 0f; meetShut = false; meetN++; save.met = save.met or (1L shl q.id) or (if (q.id == 9) 1L shl 3 else 0L); save.flush()
+                    sim.shelter(); meet = q; focus = f; meetTime = 0f; meetShut = false; meetN++; save.met = save.met or (1L shl q.id) or (if (q.id == 9) 1L shl 3 else 0L); save.flush()
                     audio?.play("power", 0.45f, if (q.bad) -5f else 5f); buzz(30, 0.4f); Gdx.app.log("StarRipper", "SR first meeting ${q.id} ${q.title}"); break }
             }
         }
@@ -390,7 +392,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         fx.meet += (to - fx.meet) * (1f - exp(-real * (if (to > 0f) 14f else 5f))); if (to == 0f && fx.meet < 0.01f) fx.meet = 0f
     }
     /** No ring closing, nothing about to hit, no hunter about to jump: a moment in which stopping the sky takes nothing away. */
-    private fun calmNow() = (if (sim.tether != null) sim.danger > 1.3f else sim.fear > 0.8f) && sim.pack.all.none { it.locked || it.mood == Hunter.Mood.LUNGE } && sim.time > 2f
+    private fun calmNow() = (sim.tether?.let { sim.danger > 1.3f && !sim.badFling && it.h > 0.45f && it.fuse > 1.5f && !(it.ghost && it.ghostClock > Tuning.GHOST_LIT - 1f) } ?: (sim.fear > 1.1f)) && sim.pack.all.none { it.locked || it.mood == Hunter.Mood.LUNGE } && sim.time > 2f
 
     /** The ring round the new thing, a line to it, and one sentence. */
     private fun showMeet() {
@@ -862,7 +864,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         bannerTime += real
         if (sim.waiting || lessonNow != null && lessonNow.cheer < 1.1f) bannerTime = 99f          // the cards have the floor, and so does the cheer
         else if (bannerTime >= bannerLong && later != null && mode == Mode.PLAY) { say(later!!.first, later!!.second, 2.4f); later = null }
-        if (bannerTime < bannerLong && mode == Mode.PLAY) {
+        if (bannerTime < bannerLong && mode == Mode.PLAY && meet == null) {
             val a = min(1f, bannerTime * 8f) * min(1f, (bannerLong - bannerTime) * 4f)
             val s = 1f + 0.5f * exp(-bannerTime * 12f)
             val fit = min(s, (w - 40f * u) / (ui.width(banner, ui.huge) + 1f))

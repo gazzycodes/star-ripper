@@ -21,6 +21,6 @@ class Echo(main: Sim) {
         if (left == 0 || broken) return
         val i = from; from = (from + 1) % SIZE; left--
         if (sim.x != ax[i] || sim.y != ay[i]) { broken = true; return }
-        when (val c = code[i].toInt()) { 0 -> sim.step(false); 1 -> sim.step(true); in 16..31 -> sim.choose(c - 16); in 32..47 -> sim.take(c - 32); else -> sim.flyOn(c == 49) }
+        when (val c = code[i].toInt()) { 0 -> sim.step(false); 1 -> sim.step(true); in 16..31 -> sim.choose(c - 16); in 32..47 -> sim.take(c - 32); 50 -> sim.shelter(); else -> sim.flyOn(c == 49) }
     }
 }

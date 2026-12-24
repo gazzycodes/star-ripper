@@ -65,12 +65,13 @@ object Walk {
                 }
                 if ("meets" in parts) {          // every first meeting, a second after it came up
                     save.runs = 1; save.taught = true; save.vet = false; val got = HashSet<Long>(); var k = 0L; var secs = 0f; var last = 0L
-                    while (k < 60 && got.size < com.uruj.starripper.meta.Meets.all.size) {
+                    var hurt = 0; var all = 0; watch = { e -> if (explaining && (e.type == com.uruj.starripper.sim.Ev.HIT || e.type == com.uruj.starripper.sim.Ev.BITE || e.type == com.uruj.starripper.sim.Ev.BEAM || e.type == com.uruj.starripper.sim.Ev.COMET || e.type == com.uruj.starripper.sim.Ev.DEATH)) { hurt++; println("HURT while explaining: ${e.type} ${sim.cause}") } }
+                    while (k < 60) {
                         begin((k % 6).toInt()); if (k % 4 == 3L) sim.heat = 8.9f; useBot(Bot(11L + k, Thumb.AVERAGE)); var g = 0; var t = 0f; last = save.met
-                        while (mode == Mode.PLAY && g++ < 60 * 150) { frame(1 / 60f); if (save.met != last) { val id = com.uruj.starripper.meta.Meets.all.firstOrNull { (save.met xor last) shr it.id and 1L == 1L }; last = save.met; run(1.2f); if (id != null) { got += id.id.toLong(); shot("meet${id.id}"); println("run $k at %.0f s: ${id.title}".format(sim.time)) } } }
-                        k++
+                        while (mode == Mode.PLAY && g++ < 60 * 150) { frame(1 / 60f); if (save.met != last) { val id = com.uruj.starripper.meta.Meets.all.firstOrNull { (save.met xor last) shr it.id and 1L == 1L }; last = save.met; all++; run(1.2f); if (id != null) { got += id.id.toLong(); shot("meet${id.id}"); println("run $k at %.0f s: ${id.title}".format(sim.time)) } } }
+                        k++; if (k % 5 == 0L) save.met = 0L
                     }
-                    println("${got.size} of ${com.uruj.starripper.meta.Meets.all.size} met in $k runs, missing " + com.uruj.starripper.meta.Meets.all.filter { it.id.toLong() !in got }.joinToString { it.title })
+                    println("$hurt of $all explanations were interrupted by a hit"); println("${got.size} of ${com.uruj.starripper.meta.Meets.all.size} met in $k runs, missing " + com.uruj.starripper.meta.Meets.all.filter { it.id.toLong() !in got }.joinToString { it.title })
                 }
                 if ("replay" in parts) {
                     save.runs = 3; save.taught = true; save.hints = false; var k = 0L; var shots = 0; val seen = HashSet<Any>()

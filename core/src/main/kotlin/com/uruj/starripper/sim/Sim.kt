@@ -497,6 +497,9 @@ class Sim(val setup: Setup) {
     /** Hears every input just before it counts: 0 and 1 for a step, 16 and up for a choice. */
     var tap: ((Int) -> Unit)? = null
 
+    /** Nothing can hurt you for a moment: a first meeting must never cost you anything. */
+    fun shelter() { if (dead || waiting) return; tap?.invoke(50); safe = max(safe, 0.45f) }
+
     fun step(press: Boolean) {
         if (dead || waiting) return
         tap?.invoke(if (press) 1 else 0)

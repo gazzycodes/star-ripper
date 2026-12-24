@@ -277,7 +277,7 @@ class SimTest {
     @Test fun theRunBehindDoesExactlyWhatTheRealOneDid() {
         var ends = 0
         for (i in 0 until 24) { val s = Sim(Setup(i.toLong(), i % 4)); val e = Echo(s); val b = Bot(i.toLong(), Thumb.values()[1 + i % 5])
-            while (!s.dead && s.time < 200f) { s.step(b.press(s)); s.events.clear(); assertFalse(e.broken) }
+            var k = 0; while (!s.dead && s.time < 200f) { if (++k % 900 == 0) s.shelter(); s.step(b.press(s)); s.events.clear(); assertFalse(e.broken) }
             if (!s.dead) continue
             assertFalse(e.sim.dead); while (e.left > 0) { e.next(); assertFalse(e.broken) }
             assertTrue(e.sim.dead); assertEquals(s.x, e.sim.x, 0f); assertEquals(s.score, e.sim.score, 0.0); assertEquals(s.cause, e.sim.cause); assertEquals(s.by?.seed, e.sim.by?.seed); ends++

@@ -89,7 +89,7 @@ class MainActivity : AndroidApplication(), Platform {
             p.touchDown(b.first.toInt(), y, 0, 0); repeat(2) { frame(1 / 60f) }; p.touchUp(b.first.toInt(), y, 0, 0); repeat(2) { frame(1 / 60f) }
         }
         private val script = sequence {
-            yieldAll(wait("title", 3f))
+            save.hints = false; yieldAll(wait("title", 3f))
             for (d in 0..6) for (go in 0..7) {
                 begin(d); while (sim.offer != null) sim.choose(0); sim.events.clear(); repeat(3) { sim.powers += Power.SPARE }
                 useBot(Bot(7L + d + go * 31, Thumb.SHARP).also { it.waits = true }); var layer = false; var gift = false
@@ -111,7 +111,11 @@ class MainActivity : AndroidApplication(), Platform {
             if (sim.depth != 3 || !sim.setup.hard || sim.offer == null) log("WRONG START")
             while (sim.offer != null) sim.choose(0); useBot(Bot(6, Thumb.SHARP)); yieldAll(wait("hard", 6f)); useBot(null); save.hard = false
             learn(); useBot(Bot(4, Thumb.LATE)); yieldAll(wait("tutorial", 8f)); yieldAll(until(200f) { tutor?.done != false }); yieldAll(wait("tutorial_end", 5f)); useBot(null)
-            begin(0); useBot(Bot(3, Thumb.HOLDER)); drawing = false; yieldAll(sequence { while (mode != Mode.RESULT) { repeat(30) { if (mode != Mode.RESULT) frame(1 / 60f) }; yield(Unit) } }); yieldAll(wait("result", 8f)); log("all done")
+            // practice from the guide, a first meeting, and the last moment again
+            menu(); yieldAll(wait("title_third", 1f)); press("Guide"); yieldAll(wait("guide_try", 2f)); press("try ARMORED"); if (tutor?.entry != 1) log("WRONG PRACTICE"); useBot(Bot(5, Thumb.AVERAGE)); yieldAll(wait("practice", 5f)); useBot(null); press("Leave"); press("DONE")
+            save.hints = true; save.met = 0L; save.vet = false; begin(0); useBot(Bot(12, Thumb.SHARP)); drawing = false; var g = 0; while (save.met == 0L && g++ < 400) { repeat(30) { if (save.met == 0L) frame(1 / 60f) }; yield(Unit) }; if (save.met == 0L) log("NO MEETING"); drawing = true; yieldAll(wait("meeting", 2f)); save.hints = false
+            begin(0); useBot(Bot(3, Thumb.HOLDER)); drawing = false; yieldAll(sequence { while (mode != Mode.RESULT && mode != Mode.REPLAY) { repeat(30) { if (mode != Mode.RESULT && mode != Mode.REPLAY) frame(1 / 60f) }; yield(Unit) } }); if (mode != Mode.REPLAY) log("NO REPLAY"); yieldAll(wait("replay", 1.2f)); if (mode == Mode.REPLAY) press("Skip")
+            drawing = false; yieldAll(sequence { while (mode != Mode.RESULT) { repeat(30) { if (mode != Mode.RESULT) frame(1 / 60f) }; yield(Unit) } }); yieldAll(wait("result", 8f)); log("all done")
         }.iterator()
         override fun render() { super.render(); if (script.hasNext()) script.next() }
     }
