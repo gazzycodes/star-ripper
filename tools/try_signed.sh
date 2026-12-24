@@ -7,19 +7,19 @@ set -u
 P=com.uruj.starripper; mkdir -p shots; BAD=0
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put global hide_error_dialogs 1
-adb shell wm size 540x1200; adb shell wm density 210; sleep 2; W=540; H=1200
+adb shell wm size 540x1200; adb shell wm density 210; sleep 12; W=540; H=1200
 adb logcat -G 4M; adb logcat -c; adb logcat -b crash -c
 open() { adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
 shot() { adb exec-out screencap -p > "shots/$1.png"; }
 log() { adb logcat -d -s StarRipper:I | tr -d '\r'; }
 alive() { adb shell pidof $P >/dev/null || { echo "NOT RUNNING at $1"; BAD=1; }; }
 bad() { echo "$1" | tee -a shots/wrong.txt; BAD=1; }
-started() { for i in $(seq 1 40); do log | grep -q "SR started" && break; sleep 2; done; sleep 5; }
+started() { for i in $(seq 1 60); do log | grep -q "SR open and drawing" && break; sleep 2; done; sleep 4; }      # the first frames are slow here
 # presses a button by its name, wherever the game says it is
 press() {
-  for i in $(seq 1 14); do
+  for i in $(seq 1 30); do
     AT=$(log | grep "SR buttons" | tail -1 | sed 's/.*SR buttons //' | tr ';' '\n' | grep -i "^$1" | tail -1 | sed 's/.*=//')
-    [ -n "$AT" ] && { adb shell input tap ${AT%,*} ${AT#*,}; sleep 2.5; return 0; }; sleep 1
+    [ -n "$AT" ] && { adb shell input tap ${AT%,*} ${AT#*,}; sleep 4; return 0; }; sleep 1
   done; bad "NO BUTTON $1"; return 1
 }
 hold() { adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) $1; }
@@ -37,15 +37,17 @@ fi
 adb install -r "$1" || { echo "DOES NOT INSTALL OVER THE OLD BUILD"; exit 1; }
 open; started; shot 1_title; alive title
 if [ -n "$SCORE" ]; then log | grep "SR started" | grep -q "best=$SCORE\b" && echo "BEST SCORE KEPT $SCORE" | tee shots/best.txt || { echo "BEST SCORE LOST" > shots/best.txt; bad "BEST SCORE LOST"; }; fi
+[ "$(log | grep "SR started" | tail -1 | sed 's/.*asked=//' | tr ',' '\n' | sort -u | grep -c .)" = 3 ] || bad "NOT THREE DIFFERENT MISSIONS"
 press Guide && { shot 2_guide; press POWERS; shot 2_guide_powers; press DONE; }
 press Missions && { shot 3_missions; press DONE; }
 press Tails && { shot 4_tails; press DONE; }
 press Daily && { shot 5_daily; press Back; }
-press PLAY; log | grep -q "SR run started" || bad "NO RUN STARTED"; log | grep -q "tutorial started" && bad "TUTORIAL FORCED ON AN OLD PLAYER"
+waitfor() { for i in $(seq 1 15); do log | grep -q "$1" && return 0; sleep 1.5; done; bad "$2"; }
+press PLAY; waitfor "SR run started" "NO RUN STARTED"; log | grep -q "tutorial started" && bad "TUTORIAL FORCED ON AN OLD PLAYER"
 for i in $(seq 1 10); do hold 1300; sleep 0.3; [ $i = 3 ] && shot 6_playing; done; alive playing
-log | grep -q "SR result" && press AGAIN; hold 1500
+log | grep -q "SR result" && press AGAIN; hold 1500; sleep 2
 adb shell input keyevent BACK; sleep 2; shot 7_paused
-if press Tutorial; then sleep 2; shot 8_tutorial_from_run; log | grep -q "tutorial started" || bad "NO TUTORIAL"; adb shell input keyevent BACK; sleep 2; press Back_to; sleep 1; shot 9_run_waits; press RESUME; fi
+if press Tutorial; then sleep 2; shot 8_tutorial_from_run; waitfor "tutorial started" "NO TUTORIAL"; adb shell input keyevent BACK; sleep 3; press Back_to; sleep 1; shot 9_run_waits; press RESUME; fi
 hold 1500
 # Android throws the game out of memory while it is in the background
 adb shell input keyevent HOME; sleep 3; WAS=$(log | grep "SR written" | tail -1 | sed 's/.*points=\([0-9]*\) .*/\1/')
@@ -57,10 +59,11 @@ for r in 1 2 3; do adb shell input keyevent HOME; sleep 2; open; sleep 3; done; 
 adb logcat -d >> shots/logcat.txt
 # someone who never played
 adb uninstall $P >/dev/null; adb logcat -c; adb install "$1" || exit 1; open; started; shot 11_new_title
-press PLAY; sleep 2; log | grep -q "tutorial started" || bad "NO TUTORIAL FOR A NEW PLAYER"; shot 12_lesson
+press PLAY; waitfor "tutorial started" "NO TUTORIAL FOR A NEW PLAYER"; sleep 3; shot 12_lesson
 for i in $(seq 1 6); do hold 2600; sleep 0.3; done; shot 13_lesson_later; alive tutorial
 adb shell input keyevent HOME; sleep 2; open; sleep 3; shot 14_tutorial_after_leaving; press RESUME
-adb shell input keyevent BACK; sleep 2; press Leave; sleep 2; shot 15_left; press PLAY; log | grep -q "SR run started" || bad "NO RUN AFTER THE TUTORIAL"; sleep 2; shot 16_first_run; alive end
+adb shell input keyevent BACK; sleep 2; press Leave; sleep 2; shot 15_left;
+press PLAY; waitfor "SR run started" "NO RUN AFTER THE TUTORIAL"; sleep 2; shot 16_first_run; alive end
 adb logcat -d >> shots/logcat.txt; adb logcat -b crash -d > shots/crash.txt
 grep -E "StarRipper|AndroidRuntime|FATAL|GdxRuntime" shots/logcat.txt | grep -v "SR buttons" | tail -60; echo ---- crash buffer; head -60 shots/crash.txt
 grep -q "$P" shots/crash.txt && { echo CRASHED; BAD=1; }
