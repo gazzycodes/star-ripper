@@ -507,7 +507,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     /** What went wrong and what to do about it, in one breath. */
     private fun why(c: Cause): Pair<String, String> = when (c) {
         Cause.GIANT -> "HIT THE GIANT" to "Let go when the rings meet"
-        Cause.HEAVY -> "HELD TOO LONG" to "Armored stars don't break. Let go when the rings meet"
+        Cause.HEAVY -> "HELD TOO LONG" to "Tear armored stars by letting go when the rings meet"
         Cause.STAR -> "HIT A STAR" to "Flying into a star bigger than you hurts"
         Cause.CINDER -> "HIT A DEAD STAR" to "Dark ones with red cracks are never food"
         Cause.TWIN -> "HIT THE OTHER TWIN" to "Let go before it swings round to you"
