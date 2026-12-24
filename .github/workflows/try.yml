@@ -22,7 +22,7 @@ jobs:
           - { api: 35, target: google_apis }
     name: Android API ${{ matrix.api }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Let the emulator use the processor directly
@@ -38,7 +38,7 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash tools/try_signed.sh StarRipper-build2.apk
+          script: bash tools/try_signed.sh StarRipper-build3.apk previous/StarRipper-build2.apk
       - if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: bash tools/keep.sh results-api-${{ matrix.api }} shots
