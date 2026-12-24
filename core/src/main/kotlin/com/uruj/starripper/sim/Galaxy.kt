@@ -122,6 +122,18 @@ object Galaxies {
         return base.with(base.quota + lap, (base.layers + lap).coerceAtMost(10), more, (lap * 0.37f) % 1f)
     }
 
+    /** The sky of one day: the rules of the first galaxy with one twist, in the colours of any of them. */
+    fun daily(day: Long): Galaxy {
+        val look = all[((day * 5 + 2) % all.size).toInt()]; val one = all[0]
+        return Galaxy("DAILY SKY", dailyTwist(day).line, look.deep, look.gasA, look.gasB, look.hot, look.shape, look.stars, look.giant,
+            one.quota, one.layers, one.cinders, 0f, 0f, key = ((day * 3) % 9 - 4).toInt(), twists = listOf(dailyTwist(day)))
+    }
+    private val kind = listOf(Twist.DRIFT, Twist.COMETS, Twist.ARMOR, Twist.DARK, Twist.QUICK, Twist.HOLES, Twist.REGROW)
+    fun dailyTwist(day: Long) = kind[(day % kind.size).toInt()]
+
+    /** A calm place to learn in. */
+    val training = all[0].with(quota = 9999, layers = 2)
+
     fun label(depth: Int): String { val lap = depth / all.size; return at(depth).name + if (lap > 0) " " + (lap + 1) else "" }
 
     fun turnHue(c: Rgb, turn: Float): Rgb {

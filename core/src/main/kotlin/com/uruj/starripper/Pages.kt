@@ -1,0 +1,189 @@
+package com.uruj.starripper
+
+import com.badlogic.gdx.utils.Align
+import com.uruj.starripper.gfx.Gallery
+import com.uruj.starripper.gfx.Renderer
+import com.uruj.starripper.meta.Entry
+import com.uruj.starripper.meta.Guide
+import com.uruj.starripper.meta.Look
+import com.uruj.starripper.meta.Progress
+import com.uruj.starripper.sim.Galaxies
+import com.uruj.starripper.ui.Ui
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sin
+
+/** The sheets over the game: guide, missions, tails, the daily sky. They only show and pick, the game does the rest. */
+class Pages(private val save: Save, private val progress: Progress) {
+    enum class Page { NONE, GUIDE, MISSIONS, TAILS, DAILY }
+
+    var page = Page.NONE; private set
+    private var tab = 0; private var at = 0
+    private var gallery: Gallery? = null; private var shown = ""
+    /** Pictures move while someone is looking, then rest to save the battery. */
+    private var alive = 0f
+    val moving get() = page != Page.NONE && page != Page.DAILY && page != Page.MISSIONS && alive < 20f
+
+    fun open(p: Page) { page = p; tab = 0; at = 0; alive = 0f; shown = ""; if (p != Page.NONE) save.opened = save.opened or (1 shl p.ordinal) }
+    fun close() { page = Page.NONE; gallery?.dispose(); gallery = null; shown = "" }
+    fun touch() { alive = 0f }
+    fun fresh(p: Page) = save.opened and (1 shl p.ordinal) == 0
+
+    /** The words on one card, or a mystery. */
+    fun known(e: Entry): Boolean = when {
+        e.power != null -> e.power.rank <= progress.rank
+        e.id >= 20 -> save.reached >= e.galaxy + 1 || save.seen shr e.id and 1L == 1L
+        else -> e.galaxy == 0 || save.reached >= e.galaxy || save.seen shr e.id and 1L == 1L
+    }
+
+    /** Draws the open sheet. Returns a word when a button wants the game to do something. */
+    fun draw(ui: Ui, r: Renderer, real: Float, wall: Float, click: () -> Unit): String {
+        alive += real
+        ui.flush()
+        val u = ui.u; val w = ui.w
+        ui.panel(-10f, -10f, w + 20f, ui.h + 20f, 0f, 0.020f, 0.012f, 0.045f, 1f)
+        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); else -> "" }
+        if (page != Page.DAILY && ui.primary("DONE", w / 2 - 230f * u, ui.bottom + 6f * u, 460f * u, 118f * u)) { click(); return "close" }
+        return out
+    }
+
+    private fun head(ui: Ui, t: String): Float { ui.center(t, ui.huge, ui.top - 4f * ui.u, 1f, 0.95f, 0.88f, 1f, 0.8f); return ui.top - 100f * ui.u }
+
+    // ---------------------------------------------------------------- guide
+
+    private fun guide(ui: Ui, r: Renderer, real: Float, click: () -> Unit): String {
+        val u = ui.u; val w = ui.w; var y = head(ui, "GUIDE")
+        val m = 36f * u; val gap = 14f * u; val tw = (w - 2 * m - 3 * gap) / 4
+        for (i in Guide.tabs.indices) if (ui.tab(Guide.tabs[i], tab == i, m + i * (tw + gap), y - 92f * u, tw, 88f * u) && tab != i) { tab = i; at = 0; click() }
+        y -= 116f * u
+        val all = Guide.list(tab); val foot = ui.bottom + 150f * u; val per = ((y - foot) / (244f * u)).toInt().coerceIn(5, 7); val pages = (all.size + per - 1) / per
+        val nav = if (pages > 1) 116f * u else 0f
+        val each = min(290f * u, (y - foot - nav) / per); val h = each - 16f * u
+        val here = all.drop(at * per).take(per)
+        // the pictures of this page
+        val key = "$tab/$at"
+        if (tab < 3) {
+            val g = gallery?.takeIf { it.cols == 1 && it.rows == per } ?: Gallery(r, 1, per, 12f, 12f, min(300, (h * 1.05f).toInt().coerceAtLeast(64))).also { gallery?.dispose(); gallery = it; shown = "" }
+            if (shown != key) { g.clear(); here.forEachIndexed { i, e -> if (known(e)) g.entry(i, e.id) }; shown = key; alive = 0f; repeat(20) { g.draw(0.05f) } }
+            else if (alive < 20f) g.draw(real)
+        }
+        here.forEachIndexed { i, e ->
+            val cy = y - (i + 1) * each + 16f * u; val yes = known(e)
+            ui.panel(m, cy, w - 2 * m, h, 34f * u, 0.075f, 0.050f, 0.150f, 1f, 0.45f, 0.40f, 0.70f, 0.55f, 2f * u)
+            val pic = h - 24f * u; val px = m + 12f * u; val py = cy + 12f * u
+            if (tab < 3 && yes) { ui.picture(gallery!!.texture, px, py, pic, pic, 0f, 1f - (i + 1f) / per, 1f, 1f - i / per.toFloat()); ui.panel(px, py, pic, pic, 26f * u, 0f, 0f, 0f, 0f, 0.55f, 0.50f, 0.85f, 0.6f, 3f * u) }
+            else {
+                ui.panel(px, py, pic, pic, 26f * u, 0.03f, 0.02f, 0.07f, 1f, 0.45f, 0.40f, 0.70f, 0.6f, 3f * u)
+                if (e.power != null) { val c = if (yes) 1f else 0.30f; ui.sign(e.power, px + pic / 2, py + pic / 2, pic * 0.72f, 0.45f * c + 0.1f, 0.90f * c, 1f * c) }
+                else ui.text("?", ui.huge, px, py + pic / 2 + ui.huge.capHeight / 2, pic, Align.center, 0.55f, 0.50f, 0.80f)
+            }
+            val tx = px + pic + 26f * u; val wide = w - m - tx - 24f * u
+            val name = if (yes || e.power != null) e.title else "NOT MET YET"
+            ui.text(name, ui.mid, tx, cy + h - 26f * u, wide, Align.left, if (yes) 1f else 0.75f, if (yes) 0.80f else 0.70f, if (yes) 0.45f else 0.90f, 1f, min(0.95f, wide / (ui.width(name, ui.mid) + 1f)))
+            val words = if (yes) e.line else if (e.power != null) "Rank ${e.power.rank} adds it to the gifts of beaten giants." else if (e.id >= 20) "Waits at the end of galaxy ${e.galaxy + 1}." else "Something waits in galaxy ${e.galaxy + 1}."
+            ui.para(words, ui.small, tx, cy + h - 74f * u, wide, h - 92f * u, 0.90f, 0.88f, 1f, if (yes) 1f else 0.75f, 0.92f)
+        }
+        if (pages > 1) {
+            val d = 96f * u; val ny = foot + 6f * u
+            if (at > 0 && ui.round(w / 2 - 220f * u, ny, d, 2)) { at--; click() }
+            ui.text("${at + 1} of $pages", ui.mid, 0f, ny + d / 2 + ui.mid.capHeight / 2, w, Align.center, 0.9f, 0.88f, 1f)
+            if (at < pages - 1 && ui.round(w / 2 + 220f * u - d, ny, d, 3)) { at++; click() }
+        }
+        return ""
+    }
+
+    // ---------------------------------------------------------------- missions and rank
+
+    fun rankBar(ui: Ui, x: Float, y: Float, bw: Float, points: Long = progress.points, a: Float = 1f) {
+        val u = ui.u; val r = Progress.rankOf(points)
+        ui.text("RANK $r   ·   ${Progress.name(r)}", ui.mid, x, y + 58f * u, bw, Align.left, 1f, 0.88f, 0.62f, a, 0.92f)
+        ui.text("${Progress.at(r + 1) - points} to rank ${r + 1}", ui.small, x, y + 54f * u, bw, Align.right, 0.85f, 0.82f, 0.98f, a, 0.85f)
+        ui.bar(x, y, bw, 20f * u, progress.part(points), 0.55f, 0.80f, 1f, a)
+    }
+
+    private fun missions(ui: Ui): String {
+        val u = ui.u; val w = ui.w; var y = head(ui, "MISSIONS"); val m = 48f * u; val bw = w - 2 * m
+        y -= 84f * u; rankBar(ui, m, y, bw); y -= 34f * u
+        val h = 182f * u
+        for (q in progress.active) {
+            y -= h
+            ui.panel(m, y, bw, h, 34f * u, 0.085f, 0.055f, 0.165f, 1f, 1f, 0.62f, 0.30f, 0.55f, 2f * u)
+            ui.para(q.text, ui.mid, m + 30f * u, y + h - 28f * u, bw - 240f * u, 92f * u, 0.97f, 0.95f, 1f, 1f, 0.92f)
+            ui.text("+${q.points}", ui.mid, m, y + h - 28f * u, bw - 30f * u, Align.right, 0.55f, 0.85f, 1f)
+            val have = progress.closest(q)
+            ui.bar(m + 30f * u, y + 28f * u, bw - 60f * u, 16f * u, have.toFloat() / q.need, 1f, 0.62f, 0.28f)
+            ui.text(if (q.oneRun) (if (have > 0) "Closest so far: ${num(have)} of ${num(q.need)}" else "In one run") else "${num(have)} of ${num(q.need)}", ui.small, m + 30f * u, y + 84f * u, bw, Align.left, 0.80f, 0.77f, 0.95f, 1f, 0.82f)
+            y -= 16f * u
+        }
+        ui.text("${progress.missionsDone} missions done", ui.small, m, y - 6f * u, bw, Align.right, 0.75f, 0.72f, 0.92f, 1f, 0.85f)
+        ui.text("COMING UP", ui.mid, m, y - 6f * u, bw, Align.left, 1f, 0.88f, 0.62f, 1f, 0.85f); y -= 66f * u
+        val foot = ui.bottom + 160f * u; val row = 86f * u
+        var r = progress.rank + 1
+        while (y - row > foot && r < 40) {
+            val g = progress.gift(r)
+            if (g != null) {
+                y -= row
+                ui.panel(m, y + 6f * u, bw, row - 12f * u, 26f * u, 0.06f, 0.04f, 0.12f, 1f, 0.45f, 0.40f, 0.70f, 0.45f, 2f * u)
+                ui.text("Rank $r", ui.small, m + 28f * u, y + row / 2 + ui.small.capHeight / 2, bw, Align.left, 0.55f, 0.85f, 1f)
+                ui.text(g.replaceFirstChar { it.uppercase() }, ui.small, m, y + row / 2 + ui.small.capHeight / 2, bw - 28f * u, Align.right, 0.95f, 0.93f, 1f)
+            }
+            r++
+        }
+        return ""
+    }
+
+    // ---------------------------------------------------------------- tails
+
+    private fun tails(ui: Ui, r: Renderer, real: Float, click: () -> Unit): String {
+        val u = ui.u; val w = ui.w; var y = head(ui, "TAILS")
+        ui.center("Looks only. Every tail flies the same", ui.small, y + 6f * u, 0.85f, 0.82f, 0.98f); y -= 44f * u
+        val all = Look.values(); val rows = (all.size + 1) / 2
+        val g = gallery?.takeIf { it.cols == 2 } ?: Gallery(r, 2, rows, 24f, 9f, min(520, (w * 0.46f).toInt())).also { gallery?.dispose(); gallery = it; all.forEachIndexed { i, l -> it.tail(i, l) }; it.draw(0.2f) }
+        if (alive < 20f) g.draw(real)
+        val m = 36f * u; val gap = 18f * u; val tw = (w - 2 * m - gap) / 2; val foot = ui.bottom + 150f * u; val th = min(290f * u, (y - foot) / rows - gap)
+        for ((i, l) in all.withIndex()) {
+            val x = m + (i % 2) * (tw + gap); val ty = y - (i / 2 + 1) * (th + gap) + gap; val yes = progress.open(l); val on = save.look == l.ordinal
+            val p = ui.pressed(x, ty, tw, th)
+            ui.panel(x, ty, tw, th, 30f * u, if (p) 0.16f else 0.075f, if (p) 0.12f else 0.05f, if (p) 0.28f else 0.15f, 1f, if (on) 1f else 0.60f, if (on) 0.62f else 0.55f, if (on) 0.30f else 0.88f, if (yes) 1f else 0.4f, (if (on) 5f else 3f) * u, if (on) 18f * u else 0f)
+            val ph = min(th - 88f * u, (tw - 20f * u) * 9f / 24f); val pw = ph * 24f / 9f; val c = i % 2; val q = i / 2
+            ui.picture(g.texture, x + (tw - pw) / 2, ty + 78f * u, pw, ph, c / 2f, 1f - (q + 1f) / rows, (c + 1) / 2f, 1f - q / rows.toFloat(), if (yes) 1f else 0.28f)
+            ui.text(l.title, ui.mid, x + 24f * u, ty + 58f * u, tw - 48f * u, Align.left, if (yes) 1f else 0.72f, if (yes) 0.93f else 0.68f, if (yes) 0.86f else 0.88f, 1f, 0.72f)
+            val note = if (on) "Flying now" else if (yes) "Use" else progress.need(l)
+            ui.text(note, ui.small, x, ty + 56f * u, tw - 24f * u, Align.right, if (on) 1f else 0.62f, if (on) 0.70f else 0.85f, if (on) 0.40f else 1f, 1f, min(0.85f, (tw - 66f * u - ui.width(l.title, ui.mid) * 0.72f) / (ui.width(note, ui.small) + 1f)))
+            if (ui.hit(l.title, x, ty, tw, th, 2f * u) && yes && !on) { save.look = l.ordinal; click() }
+        }
+        return ""
+    }
+
+    // ---------------------------------------------------------------- the daily sky
+
+    var today = 0L
+    /** Hours and minutes until the next sky, by the phone's own clock. */
+    var left = ""
+    val sealed get() = save.num("sealDay") == today
+
+    private fun daily(ui: Ui, wall: Float): String {
+        val u = ui.u; val w = ui.w; val t = Galaxies.dailyTwist(today); val c = Galaxies.daily(today)
+        val y = head(ui, "DAILY SKY"); val m = 60f * u; val bw = w - 2 * m
+        ui.center("The same sky for everyone, today only", ui.small, y + 4f * u, 0.88f, 0.86f, 1f)
+        val ph = 330f * u; val py = min(y - 80f * u - ph, ui.h * 0.62f)
+        ui.panel(m, py, bw, ph, 44f * u, 0.05f + c.gasA.r * 0.25f, 0.03f + c.gasA.g * 0.25f, 0.08f + c.gasA.b * 0.25f, 1f, c.hot.r * 0.7f + 0.3f, c.hot.g * 0.7f + 0.3f, c.hot.b * 0.7f + 0.3f, 1f, 4f * u, 24f * u, 0.4f)
+        ui.center("Today's twist", ui.small, py + ph - 36f * u, 0.85f, 0.82f, 0.98f, 1f, 0.9f)
+        ui.center(t.title, ui.huge, py + ph - 88f * u, 1f, 0.95f, 0.88f, 1f, min(0.9f, (bw - 60f * u) / (ui.width(t.title, ui.huge) + 1f)))
+        ui.center(t.line, ui.small, py + ph - 200f * u, 0.95f, 0.93f, 1f, 1f, min(1f, (bw - 50f * u) / (ui.width(t.line, ui.small) + 1f)))
+        ui.center(if (save.day == today && save.dayBest > 0) "Your best today: " + num(save.dayBest) else "Not flown yet today", ui.mid, py + 74f * u, 1f, 0.85f, 0.6f, 1f, 0.9f)
+        var ty = py - 50f * u
+        ui.center(if (sealed) "Today's seal is yours" else "Beat its giant to earn today's seal", ui.mid, ty, if (sealed) 0.65f else 1f, if (sealed) 1f else 0.93f, if (sealed) 0.80f else 0.86f); ty -= 58f * u
+        val next = Look.values().filter { it.how == com.uruj.starripper.meta.Unlock.SEALS && !progress.open(it) }.minByOrNull { it.amount }
+        val s = progress.seals
+        ui.center((if (s == 1) "1 seal so far" else "$s seals so far") + (if (next != null) ".  ${next.amount} for the tail ${next.title}" else ""), ui.small, ty, 0.85f, 0.82f, 0.98f); ty -= 50f * u
+        ui.center("Seals stay yours, whichever days you play", ui.small, ty, 0.72f, 0.69f, 0.90f, 1f, 0.9f); ty -= 50f * u
+        ui.center("Next sky in $left", ui.small, ty, 0.72f, 0.69f, 0.90f, 1f, 0.9f)
+        val pw = 560f * u; val by = ui.bottom + 170f * u
+        if (ui.primary("FLY TODAY'S SKY", (w - 760f * u) / 2, by, 760f * u, 156f * u, 0.5f + 0.5f * sin(wall * 3.2f))) return "daily"
+        if (ui.secondary("Back", (w - pw) / 2, ui.bottom + 6f * u, pw, 118f * u)) return "close"
+        return ""
+    }
+
+    private fun num(n: Long) = "%,d".format(java.util.Locale.US, n)
+}

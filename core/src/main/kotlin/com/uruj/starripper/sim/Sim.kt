@@ -101,8 +101,12 @@ class PathPoint(val x: Float, val y: Float, val speed: Float, val mass: Float, v
 /** [at] is the point of the path where it happened. */
 class Splash(val x: Float, val y: Float, val r: Float, val color: Rgb, val at: Int)
 
+/** The safe sky of the tutorial: which stars there are, and whether you get hungry. */
+class Drill(val armored: Float = 0f, val cinders: Float = 0f, val hungry: Boolean = false, val empty: Boolean = false)
+
 /** What a run starts from. The daily sky fixes the map, so everyone flies the same one. */
-class Setup(val seed: Long, val depth: Int = 0, val pool: Set<Power> = BASE, val twists: List<Twist> = emptyList(), val fixed: Boolean = false, val training: Boolean = false) {
+class Setup(val seed: Long, val depth: Int = 0, val pool: Set<Power> = BASE, val twists: List<Twist> = emptyList(), val fixed: Boolean = false, val training: Boolean = false,
+            /** Replaces the first galaxy, for the daily sky and the tutorial. */ val first: Galaxy? = null) {
     companion object { val BASE: Set<Power> = Power.values().filter { it.rank == 0 }.toSet() }
 }
 
@@ -129,7 +133,9 @@ class Sim(val setup: Setup) {
     var cr = 1f; var cg = 0.75f; var cb = 0.5f
 
     var depth = startDepth
-    var galaxy = Galaxies.at(depth).with(more = setup.twists)
+    var galaxy = (setup.first ?: Galaxies.at(depth)).with(more = setup.twists)
+    /** What the tutorial wants in its sky. */
+    var drill = Drill()
     var ripped = 0                       // in this galaxy
     var rippedTotal = 0
     var giant: Star? = null
@@ -201,6 +207,9 @@ class Sim(val setup: Setup) {
     private var fanged = 0f
     private val blasts = ArrayList<Star>()
     private var warping: Star? = null
+    var hitsTaken = 0; private set
+    /** Beaten without crashing once during the fight. */
+    var cleanGiants = 0; private set
 
     val mult get() = 1 + chain
     fun has(p: Power) = powers.count { it == p }
@@ -215,7 +224,7 @@ class Sim(val setup: Setup) {
 
     /** Keeps space filled in every direction. [keepOut] is the empty circle around you. */
     private fun populate(keepOut: Float) {
-        if (training) return
+        if (training && drill.empty) return
         val scale = starScale()
         val view = Tuning.viewWidth(mass)
         val reach = view * 1.75f
@@ -225,7 +234,7 @@ class Sim(val setup: Setup) {
             val s = it.next()
             if (s.dead || (s !== giant && s.host == null && s !== tether && hypot(s.x - x, s.y - y) > reach * 1.7f)) { it.remove(); s.dead = true; s.twin?.let { t -> free(t) } }
         }
-        val late = ripped > galaxy.quota / 3 || depth > 0
+        val late = ripped > galaxy.quota / 3 || depth > 0 || training
         if (setup.fixed) { map(keepOut, reach, scale, space, late); return }
         for (i in 0 until 22) {
             val a = rnd.nextFloat() * 6.2831855f
@@ -260,9 +269,9 @@ class Sim(val setup: Setup) {
                 else -> 2.8f + 1.1f * rnd.nextFloat()
             } * scale
             val what = rnd.nextFloat()
-            val dense = (ripped > 1 || depth > 0) && rnd.nextFloat() < armored()
+            val dense = (ripped > 1 || depth > 0 || training) && rnd.nextFloat() < armored()
             val col = galaxy.stars[rnd.nextInt(galaxy.stars.size)]
-            val g = galaxy
+            val g = galaxy; val cinders = if (training) drill.cinders else g.cinders
             if (what < g.twins) {
                 val ra = (1.35f + 0.55f * rnd.nextFloat()) * scale; val rb = (1.25f + 0.45f * rnd.nextFloat()) * scale
                 val orbit = (ra + rb + (4.6f + 1.4f * rnd.nextFloat()) * scale) * 0.5f
@@ -273,7 +282,7 @@ class Sim(val setup: Setup) {
                 for ((k, q) in listOf(s, b).withIndex()) { q.cx = sx; q.cy = sy; q.orbit = orbit; q.turn = w; q.phase = ph + k * PI.toFloat(); place(q) }
                 s.twin = b; b.twin = s
                 stars += s; stars += b
-            } else if (late && what < g.twins + g.cinders) {
+            } else if (late && what < g.twins + cinders) {
                 if (roomFor(sx, sy, size * 0.8f, space * 0.5f)) stars += Star(sx, sy, size * 0.8f, Kind.CINDER, col, rnd.nextFloat())
             } else if (what >= g.twins + g.cinders && what < g.twins + g.cinders + g.pulsars) {
                 val r = 1.15f * scale
@@ -303,6 +312,7 @@ class Sim(val setup: Setup) {
     private val moons = ArrayList<Star>()
     /** Share of stars that are armored: few at first, more the closer the giant, more in every galaxy. */
     private fun armored(): Float {
+        if (training) return drill.armored
         val near = (ripped.toFloat() / galaxy.quota).coerceIn(0f, 1f)
         val base = Tuning.ARMORED + Tuning.ARMORED_DEPTH * depth + Tuning.ARMORED_LATE * near
         return (if (Twist.ARMOR in galaxy.twists) base * 1.7f else base).coerceAtMost(0.62f)
@@ -397,12 +407,23 @@ class Sim(val setup: Setup) {
         }
     }
 
+    /** A new lesson: the old sky goes, a fresh one comes. */
+    fun teach(d: Drill, layers: Int = 0) {
+        drill = d
+        for (o in stars) if (o !== tether) { o.dead = true; o.twin?.let { free(it) } }
+        stars.removeAll { it.dead }
+        giant = null
+        if (!d.empty) populate(9f)
+        if (layers > 0) { galaxy = galaxy.with(layers = layers); wakeGiant() }
+    }
+
     private fun wakeGiant() {
         val sp = hypot(vx, vy).coerceAtLeast(0.01f)
         val d = Tuning.viewWidth(mass) * 1.9f
         val gx = x + vx / sp * d; val gy = y + vy / sp * d
         val g = Star(gx, gy, 8.2f * starScale().coerceAtMost(1.45f), Kind.GIANT, galaxy.giant, rnd.nextFloat())
         g.layers = galaxy.layers
+        g.brushed = hitsTaken.toFloat()       // to know later whether you beat it without a scratch
         g.breathes = galaxy.giantBreathes; g.plates = galaxy.giantPlates; g.plateAngle = rnd.nextFloat() * 6.28f
         g.plateTurn = 0.75f * (if (rnd.nextBoolean()) 1f else -1f); hurlIn = 3f
         if (galaxy.giantBeams) { g.beams = true; g.beamPeriod = 3.7f; g.turn = 0.30f; g.beamAngle = rnd.nextFloat() * 3.14f }
@@ -453,7 +474,7 @@ class Sim(val setup: Setup) {
         if (dead) return
         if (blasts.isNotEmpty()) { val b = ArrayList(blasts); blasts.clear(); for (s in b) if (!s.dead) burst(s) }
         warping?.let { warping = null; warp(it) }
-        if (giant == null && ripped >= galaxy.quota && safe <= 0f) wakeGiant()
+        if (!training && giant == null && ripped >= galaxy.quota && safe <= 0f) wakeGiant()
         hunger(dt)
         if (dead) return
         look()
@@ -881,7 +902,8 @@ class Sim(val setup: Setup) {
             val g = hypot(o.x - s.x, o.y - s.y) - o.r
             if (g < 11f + 3f * blast) { val was = o.h; eat(o, min(o.h, if (o.kind == Kind.GIANT) 0.10f * blast / o.layers else 0.32f * blast), true); if (o.h <= 0.0005f && was > 0f) blasts += o }
         }
-        if (s.kind == Kind.GIANT) { warping = s; return }
+        if (s.kind == Kind.GIANT && !training) { warping = s; return }
+        if (s.kind == Kind.GIANT) { giant = null; giantsKilled++; safe = 2f }
         ripped++; rippedTotal++
     }
 
@@ -898,6 +920,7 @@ class Sim(val setup: Setup) {
         gain(2500.0 * (depth + 1))
         if (wild) wildsBeaten++
         giantsKilled++
+        if (s.brushed == hitsTaken.toFloat()) cleanGiants++
         depth++
         gates += path.size
         gifts = if (wild) 2 else 1; fork = true
@@ -980,7 +1003,7 @@ class Sim(val setup: Setup) {
             mass -= lost
             cause = Cause.BEAM
             events += Event(Ev.BEAM, x, y, lost, s, vx, vy)
-            if (mass < Tuning.STARVE_MASS) die()
+            if (mass < Tuning.STARVE_MASS) { if (training) mass = Tuning.START_MASS else die() }
             return
         }
     }
@@ -1005,7 +1028,7 @@ class Sim(val setup: Setup) {
         if (shielded) { shellIn = 25f; events += Event(Ev.SHELL, x, y, 0f, s) }
         tether = null; danger = 9f; threat = null
         spent = true
-        if (!shielded) chain = 0
+        if (!shielded) { chain = 0; hitsTaken++ }
         if (mass < Tuning.HIT_KILL_MASS) {
             if (has(Power.SPARE) > 0) { powers.remove(Power.SPARE); mass = max(before, 30f); events += Event(Ev.SAVED, x, y, 0f, s) }
             else { die(); return }
@@ -1025,12 +1048,13 @@ class Sim(val setup: Setup) {
     private fun hunger(dt: Float) {
         fed = max(0f, fed - dt)
         if ((calm && time < 12f) || safe > 0f || fed > 0f) return
-        if (training) return
+        if (training && !drill.hungry) return
         val harder = (if (Twist.THIN in galaxy.twists) 1.33f else 1f) * (1f + Tuning.HUNGER_DEPTH * depth * (1f + Tuning.HUNGER_CURVE * depth) + galaxyTime * Tuning.HUNGER_GROWS + time * Tuning.HUNGER_TIME)
         var rate = (Tuning.HUNGER_BASE + Tuning.HUNGER_SHARE * mass) * harder * (1f - 0.30f * has(Power.CALM))
         if (ripping > 0.1f) rate *= 0.35f
         if (giant != null) rate *= 0.80f                 // a fight leaves little time to eat
         mass -= rate * dt
+        if (training) { mass = max(mass, 5f); return }
         if (mass < Tuning.STARVE_MASS) { cause = Cause.HUNGER; die() }
     }
 
@@ -1042,7 +1066,7 @@ class Sim(val setup: Setup) {
     }
 
     init {
-        if (!training) {
+        if (training) { px = x; py = y } else {
         // one easy star just off to the side of the first flight, so the first press always works
         stars += Star(4.6f, 13f, 2.1f, Kind.SUN, galaxy.stars[0], 0.3f)
         stars += Star(-5.2f, 23f, 2.2f, Kind.SUN, galaxy.stars[2], 0.6f)

@@ -48,6 +48,8 @@ class Fx(val particles: Particles) {
     var pulse = 0f
     var danger = 0f                       // red creeping in from the edges when you are nearly gone
     var sky = 1f
+    /** The colours you chose for your tail. */
+    var look = com.uruj.starripper.meta.Look.FED
     /** Lights out: only what is near you glows. */
     var dark = 0f
     /** The closing ring, smoothed so it never jumps. */
@@ -171,9 +173,9 @@ class Fx(val particles: Particles) {
         shed += dt * (26f + 60f * s.ripping + 2f * sp)
         while (shed > 1f) {
             shed -= 1f
-            val o = (rnd.nextFloat() - 0.5f) * s.radius * 1.6f
+            val o = (rnd.nextFloat() - 0.5f) * s.radius * 1.6f; val c = Looks.color(look, rnd.nextFloat() * 0.5f, along, time, s.cr, s.cg, s.cb)
             particles.add(s.x - s.vy / sp * o, s.y + s.vx / sp * o, s.vx * (0.25f + 0.3f * rnd.nextFloat()) + gauss() * 1.6f, s.vy * (0.25f + 0.3f * rnd.nextFloat()) + gauss() * 1.6f,
-                0.35f + rnd.nextFloat() * 0.8f, 0.05f + 0.07f * rnd.nextFloat() * (1f + s.radius), s.cr, s.cg, s.cb, 1.1f, dr = 2.4f)
+                0.35f + rnd.nextFloat() * 0.8f, 0.05f + 0.07f * rnd.nextFloat() * (1f + s.radius), c[0], c[1], c[2], 1.1f, dr = 2.4f)
         }
 
         // matter torn off the star, falling toward you

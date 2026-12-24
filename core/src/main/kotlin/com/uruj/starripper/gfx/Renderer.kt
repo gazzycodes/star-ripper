@@ -221,7 +221,8 @@ class Renderer : Disposable {
             val age = k.toFloat() / len
             val wide = fx.tw[i] * (0.55f + 0.95f * sqrt(age)) * (1f - 0.35f * age) * 1.5f
             val x = if (k == 0) ex else fx.tx[i]; val y = if (k == 0) ey else fx.ty[i]
-            ribbons.point(x, y, -ty, tx, wide, fx.tl[i], age, fx.tk[i] * fx.presence, fx.tr[i], fx.tg[i], fx.tb[i])
+            val c = Looks.color(fx.look, age, fx.tl[i], fx.time, fx.tr[i], fx.tg[i], fx.tb[i])
+            ribbons.point(x, y, -ty, tx, wide, fx.tl[i], age, fx.tk[i] * fx.presence, c[0], c[1], c[2])
             k += step
         }
         ribbons.end()
@@ -353,11 +354,10 @@ class Renderer : Disposable {
 
     /** The plates of the last giant, drawn on the finished picture so no fire can hide them. */
     private fun plates(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float) {
-        val o = s.giant ?: return
-        if (!o.plates || o.dead) return
+        if (s.stars.none { it.plates && !it.dead }) return
         Gl.premultiplied()
         ribbons.begin()
-        for (side in 0..1) {
+        for (o in s.stars) if (o.plates && !o.dead) for (side in 0..1) {
             val mid = o.plateAngle + side * 3.1415927f; val wide = Tuning.PLATE_HALF + 0.05f; val arc = wide * (o.r + 1f)
             ribbons.start(6f)
             for (j in 0..30) {
@@ -414,6 +414,46 @@ class Renderer : Disposable {
             val c = fx.gradeColor
             particles.hoop(ex, ey, home + (1f - k) * (2.2f + 2.4f * fx.gradeSize) * z, (0.10f + 0.10f * fx.gradeSize) * z, c.r, c.g, c.b, 1.4f * k * k)
         }
+    }
+
+    /** A tail on its own, waving, for the menus. */
+    private fun swatch(l: com.uruj.starripper.meta.Look, x: Float, y: Float, long: Float, t: Float) {
+        ribbons.start(0f, 1.1f)
+        for (i in 0..60) {
+            val q = i / 60f; val px = x + long * (0.40f - 0.86f * q); val w = sin(q * 5.2f - t * 1.6f)
+            val slope = cos(q * 5.2f - t * 1.6f) * 5.2f * long * 0.055f / (-0.86f * long); val n = sqrt(1f + slope * slope)
+            val c = Looks.color(l, q, -q * long * 1.6f + t * 14f, t, 1.0f, 0.62f, 0.35f)
+            ribbons.point(px, y + w * long * 0.055f * (0.3f + q), slope / n, -1f / n, long * (0.055f + 0.07f * sqrt(q)), -q * long * 1.6f + t * 14f, q, 1.35f, c[0], c[1], c[2])
+        }
+        ribbons.end()
+    }
+
+    /** One picture for [Gallery]: the same passes as the game, without the sky. */
+    fun small(light: FrameBuffer, bent: FrameBuffer, film: FrameBuffer, bloom: Bloom, s: Sim, t: Float, cx: Float, cy: Float, hw: Float, hh: Float, hole: Pair<Float, Float>?, hoops: List<FloatArray>, tails: List<Triple<com.uruj.starripper.meta.Look, Float, Float>>, cw: Float) {
+        light.begin(); Gdx.gl.glClearColor(0.006f, 0.004f, 0.016f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
+        Gl.additive(); ribbons.begin(); circles(s, cx, cy, hw, hh, t); for (k in tails) swatch(k.first, k.second, k.third, cw, t); ribbons.draw(noise, t, cx, cy, hw, hh)
+        Gl.premultiplied(); drawSuns(s, cx, cy, hw, hh, t, cx, cy, 0f)
+        Gl.additive(); ribbons.begin(); beams(s, cx, cy, hw, hh, t); dangers(s, cx, cy, hw, hh, t); ribbons.draw(noise, t, cx, cy, hw, hh)
+        light.end()
+        var done = light
+        if (hole != null || wells(s, cx, cy, hw, hh) > 0) {
+            wells(s, cx, cy, hw, hh)
+            Gl.opaque(); bent.begin(); Gl.fresh(); sLens.bind(); noise.bind(1); light.colorBufferTexture.bind(0)
+            sLens.setUniformi("u_scene", 0); sLens.setUniformi("u_noise", 1); sLens.setUniformf("u_view", hw * 2f, hh * 2f)
+            sLens.setUniformf("u_you", (hole?.first ?: 0f) - cx, (hole?.second ?: 0f) - cy); sLens.setUniformf("u_rs", if (hole != null) 0.78f else 0f)
+            sLens.setUniformf("u_bend", 3.4f); sLens.setUniformf("u_disk", 1f); sLens.setUniformf("u_color", 1.0f, 0.55f, 0.25f)
+            sLens.setUniformf("u_normal", 0.3f, 0.90f, 0.31f); sLens.setUniformf("u_time", t)
+            for (i in 0 until 4) sLens.setUniformf(shockNames[i], 0f, 0f, 0f, 0f)
+            for (i in 0 until 3) sLens.setUniformf(wellNames[i], well[i * 3], well[i * 3 + 1], well[i * 3 + 2], if (i < wellCount) 1f else 0f)
+            full.draw(sLens); bent.end(); done = bent
+        }
+        bloom.run(done.colorBufferTexture)
+        film.begin(); Gl.fresh()
+        develop(done.colorBufferTexture, t, 0f, 0f, 0f, 0f, 0f, 1f, 0f, 0.09f, bloom = bloom)
+        plates(s, cx, cy, hw, hh, t); Gl.premultiplied()
+        for (h in hoops) particles.hoop(h[0], h[1], h[2], h[3], h[4], h[5], h[6], 0.95f, h[7] > 0.5f)
+        particles.drawFinal(noise, t, cx, cy, hw, hh)
+        film.end()
     }
 
     private fun quad(v: FloatArray, at: Int, x: Float, y: Float, r: Float, q: Float, cr: Float, cg: Float, cb: Float, a: Float, b: Float, c: Float, d: Float, tx: Float, ty: Float) {
