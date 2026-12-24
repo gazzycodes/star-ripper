@@ -221,7 +221,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         bot = null
         sim = s; daily = dailySky; runDay = day
         val depth = s.depth
-        tally = Tally(dailySky); counted = false; pointsBefore = progress.points; openBefore = Look.values().filter { progress.open(it) }.toSet(); gained = ArrayList(); told = HashSet(); sealNow = false
+        tally = Tally(dailySky, progress.active.map { it.id }.toSet()); counted = false; pointsBefore = progress.points; openBefore = Look.values().filter { progress.open(it) }.toSet(); gained = ArrayList(); told = HashSet(); sealNow = false
         oldBest = if (dailySky) (if (save.day == day) save.dayBest else 0L) else save.best; beaten = false; chase = null; chaseIn = 0f; toasts.clear(); toastTime = 9f
         fx.look = look()
         fx.reset(sim)
@@ -401,7 +401,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     /** The closest thing to reach right now: your best score, a mission, or the next galaxy. */
     private fun next(t: Tally): Triple<String, String, Float>? {
         val sc = sim.score.toLong()
-        val near = progress.active.filter { it.id !in told }.map { m -> m to progress.have(m, t).toFloat() / m.need }.filter { it.second > 0f }.maxByOrNull { it.second }
+        val near = progress.active.filter { it.id !in told && t.counts(it) }.map { m -> m to progress.have(m, t).toFloat() / m.need }.filter { it.second > 0f }.maxByOrNull { it.second }
         if (oldBest > sc && (sc > oldBest * 0.4 || near == null || near.second < 0.3f)) return Triple(if (daily) "TODAY'S BEST" else "TO YOUR BEST", num(oldBest - sc), sc.toFloat() / oldBest)
         if (near != null) { val m = near.first; return Triple("MISSION", num(min(progress.have(m, t), m.need)) + " / " + num(m.need) + " " + unit(m.count), near.second) }
         return null

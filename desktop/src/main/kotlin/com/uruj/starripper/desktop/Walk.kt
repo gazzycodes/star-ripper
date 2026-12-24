@@ -42,6 +42,10 @@ object Walk {
                     sim.offer = listOf(Power.FOCUS, Power.SHELL, Power.COLD); run(1f); shot("offer"); sim.choose(0)
                     sim.routes = listOf(Route(false, null), Route(true, Twist.REGROW)); run(1f); shot("ways"); sim.take(1); run(0.5f); shot("wild")
                 }
+                if ("chase" in parts) {
+                    save.best = 6000; begin(0); useBot(Bot(5, Thumb.SHARP)); run(9f); shot("chase"); var g = 0
+                    while (sim.score < 6000 && g++ < 60 * 100) frame(1 / 60f); for (k in 0 until 6) { run(1.4f); shot("toast$k") }
+                }
                 if ("result" in parts) { begin(0); useBot(Bot(3, Thumb.KEEN)); var g = 0; while (mode != Mode.RESULT && g++ < 60 * 400) frame(1 / 60f); run(3.5f); shot("result"); beginDaily(); useBot(Bot(4, Thumb.SHARP)); g = 0; while (mode != Mode.RESULT && g++ < 60 * 400) { frame(1 / 60f); if (sim.time > 60f) useBot(Bot(4, Thumb.HOLDER)) }; run(3.5f); shot("result_daily") }
                 Gdx.app.exit()
             }

@@ -40,7 +40,7 @@ class Tutor(seed: Long) {
         time += Tuning.DT
         sim.step(press)
         for (e in sim.events) on(e)
-        if (at == 5) { have = 0; if (sim.mass >= 24f) next() }
+        if (at == 5) { have = 0; if (sim.mass >= 22f) next() }
         else if (have >= lesson.need) next()
     }
 
@@ -65,5 +65,5 @@ class Tutor(seed: Long) {
     }
 
     /** 0 to 1 inside this lesson. */
-    val part get() = if (at == 5) ((sim.mass - 8f) / 16f).coerceIn(0f, 1f) else have.toFloat() / lesson.need
+    val part get() = if (at == 5) ((sim.mass - 8f) / 14f).coerceIn(0f, 1f) else have.toFloat() / lesson.need
 }

@@ -21,7 +21,8 @@ interface Store {
 enum class Count { STARS, ARMORED, TWINS, PULSARS, GHOSTS, PERFECT, GREAT, CLOSE, GIANTS, WILD, CLEAN, HOLE_SECONDS, SECONDS, CHAIN, ROW, MASS, SCORE, GALAXY, DAILY }
 
 /** Counts while you play. Never touches storage. */
-class Tally(val daily: Boolean = false) {
+class Tally(val daily: Boolean = false, /** The missions this run was asked for. New ones wait for the next run. */ private val asked: Set<String>? = null) {
+    fun counts(m: Mission) = asked == null || m.id in asked
     val n = LongArray(Count.values().size)
     /** What of it was already written down, so leaving the app and coming back never counts twice. */
     val banked = LongArray(n.size)
@@ -153,7 +154,7 @@ class Progress(private val st: Store) {
     }
 
     /** Missions finished by this run so far that aren't written down yet. */
-    fun finished(t: Tally) = active.filter { have(it, t) >= it.need }
+    fun finished(t: Tally) = active.filter { t.counts(it) && have(it, t) >= it.need }
 
     /** Writes a run down. Safe to call again and again during one run: only what is new counts. */
     fun bank(t: Tally, day: Long = 0): Gain {
@@ -163,7 +164,7 @@ class Progress(private val st: Store) {
         val done = ArrayList<Mission>()
         for (s in 0 until slots) {
             val i = (st.num("slot$s") - 1).toInt(); if (i < 0) continue
-            val m = mission(i); val h = have(m, t)
+            val m = mission(i); if (!t.counts(m)) continue; val h = have(m, t)
             if (h >= m.need) { done += m; p += m.points; st.num("done$i", 1); st.num("slot$s", 0); st.num("mdone", st.num("mdone") + 1) }
             else st.num("c_" + m.id, if (m.oneRun) max(st.num("c_" + m.id), h) else h)
         }
@@ -200,7 +201,7 @@ class Progress(private val st: Store) {
         for (m in active) { val h = max(have(m), if (m.oneRun) t[m.count] else 0); if (h in 1 until m.need) out += Goal(m.text + ":  ${num(min(h, m.need))} of ${num(m.need)}", h.toDouble(), m.need.toDouble(), 1) }
         val p = points; val r = rankOf(p)
         out += Goal("${num(at(r + 1) - p)} rank points to rank ${r + 1}" + (gift(r + 1)?.let { ": $it" } ?: ""), (p - at(r)).toDouble(), (at(r + 1) - at(r)).toDouble(), 2)
-        s.giant?.let { if (it.h < 0.985f) out += Goal(if (it.layersLeft == 1) "The giant was on its last layer" else "The giant had ${it.layersLeft} of ${it.layers} layers left", 1.0 - it.h, 1.0, 3) }
+        s.giant?.let { if (it.h < 0.75f) out += Goal(if (it.layersLeft == 1) "The giant was on its last layer" else "The giant had ${it.layersLeft} of ${it.layers} layers left", 1.0 - it.h, 1.0, 3) }
         if (s.giant == null && !t.daily && s.depth >= reached && s.ripped * 2 > s.galaxy.quota) out += Goal("${s.galaxy.quota - s.ripped} stars from the giant of ${Galaxies.label(s.depth)}", s.ripped.toDouble(), s.galaxy.quota.toDouble(), 3)
         // the rank bar stands right below anyway, so a rank only speaks up when nothing else does
         return out.sortedByDescending { if (it.kind == 2) -1.0 else it.part }

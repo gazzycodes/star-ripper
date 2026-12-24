@@ -38,6 +38,22 @@ object Buttons {
                     val was = get(); tap(t); val now = get(); tap(t); ok("toggle $t", now != was && get() == was)
                 }
                 tap("DONE"); run(0.1f); ok("settings closed", button("DONE") == null)
+                // a brand new player: the tutorial comes first, and every way through and out of it works
+                tap("PLAY"); run(0.5f); ok("a new player gets the tutorial", mode == Mode.PLAY && tutor != null); shot("tutorial")
+                tap("Skip tutorial"); ok("it can be skipped straight into a run", tutor == null && mode == Mode.PLAY && save.taught)
+                run(4f); back(); val kept = sim; val at0 = sim.time; tap("Tutorial"); ok("tutorial from a paused run", tutor != null && sim !== kept)
+                for (i in 0 until 7) { run(0.3f); tap("Skip lesson") }; run(2f); ok("all lessons skipped, the end shows", tutor?.done == true); shot("tutorial_end")
+                tap("BACK TO MY RUN"); ok("the run is back exactly as it was", sim === kept && sim.time == at0 && paused && tutor == null); tap("RESUME"); run(0.3f); ok("and goes on", sim.time > at0)
+                back(); tap("Tutorial"); run(0.5f); tap("pause"); shot("tutorial_paused"); tap("Skip this lesson"); ok("skip from the pause menu", tutor?.at == 1 && !paused); pause(); resume(); ok("leaving the app pauses the tutorial", paused)
+                back(); ok("back leaves it, the run waits", sim === kept && paused)
+                for ((t, p) in listOf("Guide" to com.uruj.starripper.Pages.Page.GUIDE, "Missions" to com.uruj.starripper.Pages.Page.MISSIONS)) { tap(t); run(0.2f); ok("$t from pause", pages.page == p); val x = sim.time; run(0.5f); ok("the run waits behind it", sim.time == x); tap("DONE"); ok("$t closes, still paused", pages.page == com.uruj.starripper.Pages.Page.NONE && paused) }
+                tap("Main menu"); ok("main menu", mode == Mode.TITLE); run(0.3f)
+                tap("Tutorial"); ok("tutorial from the menu", tutor != null); back(); back(); ok("two backs return to the menu", mode == Mode.TITLE && tutor == null); run(0.2f)
+                tap("Guide"); for (t in listOf("STARS", "DANGERS", "GIANTS", "POWERS")) { tap(t); run(0.1f) }; while (button("next") != null) { tap("next"); run(0.1f) }; shot("guide_last"); if (button("previous") != null) tap("previous"); rebuildGraphics(); run(0.2f); shot("guide_rebuilt"); back(); ok("back closes the guide", pages.page == com.uruj.starripper.Pages.Page.NONE && mode == Mode.TITLE)
+                tap("Missions"); run(0.1f); tap("DONE"); tap("Tails"); run(0.2f); tap("AURORA"); ok("a locked tail stays locked", save.look == 0); save.num("xp", 200); tap("EMBER"); ok("an earned tail can be worn", save.look == 1); tap("STAR FED"); ok("and taken off", save.look == 0); tap("DONE")
+                tap("Daily sky"); run(0.1f); ok("the daily sheet", pages.page == com.uruj.starripper.Pages.Page.DAILY); tap("Back"); ok("closes", pages.page == com.uruj.starripper.Pages.Page.NONE && mode == Mode.TITLE); tap("Daily sky"); tap("FLY"); run(0.5f); ok("the daily run starts", mode == Mode.PLAY && sim.setup.fixed); shot("daily")
+                val b0 = save.best; useBot(Bot(1, Thumb.HOLDER)); var z = 0; while (mode != Mode.RESULT && z++ < 60 * 200) frame(1 / 60f); run(3f); shot("daily_result"); ok("a daily score is its own", save.best == b0 && save.dayBest > 0); useBot(null); tap("AGAIN"); ok("again flies the same sky", sim.setup.fixed); back(); tap("Main menu"); run(0.2f)
+
                 tap("PLAY"); run(0.5f); ok("play starts a run", mode == Mode.PLAY); shot("first")
                 tap("pause"); ok("pause", paused); shot("paused")
                 val t0 = sim.time; run(1f); ok("nothing moves while paused", sim.time == t0)
@@ -53,11 +69,18 @@ object Buttons {
                     if (i == 2) { pause(); resume(); ok("leaving the app over the cards", paused); shot("paused_powers"); tap("RESUME"); run(0.6f) }
                     val p = sim.offer!![i]; tap(p.title); ok("took ${p.title}", sim.has(p) >= 1 && sim.offer == null)
                 }
+                // two ways on
+                for (i in 0..1) {
+                    sim.routes = listOf(com.uruj.starripper.sim.Route(false, null), com.uruj.starripper.sim.Route(true, com.uruj.starripper.sim.Twist.DARK)); run(0.2f); tap("THE QUIET"); ok("a stray tap picks no way", sim.routes != null); run(1f); if (i == 0) shot("ways")
+                    if (i == 1) { back(); ok("pause over the ways", paused); tap("RESUME"); run(0.6f) }
+                    tap(if (i == 0) "THE QUIET" else "THE WILD"); ok("took way $i", sim.routes == null && sim.wild == (i == 1))
+                }
+                run(1.5f); shot("lights_out")
                 run(0.5f); shot("after_offer")
                 useBot(Bot(4, Thumb.LATE)); var g = 0
                 while (mode != Mode.RESULT && g++ < 60 * 500) frame(1 / 60f)
                 run(3.2f); shot("result"); tap("Share painting"); ok("painting written", Gdx.files.local("shared/star-ripper.png").exists())
-                useBot(null); tap("AGAIN"); ok("again", mode == Mode.PLAY)
+                useBot(null); ok("the run was written down", save.stars > 0 && progress.points > 0 && save.best > 0); tap("AGAIN"); ok("again", mode == Mode.PLAY)
                 back(); tap("Main menu"); ok("main menu", mode == Mode.TITLE)
                 save.reached = 4; run(0.2f)
                 for (d in 1..4) { tap("Start:"); if (d == 4) shot("start_deeper") }
@@ -81,17 +104,18 @@ object Buttons {
                         val at = held[f]
                         if (at == null) {
                             val x = r.nextInt(w); val y = r.nextInt(h); held[f] = x to y
-                            if (!(mode == Mode.TITLE && y < h * 0.2f)) Gdx.input.inputProcessor.touchDown(x, y, f, 0)
+                            Gdx.input.inputProcessor.touchDown(x, y, f, 0)
                         } else { if (r.nextFloat() < 0.05f) Gdx.input.inputProcessor.touchCancelled(at.first, at.second, f, 0) else Gdx.input.inputProcessor.touchUp(at.first, at.second, f, 0); held[f] = null }
                     }
                     if (r.nextFloat() < 0.002f && mode != Mode.TITLE) back()
                     if (r.nextFloat() < 0.002f) { pause(); resume() }
                     if (r.nextFloat() < 0.001f) rebuildGraphics()
-                    if (r.nextFloat() < 0.0006f && mode == Mode.PLAY) sim.offer = listOf(Power.CORE, Power.CALM, Power.BLAST)
+                    if (r.nextFloat() < 0.0004f && mode == Mode.PLAY && tutor == null) sim.routes = listOf(com.uruj.starripper.sim.Route(false, null), com.uruj.starripper.sim.Route(true, com.uruj.starripper.sim.Twist.values()[r.nextInt(8)]))
+                    if (r.nextFloat() < 0.0006f && mode == Mode.PLAY && tutor == null) sim.offer = listOf(Power.CORE, Power.CALM, Power.BLAST)
                     if (r.nextFloat() < 0.01f && mode == Mode.TITLE && button("PLAY") != null) tap("PLAY")
                     if (r.nextFloat() < 0.01f && paused && button("RESUME") != null) tap("RESUME")
                     drawing = r.nextFloat() < 0.01f
-                    seen.merge(if (paused) "PAUSED" else mode.name, 1, Int::plus)
+                    seen.merge(if (pages.page != com.uruj.starripper.Pages.Page.NONE) pages.page.name else if (paused) "PAUSED" else if (tutor != null) "TUTORIAL" else mode.name, 1, Int::plus)
                     frame(1 / 60f)
                 }
                 ok("${end.toInt()} s of random fingers, screens seen $seen", true)
