@@ -42,6 +42,10 @@ class Galaxy(
     }
 }
 
+/** The same sky with other shares of its special stars, for practice. */
+fun Galaxy.copy(twins: Float = this.twins, pulsars: Float = this.pulsars, wells: Float = this.wells, ghosts: Float = this.ghosts) =
+    Galaxy(name, danger, deep, gasA, gasB, hot, shape, stars, giant, quota, layers, cinders, twins, pulsars, giantMoon, giantBeams, comets, wells, ghosts, giantHurls, giantBreathes, giantPlates, fight, key, twists)
+
 /** What makes a sky harder in a new way: on the wild way, on the daily sky, and on every later lap. */
 enum class Twist(val title: String, val line: String) {
     QUICK("FAST FALL", "Every dive is a third faster"),

@@ -46,6 +46,10 @@ object Tuning {
     const val FEEDS = 2.2f
     const val FEEDS_DEPTH = 0.30f
     const val PACE_DEPTH = 0.06f          // dives get this much faster in every galaxy
+    /** Free flight is played this far ahead, and what lies in the way lights up red. */
+    const val FORESIGHT = 1.25f
+    /** Whatever could hurt has been on the screen at least this long, or it slips aside. */
+    const val NOTICE = 0.85f
     const val WARN = 1.0f                 // the ring appears
     /** The "let go" cue: a reaction from here lands in GREAT. A little less generous in every galaxy, never less than a person needs. */
     fun now(depth: Int) = (0.50f - 0.035f * depth).coerceAtLeast(0.36f)
@@ -71,6 +75,7 @@ object Tuning {
     // --- beams (pulsars and the last giant)
     const val BEAM_LENGTH = 12f
     const val BEAM_HALF = 0.55f
+    const val BEAM_FIRE = 0.72f           // share of its round after which a beam fires; the dashed line starts at 0.42
     // --- comets and rogue holes
     const val COMET_KEEP = 0.68f
     const val COMET_SPEED = 19f

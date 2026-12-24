@@ -35,7 +35,7 @@ object Buttons {
                 run(2f); shot("title"); ok("three different missions", progress.active.map { it.id }.toSet().size == 3)
                 save.num("probe", 5); val probe = Gdx.app.getPreferences("starripper"); probe.remove("p_probe"); ok("what was just written can be read back at once", save.num("probe") == 5L)
                 tap("settings"); shot("settings")
-                for ((t, get) in listOf<Pair<String, () -> Boolean>>("Music" to { save.music }, "Sound effects" to { save.sound }, "Vibration" to { save.buzz }, "Screen shake" to { save.shake }, "Battery saver" to { save.saver }, "Show frame rate" to { save.fps })) {
+                for ((t, get) in listOf<Pair<String, () -> Boolean>>("Music" to { save.music }, "Sound effects" to { save.sound }, "Vibration" to { save.buzz }, "Screen shake" to { save.shake }, "Battery saver" to { save.saver }, "Explain new things" to { save.hints }, "Show your last moment" to { save.replay }, "Show frame rate" to { save.fps })) {
                     val was = get(); tap(t); val now = get(); tap(t); ok("toggle $t", now != was && get() == was)
                 }
                 tap("DONE"); run(0.1f); ok("settings closed", button("DONE") == null)
@@ -100,6 +100,20 @@ object Buttons {
                 ok("the finish is written down", ledger.finishes == 2 && ledger.hardOpen); run(0.5f); shot("title_after")
                 tap("Journey map"); tap("Hard mode"); ok("hard mode is on", save.hard); shot("map_hard"); tap("galaxy 1"); tap("START HERE"); ok("a hard run", sim.setup.hard && sim.level >= 3); useBot(Bot(8, Thumb.KEEN)); g = 0
                 while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3f); shot("result_hard"); useBot(null); ok("hard has its own best", ledger.best(com.uruj.starripper.meta.Board.HARD) > 0 && ledger.best(com.uruj.starripper.meta.Board.HARD) == sim.score.toLong()); tap("Main menu"); save.hard = false
+
+                // the last moment again: every button on it, and the run is written down whatever comes next
+                fun fall(seed: Long) { begin(0); useBot(Bot(seed, Thumb.LATE)); var q = 0; while (mode != Mode.REPLAY && mode != Mode.RESULT && q++ < 60 * 300) frame(1 / 60f); useBot(null) }
+                fall(31); ok("a crash is shown again", mode == Mode.REPLAY); run(0.5f); shot("replay"); var runs = save.runs; val pts = progress.points; tap("AGAIN"); ok("AGAIN works right there", mode == Mode.PLAY && sim.time < 0.2f && save.runs == runs && pts > 0)
+                fall(32); run(0.5f); tap("Skip"); ok("it can be skipped", mode == Mode.RESULT); tap("Main menu"); fall(33); run(0.4f); back(); ok("back skips it too", mode == Mode.RESULT); tap("Main menu")
+                fall(34); run(4f); ok("it ends by itself", mode == Mode.RESULT); tap("Main menu"); fall(35); run(0.3f); pause(); resume(); rebuildGraphics(); run(0.2f); ok("leaving the app during it does no harm", mode == Mode.RESULT); tap("Main menu")
+                fall(36); run(0.4f); tap("Practice this"); ok("straight into practice", tutor != null && tutor!!.entry >= 0); run(1f); tap("Leave"); ok("and out to the menu", mode == Mode.TITLE && tutor == null)
+                save.replay = false; fall(37); ok("switched off, it stays away", mode == Mode.RESULT); save.replay = true; tap("Main menu")
+                begin(0); useBot(Bot(38, Thumb.HOLDER)); g = 0; runs = save.runs; while (mode == Mode.PLAY && g++ < 60 * 300) frame(1 / 60f); useBot(null); ok("a run counts the moment it ends", save.runs == runs + 1); run(5f); tap("Main menu")
+                // practice from the guide, and from a paused run that waits
+                tap("Guide"); run(0.1f); tap("try ARMORED"); ok("practice from the guide", tutor?.entry == 1); useBot(Bot(5, Thumb.AVERAGE)); g = 0; while (tutor?.done == false && g++ < 60 * 100) frame(1 / 60f); useBot(null); run(1.5f); ok("mastered", save.mastered shr 1 and 1L == 1L); tap("Practice again"); ok("once more", tutor?.done == false); tap("Leave"); ok("back in the guide", pages.page == com.uruj.starripper.Pages.Page.GUIDE); tap("DONE")
+                begin(0); useBot(Bot(9, Thumb.SHARP)); run(6f); useBot(null); back(); val wait = sim; val then = sim.time; tap("Guide"); tap("DANGERS"); tap("try THE HUNTER"); ok("practice from a paused run", tutor?.entry == 13 && sim !== wait); run(1f); tap("Leave"); ok("the run waited", sim === wait && sim.time == then && paused); tap("Main menu")
+                // a first meeting: the sky all but stops, and it costs nothing
+                save.met = 0L; save.vet = false; begin(0); useBot(Bot(12, Thumb.SHARP)); g = 0; while (save.met == 0L && g++ < 60 * 200) frame(1 / 60f); useBot(null); val t1 = sim.time; val m1 = sim.mass; run(2f); shot("meeting"); ok("a first meeting comes, two seconds take %.2f s of sky and %.1f mass".format(sim.time - t1, m1 - sim.mass), save.met != 0L && sim.time - t1 < 0.45f && m1 - sim.mass < 1f); if (mode == Mode.PLAY) { back(); tap("Main menu") } else { run(6f); tap("Main menu") }
 
                 // a very long run: ten minutes, then its painting
                 tap("PLAY"); useBot(Bot(11, Thumb.SHARP))

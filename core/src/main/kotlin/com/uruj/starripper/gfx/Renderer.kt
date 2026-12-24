@@ -407,8 +407,8 @@ class Renderer : Disposable {
             val ux = cos(o.beamAngle); val uy = sin(o.beamAngle)
             val f = o.beamClock / o.beamPeriod
             // thin lines that brighten, then the real thing opening up and dying down
-            val open = if (fire) min(1f, (f - 0.66f) * 22f) * min(1f, (1f - f) * 14f) else 0f
-            val near = if (warn) (f - 0.42f) / 0.24f else 0f
+            val open = if (fire) min(1f, (f - Tuning.BEAM_FIRE) * 22f) * min(1f, (1f - f) * 14f) else 0f
+            val near = if (warn) (f - 0.42f) / (Tuning.BEAM_FIRE - 0.42f) else 0f
             for (side in -1..1 step 2) {
                 ribbons.start(if (fire) 4f else 5f)
                 for (j in 0..10) {
@@ -471,14 +471,22 @@ class Renderer : Disposable {
             } else particles.hoop(g.x, g.y, g.r + 0.80f, 0.13f, 0.75f, 0.9f, 1f, if (g.kind == Kind.CINDER) 0.30f else 0.85f, true)
         }
         rings(s, fx, ex, ey)
-        if (s.tether != null) {      // where letting go would send you
-            val sp = hypot(s.vx, s.vy) + 1e-3f
+        // flying straight into something: it lights up red while there is still time to grab a star
+        s.foe?.let { o -> if (s.tether == null && s.fear < Tuning.FORESIGHT && !o.dead) {
+            val k = (1f - s.fear / Tuning.FORESIGHT).coerceIn(0f, 1f); val z = fx.viewW / 22f; val rr = (o.r + 0.12f) / 0.90f; val f = 0.8f + 0.2f * sin(fx.time * (14f + 22f * k))
+            particles.once(o.x, o.y, rr, 2.2f, 0.16f, 0.06f, (0.45f + 0.85f * k) * f, Particles.HOOP, 0.17f * z / rr)
+            particles.hoop(o.x, o.y, o.r + 0.6f + s.fear * 3.2f * z, 0.07f * z, 1.9f, 0.20f, 0.10f, 0.75f * f)
+        } }
+        if (s.tether != null) {      // where letting go would send you. Red: into something
+            val sp = hypot(s.vx, s.vy) + 1e-3f; bad += ((if (s.badFling) 1f else 0f) - bad) * 0.30f
             for (i in 1..9) {
                 val d = s.radius + 1.1f * i
-                particles.once(ex + s.vx / sp * d, ey + s.vy / sp * d, 0.17f - 0.010f * i, 0.8f, 0.92f, 1f, 1.1f * (1f - i / 10f), Particles.SPARK)
+                particles.once(ex + s.vx / sp * d, ey + s.vy / sp * d, 0.17f - 0.010f * i, 0.8f + 1.0f * bad, 0.92f - 0.74f * bad, 1f - 0.92f * bad, (1.1f + 0.5f * bad) * (1f - i / 10f), Particles.SPARK)
             }
         }
     }
+
+    private var bad = 0f
 
     /** The clock you play by: an outer ring closes on the ring round you, and they meet when you would crash. */
     private fun rings(s: Sim, fx: Fx, ex: Float, ey: Float) {

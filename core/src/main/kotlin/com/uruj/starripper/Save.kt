@@ -15,6 +15,12 @@ class Save : Store {
     var timed: Int by I("timed"); var perfect: Int by I("perfect"); var giants: Int by I("giants")
     var music: Boolean by B("music", true); var sound: Boolean by B("sound", true); var buzz: Boolean by B("buzz", true)
     var shake: Boolean by B("shake", true); var fps: Boolean by B("fps", false); var saver: Boolean by B("saver", false)
+    /** Explain new things when they first show up, and show the last moment of a run again. */
+    var hints: Boolean by B("hints", true); var replay: Boolean by B("replay", true)
+    /** What was already explained, one bit for each first meeting. [vet]: played before these lessons existed. */
+    var met: Long by L("met"); var metSet: Boolean by B("metSet", false); var vet: Boolean by B("vet", false)
+    /** Practice skies finished, one bit for each guide entry. */
+    var mastered: Long by L("mastered")
     /** Sharpness the frame-rate guard settled on for this phone, in percent. 0 means not learned yet. */
     var sharp: Int by I("sharp4")
     /** The tutorial was finished or skipped. */
@@ -33,13 +39,13 @@ class Save : Store {
     var hard: Boolean by B("hard", false)
 
     override fun flush() = p.flush()
-    override fun keys(): Set<String> = (p.get().keys + now.keys).map { it.removePrefix("p_") }.filter { it !in setOf("music", "sound", "buzz", "shake", "fps", "saver", "hard", "taught", "learned") }.toSet()
+    override fun keys(): Set<String> = (p.get().keys + now.keys).map { it.removePrefix("p_") }.filter { it !in setOf("music", "sound", "buzz", "shake", "fps", "saver", "hard", "taught", "learned", "hints", "replay", "metSet", "vet") }.toSet()
     // older builds wrote some of these as whole numbers, and Android insists on reading back the same type
-    override fun num(k: String): Long = when (k) { "stars" -> stars.toLong(); "giants" -> giants.toLong(); "perfect" -> perfect.toLong(); "reached" -> reached.toLong(); "best" -> best; "dayBest" -> dayBest; "day" -> day; "seen" -> seen
+    override fun num(k: String): Long = when (k) { "stars" -> stars.toLong(); "giants" -> giants.toLong(); "perfect" -> perfect.toLong(); "reached" -> reached.toLong(); "best" -> best; "dayBest" -> dayBest; "day" -> day; "seen" -> seen; "met" -> met; "mastered" -> mastered
         "runs" -> runs.toLong(); "timed" -> timed.toLong(); "bestTime" -> bestTime.toLong(); "bestChain" -> bestChain.toLong(); "look" -> look.toLong(); "opened" -> opened.toLong(); "sharp4" -> sharp.toLong()
         else -> read("p_$k") { p.getLong("p_$k", 0L) } }
     override fun num(k: String, v: Long) { when (k) {
-        "stars" -> stars = v.toInt(); "giants" -> giants = v.toInt(); "perfect" -> perfect = v.toInt(); "reached" -> reached = v.toInt(); "best" -> best = v; "dayBest" -> dayBest = v; "day" -> day = v; "seen" -> seen = v
+        "stars" -> stars = v.toInt(); "giants" -> giants = v.toInt(); "perfect" -> perfect = v.toInt(); "reached" -> reached = v.toInt(); "best" -> best = v; "dayBest" -> dayBest = v; "day" -> day = v; "seen" -> seen = v; "met" -> met = v; "mastered" -> mastered = v
         "runs" -> runs = v.toInt(); "timed" -> timed = v.toInt(); "bestTime" -> bestTime = v.toInt(); "bestChain" -> bestChain = v.toInt(); "look" -> look = v.toInt(); "opened" -> opened = v.toInt(); "sharp4" -> sharp = v.toInt()
         else -> { now["p_$k"] = v; p.putLong("p_$k", v) } } }
 

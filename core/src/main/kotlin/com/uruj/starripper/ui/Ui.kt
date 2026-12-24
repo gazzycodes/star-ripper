@@ -163,6 +163,14 @@ class Ui : Disposable {
         text(t, f, x, y + bh / 2 + f.capHeight / 2, bw, Align.center, 0.95f, 0.93f, 1f)
         return hit(t, x, y, bw, bh)
     }
+    /** A small bright pill inside a card. */
+    fun small(t: String, name: String, x: Float, y: Float, bw: Float, bh: Float, done: Boolean): Boolean {
+        val p = pressed(x, y, bw, bh)
+        if (done) panel(x, y, bw, bh, bh, if (p) 0.20f else 0.05f, if (p) 0.40f else 0.16f, if (p) 0.30f else 0.12f, 1f, 0.55f, 1f, 0.75f, 1f, 3f * u) else panel(x, y, bw, bh, bh, 1f, 0.45f, 0.12f, 1f, 1f, 0.66f, 0.36f, 1f, 2f * u, 10f * u, if (p) -0.3f else 0.8f)
+        val f = if (done) small else ink; val k = min(if (done) 0.86f else 0.66f, (bw - 26f * u) / (width(t, f) + 1f))
+        text(t, f, x, y + bh / 2 + f.capHeight * k / 2, bw, Align.center, if (done) 0.65f else 0.13f, if (done) 1f else 0.03f, if (done) 0.80f else 0.05f, 1f, k)
+        return hit(name, x, y, bw, bh, 8f * u)
+    }
     /** A big card with a name, a line and its own button. The whole card takes the press. */
     fun card(t: String, line: String, tag: String, x: Float, y: Float, bw: Float, bh: Float, r: Float, g: Float, b: Float, a: Float, beat: Float, power: com.uruj.starripper.sim.Power? = null): Boolean {
         val p = pressed(x, y, bw, bh)

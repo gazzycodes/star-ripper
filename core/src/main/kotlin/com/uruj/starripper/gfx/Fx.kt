@@ -63,6 +63,8 @@ class Fx(val particles: Particles) {
     var gradeColor = Rgb(1f, 1f, 1f); private set
     /** 1 slows the world to about half: the first lessons, and the power that senses danger. */
     var sense = 0f
+    /** 1 all but stops it: something new is being explained. */
+    var meet = 0f
 
     // the tail: where you were, newest last
     companion object { const val TAIL = 300 }
@@ -78,7 +80,7 @@ class Fx(val particles: Particles) {
         camX = s.x; camY = s.y + 5f; camVX = 0f; camVY = 0f
         viewW = Tuning.viewWidth(s.mass)
         punch = 0f; shake = 0f; speed = 1f; freeze = 0f; slow = 1f; flash = 0f; fringe = 0f
-        hole = 0f; holeKick = 0f; dense = 0f; disk = 0f; presence = 1f; tailHead = 0; tailCount = 0; along = 0f; sky = 1f; ringTime = 9f; gradeK = 0f; sense = 0f; dark = 0f
+        hole = 0f; holeKick = 0f; dense = 0f; disk = 0f; presence = 1f; tailHead = 0; tailCount = 0; along = 0f; sky = 1f; ringTime = 9f; gradeK = 0f; sense = 0f; meet = 0f; dark = 0f
         heat = warmth(s); eclipse = 0f
         for (i in 0 until 90) mote(s, false)
     }
@@ -110,7 +112,7 @@ class Fx(val particles: Particles) {
         time += dt
         if (freeze > 0f) freeze -= real else slow += (1f - slow) * (1f - exp(-real * slowBack))
         if (slow > 0.985f) slow = 1f
-        speed = slow * (1f - 0.55f * sense)
+        speed = slow * (1f - 0.55f * sense) * (1f - 0.955f * meet)
         val d = if (s.tether == null) 9f else s.danger
         ringTime = if (d > 5f) 9f else if (ringTime > 5f) d else ringTime - dt + (d - (ringTime - dt)) * (1f - exp(-real * 22f))
         gradeK = max(0f, gradeK - real * 2.6f)
@@ -367,7 +369,7 @@ class Fx(val particles: Particles) {
                 for (i in 0 until 300) { val a = rnd.nextFloat() * 6.2831855f; val v = 6f + 16f * rnd.nextFloat(); particles.add(e.x, e.y, cos(a) * v, sin(a) * v, 0.9f + rnd.nextFloat(), 0.05f + 0.06f * rnd.nextFloat(), 1.2f, 0.80f, 0.25f, 1.7f, mv = if (i % 2 == 0) Particles.FALL else Particles.DRIFT, dr = 1.6f) } }
             Ev.JUMP -> { sky = 0f; camX = s.x; camY = s.y; shock(s.x, s.y, 5f, 46f, 1.2f); bump(1.0f); slowMo(0.25f, 0.20f, 3f); flash = 0.45f; flashColor = Rgb(0.45f, 0.75f, 1f); fringe = 0.3f }
             Ev.FINISH -> { shock(s.x, s.y, 5f, 40f, 0.9f); flash = 0.5f; flashColor = Rgb(1f, 0.95f, 0.85f); bump(1.2f); fringe = 0.25f; pulse = 1.5f }
-            Ev.WAYS, Ev.CHAIN_LOST -> {}
+            Ev.WAYS, Ev.AHEAD, Ev.CHAIN_LOST -> {}
         }
     }
 }

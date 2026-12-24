@@ -62,6 +62,31 @@ object Walk {
                     save.best = 6000; begin(0); useBot(Bot(5, Thumb.SHARP)); run(9f); shot("chase"); var g = 0
                     while (sim.score < 6000 && g++ < 60 * 100) frame(1 / 60f); for (k in 0 until 6) { run(1.4f); shot("toast$k") }
                 }
+                if ("meets" in parts) {          // every first meeting, a second after it came up
+                    save.runs = 1; save.taught = true; save.vet = false; val got = HashSet<Long>(); var k = 0L; var secs = 0f; var last = 0L
+                    while (k < 60 && got.size < com.uruj.starripper.meta.Meets.all.size) {
+                        begin((k % 6).toInt()); if (k % 4 == 3L) sim.heat = 8.9f; useBot(Bot(11L + k, Thumb.AVERAGE)); var g = 0; var t = 0f; last = save.met
+                        while (mode == Mode.PLAY && g++ < 60 * 150) { frame(1 / 60f); if (save.met != last) { val id = com.uruj.starripper.meta.Meets.all.firstOrNull { (save.met xor last) shr it.id and 1L == 1L }; last = save.met; run(1.2f); if (id != null) { got += id.id.toLong(); shot("meet${id.id}"); println("run $k at %.0f s: ${id.title}".format(sim.time)) } } }
+                        k++
+                    }
+                    println("${got.size} of ${com.uruj.starripper.meta.Meets.all.size} met in $k runs, missing " + com.uruj.starripper.meta.Meets.all.filter { it.id.toLong() !in got }.joinToString { it.title })
+                }
+                if ("replay" in parts) {
+                    save.runs = 3; save.taught = true; save.hints = false; var k = 0L; var shots = 0; val seen = HashSet<Any>()
+                    while (k < 40 && shots < 9) {
+                        begin((k % 5).toInt()); useBot(Bot(100 + k, Thumb.LATE)); var g = 0
+                        while (mode != Mode.REPLAY && mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f)
+                        println("run $k ended by ${sim.cause}, replay ${mode == Mode.REPLAY}")
+                        if (mode == Mode.REPLAY && seen.add(sim.cause)) { drawing = true; run(0.7f); shot("${sim.cause}_a"); drawing = true; run(0.9f); shot("${sim.cause}_b"); while (mode == Mode.REPLAY) { drawing = true; frame(1 / 60f); if (modeTime() > 2.55f) { shot("${sim.cause}_c"); break } }; shots++ }
+                        k++
+                    }
+                }
+                if ("practice" in parts) {
+                    save.runs = 3; save.taught = true; save.reached = 6; save.seen = -1L; run(1f); tap("Guide"); run(0.4f); shot("guide"); tap("DANGERS"); run(0.4f); shot("dangers"); tap("GIANTS"); run(0.4f); shot("giants"); tap("DONE")
+                    for (id in Tutor.practice.keys) { practice(id); useBot(Bot(5, Thumb.AVERAGE)); run(5f); shot("p$id"); if (id == 0) { var g = 0; while (tutor?.done == false && g++ < 6000) frame(1 / 60f); run(2f); shot("mastered") } }
+                    useBot(null); tap("pause"); run(0.2f); shot("paused"); tap("Leave practice"); tap("Guide"); tap("try STAR"); useBot(Bot(5, Thumb.AVERAGE)); var g = 0; while (tutor?.done == false && g++ < 6000) frame(1 / 60f); run(2f); shot("done2"); useBot(null); tap("BACK TO THE GUIDE"); run(0.3f); shot("guide_back")
+                    tap("DONE"); tap("settings"); run(0.2f); shot("settings"); tap("Show frame rate"); tap("DONE"); begin(0); useBot(Bot(3, Thumb.HOLDER)); g = 0; while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3f); shot("result_fps")
+                }
                 if ("result" in parts) { begin(0); useBot(Bot(3, Thumb.KEEN)); var g = 0; while (mode != Mode.RESULT && g++ < 60 * 400) frame(1 / 60f); run(3.5f); shot("result"); beginDaily(); useBot(Bot(4, Thumb.SHARP)); g = 0; while (mode != Mode.RESULT && g++ < 60 * 400) { frame(1 / 60f); if (sim.time > 60f) useBot(Bot(4, Thumb.HOLDER)) }; run(3.5f); shot("result_daily") }
                 Gdx.app.exit()
             }

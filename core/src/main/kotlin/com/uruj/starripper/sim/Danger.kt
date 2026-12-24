@@ -28,7 +28,7 @@ object Heat {
 
     fun start(depth: Int, hard: Boolean) = 1f + PER_GALAXY * depth + (if (hard) 2.0f else 0f)
     /** What a crash leaves you. The words under your score always say how many you can take. */
-    fun keep(level: Int) = (Tuning.HIT_KEEP - 0.024f * (level - 1) - 0.018f * maxOf(0, level - 6)).coerceAtLeast(0.18f)
+    fun keep(level: Int) = (Tuning.HIT_KEEP - 0.032f * (level - 1) - 0.018f * maxOf(0, level - 6)).coerceAtLeast(0.18f)
     fun drift(level: Int) = 1.4f + 0.50f * (level - 3)
     fun armor(level: Int) = 0.025f * (level - 1)
     fun pace(level: Int) = 1f + 0.06f * maxOf(0, level - Step.STORM.level + 1)
@@ -39,7 +39,7 @@ object Heat {
     /** Seconds a star burns once you are near, and the share of stars that do. */
     fun fuse(level: Int) = (5.2f - 0.30f * (level - 5)).coerceAtLeast(2.8f)
     fun burning(level: Int) = if (level < Step.BURN.level) 0f else (0.40f + 0.05f * (level - 5)).coerceAtMost(0.75f)
-    const val FUSE_WARN = 1.7f
+    const val FUSE_WARN = 2.0f
     const val NOVA_REACH = 7.0f           // beyond the star's own size
     const val NOVA_KEEP = 0.68f
 

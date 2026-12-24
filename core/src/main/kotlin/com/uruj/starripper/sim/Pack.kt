@@ -49,7 +49,7 @@ class Pack(private val s: Sim, seed: Long) {
         const val LUNGE = 37f
         const val JAWS = 0.95f            // wide open while it lunges
         const val LUNGE_TIME = 0.50f
-        const val LOCK = 0.32f            // the line stands still this long before it goes
+        const val LOCK = 0.46f            // the line stands still this long before it goes
         const val BLAST = 2.8f            // a star bursting this close to it, beyond its own size, breaks it
     }
     fun aimTime(level: Int) = (1.06f - 0.045f * level).coerceAtLeast(0.55f)

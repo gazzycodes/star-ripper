@@ -8,6 +8,7 @@ import com.uruj.starripper.meta.Guide
 import com.uruj.starripper.meta.Look
 import com.uruj.starripper.meta.Progress
 import com.uruj.starripper.sim.Galaxies
+import com.uruj.starripper.sim.Tutor
 import com.uruj.starripper.ui.Ui
 import kotlin.math.max
 import kotlin.math.min
@@ -28,6 +29,9 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
     var start = 0; private set
 
     fun open(p: Page) { page = p; chart.pick = -1; tab = 0; at = 0; alive = 0f; shown = ""; if (p != Page.NONE) save.opened = save.opened or (1 shl p.ordinal) }
+    /** Opens the guide at one entry. */
+    fun show(entry: Int) { open(Page.GUIDE); for (t in 0..3) { val i = Guide.list(t).indexOfFirst { it.id == entry }; if (i >= 0) { tab = t; at = i / lastPer; return } } }
+    private var lastPer = 5
     fun close() { page = Page.NONE; gallery?.dispose(); gallery = null; shown = "" }
     fun touch() { alive = 0f }
     fun fresh(p: Page) = save.opened and (1 shl p.ordinal) == 0
@@ -56,10 +60,11 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
 
     private fun guide(ui: Ui, r: Renderer, real: Float, click: () -> Unit): String {
         val u = ui.u; val w = ui.w; var y = head(ui, "GUIDE")
+        if (tab < 3) { val n = Tutor.practice.keys.count { save.mastered shr it and 1L == 1L }; ui.text("$n / ${Tutor.practice.size} mastered", ui.small, 0f, ui.top - 26f * u, w - 40f * u, Align.right, 0.62f, 1f, 0.80f, 1f, 0.78f) }
         val m = 36f * u; val gap = 10f * u; val tw = (w - 2 * m - 4 * gap) / 5
         for (i in Guide.tabs.indices) if (ui.tab(Guide.tabs[i], tab == i, m + i * (tw + gap), y - 92f * u, tw, 88f * u) && tab != i) { tab = i; at = 0; click() }
         y -= 116f * u
-        val all = Guide.list(tab); val foot = ui.bottom + 150f * u; val per = ((y - foot) / (244f * u)).toInt().coerceIn(5, 7); val pages = (all.size + per - 1) / per
+        val all = Guide.list(tab); val foot = ui.bottom + 150f * u; val per = ((y - foot) / (244f * u)).toInt().coerceIn(5, 7); lastPer = per; val pages = (all.size + per - 1) / per
         val nav = if (pages > 1) 116f * u else 0f
         val each = min(290f * u, (y - foot - nav) / per); val h = each - 16f * u
         val here = all.drop(at * per).take(per)
@@ -82,9 +87,11 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
             }
             val tx = px + pic + 26f * u; val wide = w - m - tx - 24f * u
             val name = if (yes || e.power != null) e.title else "NOT MET YET"
-            ui.text(name, ui.mid, tx, cy + h - 26f * u, wide, Align.left, if (yes) 1f else 0.75f, if (yes) 0.80f else 0.70f, if (yes) 0.45f else 0.90f, 1f, min(0.95f, wide / (ui.width(name, ui.mid) + 1f)))
+            val drill = yes && tab < 3 && e.id in Tutor.practice; val got = save.mastered shr e.id and 1L == 1L; val dw = 178f * u; val dh = 68f * u; val dx = w - m - dw - 18f * u; val dy = cy + h - dh - 14f * u
+            if (drill && ui.small(if (got) "Mastered" else "Try it", "try " + e.title, dx, dy, dw, dh, got)) { start = e.id; return "practice" }
+            ui.text(name, ui.mid, tx, cy + h - 26f * u, wide, Align.left, if (yes) 1f else 0.75f, if (yes) 0.80f else 0.70f, if (yes) 0.45f else 0.90f, 1f, min(0.95f, (wide - (if (drill) dw + 6f * u else 0f)) / (ui.width(name, ui.mid) + 1f)))
             val words = if (yes) e.line else if (e.power != null) "Rank ${e.power.rank} adds it to the gifts of beaten giants." else if (e.id >= 20) "Waits at the end of galaxy ${e.galaxy + 1}." else "Something waits in galaxy ${e.galaxy + 1}."
-            ui.para(words, ui.small, tx, cy + h - 74f * u, wide, h - 92f * u, 0.90f, 0.88f, 1f, if (yes) 1f else 0.75f, 0.92f)
+            ui.para(words, ui.small, tx, cy + h - 90f * u, wide, h - 104f * u, 0.90f, 0.88f, 1f, if (yes) 1f else 0.75f, 0.92f)
         }
         if (pages > 1) {
             val d = 96f * u; val ny = foot + 6f * u
