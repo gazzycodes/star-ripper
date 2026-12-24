@@ -261,7 +261,7 @@ class Sim(val seed: Long, val startDepth: Int = 0) {
         // it burns up what it passes, which keeps the way round it clear
         if (tick % 6 == 0) for (i in stars.indices) {
             val o = stars[i]
-            if (o === s || o === tether || o.host != null || o.dead || hypot(o.x - s.x, o.y - s.y) - s.r - o.r > 4.5f) continue
+            if (o === s || o === tether || o.host != null || o.dead || hypot(o.x - s.x, o.y - s.y) - s.r - o.r > 8.0f) continue
             o.dead = true; o.twin?.let { free(it) }
             events += Event(Ev.CRUMBLE, o.x, o.y, o.r0, o)
         }
@@ -407,7 +407,7 @@ class Sim(val seed: Long, val startDepth: Int = 0) {
     private fun timed(s: Star, g: Int) {
         safe = max(safe, 0.25f)
         if (g == 3) perfects++
-        val points = when (g) { 3 -> 260.0; 2 -> 110.0; else -> 35.0 }
+        val points = when (g) { 3 -> 150.0; 2 -> 70.0; else -> 25.0 }
         score += points * mult
         if (chain > 0) chainLeft = max(chainLeft, chainTime())
         events += Event(Ev.TIMED, x, y, g.toFloat(), s, vx, vy)
@@ -415,7 +415,7 @@ class Sim(val seed: Long, val startDepth: Int = 0) {
             val part = when (g) { 3 -> 1.0f; 2 -> 0.62f; else -> 0.34f }
             eat(s, min(s.h, part / s.layers), true)
         } else eat(s, min(s.h, when (g) { 3 -> 0.70f; 2 -> 0.42f; else -> 0.20f }), true)
-        if (g == 3) { mass += 2f + mass * 0.03f; fed = Tuning.PERFECT_FEEDS }
+        if (g == 3) { mass += 1f + mass * 0.012f; fed = Tuning.PERFECT_FEEDS }
         if (s.h <= 0.0005f && !s.dead) burst(s)
     }
 
@@ -480,6 +480,8 @@ class Sim(val seed: Long, val startDepth: Int = 0) {
         val tx = -uy * spin; val ty = ux * spin
         var vr = p[2] * ux + p[3] * uy
         var vt = p[2] * tx + p[3] * ty
+        // half a step of turning is still in the velocity. Left alone it pushes you outward, and a dive on a small star would hang in the air
+        vr -= vt * vt / d * 0.5f * (if (dive) dt else dt - Tuning.DT)
         val g = max(0.02f, d - r - radius)
         val near = (1f - g / (Tuning.RIP_RANGE * 1.6f)).coerceIn(0f, 1f)
         val wantT = min(Tuning.SWING_BASE + Tuning.SWING_CLOSE * near, Tuning.MAX_SPIN * d)
@@ -679,7 +681,7 @@ class Sim(val seed: Long, val startDepth: Int = 0) {
         Kind.GIANT -> 34f
         Kind.CINDER -> 1f
         Kind.PULSAR -> 9f + 0.06f * mass
-        else -> 1.45f * s.r0.pow(1.45f) * (if (s.dense) 2.1f else 1f)
+        else -> 1.45f * s.r0.pow(1.45f) * (if (s.dense) 1.5f else 1f)
     }
 
     private fun chainTime() = max(Tuning.CHAIN_TIME_MIN, Tuning.CHAIN_TIME - 0.12f * chain)

@@ -95,6 +95,13 @@ class SimTest {
         assertTrue("holder $holder late $late sharp $sharp", holder <= 10 && late >= 24 && sharp >= 32)
     }
 
+    @Test fun nobodyCanHangOnAStarForLong() {
+        for (d in 0 until 4) for (i in 0 until 12) {
+            var held: Star? = null; var since = 0f
+            play(i.toLong(), Thumb.SHARP, d, max = 120f) { s -> if (s.tether !== held) { held = s.tether; since = s.time }; assertTrue("galaxy $d seed $i held ${s.time - since} s", held == null || s.time - since < 4.5f) }
+        }
+    }
+
     @Test fun skillPays() {
         fun score(t: Thumb) = (0 until 40).toList().parallelStream().map { play(it.toLong(), t, 0).score }.sorted().toList()[20]
         val h = score(Thumb.HOLDER); val l = score(Thumb.LATE); val s = score(Thumb.SHARP)

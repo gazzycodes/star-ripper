@@ -41,7 +41,7 @@ object Tuning {
     const val PERFECT = 0.17f
     const val GREAT = 0.38f
     const val GOOD = 0.70f
-    const val PERFECT_FEEDS = 5.0f        // seconds without hunger after a perfect one
+    const val PERFECT_FEEDS = 2.5f        // seconds without hunger after a perfect one
     const val WARN = 1.0f                 // the ring appears
     /** The "let go" cue: a reaction from here lands in GREAT. A little less generous in every galaxy, never less than a person needs. */
     fun now(depth: Int) = (0.50f - 0.035f * depth).coerceAtLeast(0.36f)
@@ -54,7 +54,7 @@ object Tuning {
     const val HUNGER_BASE = 0.62f
     const val HUNGER_SHARE = 0.032f
     const val HUNGER_DEPTH = 0.50f        // more per galaxy
-    const val HUNGER_TIME = 0.019f        // per second of the run
+    const val HUNGER_TIME = 0.024f        // per second of the run
     const val HUNGER_GROWS = 0.014f       // per second spent in one galaxy: no dawdling
 
     // --- chain

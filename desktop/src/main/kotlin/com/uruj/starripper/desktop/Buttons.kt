@@ -66,7 +66,7 @@ object Buttons {
 
                 // a very long run: ten minutes, then its painting
                 tap("PLAY"); useBot(Bot(11, Thumb.SHARP))
-                while (sim.time < 600f && mode == Mode.PLAY) { if (sim.mass < 24f && sim.tether == null) sim.mass = 24f; if (sim.has(Power.SPARE) < 2) sim.powers += Power.SPARE; frame(1 / 60f) }
+                while (sim.time < 600f && mode == Mode.PLAY) { if (sim.mass < 24f) sim.mass = 24f; if (sim.has(Power.SPARE) < 2) sim.powers += Power.SPARE; frame(1 / 60f) }
                 val long = sim.time; val deep = sim.depth; sim.powers.clear(); sim.mass = 3.2f; useBot(null); g = 0
                 while (mode != Mode.RESULT && g++ < 60 * 90) frame(1 / 60f)
                 run(3.2f); shot("long_run"); ok("a run of ${long.toInt()} s to galaxy ${deep + 1}, ${sim.path.size} path points", long >= 590f && mode == Mode.RESULT); tap("Main menu"); run(0.2f)
