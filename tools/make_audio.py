@@ -226,6 +226,32 @@ def fx_power():     # a gift: rising fifths and a warm bottom
     for k, m in enumerate((45, 57, 64, 69, 76, 81)):
         u = np.clip(t - k * .07, 0, 9); y = y + (np.sin(2 * np.pi * hz(m) * u) + .25 * saw(hz(m) * 1.003, len(t))) * np.clip(u / .02, 0, 1) * np.exp(-u / .8) * .5
     return np.tanh(mono(reverb(lp(y, 5200), 2.2, .45))[:len(t)] * .8)
+def fx_howl():      # the hunter has found you: a throat, far away, coming closer
+    t = T(1.7); f = 92 + 70 * np.sin(np.pi * np.clip(t / 1.2, 0, 1)) ** 2 - 26 * np.clip((t - .9) / .8, 0, 1); f = f * (1 + .02 * np.sin(2 * np.pi * 27 * t))
+    y = saw(f, len(t)) * .6 + saw(f * 1.507, len(t), .4) * .35 + saw(f * .5, len(t), .2) * .5
+    v = bp(y, 260, 700) * 1.6 + bp(y, 900, 1500) * .9 + lp(y, 200) * .8 + bp(noise(len(t)), 500, 2200) * .10
+    return np.tanh(mono(reverb(v * env(len(t), .22, 1.2, .3, .5), 2.0, .5, 3800))[:int(2.4 * SR)] * 2.0)
+def fx_aim():       # it holds its breath: a rising, tightening rattle
+    t = T(.8); r = 14 + 46 * (t / .8) ** 2; g = .5 + .5 * np.sign(np.sin(2 * np.pi * np.cumsum(r) / SR)); f = 150 + 190 * (t / .8) ** 2
+    y = saw(f, len(t)) * .5 + saw(f * 1.414, len(t), .3) * .5
+    return bp(y * lp(g, 400), 180, 2600) * np.clip(t / .06, 0, 1) * (.35 + .65 * t / .8)
+def fx_snap():      # the lunge: air torn open and two jaws
+    t = T(.55); y = bp(noise(len(t)), 300, 5000) * np.exp(-((t - .10) / .09) ** 2) * 1.3 + saw(260 * np.exp(-t / .16) + 60, len(t)) * np.exp(-t / .14) * .8
+    k = np.clip(t - .20, 0, None); y += (t > .20) * (hp(noise(len(t)), 1800) * np.exp(-k / .012) * 1.5 + np.sin(2 * np.pi * 170 * k) * np.exp(-k / .03) * 1.4)
+    return np.tanh(y * 1.5)
+def fx_rise():      # the danger level climbs: two dark horns and a drum
+    t = T(2.0); y = 0
+    for m, s in ((45, 0), (51, .16)):
+        k = np.clip(t - s, 0, None); f = hz(m); h = (t > s) * (1 - np.exp(-k / .03)) * np.exp(-k / .55)
+        y = y + (saw(f, len(t)) + saw(f * 1.004, len(t), .5) + .7 * saw(f / 2, len(t), .3)) * h * .5
+    y = sweep_lp(y, 250 + 1900 * np.exp(-t / .35)) + np.sin(2 * np.pi * (38 * t + 6 * (1 - np.exp(-t / .05)))) * np.exp(-t / .3) * 1.3
+    return np.tanh(mono(reverb(y, 1.8, .35, 4500))[:len(t)] * 1.4)
+def fx_wonder():    # something rare: a slow shimmer that opens
+    t = T(2.6); y = 0
+    for i, m in enumerate((69, 76, 81, 86, 88, 93)):
+        s = i * .07; k = np.clip(t - s, 0, None); y = y + (t > s) * np.sin(2 * np.pi * hz(m) * t + 1.2 * np.sin(2 * np.pi * hz(m) * 2.003 * t) * np.exp(-k / .3)) * np.exp(-k / (.9 - .06 * i)) * (.8 - .08 * i)
+    y += hp(noise(len(t)), 6000) * np.exp(-((t - .5) / .35) ** 2) * .10
+    return mono(reverb(y, 2.6, .6, 9000))[:int(3.0 * SR)]
 def fx_tap():
     t = T(.09); return np.sin(2 * np.pi * 880 * t) * np.exp(-t / .016) * .7 + hp(noise(len(t)), 4000) * np.exp(-t / .004) * .3
 def fx_count():     # score ticking up on the results
@@ -276,5 +302,6 @@ if __name__ == '__main__':
     out = sys.argv[1]; wav = sys.argv[3] if len(sys.argv) > 3 else None
     os.makedirs(out, exist_ok=True)
     if wav: os.makedirs(wav, exist_ok=True)
+    only = os.environ.get('ONLY', '').split()
     with Pool(4) as p:
-        for r in p.imap_unordered(job, [(n, out, wav) for n in list(LAYERS) + list(FX)]): print('%-8s %.2fs rms %.3f' % r)
+        for r in p.imap_unordered(job, [(n, out, wav) for n in list(LAYERS) + list(FX) if not only or n in only]): print('%-8s %.2fs rms %.3f' % r)

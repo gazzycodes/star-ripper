@@ -31,7 +31,7 @@ class Particles : Disposable {
     var count = 0; private set
     private val data = FloatArray((MAX + 64) * F)
     private var n = 0
-    private val over = FloatArray(160 * F); private var m = 0
+    private val over = FloatArray(260 * F); private var m = 0
 
     private val mesh = Mesh(true, 4, 0, Gl.attr(2, "a_corner")).apply {
         setVertices(floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f))

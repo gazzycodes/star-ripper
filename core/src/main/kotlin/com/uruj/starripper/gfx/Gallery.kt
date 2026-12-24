@@ -34,7 +34,7 @@ class Gallery(private val r: Renderer, val cols: Int, val rows: Int, private val
     private fun cx(i: Int) = ((i % cols) + 0.5f) * cw
     private fun cy(i: Int) = (rows - 1 - (i / cols) + 0.5f) * ch
 
-    fun clear() { s.stars.clear(); s.giant = null; hole = null; hoops.clear(); tails.clear() }
+    fun clear() { s.stars.clear(); s.pack.all.clear(); s.giant = null; hole = null; hoops.clear(); tails.clear() }
 
     /** Puts the picture of one guide entry into cell [i]. */
     fun entry(i: Int, id: Int) {
@@ -54,6 +54,12 @@ class Gallery(private val r: Renderer, val cols: Int, val rows: Int, private val
             10 -> sun(1.3f, Rgb(0.6f, 0.95f, 1.2f), Kind.COMET).also { it.vx = -12f; it.vy = 0.001f }
             11 -> sun(1.9f, Rgb(0.9f, 0.35f, 0.12f), Kind.WELL)
             12 -> sun(3.0f, g[5].giant, Kind.GIANT).also { it.layers = 1; it.plates = true }
+            13 -> s.pack.all += com.uruj.starripper.sim.Hunter(x + 0.9f, y, 1.8f, 2, 0.3f).also { it.look = 0.35f; it.ready = 0.35f }
+            14 -> sun(1.7f, g[0].stars[0]).also { it.fuse = 1.4f }
+            15 -> for (k in 0..6) sun(0.42f, Rgb(1.3f, 1.1f, 1.0f), Kind.SUN, -4f + 1.35f * k, ((k * 7) % 5 - 2) * 1.5f)
+            16 -> sun(2.1f, Rgb(1.9f, 1.15f, 0.22f)).golden = true
+            17 -> { sun(2.7f, Rgb(1f, 0.7f, 0.4f), Kind.WELL) }
+            18 -> { sun(2.0f, Rgb(0.18f, 0.55f, 1.3f), Kind.WELL) }
             in 20..25 -> { val q = g[id - 20]; val o = sun(2.9f, q.giant, Kind.GIANT); o.layers = 4; o.h = 1f
                 if (id == 21) sun(0.85f, q.giant, Kind.CINDER).also { it.host = o; it.cx = x; it.cy = y; it.orbit = 5.1f; it.turn = 0.8f }
                 if (id == 22) { o.beams = true; o.beamPeriod = 3.2f; o.beamAngle = 0.7f; o.turn = 0.3f }
@@ -65,12 +71,14 @@ class Gallery(private val r: Renderer, val cols: Int, val rows: Int, private val
 
     fun draw(dt: Float) {
         t += dt
+        for (h in s.pack.all) { h.look = 2.9f + 0.35f * sin(t * 0.7f); h.ready = 0.5f + 0.5f * sin(t * 1.3f) }
         for (o in s.stars) {
             o.age += dt
             if (o.ghost) { o.ghostClock = (o.ghostClock + dt) % Tuning.GHOST_ROUND }
             if (o.orbit > 0f) { o.phase += o.turn * dt; o.x = o.cx + cos(o.phase) * o.orbit; o.y = o.cy + sin(o.phase) * o.orbit }
             if (o.beams) { o.beamClock = (o.beamClock + dt) % o.beamPeriod; o.beamAngle += o.turn * dt * 0.5f }
             if (o.breathes) o.breath += dt
+            if (o.fuse < 90f && !o.golden) { o.fuse -= dt * 0.55f; if (o.fuse < 0.05f) o.fuse = 1.7f }
             if (o.plates) o.plateAngle = Sim.wrap(o.plateAngle + o.plateTurn * dt)
             if (o.kind == Kind.COMET) o.tearAngle = 0f
         }

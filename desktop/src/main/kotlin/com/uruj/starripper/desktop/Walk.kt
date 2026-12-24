@@ -42,6 +42,22 @@ object Walk {
                     sim.offer = listOf(Power.FOCUS, Power.SHELL, Power.COLD); run(1f); shot("offer"); sim.choose(0)
                     sim.routes = listOf(Route(false, null), Route(true, Twist.REGROW)); run(1f); shot("ways"); sim.take(1); run(0.5f); shot("wild")
                 }
+                if ("five" in parts || "hunter" in parts) {
+                    begin(0); useBot(Bot(5, Thumb.SHARP)); run(5f)
+                    val moods = com.uruj.starripper.sim.Hunter.Mood.values()
+                    for ((i, m) in listOf(moods[0], moods[1], moods[1], moods[2], moods[3]).withIndex()) {
+                        sim.pack.all.clear(); sim.heat = 2.4f; val z = com.uruj.starripper.sim.Tuning.viewWidth(sim.mass) / 22f
+                        sim.pack.all += com.uruj.starripper.sim.Hunter(sim.x + 6.5f * z, sim.y - 9f, 1.55f * z, 2, 0.3f).also { it.mood = m; it.age = 5f; it.clock = when (i) { 1 -> 0.3f; 2 -> 0.75f; else -> 0.1f }; it.look = if (i == 3) 2.6f else 2.2f; it.ready = if (i == 2) 0.8f else 0.3f; if (m == moods[2]) { it.vx = -30f; it.vy = 18f }; if (i == 0) { it.vx = -8f; it.vy = 4f } }
+                        run(0.05f); shot("hunter$i"); run(0.6f)
+                    }
+                }
+                if ("five" in parts) {
+                    for (w in com.uruj.starripper.sim.Wonder.values()) { sim.rare.stop(); if (sim.dead) { begin(0); useBot(Bot(6, Thumb.SHARP)); run(4f) }; sim.mass = 30f; sim.rare.begin(w); sim.pack.all.clear(); run(if (w.ordinal == 0) 3.2f else 1.6f); shot(w.name); if (w.ordinal == 0) { run(1.5f); shot("STARFALL2") } }
+                    sim.rare.stop(); for (d in listOf(0, 3)) { begin(d); if (d > 0) { run(1f); shot("start$d"); for (k in 0..1) { sim.choose(0) } }; sim.heat = 8.2f; sim.mass = 40f; useBot(Bot(5L + d, Thumb.SHARP)); run(1f); for (o in sim.stars.filter { it.fuse > 90f && !it.dense }.take(8)) o.fuse = 1.5f + (o.seed * 1.2f); run(0.7f); shot("danger8_$d") }
+                    save.reached = 3; for (d in listOf(1, 3, 6)) { begin(0); run(0.4f); sim.depth = d; sim.galaxy = com.uruj.starripper.sim.Galaxies.at(d); sim.routes = listOf(Route(false, null), Route(true, Twist.REGROW)); run(1.4f); shot("ways$d") }
+                    if (mode == Mode.PLAY) { setPaused(true); tap("Main menu") }; run(1.5f); shot("title5"); tap("Journey map"); run(0.3f); shot("map"); tap("galaxy 2"); run(0.2f); shot("map2"); ledger.finish(false); run(0.2f); tap("galaxy 4"); run(0.2f); shot("map_open"); tap("Back")
+                    tap("Guide"); for (t in listOf("DANGERS", "RARE")) { tap(t); run(0.5f); shot(t); if (button("next") != null) { tap("next"); run(0.4f); shot(t + "2") } }; tap("DONE")
+                }
                 if ("chase" in parts) {
                     save.best = 6000; begin(0); useBot(Bot(5, Thumb.SHARP)); run(9f); shot("chase"); var g = 0
                     while (sim.score < 6000 && g++ < 60 * 100) frame(1 / 60f); for (k in 0 until 6) { run(1.4f); shot("toast$k") }

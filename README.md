@@ -17,11 +17,15 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 - **Let go in time:** armored stars and giants have an orange ring. Hold and you dive; a ring closes on you, white, orange, then red. Let go before the rings meet. The later you dare, the bigger the piece you tear off: good, great, perfect.
 - **Fling:** let go and you leave along the dots.
 - **Chain:** each star ripped soon after the last raises the multiplier.
+- **Danger:** a level you always see. It climbs while you fly, and every step adds something to the sky: a hunter, drifting stars, armored pairs, stars that burn out, comets, a second hunter. Points climb with it.
+- **Hunters:** they circle you, show the line of their lunge, then go. Burst a star beside one, or put a star in its way.
 - **Hunger:** you lose mass all the time. A perfect release stops it for a few seconds.
 - **Crashes:** a crash halves you, or takes about a third once you are a black hole. The mark on the mass bar shows where the next one ends the run.
 - **Black hole:** at 46 mass. Small stars are eaten on touch.
 - **Giants:** one guards the way out of every galaxy, in 5 to 10 layers, and each fights in its own way. Break them all, choose one of three powers, then choose your way on: quiet, or wild with an extra twist, more points and two powers from its giant.
-- **Galaxies:** Emberveil, Twinfall (twin stars), Pulse Deep (pulsars that fire beams), Frostwake (comets), Hollow Sea (rogue holes) and Ghostlight (stars that fade). After that they come back in new colours, each lap with one more twist.
+- **Galaxies:** Emberveil, Twinfall (twin stars), Pulse Deep (pulsars that fire beams), Frostwake (comets), Hollow Sea (rogue holes) and Ghostlight (stars that fade). Beating the sixth giant finishes the journey and opens hard mode. Behind it the galaxies come back in new colours, each lap with one more twist, without end.
+- **Journey map:** where you have been and what comes next. Start from any galaxy you reached, with a power or more for the giants you skip.
+- **Rare events:** a rain of sparks, a golden star with a power inside, an eclipse, a wormhole.
 - **What stays:** missions, a rank that adds new powers to the gifts of giants, and tail looks. Everything is earned by playing and kept on the phone.
 - **Daily sky:** one map a day, the same for everyone, made from the date. No server, and missing a day costs nothing.
 - **Learning:** a playable tutorial that starts by itself the first time, and a guide to every star, danger, giant and power.
@@ -31,7 +35,7 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 | Path | What |
 | --- | --- |
 | `core/.../sim` | The rules, with no graphics: fixed 120 steps a second, one input. `Tuning.kt` holds every feel number, `Galaxy.kt` the galaxies, twists and powers as data, `Tutor.kt` the lessons. |
-| `core/.../meta` | What lasts between runs: missions, ranks, tails, the guide's words. |
+| `core/.../meta` | What lasts between runs: missions, ranks, tails, the guide's words. `Ledger.kt` is the one place for scores, finishes and unlocks, ready for what may come later. |
 | `core/.../gfx` | Camera, matter, shock waves, and the renderer. `Painting.kt` makes the end-of-run picture. |
 | `core/.../audio` | One mixer: four music layers, effects in key, and the live ripping sound. |
 | `assets/shaders` | All shaders. `lens.frag` marches light around the black hole. |

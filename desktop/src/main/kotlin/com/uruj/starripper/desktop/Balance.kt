@@ -40,15 +40,16 @@ object Balance {
         println("thumb      secs p25/p50/p75/p90   score50  score90   best10 | % of runs that enter galaxy 2 3 4 5 6 7 8 ..  | median second they enter | ends by | gap between hits")
         System.getenv("SLIPS")?.let { Bot.KEEN_SLIPS = it.toFloat() }
         thumbs.parallelStream().map { th ->
-            val t = ArrayList<Float>(); val sc = ArrayList<Float>(); val enter = Array(14) { ArrayList<Float>() }; val causes = HashMap<Cause, Int>(); val where = IntArray(20); var hits = 0; var secs = 0f; var rip = 0; var perf = 0
+            val t = ArrayList<Float>(); val sc = ArrayList<Float>(); val enter = Array(14) { ArrayList<Float>() }; val causes = HashMap<Cause, Int>(); val where = IntArray(20); var hits = 0; var secs = 0f; var rip = 0; var perf = 0; val at = HashMap<String, Int>(); val hc2 = HashMap<Cause, Int>(); var lu = 0; var cr = 0; var hc = 0; var hb = 0; var hk = 0; var won = 0; val lv = ArrayList<Float>(); val ms = ArrayList<Float>(); var blind = 0
             for (i in 0 until n) {
-                val s = Sim(i * 7919L + 13, from); val b = Bot(i.toLong(), th, System.getenv("BOLD")?.toFloat() ?: 0.5f)
-                while (!s.dead && s.time < 600f) { s.step(b.press(s)); for (e in s.events) { if (e.type == Ev.WARP && s.depth - from < 14) enter[s.depth - from] += s.time; if (e.type == Ev.HIT) hits++ }; s.events.clear() }
+                var rnd = 1; val s = Sim(Setup(i * 7919L + 13, from, hard = System.getenv("HARD") != null)); val b = Bot(i.toLong(), th, System.getenv("BOLD")?.toFloat() ?: 0.5f)
+                while (!s.dead && s.time < 600f) { s.step(b.press(s)); for (e in s.events) { if (e.type == Ev.WARP && s.depth - from < 14) enter[s.depth - from] += s.time; if (e.type == Ev.HIT || e.type == Ev.BITE || e.type == Ev.COMET || e.type == Ev.BEAM || (e.type == Ev.NOVA && s.cause == Cause.NOVA && s.safe > 0.99f)) hc2.merge(s.cause, 1, Int::plus); if (e.type == Ev.HIT) hits++; when (e.type) { Ev.HUNTER -> hc++; Ev.HUNTER_LUNGES -> lu++; Ev.HUNTER_HURT -> if (e.value > 0.5f) cr++; Ev.HUNTER_DOWN -> hk++; Ev.FINISH -> won++; Ev.BITE -> hb++; else -> {} } }; s.events.clear(); if (rnd++ % 1200 == 0) ms += s.mass }
+                at.merge("g${s.depth + 1}:" + s.cause, 1, Int::plus); lv += s.peakLevel.toFloat()
                 t += s.time; sc += s.score.toFloat(); causes.merge(s.cause, 1, Int::plus); secs += s.time; rip += s.rippedTotal; perf += s.perfects
             }
             val best = t.chunked(10).map { it.max() }
             "%-8s %4.0f %4.0f %4.0f %4.0f   %8.0f %8.0f   %4.0f | %s | %s | %s | %.1f stars/min %.0f perf/run %.1f".format(th, q(t, .25f), q(t, .5f), q(t, .75f), q(t, .9f), q(sc, .5f), q(sc, .9f), q(best, .5f),
-                (1..10).joinToString(" ") { "%3d".format(enter[it].size * 100 / n) }, (1..8).joinToString("/") { if (enter[it].size < 5) "-" else "%.0f".format(q(enter[it], .5f)) }, causes.entries.sortedByDescending { it.value }.joinToString(" ") { "${it.key}:${it.value * 100 / n}" }, secs / max(1, hits), rip * 60f / secs, perf.toFloat() / n)
+                (1..10).joinToString(" ") { "%3d".format(enter[it].size * 100 / n) }, (1..8).joinToString("/") { if (enter[it].size < 5) "-" else "%.0f".format(q(enter[it], .5f)) }, causes.entries.sortedByDescending { it.value }.joinToString(" ") { "${it.key}:${it.value * 100 / n}" }, secs / max(1, hits), rip * 60f / secs, perf.toFloat() / n) + "\n          level %.0f/%.0f  mass %.0f/%.0f/%.0f  hunters met %.1f broken %.1f bites %.2f lunges %.1f  finished %d%%  ends: %s\n          hurt per run: %s".format(q(lv, .5f), q(lv, .9f), q(ms, .1f), q(ms, .5f), q(ms, .9f), hc.toFloat() / n, hk.toFloat() / n, hb.toFloat() / n, lu.toFloat() / n, won * 100 / n, at.entries.sortedBy { it.key.substringBefore(":").drop(1).toInt() * 1000 - it.value }.filter { it.value * 100 >= n * 2 }.joinToString(" ") { "${it.key} ${it.value * 100 / n}" }, hc2.entries.sortedByDescending { it.value }.joinToString(" ") { "${it.key} %.1f".format(it.value.toFloat() / n) })
         }.toList().forEach { println(it) }
     }
 

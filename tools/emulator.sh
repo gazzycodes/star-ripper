@@ -15,7 +15,7 @@ for t in 1 2 3; do          # a young emulator sometimes throws out whatever ope
   go --ez scenes true; for i in $(seq 1 40); do adb logcat -d -s StarRipper:I | grep -q "SR scene title" && break 2; sleep 2; done
 done
 SEEN=0
-for i in $(seq 1 700); do
+for i in $(seq 1 900); do
   adb logcat -d -s StarRipper:I | grep -o "SR scene .*" | tr -d '\r' > scenes.txt
   N=$(wc -l < scenes.txt)
   if [ "$N" -gt "$SEEN" ]; then SEEN=$N; S=$(tail -1 scenes.txt | sed 's/SR scene //; s/ /_/g'); shot "s$(printf %02d $N)_$S"; echo "$S"; [ "$S" = all_done ] && break; fi
@@ -32,4 +32,6 @@ grep -E "StarRipper|AndroidRuntime|FATAL|libEGL|GLSL" shots/logcat.txt > shots/g
 tail -40 shots/game.txt; cat shots/memory.txt shots/threads.txt; head -40 shots/crash.txt
 grep -q $P shots/crash.txt && { echo CRASHED; exit 1; }
 for g in 1 2 3 4 5 6 7; do grep -q "ways_$g" scenes.txt || { echo "GALAXY $g NOT SEEN TO ITS END"; exit 1; }; done
+for g in finale hunter rare_starfall rare_golden rare_eclipse rare_wormhole danger_9 map map_hard start_later hard; do grep -q "scene $g\$" scenes.txt || { echo "$g NOT SEEN"; exit 1; }; done
+grep -E "NO BUTTON|WRONG START|NO FINISH" scenes.txt && exit 1
 grep -q "all done" scenes.txt || { echo "NOT EVERY SCENE CAME"; exit 1; }

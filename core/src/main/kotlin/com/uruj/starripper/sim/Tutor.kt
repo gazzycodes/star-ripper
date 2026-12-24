@@ -13,6 +13,7 @@ class Tutor(seed: Long) {
             Lesson("BEAT A GIANT", "The same thing, only bigger. Dive in, let go on the ring, turn back and dive again until its layers are gone.", 1, "giant", Drill(), layers = 2, mass = 30f),
             Lesson("STAY FED", "The bar below is your mass. It shrinks all the time, and at nothing the run is over. Eat until you are big again.", 1, "", Drill(hungry = true), mass = 8f),
             Lesson("KNOW WHAT HURTS", "Dark stars with red cracks are never food. A crash costs half your mass. Rip bright stars and stay off the dark ones.", 3, "stars", Drill(armored = 0.15f, cinders = 0.42f)),
+            Lesson("THE HUNTER", "It circles you, stops and shows its line. Burst a star beside it, or let it crash into one. When the line turns solid, change what you are doing.", 1, "hunter", Drill(hunter = true), mass = 24f),
         )
     }
 
@@ -54,6 +55,7 @@ class Tutor(seed: Long) {
             3 -> { if (e.type == Ev.TIMED && e.value >= 2f) { have++; hint = "" } else if (e.type == Ev.TIMED) hint = "Good, but early. Hold a little longer."; if (e.type == Ev.HIT) hint = "Too late. Let go a little sooner." }
             4 -> { if (e.type == Ev.BURST && e.star?.kind == Kind.GIANT) have++; if (e.type == Ev.HIT) hint = "Let go when the rings meet, then turn back to it." }
             6 -> { if (e.type == Ev.BURST) have++; if (e.type == Ev.HIT) hint = "That one hurt. In a real run it costs half your mass." }
+            7 -> { if (e.type == Ev.HUNTER_DOWN) have++; if (e.type == Ev.BITE) hint = "It got you. Move when its line turns solid."; if (e.type == Ev.DODGE) hint = "Well dodged. Now burst a star right beside it." }
         }
     }
 

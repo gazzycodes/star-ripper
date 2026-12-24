@@ -29,10 +29,19 @@ class Save : Store {
     /** Which of the sheets were opened at least once, one bit each. */
     var opened: Int by I("opened")
 
+    /** Hard mode is chosen on the map and stays chosen. */
+    var hard: Boolean by B("hard", false)
+
     override fun flush() = p.flush()
+    override fun keys(): Set<String> = (p.get().keys + now.keys).map { it.removePrefix("p_") }.filter { it !in setOf("music", "sound", "buzz", "shake", "fps", "saver", "hard", "taught", "learned") }.toSet()
     // older builds wrote some of these as whole numbers, and Android insists on reading back the same type
-    override fun num(k: String): Long = when (k) { "stars" -> stars.toLong(); "giants" -> giants.toLong(); "perfect" -> perfect.toLong(); "reached" -> reached.toLong(); else -> read("p_$k") { p.getLong("p_$k", 0L) } }
-    override fun num(k: String, v: Long) { now["p_$k"] = v; p.putLong("p_$k", v) }
+    override fun num(k: String): Long = when (k) { "stars" -> stars.toLong(); "giants" -> giants.toLong(); "perfect" -> perfect.toLong(); "reached" -> reached.toLong(); "best" -> best; "dayBest" -> dayBest; "day" -> day; "seen" -> seen
+        "runs" -> runs.toLong(); "timed" -> timed.toLong(); "bestTime" -> bestTime.toLong(); "bestChain" -> bestChain.toLong(); "look" -> look.toLong(); "opened" -> opened.toLong(); "sharp4" -> sharp.toLong()
+        else -> read("p_$k") { p.getLong("p_$k", 0L) } }
+    override fun num(k: String, v: Long) { when (k) {
+        "stars" -> stars = v.toInt(); "giants" -> giants = v.toInt(); "perfect" -> perfect = v.toInt(); "reached" -> reached = v.toInt(); "best" -> best = v; "dayBest" -> dayBest = v; "day" -> day = v; "seen" -> seen = v
+        "runs" -> runs = v.toInt(); "timed" -> timed = v.toInt(); "bestTime" -> bestTime = v.toInt(); "bestChain" -> bestChain = v.toInt(); "look" -> look = v.toInt(); "opened" -> opened = v.toInt(); "sharp4" -> sharp = v.toInt()
+        else -> { now["p_$k"] = v; p.putLong("p_$k", v) } } }
 
     private inner class L(val k: String) { operator fun getValue(t: Any?, q: Any?) = read(k) { p.getLong(k, 0L) }; operator fun setValue(t: Any?, q: Any?, v: Long) { now[k] = v; p.putLong(k, v) } }
     private inner class I(val k: String) { operator fun getValue(t: Any?, q: Any?) = read(k) { p.getInteger(k, 0) }; operator fun setValue(t: Any?, q: Any?, v: Int) { now[k] = v; p.putInteger(k, v) } }

@@ -13,7 +13,7 @@ enum class Thumb {
     TAPPER,
     /** Understands the ring, reacts slowly, and misses the cue now and then. */
     LATE,
-    /** A strong new player, set to match a real one: knows what to do, but looks away, panics and lets go early now and then. */
+    /** A strong player, set to match a real one (135,505 in 2:18 on build 4): rarely crashes, but plays safe and often lets go early. */
     KEEN,
     /** Lets go when the cue comes. */
     AVERAGE,
@@ -32,13 +32,20 @@ class Bot(seed: Long, val thumb: Thumb, /** How often it takes the wild way. */ 
     private var react = 0f
     private var goal = 0f
     private var had: Star? = null
+    private var aimed: Hunter? = null; private var jumpIn = 0f
 
     /** What a press or release decided now looks like at the glass. */
     fun press(s: Sim): Boolean {
         val dt = Tuning.DT
         if (s.offer != null) { s.choose(rnd.nextInt(s.offer!!.size)); down = false; wait = 0.5f; return false }
+        if (s.finale) { if (waits) return false; s.flyOn(true); down = false; wait = 0.5f; return false }
         if (s.routes != null) { s.take(if (rnd.nextFloat() < bold) 1 else 0); down = false; wait = 0.5f; return false }
         since += dt
+        // a hunter's line has frozen: whoever sees it changes what they are doing
+        val h = if (thumb == Thumb.HOLDER || thumb == Thumb.TAPPER) null else s.pack.all.firstOrNull { it.locked }
+        if (h == null) aimed = null
+        else if (h !== aimed) { aimed = h; jumpIn = if (rnd.nextFloat() < (when (thumb) { Thumb.LATE -> 0.35f; Thumb.KEEN -> 0.5f; Thumb.AVERAGE -> 0.6f; else -> 0.8f })) (if (thumb == Thumb.LATE) 0.38f else 0.27f) + 0.06f * g() else 99f }
+        else if (jumpIn > -90f) { jumpIn -= dt; if (jumpIn <= 0f) { jumpIn = -99f; if (s.tether?.kind != Kind.GIANT) { down = !down; since = 0f; cueAt = -1f; had = null; wait = 0.25f; if (down) plan(); return down } } }
         if (!down) {
             wait -= dt
             val t = s.target
@@ -59,9 +66,9 @@ class Bot(seed: Long, val thumb: Thumb, /** How often it takes the wild way. */ 
     }
 
     private fun plan() {
-        react = when (thumb) { Thumb.LATE -> 0.40f + 0.09f * g(); Thumb.KEEN -> 0.36f + 0.11f * g(); Thumb.AVERAGE -> 0.27f + 0.06f * g(); else -> 0.2f }
+        react = when (thumb) { Thumb.LATE -> 0.40f + 0.09f * g(); Thumb.KEEN -> 0.36f + 0.10f * g(); Thumb.AVERAGE -> 0.27f + 0.06f * g(); else -> 0.2f }
         if (rnd.nextFloat() < (if (thumb == Thumb.KEEN) KEEN_SLIPS else if (thumb == Thumb.LATE) 0.12f else if (thumb == Thumb.AVERAGE) 0.05f else 0.015f)) react += 0.5f          // wasn't looking
-        goal = when (thumb) { Thumb.TAPPER -> 0.10f + 0.14f * rnd.nextFloat(); Thumb.SHARP -> 0.10f + 0.055f * g(); Thumb.KEEN -> if (rnd.nextFloat() < 0.22f) 0.55f + 0.5f * rnd.nextFloat() else 0f; else -> 0f }
+        goal = when (thumb) { Thumb.TAPPER -> 0.10f + 0.14f * rnd.nextFloat(); Thumb.SHARP -> 0.10f + 0.055f * g(); Thumb.KEEN -> if (rnd.nextFloat() < 0.5f) 0.30f + 0.6f * rnd.nextFloat() else 0f; else -> 0f }
     }
 
     private fun letGo(s: Sim, dt: Float): Boolean {
@@ -76,6 +83,7 @@ class Bot(seed: Long, val thumb: Thumb, /** How often it takes the wild way. */ 
         if (thumb == Thumb.HOLDER || thumb == Thumb.TAPPER) return true
         if (t.ghost && t.ghostClock > Tuning.GHOST_LIT - 0.8f && thumb != Thumb.LATE) return false
         if (t.beams && (t.beamFire || t.beamWarn) && thumb != Thumb.LATE) return false
+        if (t.burning && t.fuse < 0.8f && thumb != Thumb.LATE) return false
         if (t.kind == Kind.CINDER && thumb == Thumb.SHARP) {
             val a = atan2(s.vy, s.vx)
             if (s.stars.any { it !== t && !it.dead && it.kind == Kind.SUN && hypot(it.x - s.x, it.y - s.y) < 28f && abs(Sim.wrap(atan2(it.y - s.y, it.x - s.x) - a)) < 0.4f }) return false
@@ -83,7 +91,9 @@ class Bot(seed: Long, val thumb: Thumb, /** How often it takes the wild way. */ 
         return true
     }
 
-    companion object { @JvmField var KEEN_SLIPS = 0.36f }
+    /** Tests that want to answer the end of the journey themselves. */
+    var waits = false
+    companion object { @JvmField var KEEN_SLIPS = 0.05f }
 
     private fun g() = rnd.nextGaussian().toFloat()
 }

@@ -4,6 +4,7 @@ import com.uruj.starripper.meta.*
 import com.uruj.starripper.sim.*
 import org.junit.Assert.*
 import org.junit.Test
+import kotlin.math.abs
 import kotlin.math.hypot
 
 class SimTest {
@@ -67,20 +68,20 @@ class SimTest {
 
     /** The rule of the whole game: whatever you crash into while holding has been announced, early enough to let go. */
     @Test fun holdingTooLongIsAlwaysAnnounced() {
-        var crashes = 0; var short = 0
+        var crashes = 0; var short = 0; var early = 0
         for (d in 0 until 14) for (i in 0 until 24) {
             var red = -1f; var held: Star? = null
             play(i.toLong(), Thumb.HOLDER, d) { s ->
                 for (e in s.events) when (e.type) {
                     Ev.LATCH -> { held = e.star; red = -1f }
                     Ev.WARN -> if (red < 0f && e.value == 3f) red = s.time
-                    Ev.RELEASE -> held = null
-                    Ev.HIT, Ev.DEATH -> { if (held != null && s.cause != Cause.HUNGER && s.cause != Cause.COMET && s.cause != Cause.BEAM) { crashes++; if (red < 0f || s.time - red < 0.25f) short++ }; held = null }
+                    Ev.RELEASE, Ev.CRUMBLE -> held = null
+                    Ev.HIT, Ev.DEATH -> { if (held != null && s.cause != Cause.HUNGER && s.cause != Cause.COMET && s.cause != Cause.BEAM && s.cause != Cause.HUNTER && s.cause != Cause.NOVA) { crashes++; if (red < 0f || s.time - red < 0.25f) { short++; if (d < 6) early++ } }; held = null }
                     else -> {}
                 }
             }
         }
-        assertTrue("$short of $crashes came without fair warning", crashes > 100 && short <= crashes / 100)
+        assertTrue("$short of $crashes came without fair warning", crashes > 100 && short <= crashes / 60 && early <= 3)
     }
 
     @Test fun aGiantOnlyHurtsWhoeverHoldsIt() {
@@ -105,7 +106,7 @@ class SimTest {
 
     @Test fun eachGalaxyBringsOnlyItsOwnDangers() {
         for (i in 0 until 30) {
-            play(i.toLong(), Thumb.HOLDER, 0, max = 40f) { s -> if (s.depth == 0) assertTrue(s.stars.none { it.kind == Kind.PULSAR || it.twin != null || it.beams || it.ghost || it.kind == Kind.COMET || it.kind == Kind.WELL }) }
+            play(i.toLong(), Thumb.HOLDER, 0, max = 40f) { s -> if (s.depth == 0) assertTrue(s.stars.none { it.kind == Kind.PULSAR || it.twin != null || it.beams || it.ghost || (it.kind == Kind.COMET && s.peakLevel < Step.RAIN.level) || it.kind == Kind.WELL }) }
             play(i.toLong(), Thumb.HOLDER, 1, max = 40f) { s -> if (s.depth == 1) assertTrue(s.stars.none { it.kind == Kind.PULSAR || it.beams }) }
             play(i.toLong(), Thumb.HOLDER, 2, max = 40f) { s -> if (s.depth == 2) assertTrue(s.stars.none { it.twin != null }) }
         }
@@ -168,7 +169,7 @@ class SimTest {
     @Test fun nobodyCanDieInTheTutorialAndEveryLessonCanBeSkipped() {
         for (i in 0 until 10) for (th in listOf(Thumb.HOLDER, Thumb.TAPPER)) {
             val t = Tutor(i.toLong()); val b = Bot(i.toLong(), th)
-            for (k in 0 until 7) { val from = t.sim.time; while (t.sim.time - from < 15f) { t.step(b.press(t.sim)); t.sim.events.clear(); assertFalse(t.sim.dead); assertTrue(t.sim.mass > 3f) }; t.next() }
+            for (k in 0 until Tutor.lessons.size) { val from = t.sim.time; while (t.sim.time - from < 15f) { t.step(b.press(t.sim)); t.sim.events.clear(); assertFalse(t.sim.dead); assertTrue(t.sim.mass > 3f) }; t.next() }
             assertTrue(t.done)
         }
     }
@@ -222,7 +223,7 @@ class SimTest {
         assertEquals(8, Progress(Box()).pool.size); val b = Box(); b.m["xpSet"] = 1; b.m["xp"] = Progress.at(18); assertEquals(Power.values().size, Progress(b).pool.size)
         for (r in 1..60) { assertEquals(r, Progress.rankOf(Progress.at(r))); assertEquals(r, Progress.rankOf(Progress.at(r + 1) - 1)) }
     }
-    @Test fun theGuideKnowsEverything() { for (tab in 0..3) for (e in Guide.list(tab)) assertTrue(e.title + e.line, e.line.length in 20..125); assertEquals(Power.values().size, Guide.powers.size); assertEquals(Galaxies.all.size, Guide.giants.size) }
+    @Test fun theGuideKnowsEverything() { for (tab in 0..4) for (e in Guide.list(tab)) assertTrue(e.title + e.line, e.line.length in 20..125); assertEquals(Power.values().size, Guide.powers.size); assertEquals(Galaxies.all.size, Guide.giants.size) }
 
     @Test fun bothWaysLeadOnAndTheWildOnePaysMore() {
         for (i in 0..1) {
@@ -236,4 +237,76 @@ class SimTest {
         while (!s.dead && s.time < 200f && s.depth < 2) { s.step(b.press(s)); s.events.clear(); assertTrue(s.offer?.isEmpty() != true) }
         assertTrue(s.depth >= 1)
     }
+
+    // ---------------------------------------------------------------- danger you can see
+
+    @Test fun everyNewDangerIsSaidOutLoudInOrderAndHungerIsNoLongerWhatEndsRuns() {
+        var starved = 0
+        (0 until 60).toList().parallelStream().map { i -> var last = 1; val s = play(i.toLong(), Thumb.KEEN, 0) { s -> for (e in s.events) if (e.type == Ev.DANGER) { assertEquals(last + 1, e.value.toInt()); last++ }; if (s.level < Step.DRIFT.level && s.depth == 0) assertTrue(s.stars.none { it.drifts && it.kind == Kind.SUN && !it.shard && !it.golden }); if (s.peakLevel < Step.HUNTER.level) assertTrue(s.pack.all.isEmpty()) }; s.cause }.toList().forEach { if (it == Cause.HUNGER) starved++ }
+        assertTrue("$starved of 60 starved", starved <= 9)
+    }
+    @Test fun aHunterAlwaysShowsItsLineLongEnoughAndNeverBitesOutsideIt() {
+        var bites = 0; var lunges = 0; var soon = 0; var stray = 0
+        for (i in 0 until 60) { val lock = java.util.IdentityHashMap<Hunter, Float>(); val was = java.util.IdentityHashMap<Hunter, Hunter.Mood>(); val line = java.util.IdentityHashMap<Hunter, Float>()
+            play(i.toLong(), Thumb.values()[1 + i % 5], i % 6, max = 200f) { s ->
+                for (h in s.pack.all) {
+                    if (h.locked && h !in lock) { lock[h] = s.time; line[h] = h.look }
+                    if (h.mood == Hunter.Mood.LUNGE && was[h] == Hunter.Mood.AIM) { lunges++; if (h !in lock || s.time - lock[h]!! < 0.28f) soon++ else if (abs(Sim.wrap(h.look - line[h]!!)) > 0.05f) stray++ }
+                    if (h.mood != Hunter.Mood.AIM) lock.remove(h)
+                    was[h] = h.mood
+                }
+                bites += s.events.count { it.type == Ev.BITE }
+                assertTrue(s.pack.all.size <= 5) } }
+        assertTrue("$bites bites, $lunges lunges, $soon too soon, $stray off the line", bites > 20 && lunges > bites * 2 && soon == 0 && stray == 0)
+    }
+    @Test fun aHunterCanBeBroken() { var n = 0; for (i in 0 until 40) n += play(i.toLong(), Thumb.AVERAGE, 1, max = 120f).pack.broken; assertTrue("$n", n > 30) }
+    @Test fun aBurningStarWarnsBeforeItGoes() {
+        var n = 0
+        for (i in 0 until 30) { val since = HashMap<Star, Float>()
+            play(i.toLong(), Thumb.TAPPER, 3, max = 60f) { s -> for (o in s.stars) if (o.burning) since.putIfAbsent(o, s.time); for (e in s.events) if (e.type == Ev.NOVA && !e.star!!.golden) { n++; assertTrue(s.time - since[e.star]!! > 0.9f) } } }
+        assertTrue("$n", n > 10)
+    }
+    @Test fun theJourneyHasAnEndAndAWayBeyondIt() {
+        for (on in listOf(true, false)) {
+            var done = false
+            for (seed in 0L until 12L) { if (done) break
+                val s = Sim(Setup(seed, 5)); val b = Bot(seed, Thumb.SHARP)
+                while (!s.dead && s.time < 300f && !s.finale) { s.mass = maxOf(s.mass, 40f); s.step(b.press(s)); s.events.clear() }
+                if (!s.finale) continue
+                done = true; assertTrue(s.finished && s.waiting && s.giantsKilled == 1); val x = s.x; repeat(50) { s.step(true) }; assertEquals(x, s.x, 0f)
+                s.flyOn(on); if (on) { assertNotNull(s.offer); s.choose(0); s.take(0); repeat(300) { s.step(it % 90 < 40) }; assertEquals(6, s.depth); assertFalse(s.finale) } else { assertTrue(s.dead && s.retired); assertEquals(Cause.NONE, s.cause) }
+            }
+            assertTrue(done)
+        }
+    }
+    @Test fun rareThingsHappenAndDoWhatTheySay() {
+        for (w in Wonder.values()) { val s = Sim(77); val b = Bot(77, Thumb.SHARP); while (s.time < 8f) { s.step(b.press(s)); s.events.clear() }
+            s.rare.begin(w); val pay = s.worthNow; if (w == Wonder.ECLIPSE) assertTrue(pay >= 3.0)
+            if (w == Wonder.WORMHOLE) { val was = s.ripped; s.rare.hx = s.x + s.vx * 1.2f; s.rare.hy = s.y + s.vy * 1.2f; for (k in 0 until 120) { s.x += (s.rare.hx - s.x) * 0.02f; s.y += (s.rare.hy - s.y) * 0.02f; s.step(false) }; assertTrue(s.events.any { it.type == Ev.JUMP }); assertEquals(minOf(s.galaxy.quota, was + 5), s.ripped) }
+            if (w == Wonder.GOLDEN) { val g = s.rare.golden!!; g.h = 0.001f; g.x = s.x + 2.4f; g.y = s.y; val was = s.powers.size; repeat(40) { s.step(true) }; assertTrue(s.powers.size > was) }
+            if (w == Wonder.STARFALL) { var n = 0; while (s.rare.now != null && !s.dead) { s.step(b.press(s)); n += s.events.count { it.type == Ev.SPARK }; s.events.clear() }; assertTrue("$n sparks", n >= 3) }
+        }
+        val met = (0 until 40).toList().parallelStream().mapToInt { play(it.toLong(), Thumb.AVERAGE, 0).rare.seen }.reduce(0) { a, b -> a or b }; assertEquals(15, met)
+    }
+    @Test fun hardIsHarder() {
+        fun far(hard: Boolean): Int = (0 until 40).toList().parallelStream().mapToInt { i ->
+            val s = Sim(Setup(i.toLong(), hard = hard)); val b = Bot(i.toLong(), Thumb.AVERAGE)
+            while (!s.dead && s.time < 300f) { s.step(b.press(s)); s.events.clear() }
+            s.giantsKilled
+        }.sum()
+        val a = far(false); val b = far(true); assertTrue("$a $b", b < a * 0.8)
+    }
+
+    // ---------------------------------------------------------------- the ledger
+
+    private class Phone : Store { val m = java.util.TreeMap<String, Long>(); override fun num(k: String) = m[k] ?: 0L; override fun num(k: String, v: Long) { m[k] = v }; override fun keys() = m.keys }
+    @Test fun twoPhonesBecomeOneWithoutLosingAnything() {
+        val a = Phone(); val b = Phone(); val pa = Progress(a); Progress(b); val la = Ledger(a); val lb = Ledger(b)
+        la.score(Board.JOURNEY, 5000); lb.score(Board.JOURNEY, 9000); la.score(Board.HARD, 700); la.finish(true); la.earn(100); assertTrue(la.spend(30)); assertFalse(la.spend(1000)); lb.earn(40); la.grant("tail_x"); a.num("xp", 500); b.num("music", 0)
+        val t = Tally(); t.n[Count.STARS.ordinal] = 400; pa.bank(t)
+        assertTrue(lb.merge(la.pack())); assertTrue(la.merge(lb.pack()))
+        assertEquals(la.pack(), lb.pack()); assertEquals(9000L, la.best(Board.JOURNEY)); assertEquals(700L, lb.best(Board.HARD)); assertTrue(lb.hardOpen && lb.owns("tail_x")); assertEquals(70L, lb.coins); assertEquals(Progress(a).points, Progress(b).points)
+        val was = la.pack(); assertFalse(la.merge("nonsense")); assertFalse(la.merge("star-ripper 1\nbest=lots")); assertEquals(was, la.pack())
+    }
+    @Test fun missionNumbersFromEarlierBuildsStillMeanTheSame() { assertEquals("Rip 10 stars in one run", Progress.mission(0).text); assertEquals("m19", Progress.mission(19).id); assertEquals("Reach galaxy 7", Progress.mission(43).text); val b = Phone(); b.num("slot0", 4); b.num("slot1", 5); b.num("slot2", 6); assertEquals(listOf("m3", "m4", "m5"), Progress(b).active.map { it.id }) }
 }

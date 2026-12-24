@@ -14,8 +14,8 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /** The sheets over the game: guide, missions, tails, the daily sky. They only show and pick, the game does the rest. */
-class Pages(private val save: Save, private val progress: Progress) {
-    enum class Page { NONE, GUIDE, MISSIONS, TAILS, DAILY }
+class Pages(private val save: Save, private val progress: Progress, val chart: Chart) {
+    enum class Page { NONE, GUIDE, MISSIONS, TAILS, DAILY, MAP }
 
     var page = Page.NONE; private set
     private var tab = 0; private var at = 0
@@ -24,7 +24,10 @@ class Pages(private val save: Save, private val progress: Progress) {
     private var alive = 0f
     val moving get() = page != Page.NONE && page != Page.DAILY && page != Page.MISSIONS && alive < 20f
 
-    fun open(p: Page) { page = p; tab = 0; at = 0; alive = 0f; shown = ""; if (p != Page.NONE) save.opened = save.opened or (1 shl p.ordinal) }
+    /** Where a tap on the map wants to go. */
+    var start = 0; private set
+
+    fun open(p: Page) { page = p; chart.pick = -1; tab = 0; at = 0; alive = 0f; shown = ""; if (p != Page.NONE) save.opened = save.opened or (1 shl p.ordinal) }
     fun close() { page = Page.NONE; gallery?.dispose(); gallery = null; shown = "" }
     fun touch() { alive = 0f }
     fun fresh(p: Page) = save.opened and (1 shl p.ordinal) == 0
@@ -42,8 +45,8 @@ class Pages(private val save: Save, private val progress: Progress) {
         ui.flush()
         val u = ui.u; val w = ui.w
         ui.panel(-10f, -10f, w + 20f, ui.h + 20f, 0f, 0.020f, 0.012f, 0.045f, 1f)
-        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); else -> "" }
-        if (page != Page.DAILY && ui.primary("DONE", w / 2 - 230f * u, ui.bottom + 6f * u, 460f * u, 118f * u)) { click(); return "close" }
+        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); Page.MAP -> when (val k = chart.page(ui, r, real, click)) { -2 -> { click(); "close" }; -1 -> ""; else -> { start = k; "start" } }; else -> "" }
+        if (page != Page.DAILY && page != Page.MAP && ui.primary("DONE", w / 2 - 230f * u, ui.bottom + 6f * u, 460f * u, 118f * u)) { click(); return "close" }
         return out
     }
 
@@ -53,7 +56,7 @@ class Pages(private val save: Save, private val progress: Progress) {
 
     private fun guide(ui: Ui, r: Renderer, real: Float, click: () -> Unit): String {
         val u = ui.u; val w = ui.w; var y = head(ui, "GUIDE")
-        val m = 36f * u; val gap = 14f * u; val tw = (w - 2 * m - 3 * gap) / 4
+        val m = 36f * u; val gap = 10f * u; val tw = (w - 2 * m - 4 * gap) / 5
         for (i in Guide.tabs.indices) if (ui.tab(Guide.tabs[i], tab == i, m + i * (tw + gap), y - 92f * u, tw, 88f * u) && tab != i) { tab = i; at = 0; click() }
         y -= 116f * u
         val all = Guide.list(tab); val foot = ui.bottom + 150f * u; val per = ((y - foot) / (244f * u)).toInt().coerceIn(5, 7); val pages = (all.size + per - 1) / per
@@ -62,7 +65,7 @@ class Pages(private val save: Save, private val progress: Progress) {
         val here = all.drop(at * per).take(per)
         // the pictures of this page
         val key = "$tab/$at"
-        if (tab < 3) {
+        if (tab < 4) {
             val g = gallery?.takeIf { it.cols == 1 && it.rows == per } ?: Gallery(r, 1, per, 12f, 12f, min(300, (h * 1.05f).toInt().coerceAtLeast(64))).also { gallery?.dispose(); gallery = it; shown = "" }
             if (shown != key) { g.clear(); here.forEachIndexed { i, e -> if (known(e)) g.entry(i, e.id) }; shown = key; alive = 0f; repeat(20) { g.draw(0.05f) } }
             else if (alive < 20f) g.draw(real)
@@ -71,7 +74,7 @@ class Pages(private val save: Save, private val progress: Progress) {
             val cy = y - (i + 1) * each + 16f * u; val yes = known(e)
             ui.panel(m, cy, w - 2 * m, h, 34f * u, 0.075f, 0.050f, 0.150f, 1f, 0.45f, 0.40f, 0.70f, 0.55f, 2f * u)
             val pic = h - 24f * u; val px = m + 12f * u; val py = cy + 12f * u
-            if (tab < 3 && yes) { ui.picture(gallery!!.texture, px, py, pic, pic, 0f, 1f - (i + 1f) / per, 1f, 1f - i / per.toFloat()); ui.panel(px, py, pic, pic, 26f * u, 0f, 0f, 0f, 0f, 0.55f, 0.50f, 0.85f, 0.6f, 3f * u) }
+            if (tab < 4 && yes) { ui.picture(gallery!!.texture, px, py, pic, pic, 0f, 1f - (i + 1f) / per, 1f, 1f - i / per.toFloat()); ui.panel(px, py, pic, pic, 26f * u, 0f, 0f, 0f, 0f, 0.55f, 0.50f, 0.85f, 0.6f, 3f * u) }
             else {
                 ui.panel(px, py, pic, pic, 26f * u, 0.03f, 0.02f, 0.07f, 1f, 0.45f, 0.40f, 0.70f, 0.6f, 3f * u)
                 if (e.power != null) { val c = if (yes) 1f else 0.30f; ui.sign(e.power, px + pic / 2, py + pic / 2, pic * 0.72f, 0.45f * c + 0.1f, 0.90f * c, 1f * c) }

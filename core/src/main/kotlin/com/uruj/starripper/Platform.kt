@@ -22,6 +22,8 @@ interface Platform {
     /** 0 asks for the fastest the screen can do. */
     fun wantFps(fps: Int)
     val versionName: String
+    /** Sign-in, cloud, tables, a shop: nobody there yet. */
+    val services: com.uruj.starripper.meta.Services get() = com.uruj.starripper.meta.Services.None
     /** How far opening the game has got. An empty string means it is open and drawing. */
     fun step(s: String) {}
     /** Changes when Android throws the graphics context away while the app is in the background. */

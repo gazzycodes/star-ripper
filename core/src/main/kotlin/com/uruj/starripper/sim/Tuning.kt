@@ -62,13 +62,7 @@ object Tuning {
     // --- hunger
     const val HUNGER_BASE = 0.70f
     const val HUNGER_SHARE = 0.032f
-    const val HUNGER_DEPTH = 0.50f        // more per galaxy
-    const val HUNGER_CURVE = 0.3f        // and that much steeper with every galaxy
-    /** Later laps are harder through their twists and giants, so hunger itself grows only slowly there. */
-    fun hungry(depth: Int): Float { val d = minOf(depth, 4) + 0.25f * maxOf(0, depth - 4); return HUNGER_DEPTH * d * (1f + HUNGER_CURVE * d) }
-    const val HUNGER_LONG = 0.03f         // on top of that after four minutes, so even a perfect run ends one day
-    const val HUNGER_TIME = 0.026f        // per second of the run
-    const val HUNGER_GROWS = 0.014f       // per second spent in one galaxy: no dawdling
+    const val HUNGER_LEVEL = 0.05f        // more with every danger level, and nothing on top: what you see is what you get
 
     // --- chain
     const val CHAIN_TIME = 4.2f

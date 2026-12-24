@@ -14,14 +14,16 @@ import kotlin.math.min
 interface Store {
     fun num(k: String): Long
     fun num(k: String, v: Long)
+    /** Everything there is a number for. */
+    fun keys(): Set<String> = emptySet()
     fun flush() {}
 }
 
 /** Everything one run can count toward a mission or a rank. */
-enum class Count { STARS, ARMORED, TWINS, PULSARS, GHOSTS, PERFECT, GREAT, CLOSE, GIANTS, WILD, CLEAN, HOLE_SECONDS, SECONDS, CHAIN, ROW, MASS, SCORE, GALAXY, DAILY }
+enum class Count { STARS, ARMORED, TWINS, PULSARS, GHOSTS, PERFECT, GREAT, CLOSE, GIANTS, WILD, CLEAN, HOLE_SECONDS, SECONDS, CHAIN, ROW, MASS, SCORE, GALAXY, DAILY, HUNTERS, DODGES, DANGER, WONDERS, GOLD, FINISH, HARD }
 
 /** Counts while you play. Never touches storage. */
-class Tally(val daily: Boolean = false, /** The missions this run was asked for. New ones wait for the next run. */ private val asked: Set<String>? = null) {
+class Tally(val daily: Boolean = false, /** The missions this run was asked for. New ones wait for the next run. */ private val asked: Set<String>? = null, val hard: Boolean = false) {
     fun counts(m: Mission) = asked == null || m.id in asked
     val n = LongArray(Count.values().size)
     /** What of it was already written down, so leaving the app and coming back never counts twice. */
@@ -40,6 +42,12 @@ class Tally(val daily: Boolean = false, /** The missions this run was asked for.
             Ev.TIMED -> { if (e.value >= 3f) { add(Count.PERFECT); row++; top(Count.ROW, row.toLong()) } else row = 0; if (e.value >= 2f) add(Count.GREAT) }
             Ev.HIT -> row = 0
             Ev.NERVE -> add(Count.CLOSE)
+            Ev.HUNTER_DOWN -> add(Count.HUNTERS)
+            Ev.DODGE -> add(Count.DODGES)
+            Ev.WONDER -> add(Count.WONDERS)
+            Ev.GOLD -> add(Count.GOLD)
+            Ev.FINISH -> { add(Count.FINISH); if (hard) add(Count.HARD) }
+            Ev.BITE -> row = 0
             else -> {}
         }
     }
@@ -48,7 +56,7 @@ class Tally(val daily: Boolean = false, /** The missions this run was asked for.
         if (s.blackHole) hole += dt
         n[Count.HOLE_SECONDS.ordinal] = hole.toLong(); n[Count.SECONDS.ordinal] = s.time.toLong()
         n[Count.GIANTS.ordinal] = s.giantsKilled.toLong(); n[Count.WILD.ordinal] = s.wildsBeaten.toLong(); n[Count.CLEAN.ordinal] = s.cleanGiants.toLong()
-        top(Count.CHAIN, s.bestChain.toLong()); top(Count.MASS, s.peakMass.toLong()); top(Count.SCORE, s.score.toLong())
+        top(Count.CHAIN, s.bestChain.toLong()); top(Count.MASS, s.peakMass.toLong()); top(Count.SCORE, s.score.toLong()); top(Count.DANGER, s.peakLevel.toLong())
         if (daily) { if (s.giantsKilled > 0) n[Count.DAILY.ordinal] = 1 } else top(Count.GALAXY, s.depth + 1L)
     }
 }
@@ -95,8 +103,17 @@ class Progress(private val st: Store) {
                 m("Beat 5 wild giants", Count.WILD, 5, false, 110, 1), m("Rip 15 ghosts", Count.GHOSTS, 15, false, 90, 5), m("Reach galaxy 5", Count.GALAXY, 5, true, 120),
                 m("Get 5 PERFECTs in a row", Count.ROW, 5, true, 110), m("Score 250,000 in one run", Count.SCORE, 250000, true, 130), m("Reach galaxy 6", Count.GALAXY, 6, true, 150),
                 m("Rip 1,500 stars", Count.STARS, 1500, false, 150), m("Reach galaxy 7", Count.GALAXY, 7, true, 200),
+                // added later. New ones always go to the end, because the phone remembers missions by their number
+                m("Break a hunter", Count.HUNTERS, 1, false, 35), m("Slip away from 3 lunges", Count.DODGES, 3, false, 35), m("Fly on at danger 6", Count.DANGER, 6, true, 40),
+                m("See 2 rare events", Count.WONDERS, 2, false, 35), m("Break 3 hunters in one run", Count.HUNTERS, 3, true, 60), m("Rip a golden star", Count.GOLD, 1, false, 60),
+                m("Fly on at danger 10", Count.DANGER, 10, true, 70), m("Break 25 hunters", Count.HUNTERS, 25, false, 90), m("Rip 5 golden stars", Count.GOLD, 5, false, 100),
+                m("Fly on at danger 14", Count.DANGER, 14, true, 120), m("Finish the journey", Count.FINISH, 1, false, 250, 5), m("Finish the journey in hard mode", Count.HARD, 1, false, 500, 6),
             )
         }
+        /** The order they are asked in: the later ones find their place between the first ones. */
+        private val order: List<Int> = run {
+            val at = mapOf(44 to 3, 45 to 6, 47 to 8, 46 to 10, 48 to 15, 49 to 18, 50 to 23, 51 to 28, 52 to 33, 53 to 36, 54 to 40, 55 to 43)
+            val out = ArrayList<Int>(); for (i in 0 until 44) { at.entries.filter { it.value == i }.forEach { out += it.key }; out += i }; out        }
         /** After the list there is always one more, a step bigger each time. */
         fun mission(i: Int): Mission {
             if (i < missions.size) return missions[i]
@@ -142,8 +159,9 @@ class Progress(private val st: Store) {
         val reached = st.num("reached").toInt()
         for (s in 0 until slots) if (st.num("slot$s") == 0L) {
             val taken = (0 until slots).map { st.num("slot$it") - 1 }.toSet()
-            var i = 0
-            while (st.num("done$i") == 1L || i.toLong() in taken || mission(i).after > reached) i++
+            var k = 0; fun at() = if (k < missions.size) order[k] else k
+            while (st.num("done${at()}") == 1L || at().toLong() in taken || mission(at()).after > reached) k++
+            val i = at()
             st.num("slot$s", i + 1L); st.num("c_" + mission(i).id, 0)
         }
     }

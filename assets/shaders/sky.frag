@@ -7,6 +7,7 @@ uniform vec2 u_cam;
 uniform vec2 u_view;
 uniform float u_time;
 uniform float u_dim;
+uniform float u_eclipse;  // a black sun over everything
 uniform vec2 u_px;       // world size of one pixel
 vec3 layer(vec2 s, float par, float cell, float size, float seed) {
     vec2 w = (u_cam * par + s) / cell + seed;
@@ -39,5 +40,17 @@ void main() {
     c += layer(s, 0.16, 1.55, px * 0.85, 3.1) * 0.8;
     c += layer(s, 0.26, 2.9, px * 1.15, 11.7) * 1.1;
     c += layer(s, 0.42, 6.1, px * 1.7, 29.3) * 1.7;
-    o = vec4(c * u_dim, 1.0);
+    c *= u_dim;
+    if (u_eclipse > 0.002) {
+        vec2 q = (v_uv - vec2(0.5, 0.60)) * vec2(1.0, u_view.y / u_view.x) * 2.0;
+        float r = length(q), an = atan(q.y, q.x), x = r - 0.66;
+        float w = 0.55 + 0.45 * sin(an * 7.0 + u_time * 0.21) * sin(an * 3.0 - u_time * 0.13 + 1.7);
+        float corona = exp(-max(x, 0.0) * 5.5) * 0.22 + exp(-max(x, 0.0) * (1.9 + 1.4 * w)) * 0.11 * w;
+        float lip = x * 38.0 - 0.6;
+        vec3 crown = vec3(1.0, 0.74, 0.46) * corona + vec3(1.0, 0.86, 0.66) * exp(-lip * lip) * 0.85;
+        float bead = exp(-dot(q - vec2(0.45, 0.483), q - vec2(0.45, 0.483)) * 90.0); crown += vec3(1.0, 0.95, 0.88) * bead * 2.2;
+        float inside = 1.0 - smoothstep(-0.012, 0.004, x);
+        c = mix(c, mix(c * 0.45 + crown, vec3(0.002, 0.002, 0.005), inside), u_eclipse);
+    }
+    o = vec4(c, 1.0);
 }

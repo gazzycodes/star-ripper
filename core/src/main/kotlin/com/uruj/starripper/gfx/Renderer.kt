@@ -6,7 +6,10 @@ import com.badlogic.gdx.graphics.Mesh
 import com.badlogic.gdx.graphics.glutils.FrameBuffer
 import com.badlogic.gdx.graphics.glutils.ShaderProgram
 import com.badlogic.gdx.utils.Disposable
+import com.uruj.starripper.sim.Heat
+import com.uruj.starripper.sim.Hunter
 import com.uruj.starripper.sim.Kind
+import com.uruj.starripper.sim.Pack
 import com.uruj.starripper.sim.Sim
 import com.uruj.starripper.sim.Tuning
 import kotlin.math.cos
@@ -31,8 +34,21 @@ class Renderer : Disposable {
     private val sSky = Gl.shader("full", "sky")
     private val sSun = Gl.shader("sun", "sun")
     private val sHead = Gl.shader("sun", "head")
+    private val sHunt = Gl.shader("sun", "hunter")
     private val sLens = Gl.shader("full", "lens")
     val sFinal = Gl.shader("full", "final")
+    private val sGalaxy = Gl.shader("full", "galaxy")
+
+    /** One galaxy for the map, straight onto the screen. Position and size in screen pixels. */
+    fun galaxy(x: Float, y: Float, d: Float, g: com.uruj.starripper.sim.Galaxy, lit: Float, seed: Float, t: Float) {
+        Gl.premultiplied(); Gdx.gl.glViewport(x.toInt(), y.toInt(), d.toInt(), d.toInt())
+        sGalaxy.bind(); white.bind(1); noise.bind(0)
+        sGalaxy.setUniformi("u_noise", 0); sGalaxy.setUniformi("u_white", 1); sGalaxy.setUniformf("u_time", t); sGalaxy.setUniformf("u_lit", lit); sGalaxy.setUniformf("u_seed", seed)
+        val k = 1.6f; sGalaxy.setUniformf("u_a", g.gasA.r * k + g.stars[1].r * 0.22f, g.gasA.g * k + g.stars[1].g * 0.22f, g.gasA.b * k + g.stars[1].b * 0.22f)
+        sGalaxy.setUniformf("u_b", g.gasB.r * k + g.stars[2].r * 0.22f, g.gasB.g * k + g.stars[2].g * 0.22f, g.gasB.b * k + g.stars[2].b * 0.22f); rgb(sGalaxy, "u_hot", g.hot)
+        full.draw(sGalaxy)
+        Gdx.gl.glViewport(0, 0, Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
+    }
 
     /** For the bench: called after each pass with its name. */
     var mark: ((String) -> Unit)? = null
@@ -40,7 +56,7 @@ class Renderer : Disposable {
     private val shockNames = Array(4) { "u_shock[$it]" }
     private val maxSuns = 90
     private val sunV = FloatArray(maxSuns * 4 * 13)
-    private val suns = quads(maxSuns); private val heads = quads(1)
+    private val suns = quads(maxSuns); private val heads = quads(1); private val beasts = quads(3)
 
     private var neb: FrameBuffer? = null
     private var scene: FrameBuffer? = null
@@ -81,7 +97,9 @@ class Renderer : Disposable {
         neb.begin(); Gl.fresh()
         sNeb.bind(); noise.bind(0)
         sNeb.setUniformi("u_noise", 0); sNeb.setUniformf("u_cam", cx, cy); sNeb.setUniformf("u_view", vw, vh); sNeb.setUniformf("u_time", t)
-        rgb(sNeb, "u_deep", gx.deep); rgb(sNeb, "u_gasA", gx.gasA); rgb(sNeb, "u_gasB", gx.gasB); rgb(sNeb, "u_hot", gx.hot)
+        // the more dangerous it gets, the more the clouds burn
+        val h = fx.heat * 0.62f
+        warm(sNeb, "u_deep", gx.deep, 0.020f, 0.002f, 0.004f, h * 0.7f); warm(sNeb, "u_gasA", gx.gasA, 0.46f, 0.030f, 0.012f, h); warm(sNeb, "u_gasB", gx.gasB, 0.30f, 0.055f, 0.020f, h * 0.8f); warm(sNeb, "u_hot", gx.hot, 1.0f, 0.34f, 0.08f, h * 0.8f)
         sNeb.setUniformf("u_pulse", fx.pulse); sNeb.setUniformf("u_shape", gx.shape)
         full.draw(sNeb)
         neb.end(); mark?.invoke("clouds")
@@ -89,7 +107,7 @@ class Renderer : Disposable {
         scene.begin(); Gl.fresh()
         sSky.bind(); white.bind(1); neb.colorBufferTexture.bind(0)
         sSky.setUniformi("u_neb", 0); sSky.setUniformi("u_white", 1)
-        sSky.setUniformf("u_cam", cx, cy); sSky.setUniformf("u_view", vw, vh); sSky.setUniformf("u_time", t); sSky.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark))
+        sSky.setUniformf("u_cam", cx, cy); sSky.setUniformf("u_view", vw, vh); sSky.setUniformf("u_time", t); sSky.setUniformf("u_eclipse", fx.eclipse); sSky.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark))
         sSky.setUniformf("u_px", vw / (outW * 0.8f), vh / (outH * 0.8f))
         full.draw(sSky); mark?.invoke("sky")
 
@@ -103,7 +121,7 @@ class Renderer : Disposable {
 
         mark?.invoke("lines and tail")
         Gl.premultiplied()
-        drawSuns(s, cx, cy, hw, hh, t, ex, ey, fx.dark); mark?.invoke("suns")
+        drawSuns(s, cx, cy, hw, hh, t, ex, ey, max(fx.dark, 0.55f * fx.eclipse)); mark?.invoke("suns")
 
         Gl.additive()
         ribbons.begin()
@@ -111,13 +129,14 @@ class Renderer : Disposable {
         beams(s, cx, cy, hw, hh, t)
         dangers(s, cx, cy, hw, hh, t)
         ribbons.draw(noise, t, cx, cy, hw, hh)
+        fuses(s, cx, cy, hw, hh, t)
         if (aim) aim(s, fx, ex, ey)
         particles.draw(noise, t, cx, cy, hw, hh)
         val head = (1f - fx.hole) * fx.presence
         if (head > 0.01f) drawHead(s, fx, ex, ey, cx, cy, hw, hh, head)
         val rs = fx.holeRadius(s)
         val still = wells(s, cx, cy, hw, hh) == 0 && rs <= 0.02f && fx.shocks.all { it.k <= 0.001f }        // nothing bends light now, so the picture is already done
-        if (still) { Gl.additive(); particles.drawOver(noise, t, cx, cy, hw, hh) }
+        if (still) { beastly(s, cx, cy, hw, hh, t, alpha); particles.drawOver(noise, t, cx, cy, hw, hh) }
         scene.end(); mark?.invoke("matter")
 
         // bend it
@@ -139,7 +158,7 @@ class Renderer : Disposable {
         for (i in 0 until 3) sLens.setUniformf(wellNames[i], well[i * 3], well[i * 3 + 1], well[i * 3 + 2], if (i < wellCount) 1f else 0f)
         full.draw(sLens)
         // the timing rings go on top of the bent light, so the hole can never hide them
-        Gl.additive()
+        beastly(s, cx, cy, hw, hh, t, alpha)
         particles.drawOver(noise, t, cx, cy, hw, hh)
         bent.end()
         }
@@ -168,6 +187,76 @@ class Renderer : Disposable {
         Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0)
     }
 
+    private fun warm(p: ShaderProgram, n: String, c: com.uruj.starripper.sim.Rgb, r: Float, g: Float, b: Float, k: Float) = p.setUniformf(n, c.r + (r - c.r) * k, c.g + (g - c.g) * k, c.b + (b - c.b) * k)
+
+    /** Hunters are drawn after the light is bent: whatever you are, you always see them as they are. */
+    private fun beastly(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float, alpha: Float) {
+        Gl.additive()
+        if (s.pack.all.isEmpty()) return
+        ribbons.begin(); lanes(s, alpha); wakes(s, t); ribbons.draw(noise, t, cx, cy, hw, hh)
+        hunters(s, cx, cy, hw, hh, t, alpha)
+        Gl.additive()
+    }
+
+    /** Embers it drags along. */
+    private fun wakes(s: Sim, t: Float) {
+        for (h in s.pack.all) {
+            val v = hypot(h.vx, h.vy); if (v < 6f) continue
+            val ux = -h.vx / v; val uy = -h.vy / v; val long = min(9f, v * 0.28f); val cold = h.mood == Hunter.Mood.TIRED
+            ribbons.start(0f, 1.6f)
+            for (j in 0..14) { val q = j / 14f; val w = sin(q * 5f - t * 7f + h.seed * 9f) * 0.35f * q * h.r; ribbons.point(h.x + ux * long * q - uy * w, h.y + uy * long * q + ux * w, -uy, ux, h.r * (0.55f + 0.5f * q), q * long + t * 9f, q, 0.85f, if (cold) 0.35f else 1.3f, if (cold) 0.6f else 0.16f, if (cold) 1f else 0.05f) }
+            ribbons.end()
+        }
+    }
+
+    /** Where a hunter is about to go: dashes while it aims, a hard line once it has made up its mind. */
+    private fun lanes(s: Sim, alpha: Float) {
+        for (h in s.pack.all) {
+            if (h.mood != Hunter.Mood.AIM) continue
+            val z = h.r / Pack.SIZE; val ux = cos(h.look); val uy = sin(h.look); val far = Pack.LUNGE * Pack.LUNGE_TIME * z; val k = h.ready
+            val wide = (h.r * Pack.JAWS + s.radius)
+            ribbons.start(if (h.locked) 3f else 5f)
+            for (j in 0..12) { val q = j / 12f; val at = h.r * 0.8f + far * q; ribbons.point(h.x + ux * at, h.y + uy * at, -uy, ux, if (h.locked) 0.42f else 0.30f, at, if (h.locked) 0f else q * 0.7f, (0.5f + 1.1f * k) * (if (h.locked) 1.5f * (1f - 0.6f * q) else 1f), 1.6f, 0.26f, 0.08f) }
+            ribbons.end()
+            // and how wide its mouth is
+            for (side in -1..1 step 2) { ribbons.start(3f); for (j in 0..8) { val q = j / 8f; val at = h.r + far * q; ribbons.point(h.x + ux * at - uy * side * wide, h.y + uy * at + ux * side * wide, -uy, ux, 0.10f, at, 0f, (0.15f + 0.55f * k) * (1f - 0.7f * q), 1.4f, 0.24f, 0.08f) }; ribbons.end() }
+        }
+    }
+
+    private val beastV = FloatArray(3 * 4 * 13)
+    private fun hunters(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float, alpha: Float) {
+        var n = 0
+        for (h in s.pack.all) {
+            val m = h.r * 3.2f; val back = (1f - alpha) * Tuning.DT; val x = h.x - h.vx * back; val y = h.y - h.vy * back
+            if (n >= 3 || x < cx - hw - m || x > cx + hw + m || y < cy - hh - m || y > cy + hh + m) continue
+            val shiver = if (h.locked) 0.06f * sin(t * 90f) else 0f
+            quad(beastV, n * 4 * stride, x + shiver, y - shiver, h.r * (1f + 0.10f * h.ready), 3.2f, 1.25f, 0.13f, 0.06f, h.seed, h.ready, h.hurt, when (h.mood) { Hunter.Mood.TIRED -> 1f; Hunter.Mood.LUNGE -> 2f; else -> 0f }, cos(h.look), sin(h.look))
+            // one spark over its head for every hit it still takes
+            for (i in 0 until h.most) { val px = x + (i - (h.most - 1) * 0.5f) * h.r * 0.52f; val py = y + h.r * 2.05f; val on = i < h.life; particles.hoop(px, py, h.r * 0.13f, h.r * (if (on) 0.13f else 0.05f), 1f, if (on) 0.34f else 0.25f, if (on) 0.16f else 0.2f, if (on) 1f else 0.4f) }
+            if (h.mood == Hunter.Mood.TIRED) particles.hoop(x, y, h.r * 1.55f, 0.10f, 0.6f, 0.9f, 1f, 0.55f + 0.4f * sin(t * 16f), true)
+            n++
+        }
+        if (n == 0) return
+        Gl.premultiplied()
+        beasts.setVertices(beastV, 0, n * 4 * stride)
+        sHunt.bind(); noise.bind(0)
+        sHunt.setUniformi("u_noise", 0); sHunt.setUniformf("u_time", t); sHunt.setUniformf("u_cam", cx, cy); sHunt.setUniformf("u_half", hw, hh)
+        beasts.render(sHunt, GL20.GL_TRIANGLES, 0, n * 6)
+    }
+
+    /** Stars about to burn out, the golden one and the wormhole: rings that say how long is left. */
+    private fun fuses(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float) {
+        for (i in s.stars.indices) {
+            val o = s.stars[i]
+            if (o.dead || (!o.burning && !o.golden) || kotlin.math.abs(o.x - cx) > hw + o.nova || kotlin.math.abs(o.y - cy) > hh + o.nova) continue
+            if (o.golden) { val b = 0.8f + 0.2f * sin(t * 7f); particles.hoop(o.x, o.y, o.r + 1.5f, 0.10f, 1f, 0.75f, 0.25f, 0.9f * b); particles.hoop(o.x, o.y, o.r + 1.5f + 2.4f * ((t * 0.8f) % 1f), 0.06f, 1f, 0.75f, 0.25f, 0.7f * (1f - (t * 0.8f) % 1f)); continue }
+            val q = (o.fuse / Heat.FUSE_WARN).coerceIn(0f, 1f); val f = if (q < 0.35f) 0.7f + 0.3f * sin(t * 45f) else 1f
+            particles.hoop(o.x, o.y, o.nova, 0.07f, 1f, 0.22f, 0.08f, 0.55f * f)                               // how far it reaches
+            particles.hoop(o.x, o.y, o.r + (o.nova - o.r) * q, 0.17f, 1f, 0.34f, 0.10f, 1.0f * f)              // how long it has
+        }
+        if (s.rare.open > 0.01f) { val k = s.rare.open; for (j in 0 until 3) { val q = (t * 0.7f + j / 3f) % 1f; particles.hoop(s.rare.hx, s.rare.hy, 2.6f + 5.5f * (1f - q), 0.09f, 0.35f, 0.75f, 1f, k * q * (1f - q) * 3.2f) } }
+    }
+
     private val well = FloatArray(9); private var wellCount = 0
     /** The rogue holes on screen, at most three, for bending light. */
     private fun wells(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float): Int {
@@ -177,6 +266,7 @@ class Renderer : Disposable {
             if (o.kind != Kind.WELL || o.dead || wellCount >= 3 || kotlin.math.abs(o.x - cx) > hw + o.r * 8f || kotlin.math.abs(o.y - cy) > hh + o.r * 8f) continue
             well[wellCount * 3] = o.x - cx; well[wellCount * 3 + 1] = o.y - cy; well[wellCount * 3 + 2] = o.r; wellCount++
         }
+        if (s.rare.open > 0.05f && wellCount < 3) { well[wellCount * 3] = s.rare.hx - cx; well[wellCount * 3 + 1] = s.rare.hy - cy; well[wellCount * 3 + 2] = 2.2f * s.rare.open; wellCount++ }
         return wellCount
     }
 
@@ -433,7 +523,7 @@ class Renderer : Disposable {
         light.begin(); Gdx.gl.glClearColor(0.006f, 0.004f, 0.016f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
         Gl.additive(); ribbons.begin(); circles(s, cx, cy, hw, hh, t); for (k in tails) swatch(k.first, k.second, k.third, cw, t); ribbons.draw(noise, t, cx, cy, hw, hh)
         Gl.premultiplied(); drawSuns(s, cx, cy, hw, hh, t, cx, cy, 0f)
-        Gl.additive(); ribbons.begin(); beams(s, cx, cy, hw, hh, t); dangers(s, cx, cy, hw, hh, t); ribbons.draw(noise, t, cx, cy, hw, hh)
+        Gl.additive(); ribbons.begin(); beams(s, cx, cy, hw, hh, t); dangers(s, cx, cy, hw, hh, t); lanes(s, 1f); ribbons.draw(noise, t, cx, cy, hw, hh); hunters(s, cx, cy, hw, hh, t, 1f); Gl.additive(); fuses(s, cx, cy, hw, hh, t)
         light.end()
         var done = light
         if (hole != null || wells(s, cx, cy, hw, hh) > 0) {
@@ -476,12 +566,14 @@ class Renderer : Disposable {
             val kind = when (o.kind) { Kind.SUN -> 0f; Kind.CINDER -> 1f; Kind.GIANT -> 2f; Kind.PULSAR -> 3f; Kind.WELL -> 5f; Kind.COMET -> 6f }.let { if (o.dense) 4f else if (o.ghost) 0.45f * (1f - o.glow) else it }
             val young = (1f - o.age / 0.9f).coerceIn(0f, 1f)
             var k = (1f + young * 2.5f) * o.haste(0f)
+            if (o.burning) { val q = 1f - (o.fuse / Heat.FUSE_WARN).coerceIn(0f, 1f); k *= 1f + 2.2f * q * q + 0.5f * q * sin(t * (30f + 40f * q)) }
             if (dark > 0.01f && o.kind != Kind.COMET) k *= 1f - dark * (0.86f * ((hypot(o.x - ex, o.y - ey) - o.r - 8f) / 9f).coerceIn(0f, 1f))
             val comet = o.kind == Kind.COMET; val sp = if (comet) hypot(o.vx, o.vy) + 1e-3f else 1f
             if (comet && o.delay > 0f) continue
             quad(sunV, n * 4 * stride, o.x, o.y, o.r, 2.6f, o.color.r * k, o.color.g * k, o.color.b * k, o.seed, if (o.kind == Kind.GIANT) 0.55f * (1f - o.h) + 0.45f * (1f - o.shell) else 1f - o.h, o.tear, kind, if (comet) o.vx / sp else cos(o.tearAngle), if (comet) o.vy / sp else sin(o.tearAngle))
             n++
         }
+        if (s.rare.open > 0.01f && n < maxSuns) { quad(sunV, n * 4 * stride, s.rare.hx, s.rare.hy, 2.2f * s.rare.open, 2.6f, 0.18f, 0.55f, 1.3f, 0.4f, 0f, 0f, 5f, 1f, 0f); n++ }
         if (n == 0) return
         suns.setVertices(sunV, 0, n * 4 * stride)
         sSun.bind(); noise.bind(0)
@@ -502,6 +594,6 @@ class Renderer : Disposable {
 
     override fun dispose() {
         neb?.dispose(); scene?.dispose(); bent?.dispose()
-        listOf(full, noise, white, particles, ribbons, bloom, sNeb, sSky, sSun, sHead, sLens, sFinal, suns, heads).forEach { (it as Disposable).dispose() }
+        listOf(full, noise, white, particles, ribbons, bloom, sNeb, sSky, sSun, sHead, sHunt, beasts, sLens, sFinal, sGalaxy, suns, heads).forEach { (it as Disposable).dispose() }
     }
 }

@@ -13,10 +13,16 @@ void main() {
         float arm2 = texture(u_noise, vec2(an * 0.6366 + log(max(r, 0.2)) * 1.1 + u_time * 0.17, r * 0.21 - u_time * 0.2 + seed)).g;
         float disk = smoothstep(0.0, 0.10, x) * exp(-x * 2.1) * (0.25 + 1.5 * arm * arm + 1.4 * pow(arm2, 3.0));
         disk *= 1.0 + 0.55 * sin(an + u_time * 0.4);
-        vec3 col = mix(v_color, vec3(1.0, 0.86, 0.62), exp(-max(x, 0.0) * 5.0)) * disk * 1.35;
-        float lip = x * 22.0 - 0.8; col += vec3(1.0, 0.80, 0.55) * exp(-lip * lip) * 1.5;
+        float cold = step(v_color.r, v_color.b);        // a wormhole is the same thing in blue, and you can see through it
+        vec3 col = mix(v_color, mix(vec3(1.0, 0.86, 0.62), vec3(0.62, 0.90, 1.0), cold), exp(-max(x, 0.0) * 5.0)) * disk * 1.35;
+        float lip = x * 22.0 - 0.8; col += mix(vec3(1.0, 0.80, 0.55), vec3(0.50, 0.85, 1.0), cold) * exp(-lip * lip) * (1.5 + cold);
         float in1 = 1.0 - smoothstep(0.97, 1.02, r);
         col *= 1.0 - in1;
+        if (cold > 0.5) {                     // the other side: light rushing past
+            float dp = 0.22 / max(r, 0.05) + u_time * 0.9;
+            float st = texture(u_noise, vec2(an * 0.6366 + dp * 0.05, dp * 0.35)).g;
+            col += (vec3(0.10, 0.32, 0.75) * smoothstep(0.1, 1.0, r) + vec3(0.7, 0.95, 1.1) * pow(st, 3.5) * 3.0 * smoothstep(0.0, 0.7, r) + vec3(0.8, 0.95, 1.0) * exp(-r * r * 16.0) * 0.9) * in1;
+        }
         o = vec4(col * (1.0 - smoothstep(1.9, 2.6, r)), max(in1, exp(-max(x, 0.0) * 1.8) * 0.55 * (1.0 - smoothstep(1.7, 2.5, r))));
         return;
     }

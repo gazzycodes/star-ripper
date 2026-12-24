@@ -84,19 +84,33 @@ class MainActivity : AndroidApplication(), Platform {
         private fun wait(name: String, secs: Float) = sequence { drawing = true; var t = -0.3f; while (t < secs) { t += com.badlogic.gdx.Gdx.graphics.deltaTime.coerceAtMost(0.5f); if (mode == Mode.PLAY && tutor == null && sim.mass < 70f && !sim.dead) sim.mass = 70f; if (t >= 0f && t - 0.5f < 0f && !said) { said = true; log(name) }; yield(Unit) }; said = false }
         private var said = false
         private fun until(limit: Float, done: () -> Boolean) = sequence { drawing = false; var t = 0f; while (t < limit && !done()) { repeat(30) { if (!done()) { t += 1 / 60f; if (sim.mass < 70f) sim.mass = 70f; frame(1 / 60f) } }; yield(Unit) }; drawing = true }
+        private fun press(word: String) {
+            repeat(3) { frame(1 / 60f) }; var n = 0; while (button(word) == null && n++ < 200) frame(1 / 60f); val b = button(word); if (b == null) { log("NO BUTTON $word"); return }; val p = com.badlogic.gdx.Gdx.input.inputProcessor; val y = com.badlogic.gdx.Gdx.graphics.height - b.second.toInt()
+            p.touchDown(b.first.toInt(), y, 0, 0); repeat(2) { frame(1 / 60f) }; p.touchUp(b.first.toInt(), y, 0, 0); repeat(2) { frame(1 / 60f) }
+        }
         private val script = sequence {
             yieldAll(wait("title", 3f))
             for (d in 0..6) for (go in 0..7) {
                 begin(d); while (sim.offer != null) sim.choose(0); sim.events.clear(); repeat(3) { sim.powers += Power.SPARE }
-                useBot(Bot(7L + d + go * 31, Thumb.SHARP)); var layer = false; var gift = false
-                watch = { e -> if (e.type == Ev.GIANT_LAYER) layer = true; if (e.type == Ev.OFFER) { gift = true; useBot(null) } }
+                useBot(Bot(7L + d + go * 31, Thumb.SHARP).also { it.waits = true }); var layer = false; var gift = false
+                watch = { e -> if (e.type == Ev.GIANT_LAYER) layer = true; if (e.type == Ev.OFFER || e.type == Ev.FINISH) { gift = true; useBot(null) } }
                 yieldAll(until(300f) { layer || gift || mode != Mode.PLAY }); if (layer && !gift) yieldAll(wait("giant_${d + 1}", 5f))
                 yieldAll(until(300f) { gift || mode != Mode.PLAY }); useBot(null)
+                if (sim.finale) { yieldAll(wait("finale", 6f)); press("FLY ON"); yieldAll(wait("after_finale", 1f)) }
                 if (sim.offer == null) { log("again_${d + 1}"); continue }
                 yieldAll(wait("gift_${d + 1}", 4f)); while (sim.offer != null) sim.choose(0)
                 yieldAll(wait("ways_${d + 1}", 4f)); sim.take(d % 2); useBot(Bot(3L + d, Thumb.SHARP)); yieldAll(wait("galaxy_${d + 2}", 6f)); break
             }
-            watch = null; learn(); useBot(Bot(4, Thumb.LATE)); yieldAll(wait("tutorial", 8f)); yieldAll(until(200f) { tutor?.done != false }); yieldAll(wait("tutorial_end", 5f)); useBot(null)
+            watch = null; if (!ledger.hardOpen) log("NO FINISH WRITTEN")
+            // the hunter, aiming
+            begin(0); useBot(Bot(5, Thumb.SHARP)); sim.heat = 3f; yieldAll(until(60f) { sim.pack.all.any { it.mood == com.uruj.starripper.sim.Hunter.Mood.AIM } }); yieldAll(wait("hunter", 3f))
+            for (w in com.uruj.starripper.sim.Wonder.values()) { sim.rare.stop(); sim.rare.begin(w); yieldAll(wait("rare_${w.name.lowercase()}", 3f)) }
+            sim.heat = 9.5f; yieldAll(wait("danger_9", 6f)); useBot(null)
+            // the way a finger goes: menu, map, a later start, hard mode
+            menu(); yieldAll(wait("title_again", 2f)); press("Journey map"); yieldAll(wait("map", 3f)); press("Hard mode"); press("galaxy 4"); yieldAll(wait("map_hard", 3f)); press("START HERE"); yieldAll(wait("start_later", 3f))
+            if (sim.depth != 3 || !sim.setup.hard || sim.offer == null) log("WRONG START")
+            while (sim.offer != null) sim.choose(0); useBot(Bot(6, Thumb.SHARP)); yieldAll(wait("hard", 6f)); useBot(null); save.hard = false
+            learn(); useBot(Bot(4, Thumb.LATE)); yieldAll(wait("tutorial", 8f)); yieldAll(until(200f) { tutor?.done != false }); yieldAll(wait("tutorial_end", 5f)); useBot(null)
             begin(0); useBot(Bot(3, Thumb.HOLDER)); drawing = false; yieldAll(sequence { while (mode != Mode.RESULT) { repeat(30) { if (mode != Mode.RESULT) frame(1 / 60f) }; yield(Unit) } }); yieldAll(wait("result", 8f)); log("all done")
         }.iterator()
         override fun render() { super.render(); if (script.hasNext()) script.next() }

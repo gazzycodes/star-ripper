@@ -43,7 +43,7 @@ object Buttons {
                 tap("PLAY"); run(0.5f); ok("a new player gets the tutorial", mode == Mode.PLAY && tutor != null); shot("tutorial")
                 tap("Skip tutorial"); ok("it can be skipped straight into a run", tutor == null && mode == Mode.PLAY && save.taught)
                 run(4f); back(); val kept = sim; val at0 = sim.time; tap("Tutorial"); ok("tutorial from a paused run", tutor != null && sim !== kept)
-                for (i in 0 until 7) { run(0.3f); tap("Skip lesson") }; run(2f); ok("all lessons skipped, the end shows", tutor?.done == true); shot("tutorial_end")
+                for (i in 0 until com.uruj.starripper.sim.Tutor.lessons.size) { run(0.3f); tap("Skip lesson") }; run(2f); ok("all lessons skipped, the end shows", tutor?.done == true); shot("tutorial_end")
                 tap("BACK TO MY RUN"); ok("the run is back exactly as it was", sim === kept && sim.time == at0 && paused && tutor == null); tap("RESUME"); run(0.3f); ok("and goes on", sim.time > at0)
                 back(); tap("Tutorial"); run(0.5f); tap("pause"); shot("tutorial_paused"); tap("Skip this lesson"); ok("skip from the pause menu", tutor?.at == 1 && !paused); pause(); resume(); ok("leaving the app pauses the tutorial", paused)
                 back(); ok("back leaves it, the run waits", sim === kept && paused)
@@ -84,9 +84,22 @@ object Buttons {
                 useBot(null); ok("the run was written down", save.stars > 0 && progress.points > 0 && save.best > 0); tap("AGAIN"); ok("again", mode == Mode.PLAY)
                 back(); tap("Main menu"); ok("main menu", mode == Mode.TITLE)
                 save.reached = 4; run(0.2f)
-                for (d in 1..4) { tap("Start:"); if (d == 4) shot("start_deeper") }
-                tap("PLAY"); run(0.2f); ok("starts deeper with a gift", sim.depth == 4 && sim.offer != null); run(1f); shot("deep_offer")
-                back(); tap("Main menu"); tap("Start:"); tap("PLAY"); ok("back to the first galaxy", mode == Mode.PLAY && sim.depth == 0); back(); tap("Main menu")
+                // the map: only places you have reached can be picked, and each says what a start there means
+                tap("Journey map"); run(0.1f); ok("the map is open", button("START HERE") != null); shot("map"); tap("galaxy 6"); ok("a galaxy you never reached can't be picked", pages.chart.pick == 4); tap("galaxy 5"); run(0.2f); shot("map_5")
+                tap("START HERE"); run(0.2f); ok("starts deeper with gifts to pick", sim.depth == 4 && sim.offer != null && sim.giftsAll == 3); run(1f); shot("deep_offer")
+                for (k in 0..2) { run(0.7f); tap(sim.offer!![0].title) }; ok("three picked, then it flies", sim.offer == null && sim.powers.size == 3)
+                back(); tap("Main menu"); tap("Journey map"); run(0.1f); tap("Back"); run(0.1f); ok("back from the map", button("START HERE") == null); tap("PLAY"); ok("PLAY always begins at the first galaxy", mode == Mode.PLAY && sim.depth == 0); back(); tap("Main menu")
+                // the end of the journey, both answers, and what it opens
+                for (stay in listOf(true, false)) {
+                    begin(5); useBot(Bot(21, Thumb.SHARP).also { it.waits = true }); g = 0
+                    while (!sim.finale && g++ < 60 * 600) { if (sim.mass < 60f && !sim.dead) sim.mass = 60f; if (sim.has(Power.SPARE) < 2) sim.powers += Power.SPARE; frame(1 / 60f); if (mode != Mode.PLAY) { begin(5); useBot(Bot(22L + g, Thumb.SHARP).also { it.waits = true }) } }
+                    useBot(null); ok("the finale comes", sim.finale); run(0.3f); val fly = button("FLY ON"); if (fly != null) { Gdx.input.inputProcessor.touchDown(fly.first.toInt(), h - fly.second.toInt(), 0, 0); run(0.05f); Gdx.input.inputProcessor.touchUp(fly.first.toInt(), h - fly.second.toInt(), 0, 0) }; ok("a stray tap decides nothing", sim.finale); run(2.4f); shot("finale")
+                    if (stay) { tap("FLY ON"); ok("flying on: a power, then the way", !sim.finale && sim.offer != null); back(); tap("Main menu") }
+                    else { tap("Land here"); run(0.1f); ok("landed", sim.dead && sim.retired); g = 0; while (mode != Mode.RESULT && g++ < 600) frame(1 / 60f); run(3f); shot("landed"); tap("Main menu") }
+                }
+                ok("the finish is written down", ledger.finishes == 2 && ledger.hardOpen); run(0.5f); shot("title_after")
+                tap("Journey map"); tap("Hard mode"); ok("hard mode is on", save.hard); shot("map_hard"); tap("galaxy 1"); tap("START HERE"); ok("a hard run", sim.setup.hard && sim.level >= 3); useBot(Bot(8, Thumb.KEEN)); g = 0
+                while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3f); shot("result_hard"); useBot(null); ok("hard has its own best", ledger.best(com.uruj.starripper.meta.Board.HARD) > 0 && ledger.best(com.uruj.starripper.meta.Board.HARD) == sim.score.toLong()); tap("Main menu"); save.hard = false
 
                 // a very long run: ten minutes, then its painting
                 tap("PLAY"); useBot(Bot(11, Thumb.SHARP))

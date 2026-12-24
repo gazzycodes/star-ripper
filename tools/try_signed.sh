@@ -38,9 +38,10 @@ adb install -r "$1" || { echo "DOES NOT INSTALL OVER THE OLD BUILD"; exit 1; }
 open; started; shot 1_title; alive title
 if [ -n "$SCORE" ]; then log | grep "SR started" | grep -q "best=$SCORE\b" && echo "BEST SCORE KEPT $SCORE" | tee shots/best.txt || { echo "BEST SCORE LOST" > shots/best.txt; bad "BEST SCORE LOST"; }; fi
 [ "$(log | grep "SR started" | tail -1 | sed 's/.*asked=//' | tr ',' '\n' | sort -u | grep -c .)" = 3 ] || bad "NOT THREE DIFFERENT MISSIONS"
-press Guide && { shot 2_guide; press POWERS; shot 2_guide_powers; press DONE; }
+press Guide && { shot 2_guide; press RARE; shot 2_guide_rare; press POWERS; shot 2_guide_powers; press DONE; }
 press Missions && { shot 3_missions; press DONE; }
 press Tails && { shot 4_tails; press DONE; }
+press Journey && { shot 5_map; press START; waitfor "SR run started depth=0" "THE MAP DOES NOT START A RUN"; sleep 2; adb shell input keyevent BACK; sleep 2; press Main_menu; }
 press Daily && { shot 5_daily; press Back; }
 waitfor() { for i in $(seq 1 15); do log | grep -q "$1" && return 0; sleep 1.5; done; bad "$2"; }
 press PLAY; waitfor "SR run started" "NO RUN STARTED"; log | grep -q "tutorial started" && bad "TUTORIAL FORCED ON AN OLD PLAYER"

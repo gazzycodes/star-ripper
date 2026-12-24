@@ -11,6 +11,7 @@ object Cost {
         System.setProperty("user.home", a[0])
         Lwjgl3Application(object : StarRipper(DesktopPlatform(false)) {
             override fun render() {
+                if (a.size > 4) { end(a[3].toInt()); return }
                 drawing = false; begin(a[3].toInt())
                 useBot(Bot(3, 0.5f))
                 val pass = LinkedHashMap<String, Double>(); var at = 0L
@@ -23,6 +24,22 @@ object Cost {
                 }
                 ms.sort(); println("depth ${a[3]}: ${ms.size} frames, middle %.1f ms, slowest tenth from %.1f ms, slowest %.1f".format(ms[ms.size / 2], ms[ms.size * 9 / 10], ms.last()))
                 println("   " + pass.entries.joinToString("  ") { "${it.key} %.1f".format(it.value / ms.size) })
+                Gdx.app.exit()
+            }
+            /** Every frame from the last blow on a giant until the next galaxy is under way, against ordinary flight just before it. */
+            private fun end(depth: Int) {
+                val all = java.util.TreeMap<Int, ArrayList<Double>>()
+                for (seed in 1..3) {
+                    begin(depth); useBot(Bot(seed.toLong(), com.uruj.starripper.sim.Thumb.SHARP)); drawing = false; val at = sim.giantsKilled; var g = 0
+                    while (sim.giantsKilled == at && g++ < 60 * 300) {
+                        if (sim.dead) { begin(depth); useBot(Bot(seed + g.toLong(), com.uruj.starripper.sim.Thumb.SHARP)) }
+                        if (sim.mass < 40f) sim.mass = 40f; drawing = sim.giant != null && g % 3 == 0
+                        if (drawing) { Gdx.gl.glFinish(); val t = System.nanoTime(); frame(1 / 60f); Gdx.gl.glFinish(); all.getOrPut(-1) { ArrayList() } += (System.nanoTime() - t) / 1e6 } else frame(1 / 60f)
+                    }
+                    var t0 = 0f; drawing = true
+                    while (t0 < 6f) { Gdx.gl.glFinish(); val t = System.nanoTime(); frame(1 / 60f); Gdx.gl.glFinish(); all.getOrPut((t0 * 2).toInt()) { ArrayList() } += (System.nanoTime() - t) / 1e6; t0 += 1 / 60f; if (sim.offer != null && t0 > 2.5f) sim.choose(0); if (sim.routes != null && t0 > 3.5f) sim.take(0) }
+                }
+                for ((k, v) in all) { v.sort(); println((if (k < 0) "giant awake " else "%.1f s after  ".format(k / 2f)) + "middle %.1f  slowest %.1f ms".format(v[v.size / 2], v.last())) }
                 Gdx.app.exit()
             }
         }, Shots.config(a[1].toInt(), a[2].toInt()))
