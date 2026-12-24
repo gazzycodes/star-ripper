@@ -206,7 +206,7 @@ class Sim(val seed: Long, val startDepth: Int = 0) {
                 stars += s; stars += b
             } else if (late && what < g.twins + g.cinders) {
                 if (roomFor(sx, sy, size * 0.8f, space * 0.5f)) stars += Star(sx, sy, size * 0.8f, Kind.CINDER, col, rnd.nextFloat())
-            } else if (what < g.twins + g.cinders + g.pulsars) {
+            } else if (what >= g.twins + g.cinders && what < g.twins + g.cinders + g.pulsars) {
                 val r = 1.15f * scale
                 if (roomFor(sx, sy, r + 1.5f, space * 0.6f)) stars += Star(sx, sy, r, Kind.PULSAR, Rgb(0.55f, 0.85f, 1.25f), rnd.nextFloat()).also { p ->
                     p.beams = true; p.beamAngle = rnd.nextFloat() * 3.14f; p.beamPeriod = 2.5f + 0.7f * rnd.nextFloat(); p.beamClock = rnd.nextFloat() * p.beamPeriod; p.turn = if (rnd.nextBoolean()) 0.55f else -0.55f }
@@ -788,7 +788,8 @@ class Sim(val seed: Long, val startDepth: Int = 0) {
         // a crash still tears something off, so even a clumsy pass at a giant gets somewhere
         if (s === tether && s.kind == Kind.GIANT) eat(s, min(s.h, 0.22f / s.layers), true)
         val before = mass
-        mass = Tuning.afterHit(mass, hitKeep)
+        // until your first star a crash costs you nothing but the bounce: nobody loses before they have learned to hold
+        mass = if (calm && depth == 0) max(mass, Tuning.START_MASS) else Tuning.afterHit(mass, hitKeep)
         tether = null; danger = 9f; threat = null
         spent = true
         chain = 0

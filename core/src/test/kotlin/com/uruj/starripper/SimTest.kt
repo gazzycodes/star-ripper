@@ -102,6 +102,22 @@ class SimTest {
         }
     }
 
+    @Test fun eachGalaxyBringsOnlyItsOwnDangers() {
+        for (i in 0 until 30) {
+            play(i.toLong(), Thumb.HOLDER, 0, max = 40f) { s -> if (s.depth == 0) assertTrue(s.stars.none { it.kind == Kind.PULSAR || it.twin != null || it.beams }) }
+            play(i.toLong(), Thumb.HOLDER, 1, max = 40f) { s -> if (s.depth == 1) assertTrue(s.stars.none { it.kind == Kind.PULSAR || it.beams }) }
+            play(i.toLong(), Thumb.HOLDER, 2, max = 40f) { s -> if (s.depth == 2) assertTrue(s.stars.none { it.twin != null }) }
+        }
+    }
+
+    @Test fun nobodyLosesInTheFirstSecondsBeforeTheirFirstStar() {
+        for (i in 0 until 60) for (on in intArrayOf(8, 14, 24, 40, 70)) {
+            val s = Sim(i.toLong()); var k = 0
+            while (!s.dead && s.time < 12f && s.rippedTotal == 0) { s.step(k++ % (on * 2) < on); s.events.clear() }
+            assertFalse("seed $i, thumb $on, ${s.time} s, ${s.cause}", s.dead)
+        }
+    }
+
     @Test fun skillPays() {
         fun score(t: Thumb) = (0 until 40).toList().parallelStream().map { play(it.toLong(), t, 0).score }.sorted().toList()[20]
         val h = score(Thumb.HOLDER); val l = score(Thumb.LATE); val s = score(Thumb.SHARP)

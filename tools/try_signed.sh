@@ -15,7 +15,9 @@ play() { for i in $(seq 1 8); do adb shell input tap $((W / 2)) $((H * 86 / 100)
 OLD=${2:-}; SCORE=
 if [ -n "$OLD" ]; then          # what someone with the build before goes through
   adb install -r "$OLD" || exit 1; size; open; started; play
-  for i in $(seq 1 60); do adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) 1500; adb logcat -d -s StarRipper:I | grep -q "SR result" && break; done
+  over() { adb logcat -d -s StarRipper:I | grep -q "SR result"; }
+  for i in $(seq 1 12); do over && break; adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) 1500; done
+  for i in $(seq 1 60); do over && break; sleep 4; [ $((i % 15)) = 0 ] && adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) 2500; done      # hands off: hunger ends it
   sleep 4; shot 0_before_update; SCORE=$(adb logcat -d -s StarRipper:I | grep "SR result" | tail -1 | sed 's/.*score=\([0-9]*\).*/\1/'); echo "score in the old build: $SCORE"
   [ -n "$SCORE" ] || { echo "NO SCORE IN OLD BUILD"; BAD=1; }
   adb logcat -c

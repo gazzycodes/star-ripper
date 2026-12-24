@@ -351,7 +351,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             }
             Ev.HIT -> {
                 a?.play("hit", 0.95f, 0f, p); buzz(140, 1f); hitGlow = 2.4f
-                floaters += Floater("-${e.value.toInt()} MASS", e.x, e.y, true, 1f, 0.35f, 0.28f)
+                if (e.value >= 1f) floaters += Floater("-${e.value.toInt()} MASS", e.x, e.y, true, 1f, 0.35f, 0.28f)
                 val (t, n) = why(sim.cause); say(t, n, 2.0f)
             }
             Ev.BEAM -> { a?.play("zap", 0.9f, 0f, p); buzz(110, 1f); hitGlow = 1.6f; floaters += Floater("-${e.value.toInt()} MASS", e.x, e.y, true, 0.55f, 0.80f, 1f); if (sim.giant == null || bannerTime > bannerLong) { val (t, n) = why(Cause.BEAM); say(t, n, 1.7f) } }
