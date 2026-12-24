@@ -12,8 +12,9 @@ vec3 layer(vec2 s, float par, float cell, float size, float seed) {
     vec2 w = (u_cam * par + s) / cell + seed;
     vec2 id = floor(w), f = fract(w);
     vec4 h = texelFetch(u_white, ivec2(id) & 63, 0);
-    vec4 k = texelFetch(u_white, (ivec2(id) + ivec2(17, 41)) & 63, 0);
     vec2 d = (f - 0.18 - 0.64 * h.xy) * cell;
+    if (dot(d, d) > size * size * 47.6) return vec3(0.0);     // too far from the star in this cell to be lit: most of the sky
+    vec4 k = texelFetch(u_white, (ivec2(id) + ivec2(17, 41)) & 63, 0);
     float m = pow(h.z, 7.0);
     float r = size * (0.55 + m);
     float tw = 0.75 + 0.25 * sin(u_time * (1.0 + 3.0 * k.x) + h.w * 40.0);

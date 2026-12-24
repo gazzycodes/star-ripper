@@ -4,10 +4,18 @@ out vec4 o;
 uniform sampler2D u_noise;
 uniform float u_time;
 uniform float u_flow;
-uniform float u_kind;    // 0 tail, 1 torn matter, 2 tether, 3 path line, 4 beam, 5 beam about to fire
+uniform float u_kind;    // 0 tail, 1 torn matter, 2 tether, 3 path line, 4 beam, 5 beam about to fire, 6 armor plate
 void main() {
     float v = v_uv.y, age = v_uv.z, k = v_uv.w;
     float e = 1.0 - abs(v);
+    if (u_kind > 5.5) {                     // solid: dark metal, a hot rim outside, seams across it
+        float n = texture(u_noise, vec2(v_uv.x * 0.05, v * 0.06)).r;
+        float seam = smoothstep(0.93, 0.99, abs(fract(v_uv.x * 0.22) - 0.5) * 2.0);
+        float rim = smoothstep(0.62, 0.86, v), inner = smoothstep(-0.70, -0.95, v), side = smoothstep(0.86, 1.0, age);
+        vec3 c = vec3(0.10, 0.07, 0.17) * (0.6 + n) + v_color * (rim * 1.1 + inner * 0.35 + seam * 0.35 + side * 0.9);
+        o = vec4(c, 1.0) * k;
+        return;
+    }
     if (u_kind > 4.5) {
         float dash = smoothstep(0.35, 0.5, abs(fract(v_uv.x * 0.42 - u_time * 1.6) - 0.5) + 0.12);
         o = vec4(v_color * exp(-v * v * 10.0) * dash * k * (1.0 - age * age), 0.0);

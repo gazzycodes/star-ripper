@@ -7,7 +7,7 @@ uniform vec2 u_view;     // world size of the screen
 uniform float u_time;
 uniform vec3 u_deep, u_gasA, u_gasB, u_hot;
 uniform float u_pulse;
-uniform float u_shape;   // 0 torn veils, 1 long bands, 2 cells and rings
+uniform float u_shape;   // 0 torn veils, 1 long bands, 2 cells and rings, 3 northern lights, 4 whirlpools, 5 mother of pearl
 // Smooth curves through the texture (B-spline, four taps): thin glowing walls would show its grid otherwise.
 vec4 soft(vec2 uv) {
     float n = float(textureSize(u_noise, 0).x);
@@ -17,7 +17,64 @@ vec4 soft(vec2 uv) {
     vec2 h0 = (i - 0.5 + w1 / g0) / n, h1 = (i + 1.5 + w3 / g1) / n;
     return (texture(u_noise, h0) * g0.x + texture(u_noise, vec2(h1.x, h0.y)) * g1.x) * g0.y + (texture(u_noise, vec2(h0.x, h1.y)) * g0.x + texture(u_noise, h1) * g1.x) * g1.y;
 }
+// Hanging curtains of light: a sharp lower hem, rays that fade upward.
+vec3 curtains(vec2 w, float t) {
+    vec3 c = vec3(0.0);
+    for (int i = 0; i < 3; i++) {
+        float k = float(i), high = 34.0 + 7.0 * k;
+        float row = floor(w.y / high);
+        for (int j = 0; j < 2; j++) {
+            float r = row - float(j), id = r * 0.371 + k * 0.713;
+            float hem = soft(vec2(w.x * 0.0046 + id, id * 1.7 + t * 1.2)).r * 34.0 + soft(vec2(w.x * 0.0125 - id, id + t)).b * 9.0;
+            float y = w.y - r * high - hem + 14.0;
+            float fold = w.x * 0.030 + soft(vec2(w.x * 0.009 + id, 0.5 + t * 2.0)).b * 0.9;
+            float ray = texture(u_noise, vec2(fold, id + t * 3.0)).r * 0.65 + texture(u_noise, vec2(fold * 3.1, id - t * 5.0)).r * 0.35;
+            ray = 0.25 + 1.5 * ray * ray;
+            float body = smoothstep(-1.2, 2.2, y) * exp(-max(y, 0.0) * (0.060 + 0.018 * k) / (0.55 + 0.75 * ray));
+            float lit = smoothstep(0.38, 0.66, texture(u_noise, vec2(w.x * 0.0028 + id * 3.0, 0.2 + t)).r);
+            vec3 tint = mix(u_gasA * 1.1 + u_hot * 0.24 * exp(-max(y, 0.0) * 0.22), u_gasB * 1.5, smoothstep(3.0, 21.0, y));
+            c += tint * body * ray * lit * (0.95 - 0.22 * k);
+        }
+        w = w * 0.87 + vec2(71.0, 23.0);
+    }
+    return c;
+}
+// Everything turns round slow dark drains.
+vec3 whirl(vec2 w, float t) {
+    float cell = 62.0; vec2 g = floor(w / cell); vec2 q = w; float dark = 0.0, rim = 0.0;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+        vec2 id = g + vec2(i, j); vec4 h = texture(u_noise, id * vec2(0.137, 0.219) + 0.05);
+        vec2 at = (id + 0.5 + (h.rg - 0.5) * 0.9) * cell; float size = 9.0 + 16.0 * h.b;
+        vec2 d = w - at; float r = length(d);
+        float turn = 5.6 * exp(-r / size * 0.85) * (h.r > 0.5 ? 1.0 : -1.0);
+        float ca = cos(turn), sa = sin(turn);
+        q += (mat2(ca, sa, -sa, ca) * d - d) * smoothstep(cell * 0.95, cell * 0.35, r);
+        dark = max(dark, 1.0 - smoothstep(size * 0.16, size * 0.62, r));
+        rim += exp(-pow((r - size * 0.62) / (size * 0.18), 2.0)) * 0.5;
+    }
+    vec4 a = soft(q * 0.0085 + t * 0.4); vec4 b = texture(u_noise, q * 0.027 + (a.rb - 0.5) * 0.25);
+    float gas = smoothstep(0.36, 0.84, a.r * 0.66 + b.r * 0.34), arm = pow(clamp(a.g * 0.55 + b.g * 0.45, 0.0, 1.0), 4.0);
+    vec3 c = u_gasA * gas * gas * 1.0 + u_gasB * smoothstep(0.42, 0.85, a.b) * 0.7 + mix(u_gasA, u_hot, 0.7) * arm * (1.1 + rim * 1.4);
+    return c * (1.0 - 0.94 * dark);
+}
+// Thin films: colour runs along soft contour lines.
+vec3 pearl(vec2 w, float t) {
+    vec2 p = w * 0.0072; vec4 a = soft(p + t * 0.5); vec4 b = soft(p * 1.9 + (a.rb - 0.5) * 0.35 - t);
+    float f = a.r * 0.7 + b.r * 0.3, h = f * 21.0;
+    vec3 band = 0.5 + 0.5 * cos(h + vec3(0.0, 2.1, 4.2));
+    float line = pow(0.5 + 0.5 * cos(h * 2.0), 7.0);
+    float veil = smoothstep(0.30, 0.80, b.b * 0.5 + a.g * 0.5);
+    vec3 c = mix(u_gasA, u_gasB, band.x) * (0.30 + 0.75 * veil * veil);
+    c += (u_gasA * band.y + u_gasB * band.z + u_hot * 0.10 * band.x) * veil * 0.55;
+    c += mix(u_gasB, u_hot, 0.45) * line * (0.10 + 0.42 * veil * veil);
+    return c;
+}
 void main() {
+    if (u_shape > 2.5) {
+        vec2 v = u_cam * 0.16 + (v_uv - 0.5) * u_view * 0.62; float tt = u_time * 0.0035;
+        vec3 c = u_deep + (u_shape < 3.5 ? curtains(v, tt) * 0.85 : u_shape < 4.5 ? whirl(v, tt) * 0.46 : pearl(v, tt) * 0.42) * (1.0 + u_pulse * 0.25);
+        o = vec4(c, 1.0); return;
+    }
     vec2 s = (v_uv - 0.5) * u_view;
     vec2 p = (u_cam * 0.16 + s * 0.62) * 0.0115;
     vec2 far = (u_cam * 0.07 + s * 0.55) * 0.0085 + 0.37;

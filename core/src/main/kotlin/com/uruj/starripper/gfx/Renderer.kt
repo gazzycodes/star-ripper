@@ -34,6 +34,10 @@ class Renderer : Disposable {
     private val sLens = Gl.shader("full", "lens")
     val sFinal = Gl.shader("full", "final")
 
+    /** For the bench: called after each pass with its name. */
+    var mark: ((String) -> Unit)? = null
+    private val wellNames = Array(3) { "u_well[$it]" }
+    private val shockNames = Array(4) { "u_shock[$it]" }
     private val maxSuns = 90
     private val sunV = FloatArray(maxSuns * 4 * 13)
     private val suns = quads(maxSuns); private val heads = quads(1)
@@ -74,20 +78,20 @@ class Renderer : Disposable {
 
         // clouds
         Gl.opaque()
-        neb.begin()
+        neb.begin(); Gl.fresh()
         sNeb.bind(); noise.bind(0)
         sNeb.setUniformi("u_noise", 0); sNeb.setUniformf("u_cam", cx, cy); sNeb.setUniformf("u_view", vw, vh); sNeb.setUniformf("u_time", t)
         rgb(sNeb, "u_deep", gx.deep); rgb(sNeb, "u_gasA", gx.gasA); rgb(sNeb, "u_gasB", gx.gasB); rgb(sNeb, "u_hot", gx.hot)
         sNeb.setUniformf("u_pulse", fx.pulse); sNeb.setUniformf("u_shape", gx.shape)
         full.draw(sNeb)
-        neb.end()
+        neb.end(); mark?.invoke("clouds")
 
-        scene.begin()
+        scene.begin(); Gl.fresh()
         sSky.bind(); white.bind(1); neb.colorBufferTexture.bind(0)
         sSky.setUniformi("u_neb", 0); sSky.setUniformi("u_white", 1)
-        sSky.setUniformf("u_cam", cx, cy); sSky.setUniformf("u_view", vw, vh); sSky.setUniformf("u_time", t); sSky.setUniformf("u_dim", fx.sky)
+        sSky.setUniformf("u_cam", cx, cy); sSky.setUniformf("u_view", vw, vh); sSky.setUniformf("u_time", t); sSky.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark))
         sSky.setUniformf("u_px", vw / (outW * 0.8f), vh / (outH * 0.8f))
-        full.draw(sSky)
+        full.draw(sSky); mark?.invoke("sky")
 
         // the painting so far, then the tail
         Gl.additive()
@@ -97,27 +101,33 @@ class Renderer : Disposable {
         tail(s, fx, ex, ey)
         ribbons.draw(noise, t, cx, cy, hw, hh)
 
+        mark?.invoke("lines and tail")
         Gl.premultiplied()
-        drawSuns(s, cx, cy, hw, hh, t)
+        drawSuns(s, cx, cy, hw, hh, t, ex, ey, fx.dark); mark?.invoke("suns")
 
         Gl.additive()
         ribbons.begin()
         tornMatter(s, fx, ex, ey)
         beams(s, cx, cy, hw, hh, t)
+        dangers(s, cx, cy, hw, hh, t)
         ribbons.draw(noise, t, cx, cy, hw, hh)
         if (aim) aim(s, fx, ex, ey)
         particles.draw(noise, t, cx, cy, hw, hh)
         val head = (1f - fx.hole) * fx.presence
         if (head > 0.01f) drawHead(s, fx, ex, ey, cx, cy, hw, hh, head)
-        scene.end()
+        val rs = fx.holeRadius(s)
+        val still = wells(s, cx, cy, hw, hh) == 0 && rs <= 0.02f && fx.shocks.all { it.k <= 0.001f }        // nothing bends light now, so the picture is already done
+        if (still) { Gl.additive(); particles.drawOver(noise, t, cx, cy, hw, hh) }
+        scene.end(); mark?.invoke("matter")
 
         // bend it
+        val done = if (still) scene else bent
+        if (!still) {
         Gl.opaque()
-        bent.begin()
+        bent.begin(); Gl.fresh()
         sLens.bind(); noise.bind(1); scene.colorBufferTexture.bind(0)
         sLens.setUniformi("u_scene", 0); sLens.setUniformi("u_noise", 1)
         sLens.setUniformf("u_view", vw, vh); sLens.setUniformf("u_you", ex - cx, ey - cy)
-        val rs = fx.holeRadius(s)
         sLens.setUniformf("u_rs", if (rs > 0.02f) rs else 0f)
         sLens.setUniformf("u_bend", 3.2f + min(5.5f, s.mass / 38f))
         sLens.setUniformf("u_disk", fx.disk)
@@ -125,19 +135,25 @@ class Renderer : Disposable {
         val lean = 0.27f + 0.05f * sin(t * 0.7f); val roll = 0.38f * sin(t * 0.23f) - s.vx * 0.010f
         sLens.setUniformf("u_normal", -sin(roll) * cos(lean), cos(roll) * cos(lean), sin(lean))
         sLens.setUniformf("u_time", t)
-        for (i in 0 until 4) { val k = fx.shocks[i]; sLens.setUniformf("u_shock[$i]", k.x - cx, k.y - cy, k.r, k.k) }
+        for (i in 0 until 4) { val k = fx.shocks[i]; sLens.setUniformf(shockNames[i], k.x - cx, k.y - cy, k.r, k.k) }
+        for (i in 0 until 3) sLens.setUniformf(wellNames[i], well[i * 3], well[i * 3 + 1], well[i * 3 + 2], if (i < wellCount) 1f else 0f)
         full.draw(sLens)
         // the timing rings go on top of the bent light, so the hole can never hide them
         Gl.additive()
         particles.drawOver(noise, t, cx, cy, hw, hh)
         bent.end()
+        }
+        mark?.invoke("bend")
 
-        bloom.run(bent.colorBufferTexture)
+        bloom.run(done.colorBufferTexture); mark?.invoke("glow")
 
         Gdx.gl.glViewport(0, 0, Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
-        develop(bent.colorBufferTexture, t, if (fx.fringe > 0.004f) fx.fringe else 0f, fx.flash, fx.flashColor.r, fx.flashColor.g, fx.flashColor.b, fade, grey, 0.105f, (ex - cx) / vw + 0.5f, (ey - cy) / vh + 0.5f, if (fx.hole > 0.05f) rs * 2.62f / vh else 0f, danger = fx.danger, shade = 1f)
+        Gl.fresh()
+        develop(done.colorBufferTexture, t, if (fx.fringe > 0.004f) fx.fringe else 0f, fx.flash, fx.flashColor.r, fx.flashColor.g, fx.flashColor.b, fade, grey, 0.105f, (ex - cx) / vw + 0.5f, (ey - cy) / vh + 0.5f, if (fx.hole > 0.05f) rs * 2.62f / vh else 0f, danger = fx.danger, shade = 1f)
         Gl.premultiplied()
-        particles.drawFinal(noise, t, cx, cy, hw, hh)
+        plates(s, cx, cy, hw, hh, t)
+        Gl.premultiplied()
+        particles.drawFinal(noise, t, cx, cy, hw, hh); mark?.invoke("film")
     }
 
     /** The last step: glow, contrast, colour, grain. Also used by the light painting. */
@@ -150,6 +166,18 @@ class Renderer : Disposable {
         sFinal.setUniformf("u_dark", hx, hy, hr, outW.toFloat() / outH); sFinal.setUniformf("u_danger", danger); sFinal.setUniformf("u_shade", shade); sFinal.setUniformf("u_fade", fade); sFinal.setUniformf("u_grey", grey)
         full.draw(sFinal)
         Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0)
+    }
+
+    private val well = FloatArray(9); private var wellCount = 0
+    /** The rogue holes on screen, at most three, for bending light. */
+    private fun wells(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float): Int {
+        wellCount = 0
+        for (i in s.stars.indices) {
+            val o = s.stars[i]
+            if (o.kind != Kind.WELL || o.dead || wellCount >= 3 || kotlin.math.abs(o.x - cx) > hw + o.r * 8f || kotlin.math.abs(o.y - cy) > hh + o.r * 8f) continue
+            well[wellCount * 3] = o.x - cx; well[wellCount * 3 + 1] = o.y - cy; well[wellCount * 3 + 2] = o.r; wellCount++
+        }
+        return wellCount
     }
 
     private fun rgb(p: ShaderProgram, n: String, c: com.uruj.starripper.sim.Rgb) = p.setUniformf(n, c.r, c.g, c.b)
@@ -253,9 +281,13 @@ class Renderer : Disposable {
                     val top = j == left - 1
                     val worn = if (top) 1f - o.shell else 0f
                     val shiver = worn * 0.10f * sin(t * 31f + j)
-                    circle(o.x, o.y, o.r + 0.55f + j * 0.42f + shiver, if (top) 0.17f else 0.11f, (if (top) 0.95f - 0.35f * worn + 0.35f * o.tear else 0.42f), o.color.r + 0.25f + 0.5f * worn, o.color.g + 0.22f, o.color.b + 0.18f, 72)
+                    circle(o.x, o.y, o.r + (if (o.plates) Tuning.PLATE + 0.45f + j * 0.30f else 0.55f + j * 0.42f) + shiver, if (top) 0.17f else 0.11f, (if (top) 0.95f - 0.35f * worn + 0.35f * o.tear else 0.42f), o.color.r + 0.25f + 0.5f * worn, o.color.g + 0.22f, o.color.b + 0.18f, 72)
                 }
+                // breathing in: rings run down to its skin
+                val pull = o.haste(0f) - 1f
+                if (pull > 0.02f) for (j in 0 until 3) { val q = (t * 0.9f + j / 3f) % 1f; circle(o.x, o.y, o.r + 0.6f + 7f * (1f - q), 0.35f, pull * 1.5f * q * (1f - q) * 3f, o.color.r + 0.2f, o.color.g + 0.08f, o.color.b + 0.05f, 72) }
             } else if (o.host != null) circle(o.cx, o.cy, o.orbit, 0.07f, 0.30f, 1f, 0.35f, 0.18f, 84)
+            else if (o.kind == Kind.WELL) for (j in 0 until 2) { val q = (t * 0.35f + j * 0.5f + o.seed) % 1f; circle(o.x, o.y, o.r * 1.6f + 6.5f * (1f - q), 0.12f, 0.55f * q * (1f - q) * 4f * 0.5f, 1f, 0.42f, 0.16f) }
             else if (o.twin != null && o.phase <= (o.twin?.phase ?: 0f)) {
                 val p = o.twin!!
                 circle(o.cx, o.cy, o.orbit, 0.06f, 0.30f, 0.9f, 0.85f, 0.7f)
@@ -298,13 +330,53 @@ class Renderer : Disposable {
         }
     }
 
+    /** Comets with their path drawn ahead of them, and the plates of the last giant. */
+    private fun dangers(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float) {
+        for (i in s.stars.indices) {
+            val o = s.stars[i]
+            if (o.dead) continue
+            if (o.kind == Kind.COMET) {
+                val sp = hypot(o.vx, o.vy) + 1e-3f; val ux = o.vx / sp; val uy = o.vy / sp
+                val dx = cx - o.x; val dy = cy - o.y
+                if (kotlin.math.abs(-dx * uy + dy * ux) > hw + hh) continue
+                val on = if (o.delay > 0f) 0.55f + 0.45f * sin(t * 22f) else 1f
+                ribbons.start(5f)                 // where it will go
+                for (j in 0..14) { val q = j / 14f; val at = o.r + q * 46f; ribbons.point(o.x + ux * at, o.y + uy * at, -uy, ux, 0.34f, at, q, 1.05f * on, 0.55f, 0.95f, 1.25f) }
+                ribbons.end()
+                if (o.delay > 0f) continue
+                ribbons.start(0f, 2.2f)           // where it has been
+                for (j in 0..18) { val q = j / 18f; val at = -q * 11f * (sp / 19f); ribbons.point(o.x + ux * at, o.y + uy * at, -uy, ux, o.r * (0.9f + 1.5f * q), -at + t * 6f, q, 1.35f, o.color.r, o.color.g, o.color.b) }
+                ribbons.end()
+            }
+        }
+    }
+
+    /** The plates of the last giant, drawn on the finished picture so no fire can hide them. */
+    private fun plates(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float) {
+        val o = s.giant ?: return
+        if (!o.plates || o.dead) return
+        Gl.premultiplied()
+        ribbons.begin()
+        for (side in 0..1) {
+            val mid = o.plateAngle + side * 3.1415927f; val wide = Tuning.PLATE_HALF + 0.05f; val arc = wide * (o.r + 1f)
+            ribbons.start(6f)
+            for (j in 0..30) {
+                val e = j / 15f - 1f; val a = mid + e * wide; val c = cos(a); val n = sin(a)
+                val slope = min(1f, (1f - kotlin.math.abs(e)) * 8f); val high = Tuning.PLATE * (0.25f + 0.75f * slope); val at = o.r + 0.02f + high * 0.5f
+                ribbons.point(o.x + c * at, o.y + n * at, c, n, high * 0.5f, e * arc, kotlin.math.abs(e), 1f, 1f, 0.72f, 0.30f)
+            }
+            ribbons.end()
+        }
+        ribbons.draw(noise, t, cx, cy, hw, hh)
+    }
+
     private fun aim(s: Sim, fx: Fx, ex: Float, ey: Float) {
         val g = s.target
         if (g != null && s.tether == null) {
             // dashed white: hold on and it's yours. Solid orange, twice: this one you have to let go of
             if (g.heavy) {
                 val b = 0.85f + 0.25f * sin(fx.time * 9f)
-                particles.hoop(g.x, g.y, g.r + (if (g.kind == Kind.GIANT) 1.2f + 0.42f * g.layersLeft else 0.75f), 0.10f, 1f, 0.42f, 0.08f, 0.95f * b)
+                particles.hoop(g.x, g.y, g.r + (if (g.plates) Tuning.PLATE + 0.9f + 0.30f * g.layersLeft else if (g.kind == Kind.GIANT) 1.2f + 0.42f * g.layersLeft else 0.75f), 0.10f, 1f, 0.42f, 0.08f, 0.95f * b)
                 if (g.kind != Kind.GIANT) particles.hoop(g.x, g.y, g.r + 1.15f, 0.06f, 1f, 0.42f, 0.08f, 0.60f * b)
             } else particles.hoop(g.x, g.y, g.r + 0.80f, 0.13f, 0.75f, 0.9f, 1f, if (g.kind == Kind.CINDER) 0.30f else 0.85f, true)
         }
@@ -354,17 +426,20 @@ class Renderer : Disposable {
         }
     }
 
-    private fun drawSuns(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float) {
+    private fun drawSuns(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float, ex: Float, ey: Float, dark: Float) {
         var n = 0
         for (i in s.stars.indices) {
             val o = s.stars[i]
             if (o.dead || n >= maxSuns) continue
             val m = o.r * 2.6f
             if (o.x < cx - hw - m || o.x > cx + hw + m || o.y < cy - hh - m || o.y > cy + hh + m) continue
-            val kind = when (o.kind) { Kind.SUN -> 0f; Kind.CINDER -> 1f; Kind.GIANT -> 2f; Kind.PULSAR -> 3f }.let { if (o.dense) 4f else it }
+            val kind = when (o.kind) { Kind.SUN -> 0f; Kind.CINDER -> 1f; Kind.GIANT -> 2f; Kind.PULSAR -> 3f; Kind.WELL -> 5f; Kind.COMET -> 6f }.let { if (o.dense) 4f else if (o.ghost) 0.45f * (1f - o.glow) else it }
             val young = (1f - o.age / 0.9f).coerceIn(0f, 1f)
-            val k = 1f + young * 2.5f
-            quad(sunV, n * 4 * stride, o.x, o.y, o.r, 2.6f, o.color.r * k, o.color.g * k, o.color.b * k, o.seed, if (o.kind == Kind.GIANT) 0.55f * (1f - o.h) + 0.45f * (1f - o.shell) else 1f - o.h, o.tear, kind, cos(o.tearAngle), sin(o.tearAngle))
+            var k = (1f + young * 2.5f) * o.haste(0f)
+            if (dark > 0.01f && o.kind != Kind.COMET) k *= 1f - dark * (0.86f * ((hypot(o.x - ex, o.y - ey) - o.r - 8f) / 9f).coerceIn(0f, 1f))
+            val comet = o.kind == Kind.COMET; val sp = if (comet) hypot(o.vx, o.vy) + 1e-3f else 1f
+            if (comet && o.delay > 0f) continue
+            quad(sunV, n * 4 * stride, o.x, o.y, o.r, 2.6f, o.color.r * k, o.color.g * k, o.color.b * k, o.seed, if (o.kind == Kind.GIANT) 0.55f * (1f - o.h) + 0.45f * (1f - o.shell) else 1f - o.h, o.tear, kind, if (comet) o.vx / sp else cos(o.tearAngle), if (comet) o.vy / sp else sin(o.tearAngle))
             n++
         }
         if (n == 0) return

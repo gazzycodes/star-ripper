@@ -8,7 +8,7 @@ object Balance {
     private fun q(l: List<Float>, p: Float) = if (l.isEmpty()) 0f else l.sorted()[(l.size * p).toInt().coerceAtMost(l.size - 1)]
 
     @JvmStatic fun main(a: Array<String>) {
-        when (a.getOrNull(0)) { "giant" -> giant(a.getOrNull(1)?.toInt() ?: 200); "powers" -> powers(a.getOrNull(1)?.toInt() ?: 60); "trace" -> trace(Thumb.valueOf(a[1]), a[2].toLong()); else -> runs(a.getOrNull(0)?.toInt() ?: 200, a.getOrNull(1)?.toInt() ?: 0) }
+        when (a.getOrNull(0)) { "giant" -> giant(a.getOrNull(1)?.toInt() ?: 200); "powers" -> powers(a.getOrNull(1)?.toInt() ?: 60); "curve" -> curve(a.getOrNull(1)?.toInt() ?: 200, a.getOrNull(2)?.toInt() ?: 0, a.getOrNull(3)?.let { l -> l.split(",").map { Thumb.valueOf(it) } } ?: Thumb.values().toList()); "trace" -> trace(Thumb.valueOf(a[1]), a[2].toLong()); else -> runs(a.getOrNull(0)?.toInt() ?: 200, a.getOrNull(1)?.toInt() ?: 0) }
     }
 
     private fun runs(n: Int, depth: Int) {
@@ -35,12 +35,29 @@ object Balance {
         }.toList().forEach { println(it) }
     }
 
+    /** How far each kind of thumb gets: the share of runs that enter each galaxy, and when. */
+    private fun curve(n: Int, from: Int, thumbs: List<Thumb>) {
+        println("thumb      secs p25/p50/p75/p90   score50  score90   best10 | % of runs that enter galaxy 2 3 4 5 6 7 8 ..  | median second they enter | ends by | gap between hits")
+        System.getenv("SLIPS")?.let { Bot.KEEN_SLIPS = it.toFloat() }
+        thumbs.parallelStream().map { th ->
+            val t = ArrayList<Float>(); val sc = ArrayList<Float>(); val enter = Array(14) { ArrayList<Float>() }; val causes = HashMap<Cause, Int>(); val where = IntArray(20); var hits = 0; var secs = 0f; var rip = 0; var perf = 0
+            for (i in 0 until n) {
+                val s = Sim(i * 7919L + 13, from); val b = Bot(i.toLong(), th, System.getenv("BOLD")?.toFloat() ?: 0.5f)
+                while (!s.dead && s.time < 600f) { s.step(b.press(s)); for (e in s.events) { if (e.type == Ev.WARP && s.depth - from < 14) enter[s.depth - from] += s.time; if (e.type == Ev.HIT) hits++ }; s.events.clear() }
+                t += s.time; sc += s.score.toFloat(); causes.merge(s.cause, 1, Int::plus); secs += s.time; rip += s.rippedTotal; perf += s.perfects
+            }
+            val best = t.chunked(10).map { it.max() }
+            "%-8s %4.0f %4.0f %4.0f %4.0f   %8.0f %8.0f   %4.0f | %s | %s | %s | %.1f stars/min %.0f perf/run %.1f".format(th, q(t, .25f), q(t, .5f), q(t, .75f), q(t, .9f), q(sc, .5f), q(sc, .9f), q(best, .5f),
+                (1..10).joinToString(" ") { "%3d".format(enter[it].size * 100 / n) }, (1..8).joinToString("/") { if (enter[it].size < 5) "-" else "%.0f".format(q(enter[it], .5f)) }, causes.entries.sortedByDescending { it.value }.joinToString(" ") { "${it.key}:${it.value * 100 / n}" }, secs / max(1, hits), rip * 60f / secs, perf.toFloat() / n)
+        }.toList().forEach { println(it) }
+    }
+
     /** The same runs from the second galaxy, each time with one power from the start. */
     private fun powers(n: Int) {
         (listOf<Power?>(null) + Power.values()).parallelStream().map { p ->
             val t = ArrayList<Float>(); val sc = ArrayList<Float>(); var beat = 0; var saved = 0
             for (i in 0 until n) {
-                val s = Sim(i * 104729L + 3, 1); s.offer = null; if (p != null) s.powers += p; val b = Bot(i.toLong(), if (i % 2 == 0) Thumb.AVERAGE else Thumb.LATE)
+                val s = Sim(i * 104729L + 3, 1); while (s.offer != null) s.choose(0); s.powers.clear(); if (p != null) s.powers += p; val b = Bot(i.toLong(), if (i % 2 == 0) Thumb.AVERAGE else Thumb.LATE)
                 while (!s.dead && s.time < 400f) { s.step(b.press(s)); for (e in s.events) if (e.type == Ev.SAVED) saved++; s.events.clear() }
                 t += s.time; sc += s.score.toFloat(); beat += s.giantsKilled
             }
@@ -51,10 +68,10 @@ object Balance {
     /** A fresh giant and nothing else in the sky but small food: passes to beat it, damage per pass, crashes. */
     private fun giant(n: Int) {
         println("galaxy thumb     won%  secs  passes  torn per pass  crashes  first pass: secs to touch or let go (min..max)  warning before touch")
-        (0..2).flatMap { d -> Thumb.values().map { d to it } }.parallelStream().map { (d, th) ->
+        (System.getenv("FROM")?.toInt() ?: 0).let { it..(it + 2) }.flatMap { d -> Thumb.values().map { d to it } }.parallelStream().map { (d, th) ->
             var won = 0; val secs = ArrayList<Float>(); val passes = ArrayList<Float>(); var torn = 0f; var np = 0; var hits = 0; val why = HashMap<String, Int>(); val dive = ArrayList<Float>(); val warn = ArrayList<Float>()
             for (i in 0 until n) {
-                val s = Sim(i * 31L + 5, d); s.offer = null; val b = Bot(i.toLong(), th); s.mass = 45f; s.ripped = s.galaxy.quota
+                val s = Sim(i * 31L + 5, d); while (s.offer != null) s.choose(0); s.powers.clear(); val b = Bot(i.toLong(), th); s.mass = 45f; s.ripped = s.galaxy.quota
                 var g: Star? = null; var grabAt = 0f; var p = 0; var woke = 0f; var h0 = 1f; var warnedAt = -1f
                 while (!s.dead && s.time < 150f) {
                     s.step(b.press(s))

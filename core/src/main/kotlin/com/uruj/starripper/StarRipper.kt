@@ -36,6 +36,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     lateinit var save: Save
     private lateinit var r: Renderer
+    protected val renderer get() = r
     private lateinit var ui: Ui
     private lateinit var fx: Fx
     private var painting: Painting? = null
@@ -79,7 +80,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     override fun create() {
         save = Save()
         fun ideal() = min(1f, kotlin.math.sqrt(1_650_000f / (Gdx.graphics.backBufferWidth.toFloat() * Gdx.graphics.backBufferHeight)))
-        guard = FrameGuard(if (save.sharp in 50..100) save.sharp / 100f else ideal())
+        val i = ideal(); guard = FrameGuard(i, if (save.sharp in 50..100) max(save.sharp / 100f + FrameGuard.STEP, i * 0.88f).coerceAtMost(i) else i)
         phone.step("shaders on ${Gdx.graphics.glVersion.rendererString}, ${Gdx.graphics.glVersion.majorVersion}.${Gdx.graphics.glVersion.minorVersion}")
         r = Renderer(); ui = Ui(); fx = Fx(r.particles)
         phone.step("sound and title")
@@ -164,6 +165,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         go(Mode.PLAY); paused = false; settings = false
         lesson = if (save.runs < 2 && save.best < 9000) 0 else 99; lessonTime = 0f
         chainPop = 0f; newBest = false; offerAge = 0f; later = null; shortTaps = 0; hitGlow = 0f
+        guard.fresh()
         phone.wantFps(if (save.saver || guard.capped) 60 else 0)
         audio?.play("tap", 0.5f)
         if (depth > 0) say(name(depth), Galaxies.at(depth).danger, 2.8f)
@@ -218,7 +220,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         wall += real; modeTime += real
         ui.begin()
         if (backAsked) { backAsked = false; back() }
-        if (guard.frame(raw, phone.refresh, mode == Mode.PLAY && !paused)) {
+        if (guard.frame(raw, phone.refresh, mode == Mode.PLAY && !paused, quiet = sim.offer != null || sim.tether == null)) {
             save.sharp = (guard.scale * 100).toInt()
             r.resize(r.outW, r.outH, guard.scale)
             if (guard.capped) phone.wantFps(60)
@@ -281,7 +283,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         val learn = mode == Mode.PLAY && t != null && save.timed < 4 && sim.danger < sim.now + 0.30f
         val sense = sim.has(Power.SENSE) > 0 && sim.danger < sim.now + 0.12f
         fx.sense += ((if (learn || sense) 1f else 0f) - fx.sense) * (1f - exp(-real * 16f))
-        if (sim.offer != null) { if (offerAge == 0f) { fingers.clear(); ui.forgetTouch() }; offerAge += real } else offerAge = 0f
+        if (sim.waiting) { if (offerAge == 0f) { fingers.clear(); ui.forgetTouch() }; offerAge += real } else offerAge = 0f
         hitGlow = max(0f, hitGlow - real)
         fx.danger += (low * (0.65f + 0.35f * sin(wall * 9f)) - fx.danger) * (1f - exp(-real * 6f))
         fx.update(sim, real, dt, sim.dead)
@@ -365,6 +367,15 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             Ev.GIANT_LAYER -> { a?.play("layer", 1.0f, 0f, p); a?.play("boom", 0.8f, -7f, p); buzz(150, 1f); val n = e.value.toInt(); floaters += Floater(if (n == 1) "LAST LAYER" else "$n LAYERS LEFT", e.star!!.x, e.star.y, true, 1f, 0.90f, 0.70f) }
             Ev.WARP -> { a?.play("warp", 0.9f); say(name(sim.depth), sim.galaxy.danger, 3.0f); save.reached = max(save.reached, sim.depth) }
             Ev.DEATH -> { a?.play("death", 0.95f); buzz(if (e.value > 0.5f) 160 else 320, 1f) }
+            Ev.COMET -> { a?.play("zap", 0.7f, -4f, p); a?.play("hit", 0.6f, 4f, p); buzz(120, 1f); hitGlow = 1.6f; floaters += Floater("-${e.value.toInt()} MASS", e.x, e.y, true, 0.55f, 0.95f, 1f); val (t, n) = why(Cause.COMET); say(t, n, 1.7f) }
+            Ev.NERVE -> { a?.play("skim", 0.8f, 7f, p); buzz(22, 0.6f); floaters += Floater("CLOSE! +${num(e.value.toLong())}", e.x, e.y, true, 0.6f, 1f, 1f) }
+            Ev.SHELL -> { a?.play("layer", 0.8f, 7f, p); floaters += Floater("SHELL HELD", e.x, e.y, true, 0.7f, 0.95f, 1f) }
+            Ev.REGROW -> { a?.play("evolve", 0.4f, 5f, p); floaters += Floater("IT HEALS", e.x, e.y, true, 1f, 0.6f, 0.4f) }
+            Ev.HURL -> { a?.play("fling", 0.5f, -8f, p) }
+            Ev.FADED -> { a?.play("latch", 0.35f, -12f, p); floaters += Floater("FADED", e.x, e.y, false, 0.95f, 0.8f, 1f) }
+            Ev.ECHO -> { a?.play("perfect", 0.4f, 7f, p); floaters += Floater("ECHO", e.x, e.y, false, 0.8f, 1f, 1f) }
+            Ev.WAYS -> { a?.play("power", 0.45f, 2f) }
+            Ev.ROUTE -> { a?.play("warp", 0.7f, if (e.value > 0.5f) -4f else 2f) }
             Ev.CHAIN_LOST -> {}
         }
     }
@@ -437,7 +448,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             ui.panel(mx, my, max(mh, mw * m), mh, 30f, cr, cg, cb, gone * blink, cr, cg, cb, gone, 0f, 18f * u, 0.8f)
             // under the mark the next crash ends the run
             val hits = sim.hitsLeft
-            val mark = mx + mw * (Tuning.fatalBelow(sim.hitKeep) / full).coerceIn(0f, 1f)
+            val mark = mx + mw * (Tuning.fatalBelow(sim.hitKeep, sim.blackHole) / full).coerceIn(0f, 1f)
             ui.panel(mark - 2f * u, my - 7f * u, 4f * u, mh + 14f * u, 2f, 1f, 1f, 1f, 0.85f * gone)
             ui.text(if (low) "STARVING" else "MASS ${sim.mass.toInt()}", ui.small, mx + 6f * u, my + 70f * u, mw, Align.left, if (low) 1f else 0.9f, if (low) 0.45f else 0.88f, if (low) 0.4f else 1f, gone, 0.82f)
             val last = hits == 0; val hot = hitGlow > 0f && sin(wall * 18f) > -0.2f
@@ -513,6 +524,9 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         Cause.TWIN -> "HIT THE OTHER TWIN" to "Let go before it swings round to you"
         Cause.MOON -> "HIT THE MOON" to "It circles the giant. Watch its path"
         Cause.BEAM -> "BEAM" to "A thin line shows where it will fire"
+        Cause.COMET -> "HIT BY A COMET" to "The dashes show where it flies"
+        Cause.WELL -> "HIT A ROGUE HOLE" to "It pulls you in. Swing wide around it"
+        Cause.PLATE -> "HIT A PLATE" to "Plates stand higher than its skin. Let go before one comes round"
         else -> "STARVED" to "You shrink all the time. Keep ripping"
     }
 

@@ -12,6 +12,7 @@ uniform float u_disk;     // brightness of the disk
 uniform vec3 u_color;
 uniform vec3 u_normal;    // axis of the disk
 uniform float u_time;
+uniform vec4 u_well[3];    // rogue holes: x, y, radius, 1 when there is one
 uniform vec4 u_shock[4];  // x, y, radius, strength (world units)
 
 vec3 diskLight(vec3 h, float r, vec3 rayDir) {
@@ -49,6 +50,12 @@ void main() {
         float b = exp(-x * x) * s.w;
         off -= d / r * b * (x * 0.9 + 0.55);
         ca += b;
+    }
+    for (int i = 0; i < 3; i++) {
+        vec4 s = u_well[i];
+        if (s.w <= 0.001) break;
+        vec2 d = w - s.xy; float r = length(d) + 1e-3, far = r / s.z;
+        off -= d / r * s.z * 2.3 / max(far, 1.0) * smoothstep(0.95, 1.5, far) * (1.0 - smoothstep(4.0, 9.0, far));
     }
     vec3 light = vec3(0.0);
     float through = 1.0;

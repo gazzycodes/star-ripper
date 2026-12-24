@@ -25,9 +25,34 @@ class Galaxy(
     /** Share of spawns that are dead stars, twins and pulsars. */
     val cinders: Float, val twins: Float, val pulsars: Float,
     val giantMoon: Boolean = false, val giantBeams: Boolean = false,
+    /** Comets cross the sky, holes that pull, stars that fade. The last three are how the giant fights. */
+    val comets: Float = 0f, val wells: Float = 0f, val ghosts: Float = 0f,
+    val giantHurls: Boolean = false, val giantBreathes: Boolean = false, val giantPlates: Boolean = false,
+    /** How this giant fights, in a few words. */
+    val fight: String = "Dive in, and let go when the rings meet",
     /** Semitones the whole soundtrack moves. */
     val key: Int = 0,
-)
+    val twists: List<Twist> = emptyList(),
+) {
+    fun with(quota: Int = this.quota, layers: Int = this.layers, more: List<Twist> = emptyList(), turn: Float = 0f): Galaxy {
+        fun t(c: Rgb) = if (turn == 0f) c else Galaxies.turnHue(c, turn)
+        val all = (twists + more).distinct()
+        return Galaxy(name, danger, t(deep), t(gasA), t(gasB), t(hot), shape, stars, t(giant), quota, layers, cinders, twins, pulsars, giantMoon, giantBeams,
+            if (Twist.COMETS in all) maxOf(comets, 0.8f) else comets, if (Twist.HOLES in all) maxOf(wells, 0.10f) else wells, ghosts, giantHurls, giantBreathes, giantPlates, fight, key, all)
+    }
+}
+
+/** What makes a sky harder in a new way: on the wild way, on the daily sky, and on every later lap. */
+enum class Twist(val title: String, val line: String) {
+    QUICK("FAST FALL", "Every dive is a third faster"),
+    DRIFT("NOTHING STANDS STILL", "All stars drift"),
+    ARMOR("HEAVY SKY", "Far more armored stars"),
+    DARK("LIGHTS OUT", "You only see what is near"),
+    REGROW("HEALING GIANT", "Its layers grow back if you leave it alone"),
+    THIN("THIN AIR", "You get hungry a third faster"),
+    COMETS("COMET RAIN", "Comets here too"),
+    HOLES("ROGUE HOLES", "Holes that pull, here too"),
+}
 
 object Galaxies {
     val all = listOf(
@@ -37,7 +62,7 @@ object Galaxies {
             shape = 0f,
             stars = listOf(Rgb(1.0f, 0.42f, 0.10f), Rgb(1.0f, 0.13f, 0.20f), Rgb(0.16f, 0.55f, 1.0f), Rgb(0.10f, 1.0f, 0.72f), Rgb(0.80f, 0.20f, 1.0f)),
             giant = Rgb(1.0f, 0.24f, 0.05f),
-            quota = 12, layers = 4, cinders = 0.12f, twins = 0f, pulsars = 0f,
+            quota = 14, layers = 5, cinders = 0.14f, twins = 0f, pulsars = 0f,
         ),
         Galaxy(
             name = "TWINFALL", danger = "Twin stars circle each other. Mind the other one.",
@@ -45,7 +70,8 @@ object Galaxies {
             shape = 1f,
             stars = listOf(Rgb(1.0f, 0.66f, 0.12f), Rgb(0.05f, 0.90f, 0.80f), Rgb(1.0f, 0.26f, 0.34f), Rgb(0.45f, 1.0f, 0.25f)),
             giant = Rgb(1.0f, 0.55f, 0.06f),
-            quota = 14, layers = 5, cinders = 0.08f, twins = 0.42f, pulsars = 0f, giantMoon = true, key = 2,
+            quota = 15, layers = 6, cinders = 0.10f, twins = 0.42f, pulsars = 0f, giantMoon = true, key = 2,
+            fight = "A moon circles it. Let go before it comes round",
         ),
         Galaxy(
             name = "PULSE DEEP", danger = "Pulsars fire beams. A thin line warns you first.",
@@ -53,26 +79,52 @@ object Galaxies {
             shape = 2f,
             stars = listOf(Rgb(0.30f, 0.62f, 1.0f), Rgb(1.0f, 0.16f, 0.62f), Rgb(0.52f, 0.30f, 1.0f), Rgb(0.20f, 0.95f, 1.0f)),
             giant = Rgb(0.42f, 0.36f, 1.0f),
-            quota = 15, layers = 5, cinders = 0.06f, twins = 0f, pulsars = 0.30f, giantBeams = true, key = -2,
+            quota = 16, layers = 6, cinders = 0.09f, twins = 0f, pulsars = 0.30f, giantBeams = true, key = -2,
+            fight = "It fires too. A thin line shows where",
+        ),
+        Galaxy(
+            name = "FROSTWAKE", danger = "Comets cross the sky. The dashes show their path.",
+            deep = Rgb(0.002f, 0.009f, 0.020f), gasA = Rgb(0.010f, 0.26f, 0.16f), gasB = Rgb(0.03f, 0.10f, 0.32f), hot = Rgb(0.45f, 1.0f, 0.62f),
+            shape = 3f,
+            stars = listOf(Rgb(0.55f, 0.90f, 1.0f), Rgb(0.20f, 1.0f, 0.55f), Rgb(0.95f, 0.95f, 1.0f), Rgb(0.40f, 0.45f, 1.0f)),
+            giant = Rgb(0.30f, 0.85f, 1.0f),
+            quota = 16, layers = 7, cinders = 0.08f, twins = 0f, pulsars = 0f, comets = 1f, giantHurls = true, key = 3,
+            fight = "It hurls comets. Watch the dashes",
+        ),
+        Galaxy(
+            name = "HOLLOW SEA", danger = "Rogue holes pull you in. Swing wide.",
+            deep = Rgb(0.012f, 0.002f, 0.004f), gasA = Rgb(0.30f, 0.015f, 0.020f), gasB = Rgb(0.20f, 0.075f, 0.010f), hot = Rgb(1.0f, 0.50f, 0.10f),
+            shape = 4f,
+            stars = listOf(Rgb(1.0f, 0.30f, 0.06f), Rgb(1.0f, 0.75f, 0.25f), Rgb(1.0f, 0.10f, 0.25f), Rgb(0.95f, 0.85f, 0.75f)),
+            giant = Rgb(1.0f, 0.10f, 0.04f),
+            quota = 17, layers = 7, cinders = 0.08f, twins = 0f, pulsars = 0f, wells = 0.24f, giantBreathes = true, key = -4,
+            fight = "It breathes. When it glows, it pulls you in faster",
+        ),
+        Galaxy(
+            name = "GHOSTLIGHT", danger = "Ghost stars fade. Grab them while they glow.",
+            deep = Rgb(0.010f, 0.008f, 0.020f), gasA = Rgb(0.20f, 0.13f, 0.34f), gasB = Rgb(0.06f, 0.24f, 0.24f), hot = Rgb(1.0f, 0.72f, 0.90f),
+            shape = 5f,
+            stars = listOf(Rgb(1.0f, 0.62f, 0.85f), Rgb(0.62f, 0.70f, 1.0f), Rgb(0.60f, 1.0f, 0.85f), Rgb(1.0f, 0.85f, 0.62f)),
+            giant = Rgb(0.85f, 0.55f, 1.0f),
+            quota = 18, layers = 8, cinders = 0.10f, twins = 0f, pulsars = 0f, ghosts = 0.45f, giantPlates = true, key = 5,
+            fight = "Two plates circle it. They stand higher than its skin",
         ),
     )
 
-    /** Past the last galaxy the journey keeps going: the same skies turned to new colours, with every danger at once. */
+    private val order = listOf(Twist.QUICK, Twist.DARK, Twist.DRIFT, Twist.REGROW, Twist.ARMOR, Twist.THIN, Twist.COMETS, Twist.HOLES)
+
+    /** Past the last galaxy the journey keeps going: the same skies in new colours, each lap with one more twist and a tougher giant. */
     fun at(depth: Int): Galaxy {
         val base = all[depth % all.size]
         val lap = depth / all.size
         if (lap == 0) return base
-        val turn = (lap * 0.37f) % 1f
-        fun t(c: Rgb) = turnHue(c, turn)
-        return Galaxy(base.name, "Everything at once now.", t(base.deep), t(base.gasA), t(base.gasB), t(base.hot), base.shape,
-            base.stars, t(base.giant), base.quota + 3 * lap, (base.layers + lap).coerceAtMost(8), 0.10f,
-            max(base.twins, 0.16f), max(base.pulsars, 0.14f), base.giantMoon, base.giantBeams, (base.key + lap) % 5)
+        val more = (0 until lap.coerceAtMost(4)).map { order[(depth + it * 3) % order.size] }
+        return base.with(base.quota + lap, (base.layers + lap).coerceAtMost(10), more, (lap * 0.37f) % 1f)
     }
-    private fun max(a: Float, b: Float) = if (a > b) a else b
 
     fun label(depth: Int): String { val lap = depth / all.size; return at(depth).name + if (lap > 0) " " + (lap + 1) else "" }
 
-    private fun turnHue(c: Rgb, turn: Float): Rgb {
+    fun turnHue(c: Rgb, turn: Float): Rgb {
         // rotate around the grey axis
         val a = turn * 2.0 * Math.PI
         val cs = Math.cos(a).toFloat(); val sn = Math.sin(a).toFloat() * 0.57735f; val k = (1f - cs) / 3f
@@ -83,8 +135,11 @@ object Galaxies {
     }
 }
 
+/** Where to go after a giant. The wild way is harder and pays more. */
+class Route(val wild: Boolean, val twist: Twist?)
+
 /** What a beaten giant leaves you. One of three, for the rest of the run. Some can be taken again and add up. */
-enum class Power(val title: String, val line: String, val most: Int) {
+enum class Power(val title: String, val line: String, val most: Int, /** 0 is there from the start, others wait for this rank. */ val rank: Int = 0) {
     MAW("WIDE MAW", "Every star feeds you 25% more", 2),
     REACH("LONG REACH", "Grab and tear from 35% further away", 2),
     CORE("IRON CORE", "A crash takes less of your mass", 2),
@@ -93,4 +148,10 @@ enum class Power(val title: String, val line: String, val most: Int) {
     BLAST("CHAIN BLAST", "Every star you burst tears its neighbors", 2),
     SENSE("DEEP SENSE", "Time slows while the ring closes", 1),
     SPARE("SECOND LIFE", "Heals you when a crash would end the run", 3),
+    FOCUS("STEADY HAND", "Perfect is half again as easy to hit", 1, 3),
+    LINKS("LONG CHAIN", "Chains last 60% longer", 1, 5),
+    ECHO("ECHO", "A Perfect also bursts the nearest star", 1, 8),
+    COLD("COLD HEART", "Beams and comets take half as much", 1, 11),
+    BANE("GIANT'S BANE", "Your dives wear giants down twice as fast", 1, 14),
+    SHELL("HARD LIGHT", "Every 25 seconds a shell takes one crash", 1, 18),
 }

@@ -13,13 +13,15 @@ enum class Thumb {
     TAPPER,
     /** Understands the ring, reacts slowly, and misses the cue now and then. */
     LATE,
+    /** A strong new player, set to match a real one: knows what to do, but looks away, panics and lets go early now and then. */
+    KEEN,
     /** Lets go when the cue comes. */
     AVERAGE,
     /** Reads the ring and aims for the last moment. */
     SHARP,
 }
 
-class Bot(seed: Long, val thumb: Thumb) {
+class Bot(seed: Long, val thumb: Thumb, /** How often it takes the wild way. */ val bold: Float = 0.5f) {
     constructor(seed: Long, skill: Float) : this(seed, if (skill >= 0.8f) Thumb.SHARP else if (skill >= 0.4f) Thumb.AVERAGE else Thumb.LATE)
 
     private val rnd = Random(seed)
@@ -35,6 +37,7 @@ class Bot(seed: Long, val thumb: Thumb) {
     fun press(s: Sim): Boolean {
         val dt = Tuning.DT
         if (s.offer != null) { s.choose(rnd.nextInt(s.offer!!.size)); down = false; wait = 0.5f; return false }
+        if (s.routes != null) { s.take(if (rnd.nextFloat() < bold) 1 else 0); down = false; wait = 0.5f; return false }
         since += dt
         if (!down) {
             wait -= dt
@@ -51,18 +54,19 @@ class Bot(seed: Long, val thumb: Thumb) {
             t == null -> since > 0.8f
             else -> letGo(s, dt)
         }
-        if (up) { down = false; wait = when (thumb) { Thumb.TAPPER -> 0.10f + 0.12f * rnd.nextFloat(); Thumb.HOLDER -> 0.18f; Thumb.LATE -> 0.22f + 0.25f * rnd.nextFloat(); Thumb.AVERAGE -> 0.12f + 0.18f * rnd.nextFloat(); Thumb.SHARP -> 0.05f + 0.10f * rnd.nextFloat() } }
+        if (up) { down = false; wait = when (thumb) { Thumb.TAPPER -> 0.10f + 0.12f * rnd.nextFloat(); Thumb.HOLDER -> 0.18f; Thumb.LATE, Thumb.KEEN -> 0.22f + 0.25f * rnd.nextFloat(); Thumb.AVERAGE -> 0.12f + 0.18f * rnd.nextFloat(); Thumb.SHARP -> 0.05f + 0.10f * rnd.nextFloat() } }
         return down
     }
 
     private fun plan() {
-        react = when (thumb) { Thumb.LATE -> 0.40f + 0.09f * g(); Thumb.AVERAGE -> 0.27f + 0.06f * g(); else -> 0.2f }
-        if (rnd.nextFloat() < (if (thumb == Thumb.LATE) 0.12f else if (thumb == Thumb.AVERAGE) 0.05f else 0.015f)) react += 0.5f          // wasn't looking
-        goal = when (thumb) { Thumb.TAPPER -> 0.10f + 0.14f * rnd.nextFloat(); Thumb.SHARP -> 0.10f + 0.055f * g(); else -> 0f }
+        react = when (thumb) { Thumb.LATE -> 0.40f + 0.09f * g(); Thumb.KEEN -> 0.36f + 0.11f * g(); Thumb.AVERAGE -> 0.27f + 0.06f * g(); else -> 0.2f }
+        if (rnd.nextFloat() < (if (thumb == Thumb.KEEN) KEEN_SLIPS else if (thumb == Thumb.LATE) 0.12f else if (thumb == Thumb.AVERAGE) 0.05f else 0.015f)) react += 0.5f          // wasn't looking
+        goal = when (thumb) { Thumb.TAPPER -> 0.10f + 0.14f * rnd.nextFloat(); Thumb.SHARP -> 0.10f + 0.055f * g(); Thumb.KEEN -> if (rnd.nextFloat() < 0.22f) 0.55f + 0.5f * rnd.nextFloat() else 0f; else -> 0f }
     }
 
     private fun letGo(s: Sim, dt: Float): Boolean {
         if (thumb == Thumb.SHARP && react < 0.5f) return s.danger < goal.coerceAtLeast(-0.02f) || (s.danger < 0.14f && goal < 0.02f)
+        if (thumb == Thumb.KEEN && goal > 0f && s.danger < goal) return true
         if (s.danger <= s.now && cueAt < 0f) cueAt = 0f
         if (cueAt >= 0f) { cueAt += dt; if (cueAt >= react) return true }
         return false
@@ -70,6 +74,7 @@ class Bot(seed: Long, val thumb: Thumb) {
 
     private fun willing(s: Sim, t: Star): Boolean {
         if (thumb == Thumb.HOLDER || thumb == Thumb.TAPPER) return true
+        if (t.ghost && t.ghostClock > Tuning.GHOST_LIT - 0.8f && thumb != Thumb.LATE) return false
         if (t.beams && (t.beamFire || t.beamWarn) && thumb != Thumb.LATE) return false
         if (t.kind == Kind.CINDER && thumb == Thumb.SHARP) {
             val a = atan2(s.vy, s.vx)
@@ -77,6 +82,8 @@ class Bot(seed: Long, val thumb: Thumb) {
         }
         return true
     }
+
+    companion object { @JvmField var KEEN_SLIPS = 0.36f }
 
     private fun g() = rnd.nextGaussian().toFloat()
 }

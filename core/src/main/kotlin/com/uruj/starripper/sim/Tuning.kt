@@ -8,7 +8,7 @@ object Tuning {
     const val START_MASS = 14f
     const val STARVE_MASS = 3f
     const val HIT_KEEP = 0.5f
-    const val HIT_CAP = 26f               // however big you were, a crash leaves you no more than this
+    const val HOLE_SHIELD = 0.80f         // a black hole loses only this much of what a crash would take
     const val HIT_KILL_MASS = 7f          // a hit that would leave less than this ends the run
     const val BLACK_HOLE_MASS = 46f
     const val BLACK_HOLE_LOST = 28f
@@ -41,7 +41,11 @@ object Tuning {
     const val PERFECT = 0.17f
     const val GREAT = 0.38f
     const val GOOD = 0.70f
-    const val PERFECT_FEEDS = 2.5f        // seconds without hunger after a perfect one
+    /** Seconds without hunger after a perfect one. Less in every galaxy, so nobody can live on timing alone. */
+    fun feeds(depth: Int) = (FEEDS - FEEDS_DEPTH * depth).coerceAtLeast(0.7f)
+    const val FEEDS = 2.2f
+    const val FEEDS_DEPTH = 0.30f
+    const val PACE_DEPTH = 0.06f          // dives get this much faster in every galaxy
     const val WARN = 1.0f                 // the ring appears
     /** The "let go" cue: a reaction from here lands in GREAT. A little less generous in every galaxy, never less than a person needs. */
     fun now(depth: Int) = (0.50f - 0.035f * depth).coerceAtLeast(0.36f)
@@ -50,11 +54,17 @@ object Tuning {
     const val RIP_RANGE = 2.6f
     const val RIP_RATE = 1.9f
 
+    // --- how fast it gets harder
+    const val ARMORED = 0.16f             // share of armored stars at the start of a run
+    const val ARMORED_LATE = 0.28f        // more by the time the giant wakes
+    const val ARMORED_DEPTH = 0.05f       // more in each galaxy
+
     // --- hunger
-    const val HUNGER_BASE = 0.62f
+    const val HUNGER_BASE = 0.70f
     const val HUNGER_SHARE = 0.032f
     const val HUNGER_DEPTH = 0.50f        // more per galaxy
-    const val HUNGER_TIME = 0.024f        // per second of the run
+    const val HUNGER_CURVE = 0.3f        // and that much steeper with every galaxy
+    const val HUNGER_TIME = 0.026f        // per second of the run
     const val HUNGER_GROWS = 0.014f       // per second spent in one galaxy: no dawdling
 
     // --- chain
@@ -64,6 +74,16 @@ object Tuning {
     // --- beams (pulsars and the last giant)
     const val BEAM_LENGTH = 12f
     const val BEAM_HALF = 0.55f
+    // --- comets and rogue holes
+    const val COMET_KEEP = 0.68f
+    const val COMET_SPEED = 19f
+    const val WELL_REACH = 15f
+    const val WELL_PULL = 30f
+    const val PLATE = 1.25f               // how far a plate stands above a giant's skin
+    const val PLATE_HALF = 0.62f          // radians to each side
+    const val GHOST_LIT = 3.4f            // seconds a ghost star glows, and the whole round
+    const val GHOST_ROUND = 5.2f
+
     const val BEAM_KEEP = 0.80f           // mass left after a beam touches you
 
     fun playerRadius(mass: Float) = 0.42f * Math.pow((mass / 10f).toDouble(), 0.45).toFloat()
@@ -72,8 +92,8 @@ object Tuning {
         return 22f * (1f + 0.105f * l)
     }
     /** How many hits you live through from here. */
-    fun afterHit(mass: Float, keep: Float = HIT_KEEP) = Math.min(mass * keep, HIT_CAP * keep / HIT_KEEP)
-    fun hitsLeft(mass: Float, keep: Float = HIT_KEEP): Int { var m = mass; var n = 0; while (n < 6) { m = afterHit(m, keep); if (m < HIT_KILL_MASS) break; n++ }; return n }
+    fun afterHit(mass: Float, keep: Float, hole: Boolean) = mass * (if (hole) 1f - (1f - keep) * HOLE_SHIELD else keep)
+    fun hitsLeft(mass: Float, keep: Float, hole: Boolean): Int { var m = mass; var h = hole; var n = 0; while (n < 9) { m = afterHit(m, keep, h); if (m < BLACK_HOLE_LOST) h = false; if (m < HIT_KILL_MASS) break; n++ }; return n }
     /** The mass under which the next hit ends the run. */
-    fun fatalBelow(keep: Float = HIT_KEEP) = HIT_KILL_MASS / keep
+    fun fatalBelow(keep: Float, hole: Boolean) = HIT_KILL_MASS / (if (hole) 1f - (1f - keep) * HOLE_SHIELD else keep)
 }

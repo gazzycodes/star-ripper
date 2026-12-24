@@ -6,6 +6,31 @@ uniform float u_time;
 void main() {
     float seed = v_misc.x, damage = v_misc.y, tear = v_misc.z, kind = v_misc.w;
     vec2 p = v_uv;
+    if (kind > 4.5 && kind < 5.5) {          // a rogue hole: nothing in the middle, stolen fire around it
+        float r = length(p), an = atan(p.y, p.x);
+        float x = r - 1.0;
+        float arm = texture(u_noise, vec2(an * 0.3183 + log(max(r, 0.2)) * 0.62 + u_time * 0.10 + seed, r * 0.10 - u_time * 0.12)).r;
+        float arm2 = texture(u_noise, vec2(an * 0.6366 + log(max(r, 0.2)) * 1.1 + u_time * 0.17, r * 0.21 - u_time * 0.2 + seed)).g;
+        float disk = smoothstep(0.0, 0.10, x) * exp(-x * 2.1) * (0.25 + 1.5 * arm * arm + 1.4 * pow(arm2, 3.0));
+        disk *= 1.0 + 0.55 * sin(an + u_time * 0.4);
+        vec3 col = mix(v_color, vec3(1.0, 0.86, 0.62), exp(-max(x, 0.0) * 5.0)) * disk * 1.35;
+        float lip = x * 22.0 - 0.8; col += vec3(1.0, 0.80, 0.55) * exp(-lip * lip) * 1.5;
+        float in1 = 1.0 - smoothstep(0.97, 1.02, r);
+        col *= 1.0 - in1;
+        o = vec4(col * (1.0 - smoothstep(1.9, 2.6, r)), max(in1, exp(-max(x, 0.0) * 1.8) * 0.55 * (1.0 - smoothstep(1.7, 2.5, r))));
+        return;
+    }
+    if (kind > 5.5) {                        // a comet: a lump of ice in its own light
+        float r = length(p); vec2 back = -v_tear; float al2 = dot(p, back);
+        float n = texture(u_noise, p * 0.22 + seed + u_time * 0.05).r;
+        float body = 1.0 - smoothstep(0.86 + n * 0.16, 0.96 + n * 0.16, r);
+        vec3 ice = mix(vec3(0.20, 0.42, 0.62), vec3(1.0), smoothstep(0.4, 0.8, n + 0.25 * (1.0 - r))) * (0.65 + 0.9 * max(-al2, 0.0));
+        float coma = exp(-max(r - 0.9, 0.0) * 2.6) * 0.75 + exp(-length(p - back * max(al2, 0.0)) * 2.4) * exp(-max(al2, 0.0) * 0.8) * 0.6;
+        coma *= 1.0 - smoothstep(1.7, 2.6, r);
+        o = vec4(ice * body * 1.2 + v_color * coma * (1.0 - body) * 1.3, body);
+        return;
+    }
+    float ghost = kind < 0.46 ? kind / 0.45 : 0.0;       // 0 solid, 1 all but gone
     float d0 = max(length(p), 1e-4);
     vec2 dir = p / d0;
     float al = dot(dir, v_tear);
@@ -81,6 +106,13 @@ void main() {
         col += cor * (1.0 - cover) * fade;
     } else {
         col += vec3(0.10, 0.18, 0.40) * exp(-out1 * 9.0) * 0.35 * (1.0 - cover) * fade;
+    }
+    if (ghost > 0.001) {                     // only a pearly outline is left of it
+        float shell = exp(-pow((d - 0.96) * 9.0, 2.0));
+        vec3 film = 0.5 + 0.5 * cos(d * 9.0 + ang * 2.0 + u_time * 1.4 + vec3(0.0, 2.1, 4.2));
+        float k = 1.0 - ghost; k *= k;
+        col = col * k + (base * 0.4 + film * 0.35) * shell * ghost * 0.42;
+        cover *= k;
     }
     o = vec4(col, cover);
 }

@@ -40,26 +40,28 @@ class Painting(private val r: Renderer) : Disposable {
     fun build(s: Sim) {
         clear()
         sim = s
-        val src = s.path
-        if (src.size < 10) return
+        if (s.path.size < 10) return
+        // a long run would paint over itself until only white is left, so its swings are laid out along the arm of a galaxy instead
+        val arm = if (s.splashes.size > 26) Arm(s.path) else null
+        val src: List<PathPoint> = arm?.points ?: s.path
         // turn it so its long side stands up, then fit it with room to breathe
         var mx = 0.0; var my = 0.0
         for (p in src) { mx += p.x; my += p.y }; mx /= src.size; my /= src.size
         var xx = 0.0; var yy = 0.0; var xy = 0.0
         for (p in src) { val a = p.x - mx; val b = p.y - my; xx += a * a; yy += b * b; xy += a * b }
-        val turn = (Math.PI / 2 - 0.5 * atan2(2 * xy, xx - yy)).toFloat() + 0.10f
+        val turn = if (arm != null) 0f else (Math.PI / 2 - 0.5 * atan2(2 * xy, xx - yy)).toFloat() + 0.10f
         val c = cos(turn); val sn = sin(turn)
         var x0 = 1e9f; var x1 = -1e9f; var y0 = 1e9f; var y1 = -1e9f
         fun tx(x: Float, y: Float) = ((x - mx) * c - (y - my) * sn).toFloat()
         fun ty(x: Float, y: Float) = ((x - mx) * sn + (y - my) * c).toFloat()
         for (p in src) { val a = tx(p.x, p.y); val b = ty(p.x, p.y); x0 = min(x0, a); x1 = max(x1, a); y0 = min(y0, b); y1 = max(y1, b) }
-        val k = min(W * 0.80f / max(8f, x1 - x0), H * 0.72f / max(8f, y1 - y0)).coerceAtMost(34f)
+        val k = min(W * (if (arm != null) 0.90f else 0.80f) / max(8f, x1 - x0), H * (if (arm != null) 0.82f else 0.72f) / max(8f, y1 - y0)).coerceAtMost(34f)
         val ox = W * 0.5f - (x0 + x1) * 0.5f * k; val oy = H * 0.54f - (y0 + y1) * 0.5f * k
 
         // even spacing keeps the strands smooth and the count sane
         var total = 0f
         for (i in 1 until src.size) total += hypot(src[i].x - src[i - 1].x, src[i].y - src[i - 1].y)
-        val gap = max(total / 2400f, 0.30f)
+        val gap = max(total / (if (arm != null) 3400f else 2400f), 0.30f)
         val pts = ArrayList<PathPoint>(); pts += src[0]; var run = 0f
         for (i in 1 until src.size) { run += hypot(src[i].x - src[i - 1].x, src[i].y - src[i - 1].y); if (run >= gap) { pts += src[i]; run = 0f } }
         // round off the corners between samples
@@ -73,6 +75,8 @@ class Painting(private val r: Renderer) : Disposable {
         }
         val n = pts.size
         if (n < 4) return
+        val strands = if (arm != null) 9 else STRANDS
+        gain = if (arm != null) min(1.15f, sqrt(30000f / max(1f, total * k)) * 1.15f) else 1f
         val step = total / n
         val px = FloatArray(n) { tx(pts[it].x, pts[it].y) * k + ox }; val py = FloatArray(n) { ty(pts[it].x, pts[it].y) * k + oy }
         val seed = (s.seed % 1000) * 0.731f
@@ -83,9 +87,9 @@ class Painting(private val r: Renderer) : Disposable {
             m = 0
         }
         val thick = (0.55f + 0.030f * k).coerceIn(0.9f, 2.2f)
-        for (st in 0 until STRANDS) {
-            val q = st / (STRANDS - 1f) * 2f - 1f
-            val last = st == STRANDS / 2
+        for (st in 0 until strands) {
+            val q = st / (strands - 1f) * 2f - 1f
+            val last = st == strands / 2
             for (i in 0 until n) {
                 if (m + 2 * F > buf.size) { flush(); if (i > 0) for (b in i - 1 until i) m = put(buf, m, px, py, n, b, q, k, seed, pts, thick, last, step, ::wave) }
                 m = put(buf, m, px, py, n, i, q, k, seed, pts, thick, last, step, ::wave)
@@ -98,7 +102,7 @@ class Painting(private val r: Renderer) : Disposable {
         if (glintCount > 0) {
             val v = FloatArray(glintCount * 6 * F); var o = 0
             for (i in 0 until glintCount) {
-                val sp = g[i]; val x = tx(sp.x, sp.y) * k + ox; val y = ty(sp.x, sp.y) * k + oy; val rad = (sp.r * k * 2.4f).coerceIn(16f, 150f)
+                val sp = g[i]; val wx = arm?.x(sp.at, sp.x, sp.y) ?: sp.x; val wy = arm?.y(sp.at, sp.x, sp.y) ?: sp.y; val x = tx(wx, wy) * k + ox; val y = ty(wx, wy) * k + oy; val rad = (sp.r * k * 2.4f).coerceIn(16f, 150f)
                 for (e in intArrayOf(0, 1, 2, 2, 3, 0)) {
                     val sx = if (e == 0 || e == 3) -1f else 1f; val sy = if (e < 2) -1f else 1f
                     v[o] = x + sx * rad; v[o + 1] = y + sy * rad; v[o + 2] = sx; v[o + 3] = sy; v[o + 4] = sp.color.r; v[o + 5] = sp.color.g; v[o + 6] = sp.color.b; v[o + 7] = 1f; o += F
@@ -107,6 +111,34 @@ class Painting(private val r: Renderer) : Disposable {
             glints = Mesh(true, glintCount * 6, 0, Gl.attr(2, "a_pos"), Gl.attr(2, "a_uv"), Gl.attr(4, "a_color")).apply { setVertices(v) }
         }
         ready = true; shown = -1f
+    }
+
+    private var gain = 1f
+
+    /** Every swing keeps its true shape; only the road between them is bent into a spiral. */
+    private class Arm(path: List<PathPoint>) {
+        private val n = path.size
+        private val mx = FloatArray(n); private val my = FloatArray(n); private val gx = FloatArray(n); private val gy = FloatArray(n); private val ca = FloatArray(n); private val sa = FloatArray(n)
+        private val limit: Float
+        val points: List<PathPoint>
+        init {
+            // where you were on average over a few seconds. What is left after taking that away is the swing itself
+            val half = 110; val sx = DoubleArray(n + 1); val sy = DoubleArray(n + 1)
+            for (i in 0 until n) { sx[i + 1] = sx[i] + path[i].x; sy[i + 1] = sy[i] + path[i].y }
+            for (pass in 0 until 1) for (i in 0 until n) { val a = max(0, i - half); val b = min(n, i + half + 1); mx[i] = ((sx[b] - sx[a]) / (b - a)).toFloat(); my[i] = ((sy[b] - sy[a]) / (b - a)).toFloat() }
+            val sizes = FloatArray(n) { hypot(path[it].x - mx[it], path[it].y - my[it]) }.also { it.sort() }
+            val wide = max(4f, sizes[(n * 0.75f).toInt()]); limit = wide * 1.35f
+            val secs = n / 40f; val pace = min(wide * 0.42f, 1500f / secs)
+            val b = wide * 2.3f / 6.2831855f; val first = 1.1f
+            for (i in 0 until n) {
+                val along = pace * i / 40f; val th = sqrt(first * first + 2f * along / b); val r = b * th
+                gx[i] = cos(th) * r; gy[i] = sin(th) * r * 1.16f; ca[i] = cos(th); sa[i] = sin(th)
+            }
+            points = List(n) { i -> val p = path[i]; PathPoint(x(i, p.x, p.y), y(i, p.x, p.y), p.speed, p.mass, p.r, p.g, p.b) }
+        }
+        private fun soft(d: Float) = if (d < 1e-3f) 1f else limit * kotlin.math.tanh(d / limit) / d
+        fun x(at: Int, x: Float, y: Float): Float { val i = at.coerceIn(0, n - 1); val dx = x - mx[i]; val dy = y - my[i]; val k = soft(hypot(dx, dy)); return gx[i] + (dx * ca[i] - dy * sa[i]) * k }
+        fun y(at: Int, x: Float, y: Float): Float { val i = at.coerceIn(0, n - 1); val dx = x - mx[i]; val dy = y - my[i]; val k = soft(hypot(dx, dy)); return gy[i] + (dx * sa[i] + dy * ca[i]) * k }
     }
 
     private fun put(b: FloatArray, at: Int, px: FloatArray, py: FloatArray, n: Int, i: Int, q: Float, k: Float, seed: Float, pts: List<PathPoint>, thick: Float, core: Boolean, gap: Float, wave: (Float, Float) -> Float): Int {
@@ -121,7 +153,7 @@ class Painting(private val r: Renderer) : Disposable {
         val h = thick * (if (core) 1.5f else 1f) * 1.7f
         val t = i / (n - 1f)
         val ends = min(1f, t * 30f)
-        val al = (if (core) 0.62f else 0.17f) * (0.45f + 0.55f * min(1f, p.speed / 26f)) * ends
+        val al = (if (core) 0.62f else 0.17f) * (0.45f + 0.55f * min(1f, p.speed / 26f)) * ends * gain
         val w = if (core) 0.22f else 0.02f
         val hue = q * 0.16f
         var m = at

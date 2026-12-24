@@ -58,6 +58,8 @@ object Gl {
     fun additive() { Gdx.gl.glEnable(GL20.GL_BLEND); Gdx.gl.glBlendFunc(GL20.GL_ONE, GL20.GL_ONE) }
     /** Colour already multiplied by alpha: alpha 0 adds light, alpha 1 covers. */
     fun premultiplied() { Gdx.gl.glEnable(GL20.GL_BLEND); Gdx.gl.glBlendFunc(GL20.GL_ONE, GL20.GL_ONE_MINUS_SRC_ALPHA) }
+    /** Start of a pass that paints every pixel. Saying so saves a phone from loading the old picture first. */
+    fun fresh() { Gdx.gl.glClearColor(0f, 0f, 0f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT) }
     fun opaque() { Gdx.gl.glDisable(GL20.GL_BLEND) }
 }
 
@@ -88,7 +90,7 @@ class Bloom(private val full: FullScreen) : Disposable {
         down.bind(); down.setUniformi("u_tex", 0)
         for (i in levels.indices) {
             val t = levels[i]
-            t.begin()
+            t.begin(); Gl.fresh()
             from.bind(0)
             down.setUniformf("u_px", 1f / from.width, 1f / from.height)
             down.setUniformf("u_first", if (i == 0) 1f else 0f)

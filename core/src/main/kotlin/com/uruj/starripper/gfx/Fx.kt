@@ -48,6 +48,8 @@ class Fx(val particles: Particles) {
     var pulse = 0f
     var danger = 0f                       // red creeping in from the edges when you are nearly gone
     var sky = 1f
+    /** Lights out: only what is near you glows. */
+    var dark = 0f
     /** The closing ring, smoothed so it never jumps. */
     var ringTime = 9f; private set
     var gradeK = 0f; private set
@@ -70,7 +72,7 @@ class Fx(val particles: Particles) {
         camX = s.x; camY = s.y + 5f; camVX = 0f; camVY = 0f
         viewW = Tuning.viewWidth(s.mass)
         punch = 0f; shake = 0f; speed = 1f; freeze = 0f; slow = 1f; flash = 0f; fringe = 0f
-        hole = 0f; holeKick = 0f; dense = 0f; disk = 0f; presence = 1f; tailHead = 0; tailCount = 0; along = 0f; sky = 1f; ringTime = 9f; gradeK = 0f; sense = 0f
+        hole = 0f; holeKick = 0f; dense = 0f; disk = 0f; presence = 1f; tailHead = 0; tailCount = 0; along = 0f; sky = 1f; ringTime = 9f; gradeK = 0f; sense = 0f; dark = 0f
         for (i in 0 until 90) mote(s, false)
     }
 
@@ -133,6 +135,7 @@ class Fx(val particles: Particles) {
             k.r += k.speed * dt; k.speed *= exp(-dt * 1.1f); k.k *= exp(-dt * k.decay)
             if (k.k < 0.02f) k.k = 0f
         }
+        dark += ((if (com.uruj.starripper.sim.Twist.DARK in s.galaxy.twists) 1f else 0f) - dark) * (1f - exp(-real * 1.5f))
         flash *= exp(-real * 6.5f); if (flash < 0.003f) flash = 0f
         fringe *= exp(-real * 4f)
         pulse *= exp(-real * 5f)
@@ -312,7 +315,18 @@ class Fx(val particles: Particles) {
                 bump(if (starved) 0.3f else 1.4f); slowMo(0.14f, 0.35f, 1.3f); fringe = 0.2f
                 if (!starved) { flash = 0.30f; flashColor = Rgb(1f, 0.75f, 0.6f) }
             }
-            Ev.CHAIN_LOST -> {}
+            Ev.COMET -> {
+                explode(e.x, e.y, 1.3f, Rgb(0.6f, 1.0f, 1.3f), e.vx, e.vy, 1.2f, s.spin)
+                shock(e.x, e.y, 1.6f, 26f, 2.6f); bump(0.8f); slowMo(0.25f, 0.07f, 5f); fringe = max(fringe, 0.20f); danger = 0.4f
+            }
+            Ev.NERVE -> { shock(e.x, e.y, 0.5f, 22f, 3.5f); bump(0.15f); fringe = max(fringe, 0.05f) }
+            Ev.SHELL -> { explode(e.x, e.y, 1.6f, Rgb(0.7f, 0.95f, 1.2f), e.vx, e.vy, 1.4f, s.spin); shock(e.x, e.y, 2.2f, 30f, 2.2f); flash = 0.14f; flashColor = Rgb(0.7f, 0.9f, 1f) }
+            Ev.REGROW -> { val g = e.star!!; for (i in 0 until 160) { val a = i * 6.2831855f / 160f; val d = g.r + 6f + 3f * rnd.nextFloat(); particles.add(g.x + cos(a) * d, g.y + sin(a) * d, -cos(a) * 9f, -sin(a) * 9f, 0.6f, 0.06f + 0.05f * rnd.nextFloat(), g.color.r + 0.2f, g.color.g + 0.2f, g.color.b + 0.2f, 1.2f, dr = 0.4f) } }
+            Ev.HURL -> { val g = e.star!!; explode(e.x, e.y, 0.9f, Rgb(0.6f, 1.0f, 1.3f), g.vx, g.vy, 0.6f, s.spin) }
+            Ev.FADED -> { for (i in 0 until 60) { val a = rnd.nextFloat() * 6.2831855f; particles.add(e.x + cos(a) * 1.6f, e.y + sin(a) * 1.6f, cos(a) * 3f, sin(a) * 3f, 0.5f + 0.5f * rnd.nextFloat(), 0.05f, 1f, 0.8f, 1.1f, 0.7f, dr = 1.5f) } }
+            Ev.ECHO -> { val o = e.star!!; explode(o.x, o.y, 1.4f, Rgb(0.8f, 1f, 1.2f), 0f, 0f, 1f, s.spin); shock(o.x, o.y, 0.9f, 24f, 3f) }
+            Ev.ROUTE -> { sky = 0f; shock(s.x, s.y, 2.4f, 34f, 1.8f); if (e.value > 0.5f) { bump(0.6f); flash = 0.12f; flashColor = Rgb(1f, 0.4f, 0.25f) } }
+            Ev.WAYS, Ev.CHAIN_LOST -> {}
         }
     }
 }

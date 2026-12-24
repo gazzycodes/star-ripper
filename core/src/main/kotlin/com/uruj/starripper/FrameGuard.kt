@@ -1,36 +1,95 @@
 package com.uruj.starripper
 
 /**
- * Watches real screen time (never game time, so slow motion can't fool it) and trades a little sharpness for smoothness.
- * It never removes an effect. If the sharpness floor isn't enough at the screen's top speed, it settles for a steady 60.
+ * Watches real screen time (never game time, so slow motion can't fool it) and trades sharpness for smoothness, both ways.
+ * It never removes an effect. Short stutters are ignored. A drop that doesn't help is taken back, because then the picture was
+ * not the reason. When there is room again it sharpens again, and it learns how long to wait so it never swings up and down.
  */
-class FrameGuard(start: Float) {
-    var scale = start; private set
+class FrameGuard(
+    /** The sharpness the picture was designed for. */
+    val design: Float,
+    /** Where to begin, for example where the last session ended. */
+    start: Float = design,
+    /** As sharp as it may ever get. */
+    val best: Float = (design * 1.15f).coerceAtMost(1f),
+) {
+    companion object { const val FLOOR = 0.62f; const val STEP = 0.06f; private const val WINDOW = 90 }
+
+    var scale = start.coerceIn(FLOOR, best); private set
     var capped = false; private set
     var fps = 0f; private set
     /** Slowest frame of the last second, in milliseconds. */
     var worst = 0f; private set
-    private var sum = 0f; private var n = 0; private var late = 0; private var skip = 60
     private var clock = 0f; private var frames = 0; private var peak = 0f
 
-    /** Call after a pause, a resize or a new run: the first frames say nothing about the phone. */
-    fun settle(frames: Int = 60) { skip = frames; sum = 0f; n = 0; late = 0 }
+    private var sum = 0f; private var n = 0; private var late = 0; private var skip = 60
+    private var heavy = 0                  // heavy windows in a row
+    private var good = 0f                  // seconds of smooth play since the last change
+    private var wait = 6f                  // seconds of smooth play before trying sharper
+    private var sinceRaise = 99f
+    private var beforeDrop = 0f; private var useless = 0; private var dropped = 0f
+    private var excuse = 0f                // seconds in which the screen itself is the slow part
+    private var grace = 45f
+    private var cappedFor = 0f; private var capFails = 0
 
-    /** Returns true when [scale] or [capped] changed. */
-    fun frame(real: Float, refresh: Float, playing: Boolean): Boolean {
+    /** Call after a pause, a resize or a new run: the first frames say nothing about the phone. */
+    fun settle(frames: Int = 45) { skip = frames; sum = 0f; n = 0; late = 0 }
+
+    /** Call when a run begins: a phone that has cooled down gets another chance at its full speed. */
+    fun fresh() {
+        if (capped && cappedFor > 60f && capFails < 3) { capped = false; cappedFor = 0f; good = 0f; heavy = 0 }
+        if (wait > 24f) wait = 24f
+        settle()
+    }
+
+    /** [quiet] says a change would not be noticed now. Returns true when [scale] or [capped] changed. */
+    fun frame(real: Float, refresh: Float, playing: Boolean, quiet: Boolean = false): Boolean {
         clock += real; frames++; if (real > peak) peak = real
         if (clock >= 1f) { fps = frames / clock; worst = peak * 1000f; clock = 0f; frames = 0; peak = 0f }
         if (!playing || real > 0.25f) return false
+        if (capped) cappedFor += real
+        sinceRaise += real; excuse -= real
         if (skip > 0) { skip--; return false }
-        val target = 1f / (if (capped) 60f else refresh.coerceIn(50f, 125f))
+        val hz = if (capped || excuse > 0f) minOf(60f, refresh) else refresh.coerceIn(50f, 125f)
+        val target = 1f / hz
         sum += real; n++
         if (real > target * 1.45f) late++
-        if (n < 120) return false
-        val avg = sum / n; val bad = late > n / 7 || avg > target * 1.22f
+        if (n < WINDOW) return false
+        val avg = sum / n; val bad = avg > target * 1.16f && late > n / 6
+        val span = sum; val share = late.toFloat() / n
         sum = 0f; n = 0; late = 0
-        if (!bad) return false
-        if (scale > 0.60f) { scale = (scale - 0.07f).coerceAtLeast(0.58f); settle(40); return true }
-        if (!capped && refresh > 75f) { capped = true; scale = 0.78f; settle(80); return true }
-        return false
+
+        if (beforeDrop > 0f) {               // did the last drop help at all?
+            if (bad && avg > beforeDrop * 0.96f) useless++ else useless = 0
+            beforeDrop = 0f
+            if (useless >= 2) {              // no: something else holds the frames back, most likely the screen's own rate
+                useless = 0; heavy = 0; good = 0f; excuse = grace; grace = (grace * 3f).coerceAtMost(600f)
+                scale = (scale + dropped).coerceAtMost(best); dropped = 0f
+                settle(); return true
+            }
+            if (useless == 0) dropped = 0f
+        }
+        if (bad) {
+            good = 0f; heavy++
+            if (heavy < (if (avg < target * 1.7f) 3 else 2)) return false
+            heavy = 0
+            if (sinceRaise < 8f) wait = (wait * 2f).coerceAtMost(120f)      // that raise was too much for this phone right now
+            sinceRaise = 99f
+            if (scale > FLOOR + 0.01f) {
+                val to = (scale - (if (avg > target * 1.75f) STEP * 2 else STEP)).coerceAtLeast(FLOOR)
+                dropped += scale - to; scale = to; beforeDrop = avg; settle(30); return true
+            }
+            if (!capped && refresh > 75f) { capped = true; cappedFor = 0f; capFails++; scale = design; settle(80); return true }
+            return false
+        }
+        heavy = 0
+        if (share > 0.08f) return false      // smooth enough to stay, not smooth enough to ask for more
+        good += span
+        if (scale >= best - 0.005f) return false
+        val need = if (scale >= design - 0.005f) wait * 3f else wait
+        if (good < need || !(quiet || good > need * 1.8f)) return false
+        scale = (scale + STEP).let { if (scale < design && it > design) design else it }.coerceAtMost(best)
+        good = 0f; sinceRaise = 0f; settle(30)
+        return true
     }
 }

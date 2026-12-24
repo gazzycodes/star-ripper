@@ -12,7 +12,7 @@ class Save {
     var music: Boolean by B("music", true); var sound: Boolean by B("sound", true); var buzz: Boolean by B("buzz", true)
     var shake: Boolean by B("shake", true); var fps: Boolean by B("fps", false); var saver: Boolean by B("saver", false)
     /** Sharpness the frame-rate guard settled on for this phone, in percent. 0 means not learned yet. */
-    var sharp: Int by I("sharp2")
+    var sharp: Int by I("sharp4")
 
     fun flush() = p.flush()
 
