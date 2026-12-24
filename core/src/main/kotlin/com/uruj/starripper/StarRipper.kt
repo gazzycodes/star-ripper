@@ -115,7 +115,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         Gdx.input.inputProcessor = Touch()
         contextId = phone.graphicsId()
         toTitle()
-        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString} best=${save.best}")
+        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString} best=${save.best} points=${progress.points} missions=${progress.missionsDone} runs=${save.runs} reached=${save.reached}")
     }
 
     /** The graphics context died while the app was away: build the drawing side again, keep the run. */
@@ -266,6 +266,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         save.bestTime = max(save.bestTime, sim.time.toInt()); save.bestChain = max(save.bestChain, sim.bestChain)
         val g = progress.bank(t, runDay); gained += g.done; if (g.newSeal) sealNow = true
         save.flush()
+        Gdx.app.log("StarRipper", "SR written points=${progress.points} best=${save.best} missions=${progress.missionsDone}")
     }
 
     /** Off the playing field: only the pad, and a little pulse if asked. */
@@ -285,7 +286,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     // ------------------------------------------------------------------ the frame
 
-    private var drawn = 0
+    private var drawn = 0; private var mapIn = 0f
     override fun render() {
         if (drawn == 0) phone.step("first frame")
         val raw = Gdx.graphics.deltaTime
@@ -326,6 +327,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (save.fps) readout()
         ui.flush()
         ui.endTouches()
+        mapIn -= raw; if (mapIn <= 0f) { mapIn = 0.7f; ui.map()?.let { Gdx.app.log("StarRipper", "SR buttons $it") } }
         tapped = false
         // nothing moves behind a pause menu or a finished painting, so stop drawing until a finger lands
         val still = if (pages.page != Pages.Page.NONE) !pages.moving && pages.page != Pages.Page.DAILY else paused || (mode == Mode.RESULT && draw >= 1f && modeTime > 6f)

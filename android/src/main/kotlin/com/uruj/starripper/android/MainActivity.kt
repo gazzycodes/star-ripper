@@ -5,10 +5,13 @@ import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
+import android.hardware.display.DisplayManager
 import android.media.AudioTrack
 import android.opengl.EGL14
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -24,6 +27,9 @@ import com.uruj.starripper.PcmOut
 import com.uruj.starripper.Platform
 import com.uruj.starripper.StarRipper
 import com.uruj.starripper.sim.Bot
+import com.uruj.starripper.sim.Ev
+import com.uruj.starripper.sim.Power
+import com.uruj.starripper.sim.Thumb
 
 class MainActivity : AndroidApplication(), Platform {
     private var vibrator: Vibrator? = null
@@ -48,11 +54,19 @@ class MainActivity : AndroidApplication(), Platform {
             disableAudio = true              // the game brings its own mixer
             r = 8; g = 8; b = 8; a = 0; depth = 0; stencil = 0; numSamples = 0
         }
-        val game = if (BuildConfig.DEBUG && intent.getBooleanExtra("autoplay", false)) AutoPlay(this, intent.getIntExtra("depth", 0)) else StarRipper(this)
+        val game = if (BuildConfig.DEBUG && intent.getBooleanExtra("scenes", false)) Scenes(this) else if (BuildConfig.DEBUG && intent.getBooleanExtra("autoplay", false)) AutoPlay(this, intent.getIntExtra("depth", 0)) else StarRipper(this)
         view = initializeForView(game, config) as? SurfaceView
         setContentView(view)
         hz = currentHz()
+        // Android changes the screen's pace by itself, for heat or battery. The game must know, or it takes a slower screen for a slow phone
+        (getSystemService(DISPLAY_SERVICE) as DisplayManager).registerDisplayListener(paces, Handler(Looper.getMainLooper()))
     }
+    private val paces = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(id: Int) {}
+        override fun onDisplayRemoved(id: Int) {}
+        override fun onDisplayChanged(id: Int) { hz = currentHz() }
+    }
+    override fun onDestroy() { (getSystemService(DISPLAY_SERVICE) as DisplayManager).unregisterDisplayListener(paces); super.onDestroy() }
 
     /** Debug builds only: plays by itself so an emulator can show real play. */
     private class AutoPlay(p: Platform, private val depth: Int) : StarRipper(p) {
@@ -62,6 +76,30 @@ class MainActivity : AndroidApplication(), Platform {
             next += com.badlogic.gdx.Gdx.graphics.deltaTime
             if (next > 3f && (mode == Mode.TITLE || mode == Mode.RESULT && next > 12f)) { next = 0f; begin(depth); useBot(Bot(7, 0.8f)) }
         }
+    }
+
+    /** Debug builds only: visits every galaxy's giant, its gifts, both ways on and the tutorial, skipping the flying in between. */
+    private class Scenes(p: Platform) : StarRipper(p) {
+        private fun log(s: String) = Log.i("StarRipper", "SR scene $s")
+        private fun wait(name: String, secs: Float) = sequence { drawing = true; var t = -0.3f; while (t < secs) { t += com.badlogic.gdx.Gdx.graphics.deltaTime.coerceAtMost(0.5f); if (t >= 0f && t - 0.5f < 0f && !said) { said = true; log(name) }; yield(Unit) }; said = false }
+        private var said = false
+        private fun until(limit: Float, done: () -> Boolean) = sequence { drawing = false; var t = 0f; while (t < limit && !done()) { repeat(30) { if (!done()) { t += 1 / 60f; if (sim.mass < 70f) sim.mass = 70f; frame(1 / 60f) } }; yield(Unit) }; drawing = true }
+        private val script = sequence {
+            yieldAll(wait("title", 3f))
+            for (d in 0..6) {
+                begin(d); while (sim.offer != null) sim.choose(0); repeat(3) { sim.powers += Power.SPARE }
+                useBot(Bot(7L + d, Thumb.SHARP)); var layer = false; var gift = false
+                watch = { e -> if (e.type == Ev.GIANT_LAYER) layer = true; if (e.type == Ev.OFFER) { gift = true; useBot(null) } }
+                yieldAll(until(200f) { layer || gift || mode != Mode.PLAY }); if (!gift) yieldAll(wait("giant_${d + 1}", 5f))
+                yieldAll(until(200f) { gift || mode != Mode.PLAY }); useBot(null)
+                if (sim.offer == null) { log("missed_${d + 1}"); continue }
+                yieldAll(wait("gift_${d + 1}", 4f)); while (sim.offer != null) sim.choose(0)
+                yieldAll(wait("ways_${d + 1}", 4f)); sim.take(d % 2); useBot(Bot(3L + d, Thumb.SHARP)); yieldAll(wait("galaxy_${d + 2}", 6f))
+            }
+            watch = null; learn(); useBot(Bot(4, Thumb.LATE)); yieldAll(wait("tutorial", 8f)); yieldAll(until(200f) { tutor?.done != false }); yieldAll(wait("tutorial_end", 5f)); useBot(null)
+            begin(0); useBot(Bot(3, Thumb.HOLDER)); drawing = false; yieldAll(sequence { while (mode != Mode.RESULT) { repeat(30) { if (mode != Mode.RESULT) frame(1 / 60f) }; yield(Unit) } }); yieldAll(wait("result", 8f)); log("all done")
+        }.iterator()
+        override fun render() { super.render(); if (script.hasNext()) script.next() }
     }
 
     private fun currentHz(): Float {

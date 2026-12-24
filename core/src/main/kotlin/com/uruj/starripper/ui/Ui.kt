@@ -59,6 +59,13 @@ class Ui : Disposable {
     fun covers(x: Float, y: Float) = hits.any { x in it.x..(it.x + it.w) && y in it.y..(it.y + it.h) }
     /** Middle of the button whose name starts with [word], if it is on screen. For tests. */
     fun find(word: String): Pair<Float, Float>? = hits.lastOrNull { it.name.startsWith(word) }?.let { it.x + it.w / 2 to it.y + it.h / 2 }
+    private var mapped = 0
+    /** Where every button is, once after each change. Lets a test on a phone press them by name. */
+    fun map(): String? {
+        var k = hits.size; for (i in hits.indices) k = k * 31 + hits[i].name.hashCode() + hits[i].y.toInt()
+        if (k == mapped) return null
+        mapped = k; return hits.joinToString(";") { "${it.name.replace(' ', '_')}=${(it.x + it.w / 2).toInt()},${(h - it.y - it.h / 2).toInt()}" }
+    }
     fun touchDown(x: Float, y: Float) { pressX = x; pressY = y; downX = x; downY = y }
     fun touchUp(x: Float, y: Float) { tapX = x; tapY = y; downX = -1f }
     fun endTouches() { tapX = -1f; tapY = -1f }

@@ -18,16 +18,20 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 - **Fling:** let go and you leave along the dots.
 - **Chain:** each star ripped soon after the last raises the multiplier.
 - **Hunger:** you lose mass all the time. A perfect release stops it for a few seconds.
-- **Crashes:** a crash halves you. The mark on the mass bar shows where the next one ends the run.
+- **Crashes:** a crash halves you, or takes about a third once you are a black hole. The mark on the mass bar shows where the next one ends the run.
 - **Black hole:** at 46 mass. Small stars are eaten on touch.
-- **Giants:** one guards the way out of every galaxy, in 4 to 8 layers. Break them all and choose one of three powers.
-- **Galaxies:** Emberveil, Twinfall (twin stars) and Pulse Deep (pulsars that fire beams). After that they come back in new colours with every danger at once.
+- **Giants:** one guards the way out of every galaxy, in 5 to 10 layers, and each fights in its own way. Break them all, choose one of three powers, then choose your way on: quiet, or wild with an extra twist, more points and two powers from its giant.
+- **Galaxies:** Emberveil, Twinfall (twin stars), Pulse Deep (pulsars that fire beams), Frostwake (comets), Hollow Sea (rogue holes) and Ghostlight (stars that fade). After that they come back in new colours, each lap with one more twist.
+- **What stays:** missions, a rank that adds new powers to the gifts of giants, and tail looks. Everything is earned by playing and kept on the phone.
+- **Daily sky:** one map a day, the same for everyone, made from the date. No server, and missing a day costs nothing.
+- **Learning:** a playable tutorial that starts by itself the first time, and a guide to every star, danger, giant and power.
 
 ## Where things are
 
 | Path | What |
 | --- | --- |
-| `core/.../sim` | The rules, with no graphics: fixed 120 steps a second, one input. `Tuning.kt` holds every feel number, `Galaxy.kt` holds the galaxies as data. |
+| `core/.../sim` | The rules, with no graphics: fixed 120 steps a second, one input. `Tuning.kt` holds every feel number, `Galaxy.kt` the galaxies, twists and powers as data, `Tutor.kt` the lessons. |
+| `core/.../meta` | What lasts between runs: missions, ranks, tails, the guide's words. |
 | `core/.../gfx` | Camera, matter, shock waves, and the renderer. `Painting.kt` makes the end-of-run picture. |
 | `core/.../audio` | One mixer: four music layers, effects in key, and the live ripping sound. |
 | `assets/shaders` | All shaders. `lens.frag` marches light around the black hole. |
@@ -42,10 +46,10 @@ gradle :core:test                   # the rules, checked with bots
 gradle :android:assembleRelease     # needs the Android SDK
 ```
 
-`desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone. `Buttons` presses every button through the real touch input and then throws random fingers at the game. `Cost` measures what a frame costs to draw.
+`desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Walk`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone. `Buttons` presses every button through the real touch input and then throws random fingers at the game. `Cost` measures what a frame costs to draw.
 
 ## Smoothness
 
-The frame-rate guard measures real screen time and may lower only the sharpness of the light picture, then settle for a steady 60. It never drops an effect. Settings has a frame-rate readout. Pause and finished result screens stop drawing altogether.
+The frame-rate guard measures real screen time and may lower only the sharpness of the light picture, undoes that when it didn't help, climbs back when the phone has room, and in the end settles for a steady 60. It never drops an effect. Settings has a frame-rate readout. Pause and finished result screens stop drawing altogether.
 
 The font is Unbounded, under the SIL Open Font License (`assets/fonts/OFL.txt`).
