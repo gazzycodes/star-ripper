@@ -6,7 +6,6 @@ import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.exp
-import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -790,8 +789,9 @@ class Sim(val setup: Setup) {
     private var hitBy: Star? = null
     /** Does the beam of [o] touch the place [px], [py] (seen from its star) [t] seconds from now? */
     private fun burns(o: Star, px: Float, py: Float, t: Float): Boolean {
-        val c = (o.beamClock + t) % o.beamPeriod; if (o.age + t < 1f || c <= o.beamPeriod * Tuning.BEAM_FIRE) return false
-        val d2 = px * px + py * py; val len = o.r + Tuning.BEAM_LENGTH * (if (o.kind == Kind.GIANT) 1.15f else 1f); if (d2 > len * len) return false
+        val len = o.r + Tuning.BEAM_LENGTH * (if (o.kind == Kind.GIANT) 1.15f else 1f); if (px * px + py * py > len * len || o.age + t < 1f) return false
+        var c = o.beamClock + t; while (c >= o.beamPeriod) c -= o.beamPeriod
+        if (c <= o.beamPeriod * Tuning.BEAM_FIRE) return false
         val dark = max(0f, min(t, o.beamPeriod * Tuning.BEAM_FIRE - o.beamClock)); val a = o.beamAngle + o.turn * (dark + (t - dark) * 0.35f)
         val bx = cos(a); val by = sin(a)
         return abs(px * bx + py * by) in o.r..len && abs(-px * by + py * bx) <= Tuning.BEAM_HALF + radius * 0.55f + 0.05f
@@ -799,17 +799,21 @@ class Sim(val setup: Setup) {
     /** Plays free flight forward from here and answers when you would touch something that hurts, or 9. Sets [hitBy]. [but] is the star you are leaving. */
     private fun ahead(but: Star?, secs: Float): Float {
         hitBy = null
-        var qx = x; var qy = y; var ux = vx; var uy = vy; val dt = 1f / 60f; var t = 0f; val small = swallowSize()
+        var qx = x; var qy = y; var ux = vx; var uy = vy; val dt = 1f / 50f; var t = 0f; val small = swallowSize()
         near.clear()
-        for (i in stars.indices) { val o = stars[i]; if (!o.dead && o.lit && !o.shard && hypot(o.x - x, o.y - y) - o.r - o.orbit < 46f * secs + 6f) near += o }
         val cruise = Tuning.CRUISE * (Tuning.viewWidth(mass) / 22f).pow(0.8f) * (if (has(Power.FANG) > 0) 1.12f else 1f)
+        val far = max(hypot(vx, vy), cruise) * secs + 5f; val keep = exp(-dt * Tuning.FLING_KEEP)
+        for (i in stars.indices) { val o = stars[i]; if (o.dead || !o.lit || o.shard) continue; val dx = o.x - x; val dy = o.y - y
+            val r = far + o.r + o.orbit * 2f + (if (o.beams) Tuning.BEAM_LENGTH * 1.15f else if (o.host == null && o.kind != Kind.COMET) 9f else 0f) + (abs(o.vx) + abs(o.vy)) * (if (o.orbit > 0f) 0f else secs); if (dx * dx + dy * dy < r * r) near += o }
         while (t < secs) {
             t += dt
             for (i in near.indices) {
-                val o = near[i]; val ph = o.phase + o.turn * t; val go = max(0f, t - o.delay)
+                val o = near[i]
                 val ox: Float; val oy: Float
-                if (o.orbit > 0f) { ox = o.cx + cos(ph) * o.orbit + (o.host?.vx ?: 0f) * t; oy = o.cy + sin(ph) * o.orbit + (o.host?.vy ?: 0f) * t } else { ox = o.x + o.vx * go; oy = o.y + o.vy * go }
-                val dx = ox - qx; val dy = oy - qy; val d = hypot(dx, dy).coerceAtLeast(0.01f)
+                if (o.orbit > 0f) { val ph = o.phase + o.turn * t; ox = o.cx + cos(ph) * o.orbit + (o.host?.vx ?: 0f) * t; oy = o.cy + sin(ph) * o.orbit + (o.host?.vy ?: 0f) * t } else { val go = max(0f, t - o.delay); ox = o.x + o.vx * go; oy = o.y + o.vy * go }
+                val dx = ox - qx; val dy = oy - qy; val d2 = dx * dx + dy * dy
+                if (!o.beams && d2 > 270f) continue
+                val d = sqrt(d2).coerceAtLeast(0.01f)
                 if (o.beams && t > beamCool && burns(o, -dx, -dy, t)) { hitBy = o; return t }
                 if (d < 16.2f && o.host == null && o.kind != Kind.COMET) {
                     if (o.kind == Kind.WELL) { if (d < Tuning.WELL_REACH) { val k = 1f - d / Tuning.WELL_REACH; val a = Tuning.WELL_PULL * k * (0.35f + k) * (o.r / 1.2f); ux += dx / d * a * dt; uy += dy / d * a * dt } }
@@ -817,7 +821,7 @@ class Sim(val setup: Setup) {
                 }
                 if (d < o.r + radius + 0.12f && o.kind != Kind.GIANT && o !== but && (o.r >= small || o.host != null || o.kind == Kind.WELL || (o.kind == Kind.CINDER && !blackHole))) { hitBy = o; return t }
             }
-            val sp = hypot(ux, uy).coerceAtLeast(0.01f); val n = sp + (cruise - sp) * (1f - exp(-dt * Tuning.FLING_KEEP)); ux *= n / sp; uy *= n / sp
+            val sp = sqrt(ux * ux + uy * uy).coerceAtLeast(0.01f); val n = cruise + (sp - cruise) * keep; ux *= n / sp; uy *= n / sp
             qx += ux * dt; qy += uy * dt
         }
         return 9f
@@ -856,10 +860,10 @@ class Sim(val setup: Setup) {
     private fun look() {
         val t = tether
         if (tick % 6 == 0) watch(Tuning.DT * 6f)
-        if (t != null) { fear = 9f; foe = null; if (tick % 4 == 0) { if (t.kind == Kind.GIANT) { badFling = false; flingFoe = null } else fling(t) } }
+        if (t != null) { fear = 9f; foe = null; if (tick % 6 == 0) { if (t.kind == Kind.GIANT) { badFling = false; flingFoe = null } else fling(t) } }
         else {
             badFling = false; flingFoe = null
-            if (tick % 3 == 0) { val was = fear; fear = if (safe > 0.5f) 9f else ahead(if (time - leftAt < 0.1f) lastLeft else null, Tuning.FORESIGHT); foe = hitBy
+            if (tick % 4 == 0) { val was = fear; fear = if (safe > 0.5f) 9f else ahead(if (time - leftAt < 0.1f) lastLeft else null, Tuning.FORESIGHT); foe = hitBy
                 if (fear < 8f && was > 8f) events += Event(Ev.AHEAD, foe!!.x, foe!!.y, fear, foe) }
             else if (fear < 8f) fear = max(0f, fear - Tuning.DT)
         }

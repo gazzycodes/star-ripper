@@ -20,6 +20,7 @@ object Walk {
             var n = 0
             fun run(sec: Float) { var t = 0f; while (t < sec) { t += 1 / 60f; frame(1 / 60f) } }
             fun shot(name: String) { drawing = true; frame(1 / 60f); drawing = false; Shots.grab("$out/f%03d_$name.png".format(n++)) }
+            fun ok(v: Boolean) { println(if (v) "ok" else "WRONG") }
             fun tap(word: String) {
                 frame(1 / 60f); val b = button(word) ?: run { println("NO BUTTON $word"); return }
                 val x = b.first.toInt(); val y = h - b.second.toInt()
@@ -86,6 +87,12 @@ object Walk {
                     for (id in Tutor.practice.keys) { practice(id); useBot(Bot(5, Thumb.AVERAGE)); run(5f); shot("p$id"); if (id == 0) { var g = 0; while (tutor?.done == false && g++ < 6000) frame(1 / 60f); run(2f); shot("mastered") } }
                     useBot(null); tap("pause"); run(0.2f); shot("paused"); tap("Leave practice"); tap("Guide"); tap("try STAR"); useBot(Bot(5, Thumb.AVERAGE)); var g = 0; while (tutor?.done == false && g++ < 6000) frame(1 / 60f); run(2f); shot("done2"); useBot(null); tap("BACK TO THE GUIDE"); run(0.3f); shot("guide_back")
                     tap("DONE"); tap("settings"); run(0.2f); shot("settings"); tap("Show frame rate"); tap("DONE"); begin(0); useBot(Bot(3, Thumb.HOLDER)); g = 0; while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3f); shot("result_fps")
+                }
+                if ("sheets" in parts) {          // the menus of someone who has played a lot
+                    save.runs = 40; save.taught = true; save.reached = 3; save.num("xp", com.uruj.starripper.meta.Progress.at(33)); save.num("mdone", 30); for (i in 0..30) save.num("done$i", 1); for (i in 0..2) save.num("slot$i", 0); progress = com.uruj.starripper.meta.Progress(save); save.best = 90000
+                    run(1f); shot("title"); tap("Missions"); run(0.3f); shot("missions"); tap("Swap"); run(0.3f); shot("swapped"); ok(button("Swap") == null); tap("DONE"); tap("Tails"); run(0.5f); shot("tails1"); tap("next"); run(0.5f); shot("tails2"); tap("DONE")
+                    for (l in listOf("MAGMA", "VENOM", "ROSE FIRE", "SIGNAL", "FIRE AND ICE", "STARLIGHT", "SUPERNOVA", "TRUE NORTH")) { val k = com.uruj.starripper.meta.Look.values().first { it.title == l }; save.num("xp", com.uruj.starripper.meta.Progress.at(60)); save.mastered = -1L; save.look = k.ordinal; save.hints = false; begin(0); useBot(Bot(5, Thumb.SHARP)); run(7f); shot(l.replace(" ", "")) }
+                    save.replay = false; for (k in 0..2) { begin(0); useBot(Bot(60L + k, Thumb.KEEN)); var g = 0; while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3.2f); shot("result$k") }
                 }
                 if ("result" in parts) { begin(0); useBot(Bot(3, Thumb.KEEN)); var g = 0; while (mode != Mode.RESULT && g++ < 60 * 400) frame(1 / 60f); run(3.5f); shot("result"); beginDaily(); useBot(Bot(4, Thumb.SHARP)); g = 0; while (mode != Mode.RESULT && g++ < 60 * 400) { frame(1 / 60f); if (sim.time > 60f) useBot(Bot(4, Thumb.HOLDER)) }; run(3.5f); shot("result_daily") }
                 Gdx.app.exit()

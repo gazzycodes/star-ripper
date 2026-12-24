@@ -3,7 +3,6 @@ package com.uruj.starripper.sim
 import java.util.Random
 import kotlin.math.atan2
 import kotlin.math.cos
-import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin

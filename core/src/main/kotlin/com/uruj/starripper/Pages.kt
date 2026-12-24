@@ -49,7 +49,7 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
         ui.flush()
         val u = ui.u; val w = ui.w
         ui.panel(-10f, -10f, w + 20f, ui.h + 20f, 0f, 0.020f, 0.012f, 0.045f, 1f)
-        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); Page.MAP -> when (val k = chart.page(ui, r, real, click)) { -2 -> { click(); "close" }; -1 -> ""; else -> { start = k; "start" } }; else -> "" }
+        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui, click); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); Page.MAP -> when (val k = chart.page(ui, r, real, click)) { -2 -> { click(); "close" }; -1 -> ""; else -> { start = k; "start" } }; else -> "" }
         if (page != Page.DAILY && page != Page.MAP && ui.primary("DONE", w / 2 - 230f * u, ui.bottom + 6f * u, 460f * u, 118f * u)) { click(); return "close" }
         return out
     }
@@ -111,7 +111,9 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
         ui.bar(x, y, bw, 20f * u, progress.part(points), 0.55f, 0.80f, 1f, a)
     }
 
-    private fun missions(ui: Ui): String {
+    /** A run is waiting behind this sheet, so its missions stay as they are. */
+    var busy = false
+    private fun missions(ui: Ui, click: () -> Unit): String {
         val u = ui.u; val w = ui.w; var y = head(ui, "MISSIONS"); val m = 48f * u; val bw = w - 2 * m
         y -= 84f * u; rankBar(ui, m, y, bw); y -= 34f * u
         val h = 182f * u
@@ -123,13 +125,14 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
             val have = progress.closest(q)
             ui.bar(m + 30f * u, y + 28f * u, bw - 60f * u, 16f * u, have.toFloat() / q.need, 1f, 0.62f, 0.28f)
             ui.text(if (q.oneRun) (if (have > 0) "Closest so far: ${num(have)} of ${num(q.need)}" else "In one run") else "${num(have)} of ${num(q.need)}", ui.small, m + 30f * u, y + 84f * u, bw, Align.left, 0.80f, 0.77f, 0.95f, 1f, 0.82f)
+            if (progress.canSwap && !busy && ui.secondary("Swap", m + bw - 170f * u, y + 52f * u, 142f * u, 62f * u, ui.small)) { progress.swap(q); click() }
             y -= 16f * u
         }
         ui.text("${progress.missionsDone} missions done", ui.small, m, y - 6f * u, bw, Align.right, 0.75f, 0.72f, 0.92f, 1f, 0.85f)
         ui.text("COMING UP", ui.mid, m, y - 6f * u, bw, Align.left, 1f, 0.88f, 0.62f, 1f, 0.85f); y -= 66f * u
         val foot = ui.bottom + 160f * u; val row = 86f * u
         var r = progress.rank + 1
-        while (y - row > foot && r < 40) {
+        while (y - row > foot && r < 60) {
             val g = progress.gift(r)
             if (g != null) {
                 y -= row
@@ -147,10 +150,11 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
     private fun tails(ui: Ui, r: Renderer, real: Float, click: () -> Unit): String {
         val u = ui.u; val w = ui.w; var y = head(ui, "TAILS")
         ui.center("Looks only. Every tail flies the same", ui.small, y + 6f * u, 0.85f, 0.82f, 0.98f); y -= 44f * u
-        val all = Look.values(); val rows = (all.size + 1) / 2
-        val g = gallery?.takeIf { it.cols == 2 } ?: Gallery(r, 2, rows, 24f, 9f, min(520, (w * 0.46f).toInt())).also { gallery?.dispose(); gallery = it; all.forEachIndexed { i, l -> it.tail(i, l) }; it.draw(0.2f) }
+        val each = 10; val rows = each / 2; val pages = (Look.values().size + each - 1) / each; val all = Look.values().drop(at * each).take(each)
+        val g = gallery?.takeIf { it.cols == 2 } ?: Gallery(r, 2, rows, 24f, 9f, min(520, (w * 0.46f).toInt())).also { gallery?.dispose(); gallery = it; shown = "" }
+        if (shown != "tails$at") { g.clear(); all.forEachIndexed { i, l -> g.tail(i, l) }; g.draw(0.2f); shown = "tails$at"; alive = 0f }
         if (alive < 20f) g.draw(real)
-        val m = 36f * u; val gap = 18f * u; val tw = (w - 2 * m - gap) / 2; val foot = ui.bottom + 150f * u; val th = min(290f * u, (y - foot) / rows - gap)
+        val m = 36f * u; val gap = 18f * u; val tw = (w - 2 * m - gap) / 2; val foot = ui.bottom + 262f * u; val th = min(290f * u, (y - foot) / rows - gap)
         for ((i, l) in all.withIndex()) {
             val x = m + (i % 2) * (tw + gap); val ty = y - (i / 2 + 1) * (th + gap) + gap; val yes = progress.open(l); val on = save.look == l.ordinal
             val p = ui.pressed(x, ty, tw, th)
@@ -162,6 +166,10 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
             ui.text(note, ui.small, x, ty + 56f * u, tw - 24f * u, Align.right, if (on) 1f else 0.62f, if (on) 0.70f else 0.85f, if (on) 0.40f else 1f, 1f, min(0.85f, (tw - 66f * u - ui.width(l.title, ui.mid) * 0.72f) / (ui.width(note, ui.small) + 1f)))
             if (ui.hit(l.title, x, ty, tw, th, 2f * u) && yes && !on) { save.look = l.ordinal; click() }
         }
+        val d = 96f * u; val ny = ui.bottom + 146f * u
+        if (at > 0 && ui.round(w / 2 - 220f * u, ny, d, 2)) { at--; click() }
+        ui.text("${at + 1} of $pages", ui.mid, 0f, ny + d / 2 + ui.mid.capHeight / 2, w, Align.center, 0.9f, 0.88f, 1f)
+        if (at < pages - 1 && ui.round(w / 2 + 220f * u - d, ny, d, 3)) { at++; click() }
         return ""
     }
 

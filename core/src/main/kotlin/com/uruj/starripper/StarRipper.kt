@@ -56,7 +56,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     enum class Mode { TITLE, PLAY, DYING, REPLAY, RESULT }
 
     lateinit var save: Save
-    lateinit var progress: Progress; private set
+    lateinit var progress: Progress; protected set
     lateinit var pages: Pages; private set
     lateinit var ledger: Ledger; private set
     private lateinit var chart: Chart
@@ -83,7 +83,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private var daily = false; private var runDay = 0L
     private var counted = false; private var pointsBefore = 0L; private var openBefore = emptySet<Look>(); private var gained = ArrayList<Mission>(); private var told = HashSet<String>(); private var sealNow = false
     private val toasts = ArrayList<String>(); private var toastTime = 9f
-    private var chase: Triple<String, String, Float>? = null; private var chaseIn = 0f; private var beaten = false
+    private var chase: Triple<String, String, Float>? = null; private var chaseIn = 0f; private var beaten = false; private var topped = false
     private var goal: Goal? = null; private var gifts = emptyList<String>()
     private var seeIn = 0f
     /** Today, counted from 1970, by the phone's own calendar. The test bench can move it. */
@@ -244,6 +244,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     /** Today's sky, the same for everyone. */
     fun beginDaily() { val d = today(); start(Sim(Setup(d * 7919L + 17, fixed = true, first = Galaxies.daily(d))), true, d) }
     fun begin(depth: Int) { startDepth = depth; start(Sim(Setup(System.nanoTime(), depth, progress.pool, hard = ledger.hardOpen && save.hard)), false, today()) }
+    /** Your best of today on the journey: a mark that is fresh every day. */
+    private var todayBest = 0L
     private val board get() = if (daily) Board.DAILY else if (sim.setup.hard) Board.HARD else Board.JOURNEY
 
     private fun start(s: Sim, dailySky: Boolean, day: Long) {
@@ -254,7 +256,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         sim = s; daily = dailySky; runDay = day
         val depth = s.depth
         tally = Tally(dailySky, progress.active.map { it.id }.toSet(), s.setup.hard); hinted = false; counted = false; pointsBefore = progress.points; openBefore = Look.values().filter { progress.open(it) }.toSet(); gained = ArrayList(); told = HashSet(); sealNow = false
-        oldBest = if (dailySky) (if (save.day == day) save.dayBest else 0L) else ledger.best(board); beaten = false; chase = null; chaseIn = 0f; toasts.clear(); toastTime = 9f
+        oldBest = if (dailySky) (if (save.day == day) save.dayBest else 0L) else ledger.best(board); beaten = false; todayBest = if (!dailySky && save.num("jday") == day) save.num("jbest") else 0L; if (todayBest >= oldBest || todayBest < oldBest * 0.15) todayBest = 0L; topped = false; chase = null; chaseIn = 0f; toasts.clear(); toastTime = 9f
         fx.look = look()
         fx.reset(sim)
         floaters.clear(); bannerTime = 9f
@@ -365,7 +367,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private var meet: Meet? = null; private var focus: Focus? = null; private var meetTime = 0f; private var meetWait = 2f; private var meetN = 0; private var meetShut = false; private var meetScan = 0f
     private fun endMeet() { meet = null; focus = null; fx.meet = 0f }
     /** Will this still be explained when it shows up? Someone who already played a lot gets at most a few in one run. */
-    private fun pending(id: Int) = save.hints && tutor == null && save.met shr id and 1L == 0L && !(save.vet && meetN >= 3)
+    private fun pending(id: Int) = save.hints && tutor == null && save.met shr id and 1L == 0L && meetN < (if (save.vet) 3 else 8)
     private fun plain(x: Float, y: Float, rad: Float): Boolean { val a = sx(x); val b = sy(y); val m = min(60f * ui.u, rad * 9f * ui.u); return a > m && a < ui.w - m && b > ui.bottom + 130f * ui.u && b < ui.top - 250f * ui.u }
 
     private fun meeting(real: Float) {
@@ -374,7 +376,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             meetTime += real; val f = focus!!
             val long = 1.5f + 0.034f * m.line.length
             if (!meetShut && (meetTime > long || f.gone && meetTime > 1f || sim.waiting || tapped && meetTime > long * 0.55f)) { meetShut = true; meetTime = max(meetTime, long) }
-            if (meetTime > long + 0.45f) { meet = null; focus = null; meetWait = 6f }
+            if (meetTime > long + 0.45f) { meet = null; focus = null; meetWait = 9f }
         } else {
             meetWait -= real; meetScan -= real
             if (meetWait <= 0f && meetScan <= 0f && save.hints && !sim.waiting && bannerTime >= bannerLong && later == null && sim.safe < 0.3f && calmNow()) {
@@ -419,7 +421,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         fun fresh(c: Count) = (t[c] - t.banked[c.ordinal]).toInt()
         save.stars += fresh(Count.STARS); save.giants += fresh(Count.GIANTS); save.perfect += fresh(Count.PERFECT)
         if (daily) { if (save.day != runDay) { if (runDay > save.day) { save.day = runDay; save.dayBest = sc } } else save.dayBest = max(save.dayBest, sc) }
-        else { ledger.score(board, sc); save.reached = max(save.reached, sim.depth) }
+        else { if (save.num("jday") != runDay) { if (runDay > save.num("jday")) { save.num("jday", runDay); save.num("jbest", sc) } } else save.num("jbest", max(save.num("jbest"), sc)); ledger.score(board, sc); save.reached = max(save.reached, sim.depth) }
         if (!counted && sim.time > 3f) { counted = true; save.runs++ }
         save.bestTime = max(save.bestTime, sim.time.toInt()); save.bestChain = max(save.bestChain, sim.bestChain)
         val g = progress.bank(t, runDay); gained += g.done; if (g.newSeal) sealNow = true
@@ -483,7 +485,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         }
         if (settings) settingsSheet()
         if (pages.page != Pages.Page.NONE && pages.page == open) {          // never in the frame that opened it, or one tap would press two things
-            pages.today = today(); pages.left = untilMidnight()
+            pages.busy = mode == Mode.PLAY; pages.today = today(); pages.left = untilMidnight()
             when (pages.draw(ui, r, real, wall) { audio?.play("tap", 0.5f); save.flush() }) { "close" -> { pages.close(); fx.look = look(); awake() }; "daily" -> beginDaily(); "start" -> { val d = pages.start; pages.close(); begin(d) }; "practice" -> practice(pages.start) }
         }
         if (save.fps) readout()
@@ -558,6 +560,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             seeIn = 0.3f
             for (m in progress.finished(t)) if (told.add(m.id)) toast("MISSION DONE", m.text)
             if (oldBest > 0 && !beaten && sim.score > oldBest) { beaten = true; toast(if (daily) "TODAY'S BEST BEATEN" else "NEW BEST", "Every point from here is new ground") }
+            else if (todayBest > 0 && !topped && sim.score > todayBest) { topped = true; toast("BEST OF TODAY", "${num(oldBest - sim.score.toLong())} more to your best ever") }
             if (daily && t[Count.DAILY] > 0 && !pages.sealed && told.add("seal")) toast("TODAY'S SEAL IS YOURS", "Now see how far this sky goes")
             notice()
         }
@@ -570,6 +573,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private fun next(t: Tally): Triple<String, String, Float>? {
         val sc = sim.score.toLong()
         val near = progress.active.filter { it.id !in told && t.counts(it) }.map { m -> m to progress.have(m, t).toFloat() / m.need }.filter { it.second > 0f }.maxByOrNull { it.second }
+        if (todayBest > sc && sc > todayBest * 0.4) return Triple("TODAY'S BEST", num(todayBest - sc), sc.toFloat() / todayBest)
         if (oldBest > sc && (sc > oldBest * 0.4 || near == null || near.second < 0.3f)) return Triple(if (daily) "TODAY'S BEST" else "TO YOUR BEST", num(oldBest - sc), sc.toFloat() / oldBest)
         if (near != null) { val m = near.first; return Triple("MISSION", num(min(progress.have(m, t), m.need)) + " / " + num(m.need) + " " + unit(m.count), near.second) }
         return null
@@ -929,6 +933,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         val n = Tutor.practice.keys.count { save.mastered shr it and 1L == 1L }
         ui.center(if (firstMastered) "MASTERED" else "WELL FLOWN", ui.huge, ui.h * 0.70f, 1f, 0.95f, 0.88f, a)
         ui.center(l.lesson.title, ui.mid, ui.h * 0.70f - 122f * u, 1f, 0.72f, 0.40f, a, min(1f, (w - 80f * u) / (ui.width(l.lesson.title, ui.mid) + 1f)))
+        if (firstMastered && n == Look.NORTH.amount) ui.center("New tail: ${Look.NORTH.title}", ui.mid, ui.h * 0.70f - 240f * u, 0.55f, 0.88f, 1f, a)
         ui.center("$n of ${Tutor.practice.size} in the Guide mastered", ui.small, ui.h * 0.70f - 186f * u, 0.86f, 0.84f, 1f, a)
         val bw = 760f * u; val x = (w - bw) / 2; var y = ui.h * 0.38f
         if (ui.primary(if (parked != null) "BACK TO MY RUN" else if (toGuide) "BACK TO THE GUIDE" else "FLY A RUN", x, y, bw, 160f * u, 0.5f + 0.5f * sin(wall * 4f)) && a > 0.9f) { unlearn(true); return }
@@ -1163,6 +1168,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         val line = when {
             newBest && oldBest > 0 -> (if (daily) "Best of today! +" else "New best! +") + num(score.toLong() - oldBest)
             newBest -> if (daily) "Your first flight today" else if (sim.setup.hard) "Your first hard mode mark. Beat it." else "Your first mark. Beat it."
+            todayBest > 0 && score > todayBest -> "Your best run today! +" + num(score.toLong() - todayBest)
+            todayBest > score && todayBest < oldBest * 0.8 -> num(todayBest - score.toLong()) + " short of your best today"
             else -> num(oldBest - score.toLong()) + (if (daily) " short of today's best" else " short of your best")
         }
         ui.center(line, ui.mid, y, 1f, if (newBest) 0.72f else 0.80f, if (newBest) 0.30f else 0.62f, min(1f, modeTime * 2f)); y -= 58f * u

@@ -69,8 +69,11 @@ enum class Look(val title: String, val how: Unlock, val amount: Int) {
     FED("STAR FED", Unlock.RANK, 1), EMBER("EMBER", Unlock.RANK, 2), AURORA("AURORA", Unlock.RANK, 4), GOLD("GOLD LEAF", Unlock.GIANTS, 5),
     TWOFOLD("TWOFOLD", Unlock.RANK, 7), DAYBREAK("DAYBREAK", Unlock.SEALS, 1), SILK("PEARL SILK", Unlock.RANK, 9), BLUE("BLUE FLAME", Unlock.PERFECT, 100),
     PRISM("PRISM", Unlock.RANK, 12), FROST("FROSTBITE", Unlock.GALAXY, 4), WEEK("SEVEN SUNS", Unlock.SEALS, 7), VOID("VOID", Unlock.RANK, 20),
+    // added later. New ones always go to the end, because the phone remembers the chosen one by its number
+    MAGMA("MAGMA", Unlock.RANK, 24), VENOM("VENOM", Unlock.RANK, 28), ROSE("ROSE FIRE", Unlock.RANK, 32), SIGNAL("SIGNAL", Unlock.RANK, 37),
+    DUEL("FIRE AND ICE", Unlock.RANK, 42), GLITTER("STARLIGHT", Unlock.RANK, 48), NOVA("SUPERNOVA", Unlock.RANK, 55), NORTH("TRUE NORTH", Unlock.MASTER, 21),
 }
-enum class Unlock { RANK, GIANTS, PERFECT, SEALS, GALAXY }
+enum class Unlock { RANK, GIANTS, PERFECT, SEALS, GALAXY, MASTER }
 
 /** One thing to chase, and how close it is. */
 class Goal(val text: String, val have: Double, val need: Double, val kind: Int) { val part get() = (have / need).coerceIn(0.0, 1.0) }
@@ -81,7 +84,7 @@ class Progress(private val st: Store) {
         /** Points needed to hold rank [r]. The first few come quickly, later ones take several good runs each. */
         fun at(r: Int): Long { val n = (r - 1).toLong(); return 30 * n + 9 * n * n }
         fun rankOf(points: Long): Int { var r = 1; while (points >= at(r + 1)) r++; return r }
-        private val names = listOf(1 to "DRIFTER", 3 to "SPARK", 5 to "COMET", 8 to "STAR EATER", 11 to "GIANT SLAYER", 14 to "NIGHT MAKER", 18 to "BLACK HOLE", 23 to "GALAXY BREAKER", 30 to "STAR RIPPER")
+        private val names = listOf(1 to "DRIFTER", 3 to "SPARK", 5 to "COMET", 8 to "STAR EATER", 11 to "GIANT SLAYER", 14 to "NIGHT MAKER", 18 to "BLACK HOLE", 23 to "GALAXY BREAKER", 30 to "STAR RIPPER", 37 to "SKY EATER", 45 to "DARK CROWN", 55 to "THE LAST LIGHT")
         fun name(r: Int) = names.last { r >= it.first }.second
 
         val missions: List<Mission> = run {
@@ -96,9 +99,9 @@ class Progress(private val st: Store) {
                 m("Beat 2 giants in one run", Count.GIANTS, 2, true, 60), m("Reach mass 80", Count.MASS, 80, true, 50), m("Score 40,000 in one run", Count.SCORE, 40000, true, 55),
                 m("Beat a giant on the wild way", Count.WILD, 1, false, 70, 1), m("Rip 5 pulsars", Count.PULSARS, 5, false, 50, 2), m("Stay a black hole for 40 seconds in one run", Count.HOLE_SECONDS, 40, true, 50),
                 m("Get 8 PERFECTs in one run", Count.PERFECT, 8, true, 55), m("Rip 300 stars", Count.STARS, 300, false, 60), m("Reach galaxy 3", Count.GALAXY, 3, true, 60),
-                m("Rip 12 armored stars in one run", Count.ARMORED, 12, true, 60), m("Get 3 PERFECTs in a row", Count.ROW, 3, true, 60), m("Beat 10 giants", Count.GIANTS, 10, false, 70),
-                m("Score 100,000 in one run", Count.SCORE, 100000, true, 80), m("Finish off both twins 10 times", Count.TWINS, 10, false, 60, 1), m("Beat 3 giants in one run", Count.GIANTS, 3, true, 90),
-                m("Slip past 8 comets or holes", Count.CLOSE, 8, false, 60, 3), m("Reach galaxy 4", Count.GALAXY, 4, true, 90), m("Win the giant on 3 daily skies", Count.DAILY, 3, false, 90),
+                m("Rip 8 armored stars in one run", Count.ARMORED, 8, true, 60), m("Get 3 PERFECTs in a row", Count.ROW, 3, true, 60), m("Beat 10 giants", Count.GIANTS, 10, false, 70),
+                m("Score 100,000 in one run", Count.SCORE, 100000, true, 80), m("Finish off both twins 5 times", Count.TWINS, 5, false, 60, 1), m("Beat 3 giants in one run", Count.GIANTS, 3, true, 90),
+                m("Slip past 4 comets or holes", Count.CLOSE, 4, false, 60, 3), m("Reach galaxy 4", Count.GALAXY, 4, true, 90), m("Win the giant on 3 daily skies", Count.DAILY, 3, false, 90),
                 m("Reach a chain of 20", Count.CHAIN, 20, true, 80), m("Beat 5 giants without a crash", Count.CLEAN, 5, false, 90), m("Reach mass 150", Count.MASS, 150, true, 90),
                 m("Beat 5 wild giants", Count.WILD, 5, false, 110, 1), m("Rip 15 ghosts", Count.GHOSTS, 15, false, 90, 5), m("Reach galaxy 5", Count.GALAXY, 5, true, 120),
                 m("Get 5 PERFECTs in a row", Count.ROW, 5, true, 110), m("Score 250,000 in one run", Count.SCORE, 250000, true, 130), m("Reach galaxy 6", Count.GALAXY, 6, true, 150),
@@ -110,6 +113,9 @@ class Progress(private val st: Store) {
                 m("Fly on at danger 14", Count.DANGER, 14, true, 120), m("Finish the journey", Count.FINISH, 1, false, 250, 5), m("Finish the journey in hard mode", Count.HARD, 1, false, 500, 6),
             )
         }
+        const val KINDS = 16
+        /** The long hauls. Only one of the three missions is ever one of these, so there is always something you can finish today. */
+        fun big(i: Int) = i < missions.size && missions[i].let { it.points >= 70 || it.count == Count.DAILY || it.count == Count.GOLD }
         /** The order they are asked in: the later ones find their place between the first ones. */
         private val order: List<Int> = run {
             val at = mapOf(44 to 3, 45 to 6, 47 to 8, 46 to 10, 48 to 15, 49 to 18, 50 to 23, 51 to 28, 52 to 33, 53 to 36, 54 to 40, 55 to 43)
@@ -117,12 +123,27 @@ class Progress(private val st: Store) {
         /** After the list there is always one more, a step bigger each time. */
         fun mission(i: Int): Mission {
             if (i < missions.size) return missions[i]
-            val k = i - missions.size; val step = k / 4 + 1
-            return when (k % 4) {
-                0 -> Mission("e$k", "Rip ${200 + 50 * step} stars", Count.STARS, 200L + 50 * step, false, 90)
-                1 -> Mission("e$k", "Get ${40 + 10 * step} PERFECTs", Count.PERFECT, 40L + 10 * step, false, 90)
-                2 -> Mission("e$k", "Beat ${8 + 2 * step} giants", Count.GIANTS, 8L + 2 * step, false, 110)
-                else -> Mission("e$k", "Beat ${2 + step} giants without a crash", Count.CLEAN, 2L + step, false, 120)
+            // the round repeats, a little bigger each time. The ones for a single run stop growing where a good run can still do them
+            val k = i - missions.size; val step = k / KINDS + 1
+            fun e(t: String, c: Count, n: Int, one: Boolean, p: Int, after: Int = 0) = Mission("e$k", t, c, n.toLong(), one, p, after)
+            fun big(n: Int) = "%,d".format(java.util.Locale.US, n)
+            return when (k % KINDS) {
+                0 -> (90 + 20 * step).let { e("Rip $it stars", Count.STARS, it, false, 60) }
+                1 -> (11 + step).coerceAtMost(24).let { e("Reach a chain of $it", Count.CHAIN, it, true, 60) }
+                2 -> (4 + 2 * step).let { e("Break $it hunters", Count.HUNTERS, it, false, 60) }
+                3 -> (30 + 8 * step).let { e("Get $it GREATs or better", Count.GREAT, it, false, 60) }
+                4 -> (50_000 + 10_000 * step).coerceAtMost(200_000).let { e("Score ${big(it)} in one run", Count.SCORE, it, true, 70) }
+                5 -> (2 + step).let { e("Beat $it giants", Count.GIANTS, it, false, 70) }
+                6 -> (5 + step / 2).coerceAtMost(12).let { e("Rip $it armored stars in one run", Count.ARMORED, it, true, 60) }
+                7 -> (3 + 2 * step).let { e("Slip away from $it lunges", Count.DODGES, it, false, 60) }
+                8 -> (6 + step / 2).coerceAtMost(13).let { e("Fly on at danger $it", Count.DANGER, it, true, 60) }
+                9 -> (25 + 6 * step).let { e("Get $it PERFECTs", Count.PERFECT, it, false, 60) }
+                10 -> (2 + step / 2).let { e("Finish off both twins $it times", Count.TWINS, it, false, 60, 1) }
+                11 -> (2 + step / 2).let { e("See $it rare events", Count.WONDERS, it, false, 60) }
+                12 -> (30 + 5 * step).coerceAtMost(120).let { e("Stay a black hole for $it seconds in one run", Count.HOLE_SECONDS, it, true, 60) }
+                13 -> (3 + 2 * step).let { e("Rip $it pulsars", Count.PULSARS, it, false, 70, 2) }
+                14 -> (2 + step / 3).coerceAtMost(5).let { e("Get $it PERFECTs in a row", Count.ROW, it, true, 60) }
+                else -> (1 + step / 2).let { e("Beat " + (if (it == 1) "a giant" else "$it giants") + " without a crash", Count.CLEAN, it, false, 80) }
             }
         }
     }
@@ -132,6 +153,8 @@ class Progress(private val st: Store) {
     init {
         // people who played before ranks existed start with what they already did
         if (st.num("xpSet") == 0L) { st.num("xp", st.num("stars") + st.num("giants") * 25 + st.num("perfect") * 2); st.num("rankSeen", rankOf(st.num("xp")).toLong()); st.num("xpSet", 1); st.flush() }
+        // older builds could fill all three places with the hardest ones
+        for (s in 0..1) { val v = st.num("slot$s"); if (v > 0 && big((v - 1).toInt())) { val last = st.num("slot2"); if (last > 0 && !big((last - 1).toInt())) { st.num("slot2", v); st.num("slot$s", last) } else st.num("slot$s", 0) } }
         refill()
     }
 
@@ -159,11 +182,24 @@ class Progress(private val st: Store) {
         val reached = st.num("reached").toInt()
         for (s in 0 until slots) if (st.num("slot$s") == 0L) {
             val taken = (0 until slots).map { st.num("slot$it") - 1 }.toSet()
-            var k = 0; fun at() = if (k < missions.size) order[k] else k
-            while (st.num("done${at()}") == 1L || at().toLong() in taken || mission(at()).after > reached) k++
-            val i = at()
-            st.num("slot$s", i + 1L); st.num("c_" + mission(i).id, 0)
+            fun at(k: Int) = if (k < missions.size) order[k] else k
+            fun free(i: Int) = st.num("done$i") != 1L && i.toLong() !in taken && mission(i).after <= reached
+            var pick = -1
+            if (s == 2 && missionsDone >= 9) {          // the third one is the long haul
+                pick = order.firstOrNull { big(it) && free(it) && st.num("skip$it") != 1L } ?: -1
+                if (pick < 0) { pick = order.firstOrNull { big(it) && free(it) } ?: -1; if (pick >= 0) for (i in order) if (big(i)) st.num("skip$i", 0) }
+            }
+            if (pick < 0) { var k = 0; while (at(k).let { big(it) || !free(it) || st.num("skip$it") == 1L }) k++; pick = at(k) }
+            st.num("slot$s", pick + 1L)
         }
+    }
+
+    /** Swaps a mission you don't like for another one. Once after each run. */
+    val canSwap get() = st.num("swapAt") != st.num("runs") + 1
+    fun swap(m: Mission) {
+        if (!canSwap) return
+        for (s in 0 until slots) { val v = st.num("slot$s"); if (v > 0 && mission((v - 1).toInt()).id == m.id) { st.num("skip${v - 1}", 1); st.num("slot$s", 0) } }
+        st.num("swapAt", st.num("runs") + 1); refill(); st.flush()
     }
 
     /** What one banking changed, for the result screen. */
@@ -198,10 +234,10 @@ class Progress(private val st: Store) {
     // ---------------------------------------------------------------- unlocks
 
     fun open(l: Look): Boolean = have(l) >= l.amount
-    fun have(l: Look): Long = when (l.how) { Unlock.RANK -> rank.toLong(); Unlock.GIANTS -> st.num("giants"); Unlock.PERFECT -> st.num("perfect"); Unlock.SEALS -> st.num("seals"); Unlock.GALAXY -> st.num("reached") + 1 }
+    fun have(l: Look): Long = when (l.how) { Unlock.RANK -> rank.toLong(); Unlock.GIANTS -> st.num("giants"); Unlock.PERFECT -> st.num("perfect"); Unlock.SEALS -> st.num("seals"); Unlock.GALAXY -> st.num("reached") + 1; Unlock.MASTER -> java.lang.Long.bitCount(st.num("mastered")).toLong() }
     fun need(l: Look): String = when (l.how) {
         Unlock.RANK -> "Rank ${l.amount}"; Unlock.GIANTS -> "Beat ${l.amount} giants"; Unlock.PERFECT -> "${l.amount} PERFECTs"
-        Unlock.SEALS -> if (l.amount == 1) "1 daily seal" else "${l.amount} daily seals"; Unlock.GALAXY -> "Reach " + Galaxies.label(l.amount - 1)
+        Unlock.SEALS -> if (l.amount == 1) "1 daily seal" else "${l.amount} daily seals"; Unlock.GALAXY -> "Reach " + Galaxies.label(l.amount - 1); Unlock.MASTER -> "Master the Guide"
     }
     val pool: Set<Power> get() = rank.let { r -> Power.values().filter { it.rank <= r }.toSet() }
     /** What a rank brings, or null. */

@@ -99,3 +99,6 @@ object Tuning {
     /** The mass under which the next hit ends the run. */
     fun fatalBelow(keep: Float, hole: Boolean) = HIT_KILL_MASS / (if (hole) 1f - (1f - keep) * HOLE_SHIELD else keep)
 }
+
+/** Length of a vector. The library's own guards against numbers no galaxy ever sees, and costs ten times as much. */
+internal fun hypot(a: Float, b: Float) = kotlin.math.sqrt(a * a + b * b)

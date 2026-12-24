@@ -262,10 +262,43 @@ class SimTest {
     @Test fun aHunterCanBeBroken() { var n = 0; for (i in 0 until 40) n += play(i.toLong(), Thumb.AVERAGE, 1, max = 120f).pack.broken; assertTrue("$n", n > 30) }
     @Test fun aBurningStarWarnsBeforeItGoes() {
         var n = 0
-        for (i in 0 until 30) { val since = HashMap<Star, Float>()
+        for (i in 0 until 60) { val since = HashMap<Star, Float>()
             play(i.toLong(), Thumb.TAPPER, 3, max = 60f) { s -> for (o in s.stars) if (o.burning) since.putIfAbsent(o, s.time); for (e in s.events) if (e.type == Ev.NOVA && !e.star!!.golden) { n++; assertTrue(s.time - since[e.star]!! > 0.9f) } } }
         assertTrue("$n", n > 10)
     }
+    // ---------------------------------------------------------------- fairness, first meetings, practice, the replay
+    /** Nothing may crash into you that came out of nowhere: whatever hurt you was on the screen for a moment first. */
+    @Test fun whatHurtsYouWasOnTheScreenFirst() {
+        val hits = java.util.concurrent.atomic.AtomicInteger(); val blind = java.util.concurrent.atomic.AtomicInteger()
+        (0 until 60).toList().parallelStream().forEach { i -> play(i.toLong(), listOf(Thumb.KEEN, Thumb.AVERAGE)[i % 2], i % 5, max = 200f) { s ->
+            for (e in s.events) if (e.type == Ev.HIT || e.type == Ev.BEAM) { hits.incrementAndGet(); val o = e.star ?: continue; if (o.kind != Kind.GIANT && maxOf(o.shown, o.host?.shown ?: 0f) < 0.35f) blind.incrementAndGet() } } }
+        assertTrue("${blind.get()} of ${hits.get()}", hits.get() > 300 && blind.get() < hits.get() * 0.03)
+    }
+    @Test fun theRunBehindDoesExactlyWhatTheRealOneDid() {
+        var ends = 0
+        for (i in 0 until 24) { val s = Sim(Setup(i.toLong(), i % 4)); val e = Echo(s); val b = Bot(i.toLong(), Thumb.values()[1 + i % 5])
+            while (!s.dead && s.time < 200f) { s.step(b.press(s)); s.events.clear(); assertFalse(e.broken) }
+            if (!s.dead) continue
+            assertFalse(e.sim.dead); while (e.left > 0) { e.next(); assertFalse(e.broken) }
+            assertTrue(e.sim.dead); assertEquals(s.x, e.sim.x, 0f); assertEquals(s.score, e.sim.score, 0.0); assertEquals(s.cause, e.sim.cause); assertEquals(s.by?.seed, e.sim.by?.seed); ends++
+            if (s.cause != Cause.HUNGER) assertTrue("${s.cause}", s.by != null || s.byHunter != null) }
+        assertTrue("$ends", ends > 15)
+    }
+    @Test fun everyPracticeSkyCanBeFinishedAndNobodyDiesInIt() {
+        for ((id, l) in Tutor.practice) { assertTrue(Guide.list(0).plus(Guide.list(1)).plus(Guide.list(2)).any { it.id == id })
+            var done = 0; for (i in 0 until 8) { val t = Tutor(i * 31L + 5, listOf(l), id); val b = Bot(i.toLong(), listOf(Thumb.LATE, Thumb.KEEN, Thumb.AVERAGE)[i % 3]); while (!t.done && t.sim.time < 200f) { t.step(b.press(t.sim)); t.sim.events.clear(); assertFalse(t.sim.dead) }; if (t.done) done++ }
+            assertTrue("${l.title}: $done of 8", done >= 6) }
+    }
+    @Test fun firstMeetingsAreOnePerThingAndCoverEveryDangerStep() {
+        val ids = Meets.all.map { it.id }; assertEquals(ids.size, ids.toSet().size); assertTrue(ids.all { it in 0..62 }); assertTrue(Meets.all.all { it.line.length <= 80 && it.title.length <= 26 })
+        for (p in Step.values()) assertTrue("$p", Meets.of(p) in ids); for (w in Wonder.values()) assertTrue("$w", Meets.of(w) in ids)
+        // someone from an older build is not told what they have long known, but still hears what is newer
+        val old = Meets.known((1L shl 2) or (1L shl 9) or (1L shl 13), 2); for (k in listOf(1, 7, 20, 21, 2, 9)) assertTrue("$k", old shr k and 1L == 1L); for (k in listOf(13, 14, 30, 34, 23, 11)) assertEquals("$k", 0L, old shr k and 1L)
+        val met = java.util.concurrent.ConcurrentHashMap.newKeySet<Int>()
+        (0 until 120).toList().parallelStream().forEach { i -> play(i.toLong(), if (i % 2 == 0) Thumb.AVERAGE else Thumb.SHARP, i % 6, max = 200f) { s -> if ((s.time * 120).toInt() % 24 == 0) for (m in Meets.all) if (m.id !in met && m.find(s) { _, _, _ -> true } != null) met += m.id } }
+        assertEquals("never met: " + (ids - met), ids.toSet(), met.toSet())
+    }
+
     @Test fun theJourneyHasAnEndAndAWayBeyondIt() {
         for (on in listOf(true, false)) {
             var done = false
