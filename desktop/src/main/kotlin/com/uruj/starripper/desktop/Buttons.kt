@@ -50,7 +50,7 @@ object Buttons {
                 tap("Main menu"); ok("main menu", mode == Mode.TITLE); run(0.3f)
                 tap("Tutorial"); ok("tutorial from the menu", tutor != null); back(); back(); ok("two backs return to the menu", mode == Mode.TITLE && tutor == null); run(0.2f)
                 tap("Guide"); for (t in listOf("STARS", "DANGERS", "GIANTS", "POWERS")) { tap(t); run(0.1f) }; while (button("next") != null) { tap("next"); run(0.1f) }; shot("guide_last"); if (button("previous") != null) tap("previous"); rebuildGraphics(); run(0.2f); shot("guide_rebuilt"); back(); ok("back closes the guide", pages.page == com.uruj.starripper.Pages.Page.NONE && mode == Mode.TITLE)
-                tap("Missions"); run(0.1f); tap("DONE"); tap("Tails"); run(0.2f); tap("AURORA"); ok("a locked tail stays locked", save.look == 0); save.num("xp", 200); tap("EMBER"); ok("an earned tail can be worn", save.look == 1); tap("STAR FED"); ok("and taken off", save.look == 0); tap("DONE")
+                tap("Missions"); ok("a sheet that stands still is drawn before the game rests", Gdx.graphics.isContinuousRendering); run(1.5f); ok("then it rests", !Gdx.graphics.isContinuousRendering); tap("DONE"); ok("and wakes for a finger", Gdx.graphics.isContinuousRendering); tap("Tails"); run(0.2f); tap("AURORA"); ok("a locked tail stays locked", save.look == 0); save.num("xp", 200); tap("EMBER"); ok("an earned tail can be worn", save.look == 1); tap("STAR FED"); ok("and taken off", save.look == 0); tap("DONE")
                 tap("Daily sky"); run(0.1f); ok("the daily sheet", pages.page == com.uruj.starripper.Pages.Page.DAILY); tap("Back"); ok("closes", pages.page == com.uruj.starripper.Pages.Page.NONE && mode == Mode.TITLE); tap("Daily sky"); tap("FLY"); run(0.5f); ok("the daily run starts", mode == Mode.PLAY && sim.setup.fixed); shot("daily")
                 val b0 = save.best; useBot(Bot(1, Thumb.HOLDER)); var z = 0; while (mode != Mode.RESULT && z++ < 60 * 200) frame(1 / 60f); run(3f); shot("daily_result"); ok("a daily score is its own", save.best == b0 && save.dayBest > 0); useBot(null); tap("AGAIN"); ok("again flies the same sky", sim.setup.fixed); back(); tap("Main menu"); run(0.2f)
 
@@ -59,7 +59,7 @@ object Buttons {
                 val t0 = sim.time; run(1f); ok("nothing moves while paused", sim.time == t0)
                 tap("RESUME"); ok("resume", !paused); run(0.3f); ok("moving again", sim.time > t0)
                 back(); ok("back pauses", paused); tap("Settings"); shot("settings_in_run"); back(); ok("back closes settings first", paused && button("DONE") == null)
-                tap("Restart"); ok("restart", mode == Mode.PLAY && !paused && sim.time < 0.2f)
+                run(1.5f); ok("a paused game rests", !Gdx.graphics.isContinuousRendering); tap("Settings"); tap("DONE"); run(0.05f); ok("closing settings is drawn before it rests", Gdx.graphics.isContinuousRendering && button("RESUME") != null); tap("Restart"); ok("restart", mode == Mode.PLAY && !paused && sim.time < 0.2f)
                 // a gift from a giant: each of the three cards, and the world waits
                 for (i in 0..2) {
                     sim.offer = listOf(Power.MAW, Power.SENSE, Power.SPARE); run(0.2f)

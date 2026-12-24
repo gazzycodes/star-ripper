@@ -86,7 +86,7 @@ class MainActivity : AndroidApplication(), Platform {
         private fun until(limit: Float, done: () -> Boolean) = sequence { drawing = false; var t = 0f; while (t < limit && !done()) { repeat(30) { if (!done()) { t += 1 / 60f; if (sim.mass < 70f) sim.mass = 70f; frame(1 / 60f) } }; yield(Unit) }; drawing = true }
         private val script = sequence {
             yieldAll(wait("title", 3f))
-            for (d in 0..6) for (go in 0..3) {
+            for (d in 0..6) for (go in 0..7) {
                 begin(d); while (sim.offer != null) sim.choose(0); sim.events.clear(); repeat(3) { sim.powers += Power.SPARE }
                 useBot(Bot(7L + d + go * 31, Thumb.SHARP)); var layer = false; var gift = false
                 watch = { e -> if (e.type == Ev.GIANT_LAYER) layer = true; if (e.type == Ev.OFFER) { gift = true; useBot(null) } }

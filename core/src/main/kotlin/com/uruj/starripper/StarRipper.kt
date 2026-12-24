@@ -146,20 +146,20 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         private fun fy(y: Int) = Gdx.graphics.backBufferHeight - y.toFloat() * Gdx.graphics.backBufferHeight / Gdx.graphics.height
         private fun fx(x: Int) = x.toFloat() * Gdx.graphics.backBufferWidth / Gdx.graphics.width
         override fun touchDown(x: Int, y: Int, p: Int, b: Int): Boolean {
-            Gdx.graphics.requestRendering()
+            awake()
             val a = fx(x); val c = fy(y)
             ui.touchDown(a, c); pages.touch()
             if (mode == Mode.PLAY && !paused && pages.page == Pages.Page.NONE && !ui.covers(a, c)) { fingers += p; tapped = true }
             return true
         }
         override fun touchUp(x: Int, y: Int, p: Int, b: Int): Boolean {
-            Gdx.graphics.requestRendering()
+            awake()
             if (!fingers.remove(p)) ui.touchUp(fx(x), fy(y))
             return true
         }
         override fun touchCancelled(x: Int, y: Int, p: Int, b: Int): Boolean { fingers.remove(p); ui.downX = -1f; return true }
         override fun keyDown(k: Int): Boolean {
-            Gdx.graphics.requestRendering()
+            awake()
             when (k) {
                 Input.Keys.BACK, Input.Keys.ESCAPE -> backAsked = true
                 Input.Keys.SPACE -> if (mode == Mode.PLAY && !paused) { fingers += 99; tapped = true } else if (pages.page == Pages.Page.NONE && !settings && mode == Mode.RESULT) again() else if (pages.page == Pages.Page.NONE && !settings && mode == Mode.TITLE) play()
@@ -173,7 +173,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     private fun go(m: Mode) { mode = m; modeTime = 0f; fingers.clear(); tapped = false; acc = 0f; guard.settle(); awake() }
     /** Screens that stand still stop drawing entirely. That is where the battery goes otherwise. */
-    private fun awake() { Gdx.graphics.isContinuousRendering = true; Gdx.graphics.requestRendering() }
+    private fun awake() { lively = 0f; since = 0; Gdx.graphics.isContinuousRendering = true; Gdx.graphics.requestRendering() }
 
     private fun look() = Look.values().getOrElse(save.look) { Look.FED }.let { if (progress.open(it)) it else Look.FED }
 
@@ -274,6 +274,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     fun setPaused(p: Boolean) {
         if (mode != Mode.PLAY && p) return
+        lively = 0f; since = 0
         paused = p; settings = false; fingers.clear()
         if (!p) { awake(); guard.settle() }
         if (p) hush(0.25f)
@@ -287,6 +288,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     // ------------------------------------------------------------------ the frame
 
     private var drawn = 0; private var mapIn = 0f
+    /** Seconds since a finger or a change. A screen only rests once its last change has surely been drawn. */
+    private var lively = 0f; private var since = 0
     override fun render() {
         if (drawn == 0) phone.step("first frame")
         val raw = Gdx.graphics.deltaTime
@@ -297,7 +300,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     /** One frame of [raw] real seconds. The test bench calls this with a fixed step. */
     fun frame(raw: Float) {
         val real = raw.coerceIn(0.0005f, 0.066f)
-        wall += real; modeTime += real
+        wall += real; modeTime += real; lively += raw; since++
         ui.begin(); val open = pages.page
         if (backAsked) { backAsked = false; back() }
         if (guard.frame(raw, phone.refresh, mode == Mode.PLAY && !paused, quiet = sim.waiting || sim.tether == null)) {
@@ -327,11 +330,11 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (save.fps) readout()
         ui.flush()
         ui.endTouches()
-        mapIn -= raw; if (mapIn <= 0f) { mapIn = 0.7f; ui.map()?.let { Gdx.app.log("StarRipper", "SR buttons $it") } }
+        mapIn -= raw; if (mapIn <= 0f) { mapIn = 0.4f; ui.map()?.let { Gdx.app.log("StarRipper", "SR buttons $it") } }
         tapped = false
         // nothing moves behind a pause menu or a finished painting, so stop drawing until a finger lands
         val still = if (pages.page != Pages.Page.NONE) !pages.moving && pages.page != Pages.Page.DAILY else paused || (mode == Mode.RESULT && draw >= 1f && modeTime > 6f)
-        if (still && Gdx.graphics.isContinuousRendering) Gdx.graphics.isContinuousRendering = false
+        if (still && lively > 1f && since > 5 && Gdx.graphics.isContinuousRendering) Gdx.graphics.isContinuousRendering = false
         else if (!still && !Gdx.graphics.isContinuousRendering) awake()
     }
 

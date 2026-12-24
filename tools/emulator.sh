@@ -7,10 +7,13 @@ P=com.uruj.starripper.debug
 adb install -r out/StarRipper-debug.apk
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell wm size 540x1200; adb shell wm density 210          # the emulator draws in software: a smaller screen lets it keep up
+sleep 12          # the new size restarts half the system
 adb logcat -G 4M; adb logcat -c
 shot() { adb exec-out screencap -p > "shots/$1.png"; }
 go() { adb shell am force-stop $P; adb shell am start -n $P/com.uruj.starripper.android.StartActivity "$@"; }
-go --ez scenes true
+for t in 1 2 3; do          # a young emulator sometimes throws out whatever opens first
+  go --ez scenes true; for i in $(seq 1 40); do adb logcat -d -s StarRipper:I | grep -q "SR scene title" && break 2; sleep 2; done
+done
 SEEN=0
 for i in $(seq 1 700); do
   adb logcat -d -s StarRipper:I | grep -o "SR scene .*" | tr -d '\r' > scenes.txt
