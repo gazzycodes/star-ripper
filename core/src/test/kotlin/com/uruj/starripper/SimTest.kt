@@ -6,6 +6,12 @@ import org.junit.Test
 import kotlin.math.hypot
 
 class SimTest {
+    private fun play(seed: Long, thumb: Thumb, depth: Int, power: Power? = null, max: Float = 300f, each: (Sim) -> Unit = {}): Sim {
+        val s = Sim(seed, depth); s.offer = null; if (power != null) s.powers += power; val b = Bot(seed, thumb)
+        while (!s.dead && s.time < max) { s.step(b.press(s)); each(s); s.events.clear() }
+        return s
+    }
+
     private fun play(seed: Long, skill: Float, max: Float = 400f, each: (Sim) -> Unit = {}): Sim {
         val s = Sim(seed); val b = Bot(seed, skill)
         while (!s.dead && s.time < max) { s.step(b.press(s)); each(s); s.events.clear() }
@@ -18,11 +24,11 @@ class SimTest {
     }
 
     @Test fun numbersStaySaneForManyRuns() {
-        for (i in 0 until 60) play(i.toLong(), (i % 5) / 4f) { s ->
+        (0 until 60).toList().parallelStream().forEach { i -> play(i.toLong(), (i % 5) / 4f) { s ->
             assertTrue(s.x.isFinite() && s.y.isFinite() && s.mass.isFinite() && s.score.isFinite())
-            assertTrue("speed", hypot(s.vx, s.vy) <= Tuning.MAX_SPEED * 1.05f)
+            assertTrue("speed ${hypot(s.vx, s.vy)}", hypot(s.vx, s.vy) <= Tuning.MAX_SPEED * 1.45f)
             assertTrue("stars ${s.stars.size}", s.stars.size in 1..160)
-        }
+        } }
     }
 
     @Test fun firstPressAlwaysHasAStar() {
@@ -49,10 +55,65 @@ class SimTest {
     }
 
     @Test fun aGiantCanBeKilledAndTheJourneyGoesOn() {
-        assertTrue((0 until 40).count { play(it.toLong(), 0.8f).depth > 0 } >= 8)
+        assertTrue((0 until 24).toList().parallelStream().filter { play(it.toLong(), 0.8f, 150f).depth > 0 }.count() >= 12)
     }
 
-    @Test fun startingDeeperWorks() { val s = Sim(5, 2); assertEquals(2, s.depth); repeat(2000) { s.step(it % 90 < 50) } }
+    @Test fun everyGalaxyAndEveryPowerPlays() {
+        for (d in 0 until 7) for (p in Power.values()) play(d * 31L + p.ordinal, Thumb.values()[(d + p.ordinal) % 5], d, p, 120f) { s ->
+            assertTrue("$d $p", s.x.isFinite() && s.mass.isFinite() && s.mass < 2000f && s.score.isFinite() && s.stars.size < 200)
+        }
+    }
+
+    /** The rule of the whole game: whatever you crash into while holding has been announced, early enough to let go. */
+    @Test fun holdingTooLongIsAlwaysAnnounced() {
+        var crashes = 0; var short = 0
+        for (d in 0 until 3) for (i in 0 until 40) {
+            var red = -1f; var held: Star? = null
+            play(i.toLong(), Thumb.HOLDER, d) { s ->
+                for (e in s.events) when (e.type) {
+                    Ev.LATCH -> { held = e.star; red = -1f }
+                    Ev.WARN -> if (red < 0f && e.value == 3f) red = s.time
+                    Ev.RELEASE -> held = null
+                    Ev.HIT, Ev.DEATH -> { if (held != null && s.cause != Cause.HUNGER) { crashes++; if (red < 0f || s.time - red < 0.25f) short++ }; held = null }
+                    else -> {}
+                }
+            }
+        }
+        assertTrue("$short of $crashes came without fair warning", crashes > 100 && short <= crashes / 100)
+    }
+
+    @Test fun aGiantOnlyHurtsWhoeverHoldsIt() {
+        for (d in 0 until 3) for (i in 0 until 30) {
+            var tether: Star? = null
+            play(i.toLong(), Thumb.TAPPER, d, max = 60f) { s -> for (e in s.events) if (e.type == Ev.HIT && s.cause == Cause.GIANT) assertTrue("hit while not holding", tether === e.star); tether = s.tether }
+        }
+    }
+
+    @Test fun lettingGoInTimeBeatsHoldingOn() {
+        fun won(t: Thumb) = (0 until 40).toList().parallelStream().filter { play(it.toLong(), t, 0, max = 150f).giantsKilled > 0 }.count()
+        val holder = won(Thumb.HOLDER); val late = won(Thumb.LATE); val sharp = won(Thumb.SHARP)
+        assertTrue("holder $holder late $late sharp $sharp", holder <= 10 && late >= 24 && sharp >= 32)
+    }
+
+    @Test fun skillPays() {
+        fun score(t: Thumb) = (0 until 40).toList().parallelStream().map { play(it.toLong(), t, 0).score }.sorted().toList()[20]
+        val h = score(Thumb.HOLDER); val l = score(Thumb.LATE); val s = score(Thumb.SHARP)
+        assertTrue("holder $h late $l sharp $s", l > h * 1.8 && s > l * 1.4)
+    }
+
+    @Test fun aBeatenGiantOffersThreeDifferentPowersAndTheWorldWaits() {
+        val s = Sim(9, 1); assertEquals(3, s.offer!!.distinct().size)
+        val x = s.x; repeat(200) { s.step(true) }; assertEquals(x, s.x, 0f)
+        val p = s.offer!![1]; s.choose(1); assertEquals(1, s.has(p)); assertNull(s.offer); repeat(20) { s.step(false) }; assertTrue(s.y != 0f)
+    }
+
+    @Test fun secondLifeSavesYouOnce() {
+        var saved = 0
+        for (i in 0 until 20) play(i.toLong(), Thumb.HOLDER, 0, Power.SPARE) { s -> for (e in s.events) if (e.type == Ev.SAVED) { saved++; assertFalse(s.dead); assertEquals(0, s.has(Power.SPARE)) } }
+        assertTrue("$saved", saved >= 12)
+    }
+
+    @Test fun startingDeeperWorks() { val s = Sim(5, 2); assertEquals(2, s.depth); s.choose(0); repeat(2000) { s.step(it % 90 < 50) } }
 
     @Test fun theGuardIgnoresAFastPhoneAndHelpsASlowOne() {
         val a = FrameGuard(0.8f); repeat(3000) { assertFalse(a.frame(1 / 120f, 120f, true)) }

@@ -199,6 +199,33 @@ def fx_warp():
     y += sum(np.sin(2 * np.pi * np.cumsum(hz(m) * (1 + .5 * r)) / SR) for m in (57, 64, 69, 76)) * np.sin(np.pi * r) ** 2 * .14; return mono(reverb(y, 2, .4))[:len(t)]
 def fx_crumble():
     t = T(.9); y = bp(noise(len(t)), 250, 2200) * np.exp(-t / .16); g = (rng.random(len(t)) > .9965) * rng.random(len(t)); y += lp(fftconvolve(g, np.exp(-T(.03) / .006) * noise(len(T(.03))))[:len(t)], 5000) * np.exp(-t / .35) * 1.6; return np.tanh(y * 1.2)
+def fx_tick():      # the ring is closing: a soft wooden knock, pitched up by the game as it gets later
+    t = T(.10); return np.sin(2 * np.pi * 620 * t + 1.2 * np.sin(2 * np.pi * 1240 * t)) * np.exp(-t / .020) * .8 + bp(noise(len(t)), 900, 4000) * np.exp(-t / .006) * .35
+def fx_now():       # LET GO: two hard, bright notes, nothing else in the game sounds like it
+    t = T(.34); y = 0
+    for at, m in ((0, 81), (.065, 88)):
+        u = np.clip(t - at, 0, 9); y = y + (np.sign(np.sin(2 * np.pi * hz(m) * u)) * .35 + np.sin(2 * np.pi * hz(m) * u) * .6) * np.exp(-u / .075) * (t >= at) * np.clip(u / .002, 0, 1)
+    return lp(y, 7000)
+def fx_perfect():   # a glass chord that opens upward
+    t = T(1.8); y = 0
+    for k, m in enumerate((69, 76, 81, 84, 88, 93)):
+        u = np.clip(t - k * .022, 0, 9); y = y + np.sin(2 * np.pi * hz(m) * u + .6 * np.sin(2 * np.pi * hz(m) * 3 * u) * np.exp(-u / .05)) * np.exp(-u / (.50 - .04 * k)) * (u > 0) * (.9 - .08 * k)
+    y += hp(noise(len(t)), 5200) * np.exp(-((t - .04) / .06) ** 2) * .5
+    return mono(reverb(y, 1.8, .42))[:len(t)]
+def fx_layer():     # a giant's shell breaking: crack, drop, falling shards
+    t = T(2.4); y = np.sin(2 * np.pi * (30 * t + 15 * (1 - np.exp(-t / .10)))) * np.exp(-t / .55) * 1.5
+    y += bp(noise(len(t)), 700, 6500) * np.exp(-t / .055) * 1.5 + lp(noise(len(t)), 1100) * np.exp(-t / .30) * .9
+    for k in range(26):
+        at = .05 + .9 * rng.random() ** 1.6; u = np.clip(t - at, 0, 9); y += np.sin(2 * np.pi * hz([81, 84, 86, 88, 91, 93, 96][k % 7]) * u) * np.exp(-u / .05) * (t >= at) * .14
+    return np.tanh(mono(reverb(y, 1.9, .30))[:len(t)] * 1.4)
+def fx_zap():       # a beam across you
+    t = T(.7); f = 1700 * np.exp(-t / .10) + 90; y = saw(f, len(t)) * .8 + noise(len(t)) * np.exp(-t / .09) * .7
+    return np.tanh(sweep_lp(y * np.exp(-t / .16), 400 + 7000 * np.exp(-t / .12)) * 1.8)
+def fx_power():     # a gift: rising fifths and a warm bottom
+    t = T(2.4); y = 0
+    for k, m in enumerate((45, 57, 64, 69, 76, 81)):
+        u = np.clip(t - k * .07, 0, 9); y = y + (np.sin(2 * np.pi * hz(m) * u) + .25 * saw(hz(m) * 1.003, len(t))) * np.clip(u / .02, 0, 1) * np.exp(-u / .8) * .5
+    return np.tanh(mono(reverb(lp(y, 5200), 2.2, .45))[:len(t)] * .8)
 def fx_tap():
     t = T(.09); return np.sin(2 * np.pi * 880 * t) * np.exp(-t / .016) * .7 + hp(noise(len(t)), 4000) * np.exp(-t / .004) * .3
 def fx_count():     # score ticking up on the results

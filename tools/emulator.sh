@@ -17,6 +17,10 @@ adb shell input keyevent BACK; sleep 2; shot 4_paused
 adb shell am force-stop $P
 adb shell am start -n $P/com.uruj.starripper.android.StartActivity --ez autoplay true
 sleep 25; shot 5_playing
+for d in 1 2; do
+  adb shell am force-stop $P; adb shell am start -n $P/com.uruj.starripper.android.StartActivity --ez autoplay true --ei depth $d
+  sleep 14; shot 5_galaxy_$d; sleep 14; shot 5_galaxy_${d}_later
+done
 adb shell input keyevent HOME; sleep 4
 adb shell am start -n $P/com.uruj.starripper.android.StartActivity; sleep 3; shot 6_back_again
 for r in 1 2 3; do adb shell input keyevent HOME; sleep 1; adb shell am start -n $P/com.uruj.starripper.android.StartActivity; sleep 2; done

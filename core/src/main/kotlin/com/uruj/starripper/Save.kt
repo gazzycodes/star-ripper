@@ -7,6 +7,8 @@ class Save {
     private val p = Gdx.app.getPreferences("starripper")
     var best: Long by L("best"); var bestTime: Int by I("bestTime"); var bestChain: Int by I("bestChain")
     var runs: Int by I("runs"); var stars: Int by I("stars"); var reached: Int by I("reached")
+    /** How many times you ever let go in time. The slow-motion lesson stops after a few. */
+    var timed: Int by I("timed"); var perfect: Int by I("perfect"); var giants: Int by I("giants")
     var music: Boolean by B("music", true); var sound: Boolean by B("sound", true); var buzz: Boolean by B("buzz", true)
     var shake: Boolean by B("shake", true); var fps: Boolean by B("fps", false); var saver: Boolean by B("saver", false)
     /** Sharpness the frame-rate guard settled on for this phone, in percent. 0 means not learned yet. */

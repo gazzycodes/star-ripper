@@ -56,7 +56,7 @@ class AudioEngine(private val out: PcmOut) {
     }
 
     private fun loadAll() {
-        for (n in listOf("tap", "latch", "fling", "bell", "boom", "hit", "skim", "pad", "death", "crumble", "evolve", "wake", "giant", "warp", "count", "pulse", "drums", "sky")) {
+        for (n in listOf("tap", "latch", "fling", "bell", "boom", "hit", "skim", "pad", "death", "crumble", "evolve", "wake", "giant", "warp", "count", "tick", "now", "perfect", "layer", "zap", "power", "pulse", "drums", "sky")) {
             try { clips[n] = read(n) } catch (e: Throwable) { Gdx.app.error("StarRipper", "sound $n: $e") }
             if (!alive) return
         }
@@ -93,7 +93,7 @@ class AudioEngine(private val out: PcmOut) {
         val n = 384; val rate = out.rate.toFloat()
         val buf = ShortArray(n * 2)
         val names = arrayOf("pad", "pulse", "drums", "sky"); val gains = FloatArray(4)
-        var song = 0.0
+        var song = 0.0; var shift = 0f
         var fl = 0f; var fr = 0f; var fl2 = 0f; var fr2 = 0f; var cut = 1f; var master = 0f
         var ripG = 0f; var windG = 0f; var rumG = 0f; var spinS = 0f
         var bp1 = 0f; var bp2 = 0f; var lw = 0f; var ph = 0.0; var ph2 = 0.0; var ph3 = 0.0; var seed = 12345
@@ -123,7 +123,9 @@ class AudioEngine(private val out: PcmOut) {
             ripG += (rip * on - ripG) * fast; windG += (wind * on - windG) * fast; rumG += (rumble * on - rumG) * slew; spinS += (spin - spinS) * fast
             val f0 = 340f + 2100f * ripG + 700f * spinS
             val w = (2f * sin(PI.toFloat() * min(f0, rate * 0.2f) / rate))
-            val inc = 32000.0 / rate
+            // the whole band moves to the key of the galaxy, so bells and chords always agree
+            shift += (key - shift) * slew * 0.5f
+            val inc = 32000.0 / rate * 2.0.pow(shift / 12.0)
             for (i in 0 until n) {
                 var l = 0f; var r = 0f
                 val si = song.toInt(); val ff = (song - si).toFloat()

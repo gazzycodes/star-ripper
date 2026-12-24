@@ -1,19 +1,31 @@
 #!/usr/bin/env bash
-# Runs inside a CI emulator with the exact signed APK people install: open, play by holding, pause, leave, come back, and fail on any crash.
+# Runs inside a CI emulator with the exact signed APK people install: put it over the build before, check that the best score is still there,
+# then open, play by holding, pause, leave, come back, and fail on any crash. try_signed.sh NEW.apk [OLD.apk]
 set -u
-P=com.uruj.starripper; mkdir -p shots; adb install -r "$1" || exit 1
+P=com.uruj.starripper; mkdir -p shots; BAD=0
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put global hide_error_dialogs 1
 adb logcat -c; adb logcat -b crash -c
 open() { adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
 shot() { adb exec-out screencap -p > "shots/$1.png"; }
 alive() { adb shell pidof $P >/dev/null || { echo "NOT RUNNING at $1"; BAD=1; }; }
-BAD=0; open
-for i in $(seq 1 30); do adb logcat -d -s StarRipper:I | grep -q "SR started" && break; sleep 2; done
-sleep 5; shot 1_title; alive title
-SIZE=$(adb shell wm size | tr -d '\r' | awk '{print $NF}'); W=${SIZE%x*}; H=${SIZE#*x}
-for i in $(seq 1 8); do adb shell input tap $((W / 2)) $((H * 86 / 100)); sleep 2; adb logcat -d -s StarRipper:I | grep -q "SR run started" && break; done; shot 2_run; alive run
-for i in 1 2 3 4 5 6 7 8 9 10; do adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) 1200; sleep 0.4; [ $i = 2 ] && shot 3_playing; done
+size() { SIZE=$(adb shell wm size | tr -d '\r' | awk '{print $NF}'); W=${SIZE%x*}; H=${SIZE#*x}; }
+started() { for i in $(seq 1 30); do adb logcat -d -s StarRipper:I | grep -q "SR started" && break; sleep 2; done; sleep 5; }
+play() { for i in $(seq 1 8); do adb shell input tap $((W / 2)) $((H * 86 / 100)); sleep 2; adb logcat -d -s StarRipper:I | grep -q "SR run started" && break; done; }
+OLD=${2:-}; SCORE=
+if [ -n "$OLD" ]; then          # what someone with the build before goes through
+  adb install -r "$OLD" || exit 1; size; open; started; play
+  for i in $(seq 1 60); do adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) 1500; adb logcat -d -s StarRipper:I | grep -q "SR result" && break; done
+  sleep 4; shot 0_before_update; SCORE=$(adb logcat -d -s StarRipper:I | grep "SR result" | tail -1 | sed 's/.*score=\([0-9]*\).*/\1/'); echo "score in the old build: $SCORE"
+  [ -n "$SCORE" ] || { echo "NO SCORE IN OLD BUILD"; BAD=1; }
+  adb logcat -c
+fi
+adb install -r "$1" || { echo "DOES NOT INSTALL OVER THE OLD BUILD"; exit 1; }
+size; open
+started; shot 1_title; alive title
+if [ -n "$SCORE" ]; then adb logcat -d -s StarRipper:I | grep "SR started" | grep -q "best=$SCORE\b" && echo "BEST SCORE KEPT $SCORE" | tee shots/best.txt || { echo "BEST SCORE LOST" | tee shots/best.txt; BAD=1; }; fi
+play; shot 2_run; alive run
+for i in $(seq 1 14); do adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) 1200; sleep 0.4; [ $i = 2 ] && shot 3_playing; done
 shot 4_later; alive playing
 for r in 1 2 3; do adb shell input keyevent HOME; sleep 2; open; sleep 3; done
 shot 5_back_again; alive resume

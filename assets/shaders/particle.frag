@@ -2,6 +2,7 @@ in vec2 v_uv; flat in vec4 v_b; in vec3 v_c; flat in float v_ratio;
 out vec4 o;
 uniform sampler2D u_noise;
 uniform float u_time;
+uniform float u_over;    // 1 when drawn on the finished picture: a dark band under each ring keeps it readable on white fire
 void main() {
     float r2 = dot(v_uv, v_uv);
     if (r2 > 1.0) discard;
@@ -28,11 +29,23 @@ void main() {
         vec2 q = abs(v_uv);
         float gl = (exp(-q.y * 60.0) * exp(-q.x * 3.4) + exp(-q.x * 60.0) * exp(-q.y * 3.4)) * w;
         o = vec4((mix(v_c, vec3(1.0), 0.45) * g + v_c * gl * 1.3) * v_b.w, 0.0);
+    } else if (kind > 4.5) {                // a clean ring with a soft halo: the timing rings and the shells of a giant
+        float d = abs(sqrt(r2) - 0.90);
+        float ring = 1.0 - smoothstep(0.35, 1.0, d / v_b.z);
+        float halo = exp(-d * d / (v_b.z * v_b.z * 9.0)) * 0.22;
+        float edge = smoothstep(0.0, 0.04, 1.0 - r2);
+        o = vec4(v_c * (ring + halo) * v_b.w * edge, 0.0);
+        if (u_over > 0.5) {
+            float k = min(v_b.w, 1.0) * edge;
+            float band = 1.0 - smoothstep(1.0, 2.4, d / v_b.z);
+            o = vec4(min(v_c, vec3(1.0)) * ring * k, max(ring, band * 0.62) * k);
+        }
     } else {                                // aim ring around the star a press would grab
         float r = sqrt(r2);
         float a = atan(v_uv.y, v_uv.x) * 0.15915 + 0.5;
         float dash = smoothstep(0.46, 0.50, abs(fract(a * 12.0 + u_time * 0.25) - 0.5) + 0.22);
         float ring = 1.0 - smoothstep(0.0, 1.0, abs(r - 0.94) / v_b.z);
         o = vec4(v_c * ring * dash * v_b.w, 0.0);
+        if (u_over > 0.5) o = vec4(min(v_c, vec3(1.0)) * ring * dash, max(ring, (1.0 - smoothstep(0.8, 2.0, abs(r - 0.94) / v_b.z)) * 0.5) * dash) * min(v_b.w, 1.0);
     }
 }

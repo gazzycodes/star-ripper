@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.glutils.ShaderProgram
 import com.badlogic.gdx.utils.Disposable
 import com.uruj.starripper.sim.Kind
 import com.uruj.starripper.sim.Sim
+import com.uruj.starripper.sim.Tuning
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.max
@@ -77,7 +78,7 @@ class Renderer : Disposable {
         sNeb.bind(); noise.bind(0)
         sNeb.setUniformi("u_noise", 0); sNeb.setUniformf("u_cam", cx, cy); sNeb.setUniformf("u_view", vw, vh); sNeb.setUniformf("u_time", t)
         rgb(sNeb, "u_deep", gx.deep); rgb(sNeb, "u_gasA", gx.gasA); rgb(sNeb, "u_gasB", gx.gasB); rgb(sNeb, "u_hot", gx.hot)
-        sNeb.setUniformf("u_pulse", fx.pulse)
+        sNeb.setUniformf("u_pulse", fx.pulse); sNeb.setUniformf("u_shape", gx.shape)
         full.draw(sNeb)
         neb.end()
 
@@ -92,6 +93,7 @@ class Renderer : Disposable {
         Gl.additive()
         ribbons.begin()
         pathLine(s, cx, cy, hw, hh)
+        circles(s, cx, cy, hw, hh, t)
         tail(s, fx, ex, ey)
         ribbons.draw(noise, t, cx, cy, hw, hh)
 
@@ -101,8 +103,9 @@ class Renderer : Disposable {
         Gl.additive()
         ribbons.begin()
         tornMatter(s, fx, ex, ey)
+        beams(s, cx, cy, hw, hh, t)
         ribbons.draw(noise, t, cx, cy, hw, hh)
-        if (aim) aim(s, ex, ey)
+        if (aim) aim(s, fx, ex, ey)
         particles.draw(noise, t, cx, cy, hw, hh)
         val head = (1f - fx.hole) * fx.presence
         if (head > 0.01f) drawHead(s, fx, ex, ey, cx, cy, hw, hh, head)
@@ -124,12 +127,17 @@ class Renderer : Disposable {
         sLens.setUniformf("u_time", t)
         for (i in 0 until 4) { val k = fx.shocks[i]; sLens.setUniformf("u_shock[$i]", k.x - cx, k.y - cy, k.r, k.k) }
         full.draw(sLens)
+        // the timing rings go on top of the bent light, so the hole can never hide them
+        Gl.additive()
+        particles.drawOver(noise, t, cx, cy, hw, hh)
         bent.end()
 
         bloom.run(bent.colorBufferTexture)
 
         Gdx.gl.glViewport(0, 0, Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
         develop(bent.colorBufferTexture, t, if (fx.fringe > 0.004f) fx.fringe else 0f, fx.flash, fx.flashColor.r, fx.flashColor.g, fx.flashColor.b, fade, grey, 0.105f, (ex - cx) / vw + 0.5f, (ey - cy) / vh + 0.5f, if (fx.hole > 0.05f) rs * 2.62f / vh else 0f, danger = fx.danger, shade = 1f)
+        Gl.premultiplied()
+        particles.drawFinal(noise, t, cx, cy, hw, hh)
     }
 
     /** The last step: glow, contrast, colour, grain. Also used by the light painting. */
@@ -226,18 +234,113 @@ class Renderer : Disposable {
         ribbons.end()
     }
 
-    private fun aim(s: Sim, ex: Float, ey: Float) {
+    private fun circle(x: Float, y: Float, r: Float, half: Float, k: Float, cr: Float, cg: Float, cb: Float, seg: Int = 56) {
+        ribbons.start(3f)
+        for (i in 0..seg) { val a = i * 6.2831855f / seg; val c = cos(a); val n = sin(a); ribbons.point(x + c * r, y + n * r, c, n, half, 0f, 0f, k, cr, cg, cb) }
+        ribbons.end()
+    }
+
+    /** Shells left on a giant, and the paths of things that go round each other. */
+    private fun circles(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float) {
+        for (i in s.stars.indices) {
+            val o = s.stars[i]
+            if (o.dead) continue
+            val reach = o.r + o.orbit * 2f + 6f
+            if (o.x < cx - hw - reach || o.x > cx + hw + reach || o.y < cy - hh - reach || o.y > cy + hh + reach) continue
+            if (o.kind == Kind.GIANT) {
+                val left = o.layersLeft
+                for (j in 0 until left) {
+                    val top = j == left - 1
+                    val worn = if (top) 1f - o.shell else 0f
+                    val shiver = worn * 0.10f * sin(t * 31f + j)
+                    circle(o.x, o.y, o.r + 0.55f + j * 0.42f + shiver, if (top) 0.17f else 0.11f, (if (top) 0.95f - 0.35f * worn + 0.35f * o.tear else 0.42f), o.color.r + 0.25f + 0.5f * worn, o.color.g + 0.22f, o.color.b + 0.18f, 72)
+                }
+            } else if (o.host != null) circle(o.cx, o.cy, o.orbit, 0.07f, 0.30f, 1f, 0.35f, 0.18f, 84)
+            else if (o.twin != null && o.phase <= (o.twin?.phase ?: 0f)) {
+                val p = o.twin!!
+                circle(o.cx, o.cy, o.orbit, 0.06f, 0.30f, 0.9f, 0.85f, 0.7f)
+                // fire flowing between the pair
+                val dx = p.x - o.x; val dy = p.y - o.y; val d = hypot(dx, dy) + 1e-3f; val ux = dx / d; val uy = dy / d
+                ribbons.start(1f, 1.4f)
+                for (j in 0..12) {
+                    val q = o.r * 0.8f + (d - (o.r + p.r) * 0.8f) * j / 12f; val m = 2f * j / 12f - 1f
+                    val w = 0.35f + 0.55f * m * m * min(o.r, p.r)
+                    ribbons.point(o.x + ux * q, o.y + uy * q, -uy, ux, w, q * 2.2f, 0.10f, 0.55f, o.color.r + (p.color.r - o.color.r) * j / 12f, o.color.g + (p.color.g - o.color.g) * j / 12f, o.color.b + (p.color.b - o.color.b) * j / 12f)
+                }
+                ribbons.end()
+            }
+        }
+    }
+
+    private fun beams(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float) {
+        for (i in s.stars.indices) {
+            val o = s.stars[i]
+            if (!o.beams || o.dead) continue
+            val warn = o.beamWarn; val fire = o.beamFire
+            if (!warn && !fire) continue
+            val len = Tuning.BEAM_LENGTH * (if (o.kind == Kind.GIANT) 1.15f else 1f)
+            val far = o.r + len
+            if (o.x < cx - hw - far || o.x > cx + hw + far || o.y < cy - hh - far || o.y > cy + hh + far) continue
+            val ux = cos(o.beamAngle); val uy = sin(o.beamAngle)
+            val f = o.beamClock / o.beamPeriod
+            // thin lines that brighten, then the real thing opening up and dying down
+            val open = if (fire) min(1f, (f - 0.66f) * 22f) * min(1f, (1f - f) * 14f) else 0f
+            val near = if (warn) (f - 0.42f) / 0.24f else 0f
+            for (side in -1..1 step 2) {
+                ribbons.start(if (fire) 4f else 5f)
+                for (j in 0..10) {
+                    val q = j / 10f; val at = o.r * 0.92f + (len + o.r * 0.08f) * q
+                    val w = if (fire) Tuning.BEAM_HALF * 1.9f * open * (0.75f + 0.25f * min(1f, q * 5f)) else 0.16f + 0.12f * near
+                    ribbons.point(o.x + ux * side * at, o.y + uy * side * at, -uy, ux, w, at, q, if (fire) 1.15f * open else 0.35f + 0.9f * near, o.color.r + 0.05f, o.color.g + 0.05f, o.color.b + 0.10f)
+                }
+                ribbons.end()
+            }
+        }
+    }
+
+    private fun aim(s: Sim, fx: Fx, ex: Float, ey: Float) {
         val g = s.target
         if (g != null && s.tether == null) {
-            val c = if (g.kind == Kind.CINDER) 0.35f else 1f
-            particles.once(g.x, g.y, g.r + 0.85f, 0.75f, 0.9f, 1f, 0.85f * c, Particles.AIM, 0.05f)
+            // dashed white: hold on and it's yours. Solid orange, twice: this one you have to let go of
+            if (g.heavy) {
+                val b = 0.85f + 0.25f * sin(fx.time * 9f)
+                particles.hoop(g.x, g.y, g.r + (if (g.kind == Kind.GIANT) 1.2f + 0.42f * g.layersLeft else 0.75f), 0.10f, 1f, 0.42f, 0.08f, 0.95f * b)
+                if (g.kind != Kind.GIANT) particles.hoop(g.x, g.y, g.r + 1.15f, 0.06f, 1f, 0.42f, 0.08f, 0.60f * b)
+            } else particles.hoop(g.x, g.y, g.r + 0.80f, 0.13f, 0.75f, 0.9f, 1f, if (g.kind == Kind.CINDER) 0.30f else 0.85f, true)
         }
+        rings(s, fx, ex, ey)
         if (s.tether != null) {      // where letting go would send you
             val sp = hypot(s.vx, s.vy) + 1e-3f
             for (i in 1..9) {
                 val d = s.radius + 1.1f * i
                 particles.once(ex + s.vx / sp * d, ey + s.vy / sp * d, 0.17f - 0.010f * i, 0.8f, 0.92f, 1f, 1.1f * (1f - i / 10f), Particles.SPARK)
             }
+        }
+    }
+
+    /** The clock you play by: an outer ring closes on the ring round you, and they meet when you would crash. */
+    private fun rings(s: Sim, fx: Fx, ex: Float, ey: Float) {
+        val home = max(0.75f, s.radius * 1.55f + 0.25f); val z = fx.viewW / 22f
+        val d = fx.ringTime
+        if (s.tether != null && d < 1.35f) {
+            val on = min(1f, (1.35f - d) * 5f)
+            val now = s.now
+            val r: Float; val g: Float; val b: Float
+            when {
+                d <= now -> { val f = 0.75f + 0.25f * sin(fx.time * 60f); r = 1.9f * f; g = 0.16f * f; b = 0.10f * f }
+                d <= Tuning.GOOD -> { r = 1.5f; g = 0.55f; b = 0.06f }
+                else -> { r = 0.85f; g = 0.95f; b = 1.05f }
+            }
+            val thick = if (d <= now) 0.17f else 0.11f
+            particles.hoop(ex, ey, home, 0.10f * z, r, g, b, 0.95f * on)
+            particles.hoop(ex, ey, home + max(0f, d) * 4.6f * z, thick * z, r, g, b, (0.6f + 0.6f * (1f - d / 1.35f)) * on)
+            // and what you would hit lights up red
+            s.threat?.let { if (d <= Tuning.WARN) { val rr = (it.r + 0.10f) / 0.90f; particles.once(it.x, it.y, rr, 2.2f, 0.16f, 0.06f, 1.1f * (1f - d / Tuning.WARN) + (if (d <= now) 0.4f else 0f), Particles.HOOP, 0.20f * z / rr) } }
+        }
+        if (fx.gradeK > 0.02f) {
+            val k = fx.gradeK
+            val c = fx.gradeColor
+            particles.hoop(ex, ey, home + (1f - k) * (2.2f + 2.4f * fx.gradeSize) * z, (0.10f + 0.10f * fx.gradeSize) * z, c.r, c.g, c.b, 1.4f * k * k)
         }
     }
 
@@ -258,10 +361,10 @@ class Renderer : Disposable {
             if (o.dead || n >= maxSuns) continue
             val m = o.r * 2.6f
             if (o.x < cx - hw - m || o.x > cx + hw + m || o.y < cy - hh - m || o.y > cy + hh + m) continue
-            val kind = when (o.kind) { Kind.SUN -> 0f; Kind.CINDER -> 1f; Kind.GIANT -> 2f }
+            val kind = when (o.kind) { Kind.SUN -> 0f; Kind.CINDER -> 1f; Kind.GIANT -> 2f; Kind.PULSAR -> 3f }.let { if (o.dense) 4f else it }
             val young = (1f - o.age / 0.9f).coerceIn(0f, 1f)
             val k = 1f + young * 2.5f
-            quad(sunV, n * 4 * stride, o.x, o.y, o.r, 2.6f, o.color.r * k, o.color.g * k, o.color.b * k, o.seed, 1f - o.h, o.tear, kind, cos(o.tearAngle), sin(o.tearAngle))
+            quad(sunV, n * 4 * stride, o.x, o.y, o.r, 2.6f, o.color.r * k, o.color.g * k, o.color.b * k, o.seed, if (o.kind == Kind.GIANT) 0.55f * (1f - o.h) + 0.45f * (1f - o.shell) else 1f - o.h, o.tear, kind, cos(o.tearAngle), sin(o.tearAngle))
             n++
         }
         if (n == 0) return

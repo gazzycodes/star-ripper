@@ -48,19 +48,19 @@ class MainActivity : AndroidApplication(), Platform {
             disableAudio = true              // the game brings its own mixer
             r = 8; g = 8; b = 8; a = 0; depth = 0; stencil = 0; numSamples = 0
         }
-        val game = if (BuildConfig.DEBUG && intent.getBooleanExtra("autoplay", false)) AutoPlay(this) else StarRipper(this)
+        val game = if (BuildConfig.DEBUG && intent.getBooleanExtra("autoplay", false)) AutoPlay(this, intent.getIntExtra("depth", 0)) else StarRipper(this)
         view = initializeForView(game, config) as? SurfaceView
         setContentView(view)
         hz = currentHz()
     }
 
     /** Debug builds only: plays by itself so an emulator can show real play. */
-    private class AutoPlay(p: Platform) : StarRipper(p) {
+    private class AutoPlay(p: Platform, private val depth: Int) : StarRipper(p) {
         private var next = 0f
         override fun render() {
             super.render()
             next += com.badlogic.gdx.Gdx.graphics.deltaTime
-            if (next > 3f && (mode == Mode.TITLE || mode == Mode.RESULT && next > 12f)) { next = 0f; begin(0); useBot(Bot(7, 0.8f)) }
+            if (next > 3f && (mode == Mode.TITLE || mode == Mode.RESULT && next > 12f)) { next = 0f; begin(depth); useBot(Bot(7, 0.8f)) }
         }
     }
 

@@ -4,10 +4,24 @@ out vec4 o;
 uniform sampler2D u_noise;
 uniform float u_time;
 uniform float u_flow;
-uniform float u_kind;    // 0 tail, 1 torn matter, 2 tether, 3 path line
+uniform float u_kind;    // 0 tail, 1 torn matter, 2 tether, 3 path line, 4 beam, 5 beam about to fire
 void main() {
     float v = v_uv.y, age = v_uv.z, k = v_uv.w;
     float e = 1.0 - abs(v);
+    if (u_kind > 4.5) {
+        float dash = smoothstep(0.35, 0.5, abs(fract(v_uv.x * 0.42 - u_time * 1.6) - 0.5) + 0.12);
+        o = vec4(v_color * exp(-v * v * 10.0) * dash * k * (1.0 - age * age), 0.0);
+        return;
+    }
+    if (u_kind > 3.5) {
+        float n = texture(u_noise, vec2(v_uv.x * 0.030 - u_time * 2.2, v * 0.12 + 0.3)).g;
+        float n2 = texture(u_noise, vec2(v_uv.x * 0.075 - u_time * 3.4, v * 0.20 + 0.8)).r;
+        float body = exp(-v * v * 5.0) * (0.35 + n * 0.9) + exp(-pow((abs(v) - 0.42 - n2 * 0.16) * 12.0, 2.0)) * 0.55;
+        float core = exp(-v * v * 46.0) * (1.4 + n2);
+        float end = 1.0 - smoothstep(0.72, 1.0, age);
+        o = vec4((v_color * body * 1.2 + mix(v_color, vec3(1.0), 0.75) * core * 1.7) * k * end * e, 0.0);
+        return;
+    }
     if (u_kind > 2.5) {
         float g = exp(-v * v * 9.0);
         o = vec4(v_color * g * k, 0.0);

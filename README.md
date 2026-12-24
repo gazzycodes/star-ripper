@@ -12,13 +12,16 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 
 ## How it plays
 
-- **Swing:** a press grabs the star with the dashed ring. You fall inward and speed up for as long as you hold.
-- **Rip:** inside about a ship's length of the surface the star pours into you. It shrinks as you fall, so a star your size is a race you win. A bigger one needs a second pass.
-- **Fling:** let go and you leave along the dots. Letting go right at the surface is a **skim**, worth extra.
+- **Swing:** a press grabs the marked star. You fall inward and speed up for as long as you hold.
+- **Rip:** a star with a dashed white ring breaks if you just hold on. It can't hurt you.
+- **Let go in time:** armored stars and giants have an orange ring. Hold and you dive; a ring closes on you, white, orange, then red. Let go before the rings meet. The later you dare, the bigger the piece you tear off: good, great, perfect.
+- **Fling:** let go and you leave along the dots.
 - **Chain:** each star ripped soon after the last raises the multiplier.
-- **Hunger:** you lose mass all the time, faster the bigger you are and the longer you last. That is the clock.
-- **Black hole:** at 46 mass. Small stars are eaten on touch, and a hit costs half your mass and not your life.
-- **Giant:** after 14 stars one wakes. Tear it apart over a few passes to reach the next galaxy.
+- **Hunger:** you lose mass all the time. A perfect release stops it for a few seconds.
+- **Crashes:** a crash halves you. The mark on the mass bar shows where the next one ends the run.
+- **Black hole:** at 46 mass. Small stars are eaten on touch.
+- **Giants:** one guards the way out of every galaxy, in 4 to 8 layers. Break them all and choose one of three powers.
+- **Galaxies:** Emberveil, Twinfall (twin stars) and Pulse Deep (pulsars that fire beams). After that they come back in new colours with every danger at once.
 
 ## Where things are
 
@@ -39,7 +42,7 @@ gradle :core:test                   # the rules, checked with bots
 gradle :android:assembleRelease     # needs the Android SDK
 ```
 
-`desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone.
+`desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone. `Buttons` presses every button through the real touch input and then throws random fingers at the game. `Cost` measures what a frame costs to draw.
 
 ## Smoothness
 

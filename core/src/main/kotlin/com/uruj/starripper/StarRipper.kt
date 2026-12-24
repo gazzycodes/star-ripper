@@ -11,11 +11,14 @@ import com.uruj.starripper.gfx.Fx
 import com.uruj.starripper.gfx.Painting
 import com.uruj.starripper.gfx.Renderer
 import com.uruj.starripper.sim.Bot
+import com.uruj.starripper.sim.Cause
 import com.uruj.starripper.sim.Ev
 import com.uruj.starripper.sim.Event
 import com.uruj.starripper.sim.Galaxies
 import com.uruj.starripper.sim.Kind
+import com.uruj.starripper.sim.Power
 import com.uruj.starripper.sim.Sim
+import com.uruj.starripper.sim.Thumb
 import com.uruj.starripper.sim.Tuning
 import com.uruj.starripper.ui.Ui
 import kotlin.math.abs
@@ -67,6 +70,11 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private val floaters = ArrayList<Floater>()
     private var banner = ""; private var bannerNote = ""; private var bannerTime = 9f; private var bannerLong = 1.6f
     private var chainPop = 0f
+    private var offerAge = 0f
+    /** Shown once the banner before it is done. */
+    private var later: Pair<String, String>? = null
+    private var gripped = 0f; private var shortTaps = 0
+    private var hitGlow = 0f
 
     override fun create() {
         save = Save()
@@ -81,7 +89,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         Gdx.input.inputProcessor = Touch()
         contextId = phone.graphicsId()
         toTitle()
-        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString}")
+        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString} best=${save.best}")
     }
 
     /** The graphics context died while the app was away: build the drawing side again, keep the run. */
@@ -145,7 +153,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         demo(); floaters.clear(); bannerTime = 9f
         phone.wantFps(60)
     }
-    private fun demo() { val s = System.nanoTime(); sim = Sim(s); bot = Bot(s, 0.85f); fx.reset(sim) }
+    private fun demo() { val s = System.nanoTime(); sim = Sim(s); bot = Bot(s, Thumb.SHARP); fx.reset(sim) }
 
     fun begin(depth: Int) {
         painting?.dispose(); painting = null
@@ -155,14 +163,14 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         floaters.clear(); bannerTime = 9f
         go(Mode.PLAY); paused = false; settings = false
         lesson = if (save.runs < 2 && save.best < 9000) 0 else 99; lessonTime = 0f
-        chainPop = 0f; newBest = false
+        chainPop = 0f; newBest = false; offerAge = 0f; later = null; shortTaps = 0; hitGlow = 0f
         phone.wantFps(if (save.saver || guard.capped) 60 else 0)
         audio?.play("tap", 0.5f)
-        if (depth > 0) say(name(depth), "")
+        if (depth > 0) say(name(depth), Galaxies.at(depth).danger, 2.8f)
         Gdx.app.log("StarRipper", "SR run started depth=$depth")
     }
 
-    private fun name(d: Int): String { val lap = d / Galaxies.all.size; return Galaxies.at(d).name + if (lap > 0) " " + (lap + 1) else "" }
+    private fun name(d: Int) = Galaxies.label(d)
 
     private fun finish() {
         val sc = sim.score.toLong()
@@ -170,12 +178,13 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (newBest) save.best = sc
         save.runs++; save.stars += sim.rippedTotal
         save.bestTime = max(save.bestTime, sim.time.toInt()); save.bestChain = max(save.bestChain, sim.bestChain); save.reached = max(save.reached, sim.depth)
+        save.giants += sim.giantsKilled; save.perfect += sim.perfects
         save.flush()
         painting = Painting(r).also { it.build(sim) }
         shownScore = 0f; draw = 0f
         go(Mode.RESULT); hush(0.5f)
         phone.wantFps(60)
-        Gdx.app.log("StarRipper", "SR result score=$sc time=${sim.time} ripped=${sim.rippedTotal} starved=${sim.causeStarved}")
+        Gdx.app.log("StarRipper", "SR result score=$sc time=${sim.time} ripped=${sim.rippedTotal} cause=${sim.cause} giants=${sim.giantsKilled} perfects=${sim.perfects} powers=${sim.powers}")
     }
 
     /** Off the playing field: only the pad, and a little pulse if asked. */
@@ -260,12 +269,20 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
                 sim.step(b?.press(sim) ?: (fingers.isNotEmpty() || (tapped && first)))
                 fx.afterStep(sim)
             }
+            if (sim.tether != null) gripped += Tuning.DT
             first = false
             for (e in sim.events) { fx.on(e, sim); watch?.invoke(e); if (mode != Mode.TITLE) react(e) }
             sim.events.clear()
         }
         if (fx.sky < 1f) fx.sky = min(1f, fx.sky + real * 0.55f)
         val low = if (mode == Mode.PLAY && sim.rippedTotal > 0) (1f - (sim.mass - Tuning.STARVE_MASS) / 7f).coerceIn(0f, 1f) else 0f
+        // the first lessons, and one of the powers, slow the world while the ring closes
+        val t = sim.tether
+        val learn = mode == Mode.PLAY && t != null && save.timed < 4 && sim.danger < sim.now + 0.30f
+        val sense = sim.has(Power.SENSE) > 0 && sim.danger < sim.now + 0.12f
+        fx.sense += ((if (learn || sense) 1f else 0f) - fx.sense) * (1f - exp(-real * 16f))
+        if (sim.offer != null) { if (offerAge == 0f) { fingers.clear(); ui.forgetTouch() }; offerAge += real } else offerAge = 0f
+        hitGlow = max(0f, hitGlow - real)
         fx.danger += (low * (0.65f + 0.35f * sin(wall * 9f)) - fx.danger) * (1f - exp(-real * 6f))
         fx.update(sim, real, dt, sim.dead)
         mix(real)
@@ -279,7 +296,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private fun mix(real: Float) {
         val a = audio ?: return
         val live = mode == Mode.PLAY
-        a.speed = if (live || mode == Mode.DYING) fx.speed else 1f
+        a.speed = if (sim.offer != null && live) 0.25f else if (live || mode == Mode.DYING) fx.speed else 1f
         a.pulse = if (!live) 0f else 0.55f + 0.45f * min(1f, sim.mass / 40f)
         a.drums = if (!live) 0f else if (sim.chain >= 2 || sim.blackHole) 0.95f else if (sim.rippedTotal > 0) 0.35f else 0f
         a.sky = if (!live) 0f else if (sim.blackHole) min(1f, 0.5f + sim.chain * 0.06f) else 0f
@@ -289,7 +306,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         a.spin = if (live && sim.tether != null) min(1f, hypot(sim.vx, sim.vy) / 30f) else 0f
         a.wind = if (live) ((hypot(sim.vx, sim.vy) - 14f) / 24f).coerceIn(0f, 1f) * 0.6f else 0f
         a.rumble = if (live) fx.hole * min(1f, 0.35f + sim.mass / 200f) else 0f
-        if (live && save.buzz && sim.ripping > 0.15f) {
+        // the rip buzz goes quiet while the ring closes, so the warning is all your thumb feels
+        if (live && save.buzz && sim.ripping > 0.15f && sim.danger > Tuning.WARN) {
             buzzWait -= real
             if (buzzWait <= 0f) { buzzWait = 0.055f; phone.buzz(16, 0.10f + 0.34f * sim.ripping) }
         }
@@ -302,12 +320,14 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private fun react(e: Event) {
         val a = audio; val p = pan(e.x)
         when (e.type) {
-            Ev.LATCH -> { a?.play("latch", 0.42f, if (e.star?.kind == Kind.CINDER) -9f else 0f, p); buzz(9, 0.35f); if (lesson == 0) { lesson = 1; lessonTime = 0f } }
-            Ev.RELEASE -> { a?.play("fling", 0.34f + 0.2f * min(1f, e.value / 40f), (e.value - 26f) * 0.2f, p); if (lesson == 1) { lesson = 2; lessonTime = 0f } }
+            Ev.LATCH -> { a?.play("latch", 0.42f, if (e.star?.kind == Kind.CINDER) -9f else 0f, p); buzz(9, 0.35f); gripped = 0f; if (lesson == 0) { lesson = 1; lessonTime = 0f } }
+            Ev.RELEASE -> { a?.play("fling", 0.34f + 0.2f * min(1f, e.value / 40f), (e.value - 26f) * 0.2f, p); if (lesson == 1) { lesson = 2; lessonTime = 0f }
+                if (gripped < 0.24f && sim.ripping < 0.05f) { if (++shortTaps == 5 && mode == Mode.PLAY) { say("HOLD LONGER", "Keep your thumb down until the star breaks", 2.4f); shortTaps = 0 } } else shortTaps = 0 }
             Ev.BURST -> {
                 val s = e.star!!
                 a?.bell(sim.chain, 0.42f, p * 0.6f)
                 if (s.kind == Kind.GIANT) { a?.play("giant", 1.0f); buzz(420, 1f) }
+                else if (s.dense) { a?.play("layer", 0.55f, 5f, p); a?.play("boom", 0.6f, -2f, p); buzz(60, 1f) }
                 else { a?.play("boom", 0.40f + 0.06f * s.r0, 5f - s.r0 * 1.8f, p); buzz(34, 0.75f) }
                 chainPop = 1f
                 val pts = ((30.0 + s.r0 * 25.0) * sim.chain).toInt()
@@ -316,13 +336,34 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             }
             Ev.SWALLOW -> { a?.play("skim", 0.4f, -10f, p) }
             Ev.CRUMBLE -> { a?.play("crumble", 0.6f, 0f, p); buzz(20, 0.4f) }
-            Ev.SKIM -> { a?.play("skim", 1.1f, 0f, p); buzz(22, 0.9f); floaters += Floater("SKIM", e.x, e.y, true, 0.75f, 0.95f, 1f) }
-            Ev.HIT -> { a?.play("hit", 0.95f, 0f, p); buzz(140, 1f); floaters += Floater("-${e.value.toInt()} MASS", e.x, e.y, true, 1f, 0.35f, 0.28f) }
+            Ev.WARN -> when (e.value.toInt()) {
+                1 -> { a?.play("tick", 0.40f, 0f, p); buzz(10, 0.30f) }
+                2 -> { a?.play("tick", 0.62f, 5f, p); buzz(14, 0.55f) }
+                else -> { a?.play("now", 0.55f, 0f, p); buzz(55, 1f) }
+            }
+            Ev.TIMED -> {
+                val g = e.value.toInt(); save.timed++
+                when (g) {
+                    3 -> { a?.play("perfect", 0.80f, 0f, p); buzz(36, 1f); floaters += Floater("PERFECT", e.x, e.y, true, 0.70f, 0.95f, 1f) }
+                    2 -> { a?.play("skim", 0.9f, 0f, p); buzz(24, 0.8f); floaters += Floater("GREAT", e.x, e.y, true, 1f, 0.82f, 0.40f) }
+                    else -> { a?.play("skim", 0.45f, -5f, p); floaters += Floater("GOOD", e.x, e.y, false, 1f, 0.75f, 0.55f) }
+                }
+            }
+            Ev.HIT -> {
+                a?.play("hit", 0.95f, 0f, p); buzz(140, 1f); hitGlow = 2.4f
+                floaters += Floater("-${e.value.toInt()} MASS", e.x, e.y, true, 1f, 0.35f, 0.28f)
+                val (t, n) = why(sim.cause); say(t, n, 2.0f)
+            }
+            Ev.BEAM -> { a?.play("zap", 0.9f, 0f, p); buzz(110, 1f); hitGlow = 1.6f; floaters += Floater("-${e.value.toInt()} MASS", e.x, e.y, true, 0.55f, 0.80f, 1f); if (sim.giant == null || bannerTime > bannerLong) { val (t, n) = why(Cause.BEAM); say(t, n, 1.7f) } }
+            Ev.TWINS -> { a?.bell(sim.chain + 2, 0.5f, p); floaters += Floater("BOTH TWINS +${e.value.toInt()}", e.x, e.y, true, 0.6f, 1f, 0.85f) }
+            Ev.SAVED -> { a?.play("power", 0.9f); buzz(260, 1f); hitGlow = 2.4f; say("SECOND LIFE", "That crash would have ended the run", 2.2f) }
+            Ev.OFFER -> { a?.play("power", 0.55f, -5f); buzz(40, 0.5f) }
+            Ev.POWER -> { a?.play("power", 0.95f); buzz(90, 0.9f); val w = Power.values()[e.value.toInt()]; say(w.title, w.line, 1.6f); later = name(sim.depth) to sim.galaxy.danger }
             Ev.EVOLVE -> { a?.play("evolve", 0.95f); buzz(260, 0.9f); say("BLACK HOLE", "Small stars are food now. Just touch them.", 2.2f) }
-            Ev.DEVOLVE -> { say("COLLAPSED", "Feed to grow back", 1.4f); a?.play("hit", 0.4f, -7f) }
-            Ev.GIANT_WAKES -> { a?.play("wake", 0.95f); buzz(200, 0.6f); say("A GIANT WAKES", "Tear it apart to leave this galaxy", 2.2f) }
-            Ev.GIANT_CHUNK -> { a?.play("boom", 0.9f, -7f, p); a?.play("hit", 0.4f, -4f, p); buzz(90, 1f) }
-            Ev.WARP -> { a?.play("warp", 0.9f); say(name(sim.depth), "Deeper. Hungrier.", 2.8f); save.reached = max(save.reached, sim.depth) }
+            Ev.DEVOLVE -> { if (hitGlow <= 0f) say("COLLAPSED", "Feed to grow back", 1.4f); a?.play("hit", 0.4f, -7f) }
+            Ev.GIANT_WAKES -> { a?.play("wake", 0.95f); buzz(200, 0.6f); say("A GIANT WAKES", "Dive in, and let go when the rings meet", 2.6f) }
+            Ev.GIANT_LAYER -> { a?.play("layer", 1.0f, 0f, p); a?.play("boom", 0.8f, -7f, p); buzz(150, 1f); val n = e.value.toInt(); floaters += Floater(if (n == 1) "LAST LAYER" else "$n LAYERS LEFT", e.star!!.x, e.star.y, true, 1f, 0.90f, 0.70f) }
+            Ev.WARP -> { a?.play("warp", 0.9f); say(name(sim.depth), sim.galaxy.danger, 3.0f); save.reached = max(save.reached, sim.depth) }
             Ev.DEATH -> { a?.play("death", 0.95f); buzz(if (e.value > 0.5f) 160 else 320, 1f) }
             Ev.CHAIN_LOST -> {}
         }
@@ -370,9 +411,16 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             val q = sim.galaxy.quota; val bw = 420f * u; val by = top - 128f * u; val bx = (w - bw) / 2
             val giant = sim.giant
             val part = if (giant == null) sim.ripped.toFloat() / q else giant.h
-            ui.panel(bx, by, bw, 14f * u, 20f, 0.05f, 0.03f, 0.10f, 0.75f * gone, 1f, 1f, 1f, 0.35f * gone, 2f * u)
-            if (part > 0.02f) ui.panel(bx, by, max(14f * u, bw * part), 14f * u, 20f, 1f, if (giant == null) 0.62f else 0.25f, if (giant == null) 0.28f else 0.12f, gone, 1f, 0.5f, 0.2f, 0.9f * gone, 0f, 16f * u)
-            ui.center(if (giant == null) "${sim.ripped} / $q to the giant" else "GIANT", ui.small, by - 20f * u, 0.86f, 0.83f, 0.98f, 0.95f * gone, 0.82f)
+            if (giant != null) {          // one block for every shell
+                val n = giant.layers; val gp = 8f * u; val gw = min(560f * u, w - 330f * u); val lw = (gw - gp * (n - 1)) / n; val gx0 = (w - gw) / 2
+                for (i in 0 until n) {
+                    val k = (giant.h * n - i).coerceIn(0f, 1f); val x0 = gx0 + i * (lw + gp)
+                    ui.panel(x0, by - 4f * u, lw, 22f * u, 20f, 0.05f, 0.03f, 0.10f, 0.75f * gone, 1f, 0.6f, 0.4f, 0.55f * gone, 2f * u)
+                    if (k > 0.03f) ui.panel(x0, by - 4f * u, max(20f * u, lw * k), 22f * u, 20f, 1f, 0.27f, 0.13f, gone, 1f, 0.4f, 0.2f, 0.9f * gone, 0f, 14f * u)
+                }
+            } else ui.panel(bx, by, bw, 14f * u, 20f, 0.05f, 0.03f, 0.10f, 0.75f * gone, 1f, 1f, 1f, 0.35f * gone, 2f * u)
+            if (giant == null && part > 0.02f) ui.panel(bx, by, max(14f * u, bw * part), 14f * u, 20f, 1f, if (giant == null) 0.62f else 0.25f, if (giant == null) 0.28f else 0.12f, gone, 1f, 0.5f, 0.2f, 0.9f * gone, 0f, 16f * u)
+            ui.center(if (giant == null) "${sim.ripped} / $q to the giant" else "GIANT   ·   ${giant.layersLeft} of ${giant.layers} layers", ui.small, by - 20f * u, 0.86f, 0.83f, 0.98f, 0.95f * gone, 0.82f)
             if (sim.chain > 1) {
                 val s = 1f + 0.45f * chainPop
                 ui.center("x${sim.chain}", ui.big, by - 84f * u, 1f, 0.80f, 0.35f, gone, s)
@@ -387,7 +435,13 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             ui.panel(mx, my, mw, mh, 30f, 0.05f, 0.03f, 0.10f, 0.75f * gone, 1f, 1f, 1f, 0.4f * gone, 2f * u)
             val cr = if (low) 1f else 0.35f + 0.65f * sim.cr; val cg = if (low) 0.18f else 0.35f + 0.65f * sim.cg; val cb = if (low) 0.12f else 0.35f + 0.65f * sim.cb
             ui.panel(mx, my, max(mh, mw * m), mh, 30f, cr, cg, cb, gone * blink, cr, cg, cb, gone, 0f, 18f * u, 0.8f)
-            ui.center(if (low) "STARVING" else if (sim.blackHole) "MASS ${sim.mass.toInt()}" else "MASS ${sim.mass.toInt()} / ${full.toInt()}", ui.small, my + 70f * u, if (low) 1f else 0.9f, if (low) 0.45f else 0.88f, if (low) 0.4f else 1f, gone, 0.82f)
+            // under the mark the next crash ends the run
+            val hits = sim.hitsLeft
+            val mark = mx + mw * (Tuning.fatalBelow(sim.hitKeep) / full).coerceIn(0f, 1f)
+            ui.panel(mark - 2f * u, my - 7f * u, 4f * u, mh + 14f * u, 2f, 1f, 1f, 1f, 0.85f * gone)
+            ui.text(if (low) "STARVING" else "MASS ${sim.mass.toInt()}", ui.small, mx + 6f * u, my + 70f * u, mw, Align.left, if (low) 1f else 0.9f, if (low) 0.45f else 0.88f, if (low) 0.4f else 1f, gone, 0.82f)
+            val last = hits == 0; val hot = hitGlow > 0f && sin(wall * 18f) > -0.2f
+            ui.text(if (last) "Next crash ends it" else if (hits == 1) "Can take 1 crash" else "Can take $hits crashes", ui.small, mx, my + 70f * u, mw - 6f * u, Align.right, if (last || hot) 1f else 0.82f, if (last) 0.45f else if (hot) 0.75f else 0.80f, if (last) 0.35f else if (hot) 0.55f else 0.95f, gone, 0.82f)
         }
         sim.giant?.let { g ->
             val gx = sx(g.x); val gy = sy(g.y); val pad = 90f * u
@@ -405,14 +459,17 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             }
         }
         bannerTime += real
+        if (sim.offer != null) bannerTime = 99f          // the cards have the floor
+        else if (bannerTime >= bannerLong && later != null && mode == Mode.PLAY) { say(later!!.first, later!!.second, 2.4f); later = null }
         if (bannerTime < bannerLong && mode == Mode.PLAY) {
             val a = min(1f, bannerTime * 8f) * min(1f, (bannerLong - bannerTime) * 4f)
             val s = 1f + 0.5f * exp(-bannerTime * 12f)
             val fit = min(1f, (w - 60f * u) / (ui.width(banner, ui.huge) + 1f))
             ui.center(banner, ui.huge, ui.h * 0.735f, 1f, 0.95f, 0.88f, a, s * fit)
-            if (bannerNote.isNotEmpty()) ui.center(bannerNote, ui.small, ui.h * 0.735f - 116f * u, 0.88f, 0.86f, 1f, a, 0.95f)
+            if (bannerNote.isNotEmpty()) ui.center(bannerNote, ui.small, ui.h * 0.735f - 116f * u, 0.88f, 0.86f, 1f, a, min(0.95f, (w - 50f * u) / (ui.width(bannerNote, ui.small) + 1f)))
         }
         if (mode == Mode.PLAY) {
+            if (sim.offer != null) { offer(); return }
             teach(real)
             val d = 104f * u
             if (ui.round(36f * u, top - d, d, 0)) setPaused(true)
@@ -421,6 +478,11 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     /** First two runs only: one short line at a time, each gone once you've done it. */
     private fun teach(real: Float) {
+        val hold = sim.tether
+        if (hold != null && save.timed < 4 && sim.danger < 1.4f) {
+            say2("LET GO", if (sim.threat === hold) "when the rings meet. The later, the more you tear off" else "when the rings meet. Something is in your way", 1f)
+            return
+        }
         if (lesson > 4) return
         lessonTime += real
         val t = when (lesson) {
@@ -432,15 +494,54 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         }
         if (lesson == 3 && lessonTime > 4.5f) { lesson = 5; return }
         if (bannerTime < bannerLong) return
-        val a = min(1f, lessonTime * 4f); val y = ui.h * 0.27f; val u = ui.u
+        say2(t.first, t.second, min(1f, lessonTime * 4f))
+    }
+
+    private fun say2(big: String, note: String, a: Float) {
+        val y = ui.h * 0.27f; val u = ui.u
         ui.panel(ui.w / 2 - 490f * u, y - 122f * u, 980f * u, 172f * u, 40f * u, 0.03f, 0.01f, 0.08f, 0.62f * a)
-        ui.center(t.first, ui.big, y + 14f * u, 1f, 0.80f, 0.45f, a)
-        ui.center(t.second, ui.small, y - 62f * u, 0.93f, 0.92f, 1f, a, 0.90f)
+        ui.center(big, ui.big, y + 14f * u, 1f, 0.80f, 0.45f, a)
+        ui.center(note, ui.small, y - 62f * u, 0.93f, 0.92f, 1f, a, min(0.90f, 930f * u / (ui.width(note, ui.small) + 1f)))
+    }
+
+    /** What went wrong and what to do about it, in one breath. */
+    private fun why(c: Cause): Pair<String, String> = when (c) {
+        Cause.GIANT -> "HIT THE GIANT" to "Let go when the rings meet"
+        Cause.HEAVY -> "HELD TOO LONG" to "Armored stars don't break. Let go when the rings meet"
+        Cause.STAR -> "HIT A STAR" to "Flying into a star bigger than you hurts"
+        Cause.CINDER -> "HIT A DEAD STAR" to "Dark ones with red cracks are never food"
+        Cause.TWIN -> "HIT THE OTHER TWIN" to "Let go before it swings round to you"
+        Cause.MOON -> "HIT THE MOON" to "It circles the giant. Watch its path"
+        Cause.BEAM -> "BEAM" to "A thin line shows where it will fire"
+        else -> "STARVED" to "You shrink all the time. Keep ripping"
+    }
+
+    private val tints = arrayOf(floatArrayOf(1f, 0.55f, 0.22f), floatArrayOf(0.35f, 0.85f, 1f), floatArrayOf(0.80f, 0.55f, 1f))
+
+    /** A beaten giant's gift. The world waits. */
+    private fun offer() {
+        val o = sim.offer ?: return
+        val u = ui.u; val w = ui.w; val a = min(1f, offerAge * 5f)
+        ui.flush()
+        ui.panel(-10f, -10f, w + 20f, ui.h + 20f, 0f, 0.01f, 0f, 0.03f, 0.62f * a)
+        val bw = min(w - 80f * u, 940f * u); val bh = 292f * u; val gap = 30f * u; val x = (w - bw) / 2
+        val all = o.size * bh + (o.size - 1) * gap; var y = ui.h * 0.45f + all / 2
+        ui.center("TAKE ONE", ui.huge, y + 200f * u, 1f, 0.95f, 0.88f, a)
+        ui.center("It stays with you for the rest of this run", ui.small, y + 82f * u, 0.88f, 0.86f, 1f, a)
+        for (i in o.indices) {
+            val p = o[i]; val c = tints[i % 3]; y -= bh
+            val own = sim.has(p); val slide = (1f - min(1f, max(0f, offerAge * 5f - i * 0.5f))).let { it * it } * 160f * u
+            if (ui.card(p.title, p.line, if (own > 0) "You have $own" else "", x + slide, y, bw, bh, c[0], c[1], c[2], a, 0.5f + 0.5f * sin(wall * 3f + i)) && offerAge > 0.45f) { sim.choose(i); offerAge = 0f; fingers.clear(); ui.forgetTouch(); return }
+            y -= gap
+        }
     }
 
     private fun pauseMenu() {
         val u = ui.u; val w = ui.w; val bw = 620f * u; val bh = 142f * u; val x = (w - bw) / 2; var y = ui.h * 0.52f
-        ui.center("PAUSED", ui.huge, ui.h * 0.74f)
+        ui.center("PAUSED", ui.huge, ui.h * 0.80f)
+        val own = sim.powers.groupingBy { it }.eachCount()
+        if (own.isEmpty()) ui.center("Beat a giant to take a power", ui.small, ui.h * 0.80f - 130f * u, 0.80f, 0.77f, 0.95f)
+        else own.entries.toList().chunked(2).forEachIndexed { i, r -> ui.center(r.joinToString("   ·   ") { it.key.title + if (it.value > 1) " x${it.value}" else "" }, ui.small, ui.h * 0.80f - (125f + 46f * i) * u, 0.60f, 0.88f, 1f, 1f, 0.92f) }
         if (ui.primary("RESUME", x, y, bw, bh)) { setPaused(false); audio?.play("tap", 0.5f) }
         y -= 180f * u
         if (ui.secondary("Restart", x, y, bw, 120f * u)) begin(startDepth)
@@ -494,7 +595,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (shownScore - before > score * 0.004 && (modeTime * 22f).toInt() != ((modeTime - real) * 22f).toInt()) audio?.play("count", 0.22f, 8f * (shownScore / max(1.0, score).toFloat()))
 
         // the picture, as large as the screen allows under the buttons
-        val need = 600f * u + ui.bottom
+        val need = 650f * u + ui.bottom
         var ih = min(ui.top - need, (w - 64f * u) * Painting.H / Painting.W); val iw = ih * Painting.W / Painting.H
         val ix = (w - iw) / 2; val iy = ui.top - ih
         ui.panel(ix - 5f * u, iy - 5f * u, iw + 10f * u, ih + 10f * u, 10f * u, 0f, 0f, 0f, 1f, 0.75f, 0.68f, 1f, 0.75f, 3f * u, 30f * u)
@@ -505,7 +606,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             ui.batch.draw(p.texture, ix, iy, iw, ih, 0f, 0f, 1f, 1f); ui.batch.end(); ui.batch.enableBlending()
         }
         val room = iy - (ui.bottom + 296f * u)          // whatever the picture left free, shared evenly
-        var y = iy - max(30f * u, (room - 330f * u) * 0.5f)
+        var y = iy - max(30f * u, (room - 378f * u) * 0.5f)
         ui.center(num(shownScore.toLong()), ui.huge, y, 1f, 0.95f, 0.88f, 1f, 1.1f); y -= 124f * u
         val line = when {
             newBest && oldBest > 0 -> "New best! +" + num(score.toLong() - oldBest)
@@ -514,9 +615,11 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         }
         ui.center(line, ui.mid, y, 1f, if (newBest) 0.72f else 0.80f, if (newBest) 0.30f else 0.62f, min(1f, modeTime * 2f)); y -= 66f * u
         val giant = sim.giant
-        val close = if (giant != null) (if (giant.h > 0.985f) "The giant is still out there" else "The giant had ${max(1, (giant.h * 100).toInt())}% left") else if (sim.galaxy.quota - sim.ripped <= 6) "${sim.galaxy.quota - sim.ripped} stars from the giant" else if (sim.causeStarved) "You starved" else "You hit a star bigger than you"
-        ui.center("${sim.rippedTotal} stars   ·   chain x${sim.bestChain}   ·   ${sim.time.toInt() / 60}:${"%02d".format(sim.time.toInt() % 60)}", ui.small, y, 0.90f, 0.88f, 1f); y -= 48f * u
-        ui.center(close, ui.small, y, 0.72f, 0.69f, 0.90f)
+        val end = if (sim.cause == Cause.HUNGER) "You starved. Keep ripping, you shrink all the time" else why(sim.cause).let { (t, n) -> t.lowercase().replaceFirstChar { c -> c.uppercase() } + ". " + n }
+        val close = if (giant != null) (if (giant.layersLeft == 1) "The giant was on its last layer" else if (giant.h > 0.985f) "You left the giant without a scratch" else "The giant had ${giant.layersLeft} of ${giant.layers} layers left") else "${max(1, sim.galaxy.quota - sim.ripped)} stars from the giant of " + name(sim.depth)
+        ui.center("${sim.rippedTotal} stars   ·   chain x${sim.bestChain}   ·   ${sim.perfects} perfect   ·   ${sim.time.toInt() / 60}:${"%02d".format(sim.time.toInt() % 60)}", ui.small, y, 0.90f, 0.88f, 1f); y -= 48f * u
+        ui.center(close, ui.small, y, 0.72f, 0.69f, 0.90f); y -= 48f * u
+        ui.center(end, ui.small, y, 1f, 0.70f, 0.52f, 1f, min(0.92f, (w - 60f * u) / (ui.width(end, ui.small) + 1f)))
 
         val bh = 150f * u; val by = ui.bottom + 146f * u; val bw = min(w - 80f * u, 900f * u)
         if (ui.primary("AGAIN", (w - bw) / 2, by, bw, bh, 0.5f + 0.5f * sin(modeTime * 4f))) { begin(startDepth); return }
@@ -545,6 +648,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         awake()
     }
     fun currentPainting() = painting
+    fun button(word: String) = ui.find(word)
     fun openSettings() { settings = true }
     fun useBot(b: Bot?) { bot = b }
 

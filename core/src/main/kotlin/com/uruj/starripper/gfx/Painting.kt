@@ -144,7 +144,7 @@ class Painting(private val r: Renderer) : Disposable {
         sNeb.setUniformi("u_noise", 0); sNeb.setUniformf("u_cam", (s.seed % 97) * 31f, (s.seed % 53) * 17f); sNeb.setUniformf("u_view", 46f, 57f); sNeb.setUniformf("u_time", 0f)
         val g = s.galaxy
         sNeb.setUniformf("u_deep", g.deep.r, g.deep.g, g.deep.b); sNeb.setUniformf("u_gasA", g.gasA.r * 0.4f, g.gasA.g * 0.4f, g.gasA.b * 0.4f)
-        sNeb.setUniformf("u_gasB", g.gasB.r * 0.5f, g.gasB.g * 0.5f, g.gasB.b * 0.5f); sNeb.setUniformf("u_hot", g.hot.r * 0.2f, g.hot.g * 0.2f, g.hot.b * 0.2f); sNeb.setUniformf("u_pulse", 0f)
+        sNeb.setUniformf("u_gasB", g.gasB.r * 0.5f, g.gasB.g * 0.5f, g.gasB.b * 0.5f); sNeb.setUniformf("u_hot", g.hot.r * 0.2f, g.hot.g * 0.2f, g.hot.b * 0.2f); sNeb.setUniformf("u_pulse", 0f); sNeb.setUniformf("u_shape", g.shape)
         r.full.draw(sNeb); neb.end()
         light.begin()
         sSky.bind(); r.white.bind(1); neb.colorBufferTexture.bind(0)
