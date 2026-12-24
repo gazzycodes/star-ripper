@@ -26,7 +26,8 @@ hold() { adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) $1; }
 OLD=${2:-}; SCORE=
 if [ -n "$OLD" ]; then          # what someone with the build before goes through
   adb install -r "$OLD" || exit 1; open; started
-  for i in $(seq 1 8); do adb shell input tap $((W / 2)) $((H * 86 / 100)); sleep 2; log | grep -q "SR run started" && break; done
+  press PLAY; for i in $(seq 1 15); do log | grep -qE "SR run started|tutorial started" && break; sleep 1.5; done
+  if ! log | grep -q "SR run started"; then sleep 3; adb shell input keyevent BACK; sleep 2; press Leave; sleep 2; press PLAY; for i in $(seq 1 15); do log | grep -q "SR run started" && break; sleep 1.5; done; fi
   over() { log | grep -q "SR result"; }
   for i in $(seq 1 12); do over && break; hold 1500; done
   for i in $(seq 1 60); do over && break; sleep 4; [ $((i % 15)) = 0 ] && hold 2500; done      # hands off: hunger ends it
