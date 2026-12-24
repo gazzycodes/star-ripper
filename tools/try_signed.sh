@@ -37,6 +37,7 @@ fi
 adb install -r "$1" || { echo "DOES NOT INSTALL OVER THE OLD BUILD"; exit 1; }
 open; started; shot 1_title; alive title
 if [ -n "$SCORE" ]; then log | grep "SR started" | grep -q "best=$SCORE\b" && echo "BEST SCORE KEPT $SCORE" | tee shots/best.txt || { echo "BEST SCORE LOST" > shots/best.txt; bad "BEST SCORE LOST"; }; fi
+[ "$(log | grep "SR started" | tail -1 | sed 's/.*asked=//' | tr ',' '\n' | sort -u | grep -c .)" = 3 ] || bad "NOT THREE DIFFERENT MISSIONS"
 press Guide && { shot 2_guide; press POWERS; shot 2_guide_powers; press DONE; }
 press Missions && { shot 3_missions; press DONE; }
 press Tails && { shot 4_tails; press DONE; }

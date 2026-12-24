@@ -6,6 +6,9 @@ import com.uruj.starripper.meta.Store
 /** Settings and records. Everything stays on the phone. */
 class Save : Store {
     private val p = Gdx.app.getPreferences("starripper")
+    /** On Android a value that was just written can't be read back before the next flush, so what was written is remembered here too. */
+    private val now = HashMap<String, Any>()
+    @Suppress("UNCHECKED_CAST") private inline fun <T : Any> read(k: String, from: () -> T): T = (now[k] as T?) ?: from()
     var best: Long by L("best"); var bestTime: Int by I("bestTime"); var bestChain: Int by I("bestChain")
     var runs: Int by I("runs"); var stars: Int by I("stars"); var reached: Int by I("reached")
     /** How many times you ever let go in time. The slow-motion lesson stops after a few. */
@@ -28,10 +31,10 @@ class Save : Store {
 
     override fun flush() = p.flush()
     // older builds wrote some of these as whole numbers, and Android insists on reading back the same type
-    override fun num(k: String): Long = when (k) { "stars" -> stars.toLong(); "giants" -> giants.toLong(); "perfect" -> perfect.toLong(); "reached" -> reached.toLong(); else -> p.getLong("p_$k", 0L) }
-    override fun num(k: String, v: Long) { p.putLong("p_$k", v) }
+    override fun num(k: String): Long = when (k) { "stars" -> stars.toLong(); "giants" -> giants.toLong(); "perfect" -> perfect.toLong(); "reached" -> reached.toLong(); else -> read("p_$k") { p.getLong("p_$k", 0L) } }
+    override fun num(k: String, v: Long) { now["p_$k"] = v; p.putLong("p_$k", v) }
 
-    private inner class L(val k: String) { operator fun getValue(t: Any?, q: Any?) = p.getLong(k, 0L); operator fun setValue(t: Any?, q: Any?, v: Long) { p.putLong(k, v) } }
-    private inner class I(val k: String) { operator fun getValue(t: Any?, q: Any?) = p.getInteger(k, 0); operator fun setValue(t: Any?, q: Any?, v: Int) { p.putInteger(k, v) } }
-    private inner class B(val k: String, val d: Boolean) { operator fun getValue(t: Any?, q: Any?) = p.getBoolean(k, d); operator fun setValue(t: Any?, q: Any?, v: Boolean) { p.putBoolean(k, v) } }
+    private inner class L(val k: String) { operator fun getValue(t: Any?, q: Any?) = read(k) { p.getLong(k, 0L) }; operator fun setValue(t: Any?, q: Any?, v: Long) { now[k] = v; p.putLong(k, v) } }
+    private inner class I(val k: String) { operator fun getValue(t: Any?, q: Any?) = read(k) { p.getInteger(k, 0) }; operator fun setValue(t: Any?, q: Any?, v: Int) { now[k] = v; p.putInteger(k, v) } }
+    private inner class B(val k: String, val d: Boolean) { operator fun getValue(t: Any?, q: Any?) = read(k) { p.getBoolean(k, d) }; operator fun setValue(t: Any?, q: Any?, v: Boolean) { now[k] = v; p.putBoolean(k, v) } }
 }

@@ -115,7 +115,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         Gdx.input.inputProcessor = Touch()
         contextId = phone.graphicsId()
         toTitle()
-        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString} best=${save.best} points=${progress.points} missions=${progress.missionsDone} runs=${save.runs} reached=${save.reached}")
+        Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString} best=${save.best} points=${progress.points} missions=${progress.missionsDone} runs=${save.runs} reached=${save.reached} asked=${progress.active.joinToString(",") { it.id }}")
     }
 
     /** The graphics context died while the app was away: build the drawing side again, keep the run. */

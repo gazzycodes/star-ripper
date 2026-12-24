@@ -32,7 +32,8 @@ object Buttons {
             fun back() { Gdx.input.inputProcessor.keyDown(com.badlogic.gdx.Input.Keys.BACK); run(0.05f) }
             override fun render() {
                 drawing = false
-                run(2f); shot("title")
+                run(2f); shot("title"); ok("three different missions", progress.active.map { it.id }.toSet().size == 3)
+                save.num("probe", 5); val probe = Gdx.app.getPreferences("starripper"); probe.remove("p_probe"); ok("what was just written can be read back at once", save.num("probe") == 5L)
                 tap("settings"); shot("settings")
                 for ((t, get) in listOf<Pair<String, () -> Boolean>>("Music" to { save.music }, "Sound effects" to { save.sound }, "Vibration" to { save.buzz }, "Screen shake" to { save.shake }, "Battery saver" to { save.saver }, "Show frame rate" to { save.fps })) {
                     val was = get(); tap(t); val now = get(); tap(t); ok("toggle $t", now != was && get() == was)
