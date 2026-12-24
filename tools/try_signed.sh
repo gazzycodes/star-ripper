@@ -22,6 +22,7 @@ press() {
     [ -n "$AT" ] && { adb shell input tap ${AT%,*} ${AT#*,}; sleep 4; return 0; }; sleep 1
   done; bad "NO BUTTON $1"; return 1
 }
+waitfor() { for i in $(seq 1 15); do log | grep -q "$1" && return 0; sleep 1.5; done; bad "$2"; }
 hold() { adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) $1; }
 OLD=${2:-}; SCORE=
 if [ -n "$OLD" ]; then          # what someone with the build before goes through
@@ -39,12 +40,11 @@ adb install -r "$1" || { echo "DOES NOT INSTALL OVER THE OLD BUILD"; exit 1; }
 open; started; shot 1_title; alive title
 if [ -n "$SCORE" ]; then log | grep "SR started" | grep -q "best=$SCORE\b" && echo "BEST SCORE KEPT $SCORE" | tee shots/best.txt || { echo "BEST SCORE LOST" > shots/best.txt; bad "BEST SCORE LOST"; }; fi
 [ "$(log | grep "SR started" | tail -1 | sed 's/.*asked=//' | tr ',' '\n' | sort -u | grep -c .)" = 3 ] || bad "NOT THREE DIFFERENT MISSIONS"
-press Guide && { shot 2_guide; press RARE; shot 2_guide_rare; press POWERS; shot 2_guide_powers; press DONE; }
-press Missions && { shot 3_missions; press DONE; }
+press Guide && { shot 2_guide; press try_STAR && { waitfor "practice started 0" "NO PRACTICE"; sleep 1; hold 1500; shot 2_practice; press Leave; }; press RARE; shot 2_guide_rare; press POWERS; shot 2_guide_powers; press DONE; }
+press Missions && { shot 3_missions; press Swap; shot 3_missions_swapped; press DONE; }
 press Tails && { shot 4_tails; press DONE; }
 press Journey && { shot 5_map; press START; waitfor "SR run started depth=0" "THE MAP DOES NOT START A RUN"; sleep 2; adb shell input keyevent BACK; sleep 2; press Main_menu; }
 press Daily && { shot 5_daily; press Back; }
-waitfor() { for i in $(seq 1 15); do log | grep -q "$1" && return 0; sleep 1.5; done; bad "$2"; }
 press PLAY; waitfor "SR run started" "NO RUN STARTED"; log | grep -q "tutorial started" && bad "TUTORIAL FORCED ON AN OLD PLAYER"
 for i in $(seq 1 10); do hold 1300; sleep 0.3; [ $i = 3 ] && shot 6_playing; done; alive playing
 log | grep -q "SR result" && press AGAIN; hold 1500; sleep 2
