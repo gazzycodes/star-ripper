@@ -23,10 +23,17 @@ vec3 diskLight(vec3 h, float r, vec3 rayDir) {
     vec3 e1 = normalize(abs(u_normal.z) < 0.99 ? cross(u_normal, vec3(0.0, 0.0, 1.0)) : vec3(1.0, 0.0, 0.0));
     vec3 e2 = cross(u_normal, e1);
     float a = atan(dot(h, e2), dot(h, e1)) * 0.159155;
-    float spin = u_time * 1.15 / pow(r * 0.42, 1.5);
     float lod = clamp(log2(NOISE * u_view.x / float(textureSize(u_scene, 0).x) / u_rs * 4.0 / (6.2832 * r)), 0.0, 5.0);          // worked out: rays next to each other take different ways, so their difference says nothing
-    float n1 = textureLod(u_noise, vec2(a * 2.0 + spin * 0.5, r * 0.085), max(lod - 1.0, 0.0)).r;
-    float n2 = textureLod(u_noise, vec2(a * 4.0 + spin * 0.9, r * 0.30 + 0.3), lod).g;
+    // the inside turns faster than the outside, and one picture of the fire would be wound up finer than a pixel within a minute.
+    // So there are two, each starts unwound again every few seconds, and one fades in while the other fades out
+    float n1 = 0.0, n2 = 0.0, sum = 0.0, turn = 1.15 / pow(r * 0.42, 1.5);
+    for (int k = 0; k < 2; k++) {
+        float ph = fract(u_time / 7.0 + 0.5 * float(k)), w = 1.0 - abs(2.0 * ph - 1.0), spin = (ph - 0.5) * 7.0 * turn, own = 0.37 * float(k) + 0.21 * mod(floor(u_time / 7.0 + 0.5 * float(k)), 16.0);
+        n1 += w * (textureLod(u_noise, vec2(a * 2.0 + spin * 0.5 + own, r * 0.085), max(lod - 1.0, 0.0)).r - 0.5);
+        n2 += w * (textureLod(u_noise, vec2(a * 4.0 + spin * 0.9 + own, r * 0.30 + 0.3), lod).g - 0.5);
+        sum += w * w;
+    }
+    sum = inversesqrt(sum); n1 = clamp(0.5 + n1 * sum, 0.0, 1.0); n2 = clamp(0.5 + n2 * sum, 0.0, 1.0);          // as rich in the middle of the change as at its ends
     float rings = 0.55 + 0.45 * sin(r * 7.5 + n1 * 5.0);
     float dens = (0.30 + 1.25 * n1 * n1 + 1.5 * pow(n2, 3.0)) * (0.65 + 0.35 * rings);
     dens *= smoothstep(0.0, 0.07, x) * pow(1.0 - x, 1.5);
@@ -81,10 +88,11 @@ void main() {
                 v += acc * st;
                 vec3 np = p + v * st;
                 float ns = dot(np, u_normal);
-                if (side * ns < 0.0 && seen < 3) {          // the light of later turns is a line thinner than a pixel, and only glitters
+                if (side * ns < 0.0 && seen < 2) {          // the light of later turns is a line thinner than a pixel, and only glitters
                     seen++;
                     vec3 hit = mix(p, np, side / (side - ns));
                     vec3 e = diskLight(hit, length(hit), normalize(v)) * u_disk;
+                    if (seen > 1) e *= smoothstep(2.62, 3.0, b);          // so close to the shadow the light of a second turn is thinner than a pixel and only leaves beads: the ring drawn below stands for it
                     light += e * through;
                     through *= 1.0 - clamp(dot(e, vec3(0.33)) * 0.55, 0.0, 0.88);
                 }
