@@ -17,18 +17,19 @@ bad() { echo "$1" | tee -a shots/wrong.txt; BAD=1; }
 started() { for i in $(seq 1 60); do log | grep -q "SR open and drawing" && break; sleep 2; done; sleep 4; }      # the first frames are slow here
 # presses a button by its name, wherever the game says it is
 press() {
-  for i in $(seq 1 30); do
+  for i in $(seq 1 60); do
     AT=$(log | grep "SR buttons" | tail -1 | sed 's/.*SR buttons //' | tr ';' '\n' | grep -i "^$1" | tail -1 | sed 's/.*=//')
     [ -n "$AT" ] && { adb shell input tap ${AT%,*} ${AT#*,}; sleep 4; return 0; }; sleep 1
   done; bad "NO BUTTON $1"; return 1
 }
-waitfor() { for i in $(seq 1 15); do log | grep -q "$1" && return 0; sleep 1.5; done; bad "$2"; }
+waitfor() { for i in $(seq 1 60); do log | grep -q "$1" && return 0; sleep 1.5; done; bad "$2"; }
 hold() { adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2)) $1; }
 OLD=${2:-}; SCORE=
 if [ -n "$OLD" ]; then          # what someone with the build before goes through
   adb install -r "$OLD" || exit 1; open; started
-  press PLAY; for i in $(seq 1 15); do log | grep -qE "SR run started|tutorial started" && break; sleep 1.5; done
-  if ! log | grep -q "SR run started"; then sleep 3; adb shell input keyevent BACK; sleep 2; press Leave; sleep 2; press PLAY; for i in $(seq 1 15); do log | grep -q "SR run started" && break; sleep 1.5; done; fi
+  # a slow machine needs its time: Back on the title would close the game
+  press PLAY; for i in $(seq 1 80); do log | grep -qE "SR run started|tutorial started" && break; sleep 1.5; done
+  if ! log | grep -q "SR run started"; then sleep 5; adb shell input keyevent BACK; sleep 4; press Leave; sleep 4; press PLAY; for i in $(seq 1 80); do log | grep -q "SR run started" && break; sleep 1.5; done; fi
   over() { log | grep -q "SR result"; }
   for i in $(seq 1 12); do over && break; hold 1500; done
   for i in $(seq 1 60); do over && break; sleep 4; [ $((i % 15)) = 0 ] && hold 2500; done      # hands off: hunger ends it
