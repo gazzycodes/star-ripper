@@ -4,17 +4,18 @@ out vec4 o;
 uniform sampler2D u_noise;
 uniform float u_time;
 // Reads the noise round a circle. The angle jumps once per turn, and there a phone would guess a far too coarse picture and leave a seam: so the size of a pixel is worked out, never guessed.
-vec4 around(vec2 uv, float turns, float r, float px) { return textureLod(u_noise, uv, clamp(log2(NOISE * turns * px / (6.2832 * max(r, 0.02))), 0.0, 5.0)); }
+vec4 around(vec2 uv, float more, float base) { return textureLod(u_noise, uv, clamp(base + more, 0.0, 5.0)); }
+float fine(float r, float px) { return log2(NOISE * px / (6.2832 * max(r, 0.02))); }          // [more] is the logarithm of how often the picture goes round
 void main() {
     vec2 pix = fwidth(v_uv); float px = max(pix.x, pix.y);          // the size of a pixel. Taken before anything branches: a phone only knows it while all neighbours do the same
 
     float seed = v_misc.x, damage = v_misc.y, tear = v_misc.z, kind = v_misc.w;
     vec2 p = v_uv;
     if (kind > 4.5 && kind < 5.5) {          // a rogue hole: nothing in the middle, stolen fire around it
-        float r = length(p), an = atan(p.y, p.x);
+        float r = length(p), an = atan(p.y, p.x), fr = fine(r, px);
         float x = r - 1.0;
-        float arm = around(vec2(an * 0.3183 + log(max(r, 0.2)) * 0.62 + u_time * 0.10 + seed, r * 0.10 - u_time * 0.12), 2.0, r, px).r;
-        float arm2 = around(vec2(an * 0.6366 + log(max(r, 0.2)) * 1.1 + u_time * 0.17, r * 0.21 - u_time * 0.2 + seed), 4.0, r, px).g;
+        float arm = around(vec2(an * 0.3183 + log(max(r, 0.2)) * 0.62 + u_time * 0.10 + seed, r * 0.10 - u_time * 0.12), 1.0, fr).r;
+        float arm2 = around(vec2(an * 0.6366 + log(max(r, 0.2)) * 1.1 + u_time * 0.17, r * 0.21 - u_time * 0.2 + seed), 2.0, fr).g;
         float disk = smoothstep(0.0, 0.10, x) * exp(-x * 2.1) * (0.25 + 1.5 * arm * arm + 1.4 * pow(arm2, 3.0));
         disk *= 1.0 + 0.55 * sin(an + u_time * 0.4);
         float cold = step(v_color.r, v_color.b);        // a wormhole is the same thing in blue, and you can see through it
@@ -24,7 +25,7 @@ void main() {
         col *= 1.0 - in1;
         if (cold > 0.5) {                     // the other side: light rushing past
             float dp = 0.22 / max(r, 0.05) + u_time * 0.9;
-            float st = around(vec2(an * 0.6366 + dp * 0.05, dp * 0.35), 4.0, r, px).g;
+            float st = around(vec2(an * 0.6366 + dp * 0.05, dp * 0.35), 2.0, fr).g;
             col += (vec3(0.10, 0.32, 0.75) * smoothstep(0.1, 1.0, r) + vec3(0.7, 0.95, 1.1) * pow(st, 3.5) * 3.0 * smoothstep(0.0, 0.7, r) + vec3(0.8, 0.95, 1.0) * exp(-r * r * 16.0) * 0.9) * in1;
         }
         o = vec4(col * (1.0 - smoothstep(1.9, 2.6, r)), max(in1, exp(-max(x, 0.0) * 1.8) * 0.55 * (1.0 - smoothstep(1.7, 2.5, r))));
@@ -41,14 +42,14 @@ void main() {
         return;
     }
     float ghost = kind < 0.46 ? kind / 0.45 : 0.0;       // 0 solid, 1 all but gone
-    float d0 = max(length(p), 1e-4);
+    float d0 = max(length(p), 1e-4), fr = fine(d0, px);
     vec2 dir = p / d0;
     float al = dot(dir, v_tear);
     float ang = atan(dir.y, dir.x);
     // Roche shape: a point toward you, pinched sides
     float reach = kind > 1.5 && kind < 2.5 ? 0.36 : 1.0;
     float lobe = pow(max(al, 0.0), mix(26.0, 14.0, reach)) * 0.95 * reach + pow(max(al, 0.0), 3.0) * 0.20 * reach - 0.10 * reach * (1.0 - al * al);
-    float boil = around(vec2(ang * 0.4775 + seed, u_time * 0.05 + seed * 3.0), 3.0, d0, px).r - 0.5;
+    float boil = around(vec2(ang * 0.4775 + seed, u_time * 0.05 + seed * 3.0), 1.585, fr).r - 0.5;
     float R = 1.0 + tear * lobe + boil * (0.05 + 0.20 * tear + 0.10 * damage);
     float d = d0 / R;
     float giant = step(1.5, kind) * (1.0 - step(2.5, kind));
@@ -105,8 +106,8 @@ void main() {
     float out1 = max(d - 1.0, 0.0);
     float fade = 1.0 - smoothstep(1.35, 2.55, d0);
     if (cinder < 0.5) {
-        float st = around(vec2(ang * 0.3183 * 1.5 + seed, d * 0.10 - t * 0.030), 3.0, d0, px).r;
-        float st2 = around(vec2(ang * 0.3183 * 4.0 - seed, d * 0.22 - t * 0.055), 8.0, d0, px).g;
+        float st = around(vec2(ang * 0.3183 * 1.5 + seed, d * 0.10 - t * 0.030), 1.585, fr).r;
+        float st2 = around(vec2(ang * 0.3183 * 4.0 - seed, d * 0.22 - t * 0.055), 3.0, fr).g;
         float glow = exp(-out1 * 4.6) * 0.62 + exp(-out1 * 1.7) * 0.13;
         float flare = exp(-out1 * mix(3.4, 2.2, st)) * pow(st, 2.0) * 1.7 * (0.5 + st2);
         vec3 cor = base * (glow + flare) * (0.85 + tear * 0.8 + damage * 0.5);

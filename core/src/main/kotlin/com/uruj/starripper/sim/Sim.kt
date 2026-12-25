@@ -99,7 +99,7 @@ class Star(var x: Float, var y: Float, val r0: Float, val kind: Kind, val color:
     fun birth(): Float { val t = (age / 0.9f).coerceIn(0f, 1f); return 0.15f + 0.85f * t * t * (3f - 2f * t) }
 }
 
-enum class Ev { AHEAD, LATCH, RELEASE, BURST, SWALLOW, CRUMBLE, HIT, TIMED, WARN, EVOLVE, DEVOLVE, DEATH, GIANT_WAKES, GIANT_LAYER, WARP, OFFER, POWER, BEAM, TWINS, SAVED, CHAIN_LOST, COMET, NERVE, SHELL, REGROW, HURL, FADED, WAYS, ROUTE, ECHO, DANGER, HUNTER, HUNTER_AIMS, HUNTER_LOCKS, HUNTER_LUNGES, HUNTER_HURT, HUNTER_DOWN, BITE, DODGE, NOVA, WONDER, WONDER_ENDS, SPARK, GOLD, JUMP, FINISH, CLUNG, CLANG, GRAZE, SCORCH, SERPENT, SERPENT_NEAR, SERPENT_BACK, SERPENT_CUT, SERPENT_DOWN, SERPENT_LOST, WIND, WIND_STAR }
+enum class Ev { AHEAD, LATCH, RELEASE, BURST, SWALLOW, CRUMBLE, HIT, TIMED, WARN, EVOLVE, DEVOLVE, DEATH, GIANT_WAKES, GIANT_LAYER, WARP, OFFER, POWER, BEAM, TWINS, SAVED, CHAIN_LOST, COMET, NERVE, SHELL, REGROW, HURL, FADED, WAYS, ROUTE, ECHO, DANGER, HUNTER, HUNTER_AIMS, HUNTER_LOCKS, HUNTER_LUNGES, HUNTER_HURT, HUNTER_DOWN, BITE, DODGE, NOVA, WONDER, WONDER_ENDS, SPARK, GOLD, JUMP, FINISH, CLUNG, CLANG, GRAZE, SCORCH, SERPENT, SERPENT_NEAR, SERPENT_BACK, SERPENT_CUT, SERPENT_DOWN, SERPENT_LOST, WIND, WIND_STAR, CALM_OVER }
 
 class Event(val type: Ev, val x: Float, val y: Float, val value: Float, val star: Star?, val vx: Float = 0f, val vy: Float = 0f, val n: Int = 0)
 
@@ -253,6 +253,9 @@ class Sim(val setup: Setup) {
     private var pressed = 0f; private var swept: Star? = null
     private var warping: Star? = null
     var hitsTaken = 0; private set
+    private var freeHits = 0
+    /** Nobody loses before they have learned to hold: until the first star, and for a short while only, a crash is nothing but a bounce. */
+    val beginner get() = calm && depth == 0 && !training
     /** How long the last beaten giant took, from the moment it woke. */
     var fight = 0f; private set
     private var woke = 0f
@@ -561,6 +564,7 @@ class Sim(val setup: Setup) {
         safe = max(0f, safe - dt); beamCool = max(0f, beamCool - dt); fanged = max(0f, fanged - dt)
 
         shellIn = max(0f, shellIn - dt)
+        if (beginner && (time > Tuning.CALM_SECONDS || freeHits >= Tuning.CALM_CRASHES)) { calm = false; events += Event(Ev.CALM_OVER, x, y, 0f, null) }
         climb(dt)
         moveStars(dt)
         if (burnt.isNotEmpty()) { for (s in burnt) nova(s); burnt.clear(); if (dead) return }
@@ -1396,12 +1400,12 @@ class Sim(val setup: Setup) {
         if (s === tether && s.kind == Kind.GIANT) eat(s, min(s.h, 0.22f / s.layers), true)
         val before = mass
         // until your first star a crash costs you nothing but the bounce: nobody loses before they have learned to hold
-        val shielded = has(Power.SHELL) > 0 && shellIn <= 0f && !(calm && depth == 0)
-        mass = if (shielded) mass else if ((calm && depth == 0) || training) max(mass, Tuning.START_MASS) else Tuning.afterHit(mass, if (setup.gentle && hitsTaken < 3) max(hitKeep, 0.80f) else if (cause == Cause.STAR) 0.5f + 0.5f * hitKeep else hitKeep, blackHole)          // brushing a star in flight costs half of a real crash
+        val free = beginner; val shielded = has(Power.SHELL) > 0 && shellIn <= 0f && !free
+        mass = if (shielded) mass else if (free || training) max(mass, Tuning.START_MASS) else Tuning.afterHit(mass, if (setup.gentle && hitsTaken < 3) max(hitKeep, 0.80f) else if (cause == Cause.STAR) 0.5f + 0.5f * hitKeep else hitKeep, blackHole)          // brushing a star in flight costs half of a real crash
         if (shielded) { shellIn = 25f; events += Event(Ev.SHELL, x, y, 0f, s) }
         tether = null; danger = 9f; threat = null
         spent = true
-        if (!shielded) { chain = 0; hitsTaken++ }
+        if (free) { chain = 0; freeHits++ } else if (!shielded) { chain = 0; hitsTaken++ }
         if (mass < Tuning.HIT_KILL_MASS) {
             if (has(Power.SPARE) > 0) { powers.remove(Power.SPARE); mass = max(before, 30f); events += Event(Ev.SAVED, x, y, 0f, s) }
             else { die(); return }
@@ -1415,7 +1419,7 @@ class Sim(val setup: Setup) {
         val sp = hypot(vx, vy).coerceAtLeast(0.01f)
         val want = sp.coerceIn(17f, 26f)
         vx *= want / sp; vy *= want / sp
-        events += Event(Ev.HIT, x, y, before - mass, s, vx, vy, if (shielded) 1 else 0)
+        events += Event(Ev.HIT, x, y, before - mass, s, vx, vy, if (shielded) 1 else if (free) 2 else 0)          // 0 it hurt, 1 the shell took it, 2 it was free
         fallen()
     }
 

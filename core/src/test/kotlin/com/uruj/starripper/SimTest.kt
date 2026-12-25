@@ -155,6 +155,22 @@ class SimTest {
         val g = FrameGuard(0.8f, 0.8f); phone(g, 60f) { _, s -> 13f * s * s / 0.64f }; val low = g.scale
         g.fresh(); phone(g, 240f) { _, _ -> 5f }; assertTrue("$low then ${g.scale}", low < 0.8f && g.scale >= 0.8f)
     }
+    /** A phone as it really behaves: frames of any length, each a little different, never faster than the screen. */
+    private fun real(g: FrameGuard, secs: Float, hot: Boolean = false, ms: (Float) -> Float): Float {
+        val r = java.util.Random(5); var t = 0f; var n = 0; var k = 0; var sum = 0f; var last = 0f
+        while (t < secs) { val f = (ms(g.scale) * (1f + 0.10f * kotlin.math.sin(t * 0.7f) + 0.08f * r.nextGaussian().toFloat())).coerceAtLeast(8.33f) / 1000f; g.frame(f, 120f, true, k++ % 200 < 60, hot); t += f; if (t > secs - 20f) { n++; sum += f; last = n / sum } }
+        return last
+    }
+    @Test fun aGoodPhoneIsDrawnSharpAndStaysSmooth() {          // his Moto in build 8: about 10 ms at 91%
+        val g = FrameGuard(0.8f, 0.8f); val fps = real(g, 200f) { s -> 2.5f + 7.9f * s * s / 0.83f }; assertTrue("${g.scale} at $fps", g.scale >= 0.85f && fps > 84f)
+        val h = FrameGuard(0.8f, 0.8f); val w = FrameGuard(0.8f, 0.8f); real(w, 200f) { s -> 2.5f + 8.6f * s * s / 0.64f }; val cool = real(h, 200f, hot = true) { s -> 2.5f + 8.6f * s * s / 0.64f }; assertTrue("${w.scale}, ${h.scale} at $cool when hot", h.scale <= w.scale && cool > 90f)
+    }
+    @Test fun sharpnessIsNotGivenAwayForNothing() {          // here the picture is not what takes the time
+        val g = FrameGuard(0.8f, 0.8f); real(g, 120f) { 12.8f }; assertTrue("${g.scale}", g.scale >= 0.8f)
+    }
+    @Test fun theSharpnessDoesNotSwingUpAndDown() {
+        val g = FrameGuard(0.8f, 0.8f); var turns = 0; var was = g.scale; real(g, 300f) { s -> if (g.scale != was) { turns++; was = g.scale }; 2.5f + 10.5f * s * s / 0.64f }; assertTrue("$turns changes, ${g.scale}", turns <= 14)
+    }
     @Test fun menusNeverCount() { val g = FrameGuard(0.8f, 0.8f); phone(g, 60f, playing = false) { _, _ -> 50f }; assertEquals(0.8f, g.scale, 0f) }
 
     // ---------------------------------------------------------------- the tutorial

@@ -44,7 +44,6 @@ class MainActivity : AndroidApplication(), Platform {
         Crash.install(this)
         Crash.step(this, "window")
         volumeControlStream = AudioManager.STREAM_MUSIC
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
         }
@@ -121,6 +120,7 @@ class MainActivity : AndroidApplication(), Platform {
             if (!coil) log("NO SERPENT"); yieldAll(wait("serpent", 2f)); useBot(null)
             menu(); yieldAll(wait("title_week", 1f)); press("Missions"); yieldAll(wait("missions", 2f)); press("DONE")
             menu(); yieldAll(wait("title_records", 1f)); press("Records"); yieldAll(wait("records", 3f)); press("DONE")
+            begin(0); yieldAll(wait("start", 4f)); if (sim.time > 0.5f || sim.score > 0) log("NO WAITING START"); menu()
             learn(); useBot(Bot(4, Thumb.LATE)); yieldAll(wait("tutorial", 8f)); yieldAll(until(200f) { tutor?.done != false }); yieldAll(wait("tutorial_end", 5f)); useBot(null)
             // practice from the guide, a first meeting, and the last moment again
             menu(); yieldAll(wait("title_third", 1f)); press("Guide"); yieldAll(wait("guide_try", 2f)); press("try ARMORED"); if (tutor?.entry != 1) log("WRONG PRACTICE"); useBot(Bot(5, Thumb.AVERAGE)); yieldAll(wait("practice", 5f)); useBot(null); press("Leave"); press("DONE")
@@ -173,6 +173,7 @@ class MainActivity : AndroidApplication(), Platform {
         startActivity(Intent.createChooser(send, "Share your painting"))
     }
 
+    override fun stayLit(on: Boolean) = runOnUiThread { if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
     override val flightLog get() = BuildConfig.FLIGHT_LOG
     override val device: String get() = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}), ${Build.SUPPORTED_ABIS.firstOrNull()}"
     private val power by lazy { getSystemService(POWER_SERVICE) as PowerManager }

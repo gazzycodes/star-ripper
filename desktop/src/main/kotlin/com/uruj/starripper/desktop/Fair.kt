@@ -42,10 +42,10 @@ object Fair {
     }
 
     private val hurts = setOf(Ev.HIT, Ev.BITE, Ev.COMET, Ev.BEAM, Ev.DEATH)
-    private fun hurt(e: Event, s: Sim) = e.type in hurts || (e.type == Ev.NOVA && s.cause == Cause.NOVA && s.safe > 0.99f)
+    internal fun hurt(e: Event, s: Sim) = e.type in hurts || (e.type == Ev.NOVA && s.cause == Cause.NOVA && s.safe > 0.99f)
 
     /** Share of the ways out that work, tried on a grid: press or lift after a while, and maybe change your mind later. */
-    private fun ways(from: Sim, was: Boolean, secs: Float, look: Float): Pair<Int, Int> {
+    internal fun ways(from: Sim, was: Boolean, secs: Float, look: Float): Pair<Int, Int> {
         var ok = 0; var all = 0; var run = 0; var best = 0
         val firsts = generateSequence(0f) { it + 0.05f }.takeWhile { it < look - 0.01f }.toList()
         for (b in floatArrayOf(9f, 0.12f, 0.25f, 0.45f)) { run = 0

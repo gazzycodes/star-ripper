@@ -29,6 +29,8 @@ object Buttons {
                 Gdx.input.inputProcessor.touchDown(x, y, 0, 0); frame(1 / 60f); frame(1 / 60f)
                 Gdx.input.inputProcessor.touchUp(x, y, 0, 0); frame(1 / 60f); return true
             }
+            /** One short touch where no button is. */
+            fun thumb() { frame(1 / 60f); val q = Gdx.input.inputProcessor; q.touchDown(w / 2, h / 2, 0, 0); run(0.05f); q.touchUp(w / 2, h / 2, 0, 0); frame(1 / 60f) }
             fun back() { Gdx.input.inputProcessor.keyDown(com.badlogic.gdx.Input.Keys.BACK); run(0.05f) }
             override fun render() {
                 drawing = false
@@ -59,7 +61,7 @@ object Buttons {
                 tap("PLAY"); run(0.5f); ok("play starts a run", mode == Mode.PLAY); shot("first")
                 tap("pause"); ok("pause", paused); shot("paused")
                 val t0 = sim.time; run(1f); ok("nothing moves while paused", sim.time == t0)
-                tap("RESUME"); ok("resume", !paused); run(0.3f); ok("moving again", sim.time > t0)
+                tap("RESUME"); ok("resume", !paused); thumb(); run(0.3f); if (sim.time <= t0) println("   stuck at ${sim.time}: mode $mode paused $paused, page ${pages.page}, waiting ${sim.waiting}, t0 $t0"); ok("moving again", sim.time > t0)
                 back(); ok("back pauses", paused); tap("Settings"); shot("settings_in_run"); back(); ok("back closes settings first", paused && button("DONE") == null)
                 run(1.5f); ok("a paused game rests", !Gdx.graphics.isContinuousRendering); tap("Settings"); tap("DONE"); run(0.05f); ok("closing settings is drawn before it rests", Gdx.graphics.isContinuousRendering && button("RESUME") != null); tap("Restart"); ok("restart", mode == Mode.PLAY && !paused && sim.time < 0.2f)
                 // a gift from a giant: each of the three cards, and the world waits
@@ -115,6 +117,12 @@ object Buttons {
                 fall(36); run(0.7f); tap("Practice this"); ok("straight into practice", tutor != null && tutor!!.entry >= 0); run(1f); tap("Leave"); ok("and out to the menu", mode == Mode.TITLE && tutor == null)
                 save.replay = false; fall(37); ok("switched off, it stays away", mode == Mode.RESULT); save.replay = true; tap("Main menu")
                 begin(0); useBot(Bot(38, Thumb.HOLDER)); g = 0; runs = save.runs; while (mode == Mode.PLAY && g++ < 60 * 300) frame(1 / 60f); useBot(null); ok("a run counts the moment it ends", save.runs == runs + 1); run(5f); tap("Main menu")
+                // a phone nobody touches: no flight, no points, no run counted
+                run { runs = save.runs; val had = progress.points; val top = save.best
+                    begin(0); run(30f); ok("a new run waits for the first touch", mode == Mode.PLAY && sim.time < 0.5f && sim.score == 0.0 && !paused); back(); ok("it can be paused while it waits", paused); tap("Main menu"); ok("a run nobody touched leaves no trace", save.runs == runs && progress.points == had && save.best == top)
+                    beginDaily(); run(20f); ok("the daily sky waits too", sim.time < 0.5f && sim.score == 0.0); thumb(); run(1f); ok("one touch wakes it", sim.time > 1f); back(); tap("Main menu")
+                    begin(0); thumb(); run(8f); ok("a few quiet seconds change nothing", !paused && sim.time > 5f || mode != Mode.PLAY); run(5f); ok("left alone, it pauses by itself", paused || mode != Mode.PLAY); val at = sim.time; run(30f); ok("and stays paused", sim.time == at)
+                    if (paused) { tap("RESUME"); run(1f); ok("and goes on when asked", sim.time > at) }; back(); tap("Main menu") }
                 // practice from the guide, and from a paused run that waits
                 tap("Guide"); run(0.1f); tap("try ARMORED"); ok("practice from the guide", tutor?.entry == 1); useBot(Bot(5, Thumb.AVERAGE)); g = 0; while (tutor?.done == false && g++ < 60 * 100) frame(1 / 60f); useBot(null); run(1.5f); ok("mastered", save.mastered shr 1 and 1L == 1L); tap("Practice again"); ok("once more", tutor?.done == false); tap("Leave"); ok("back in the guide", pages.page == com.uruj.starripper.Pages.Page.GUIDE); tap("DONE")
                 begin(0); useBot(Bot(9, Thumb.SHARP)); run(6f); useBot(null); back(); val wait = sim; val then = sim.time; tap("Guide"); tap("DANGERS"); tap("try THE HUNTER"); ok("practice from a paused run", tutor?.entry == 13 && sim !== wait); run(1f); tap("Leave"); ok("the run waited", sim === wait && sim.time == then && paused); tap("Main menu")

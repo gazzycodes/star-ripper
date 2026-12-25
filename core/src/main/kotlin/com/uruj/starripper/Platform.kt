@@ -19,6 +19,8 @@ interface Platform {
     fun share(png: FileHandle, text: String)
     /** Screen updates per second right now. */
     val refresh: Float
+    /** While someone flies the screen must not go dark. In menus and pauses it may, as with any other app. */
+    fun stayLit(on: Boolean) {}
     /** 0 asks for the fastest the screen can do. */
     fun wantFps(fps: Int)
     val versionName: String

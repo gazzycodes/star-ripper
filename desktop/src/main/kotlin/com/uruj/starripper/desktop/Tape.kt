@@ -10,6 +10,7 @@ import java.io.File
 
 /**
  * Reads the flight log a player sent, flies every flight again and says what happened in it.
+ *       file fair                                     for every hit: could the thumb still have got away, and how easily
  * args: file                                          a report on every flight, no pictures
  *       file outDir w h flight [at:SECONDS[:LONG]] ... pictures of that flight: around each mark, or where asked, and the last three seconds
  * The flight has to be flown by the build that wrote it: check out that build's commit first.
@@ -18,6 +19,7 @@ object Tape {
     @JvmStatic fun main(a: Array<String>) {
         val text = File(a[0]).readText(); val all = Flight.read(text)
         println(text.lineSequence().takeWhile { !it.startsWith("FLIGHT ") }.filter { it.isNotBlank() }.joinToString("\n")); println("${all.size} flights in it")
+        if (a.getOrNull(1) == "fair") { for (f in all) fair(f); return }
         if (a.size < 5) { var wrong = 0; for (f in all) if (!report(f)) wrong++; println(if (wrong == 0) "\nALL FLIGHTS FLY THE SAME HERE" else "\n$wrong FLIGHTS FLY DIFFERENTLY HERE"); return }
         val f = all.first { it.fields["id"] == a[4] }
         val spots = a.drop(5).map { it.split(":").let { p -> p[1].toFloat() to (p.getOrNull(2)?.toFloat() ?: 2f) } }.ifEmpty { f.diary.filter { " MARK " in it }.map { it.substringBefore(' ').toFloat() - 3f to 3.2f } + ((f.steps / 120f - 3f) to 4.5f) }
@@ -33,6 +35,21 @@ object Tape {
                 println("${n / 6} pictures, ended with ${sim.score.toLong()} points, the player had ${f.fields["score"]}"); Gdx.app.exit()
             }
         }, Shots.config(a[2].toInt(), a[3].toInt()))
+    }
+
+    /** Goes back a moment before each hit and tries what a thumb could have done from there. Needs --add-opens java.base/java.util=ALL-UNNAMED */
+    private fun fair(f: Flown) {
+        println("\nFLIGHT ${f.fields["id"]}"); val snaps = java.util.ArrayDeque<Triple<Sim, Boolean, Float>>(); var mass = 0f
+        val off = f.fly { s, n ->
+            val e = s.events.firstOrNull { Fair.hurt(it, s) }
+            if (e != null && (s.dead || s.mass < mass * 0.97f)) {
+                val at = s.time
+                val said = listOf(0.4f, 0.8f, 1.5f).map { back -> val q = snaps.lastOrNull { it.third <= at - back }; if (q == null) "?" else Fair.ways(q.first, q.second, at - q.third + 0.4f, at - q.third).first.toString() }
+                println("  %6.1f  %-10s %-8s danger %2d  ways out from 0.4 s before: %s, from 0.8 s: %s, from 1.5 s: %s".format(n / 120f, e.type, s.cause, s.level, said[0], said[1], said[2])); snaps.clear()
+            }
+            mass = s.mass; if (n % 6 == 0) { snaps.addLast(Triple(Fair.copy(s), s.held, s.time)); while (snaps.size > 40) snaps.removeFirst() }
+        }
+        if (off >= 0) println("  it flies differently here from ${off / 120f} s on, so nothing after that counts")
     }
 
     private fun report(f: Flown): Boolean {

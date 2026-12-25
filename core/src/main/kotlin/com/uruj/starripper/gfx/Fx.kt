@@ -269,7 +269,9 @@ class Fx(val particles: Particles) {
                         1f, 0.30f, 0.12f, 0.35f + 0.5f * rnd.nextFloat(), dr = 2.2f)
                 }
             }
-            Ev.HIT -> if (e.n == 0) {
+            Ev.HIT -> if (e.n == 2) {          // free: a bounce in pale blue, the colour of everything that costs nothing
+                shock(e.x, e.y, 1.1f, 26f, 2.6f); bump(0.45f); slowMo(0.40f, 0.05f, 6f); particles.add(e.x, e.y, 0f, 0f, 0.45f, 3.2f, 0.72f, 0.88f, 1f, 1.2f, Particles.RING, Particles.STILL, gr = 7f)
+            } else if (e.n == 0) {
                 explode(e.x, e.y, 1.6f, Rgb(1f, 0.55f, 0.35f), e.vx, e.vy, 1.3f, s.spin)
                 shock(e.x, e.y, 2.2f, 30f, 2.2f); bump(1.0f); slowMo(0.12f, 0.10f, 5f); fringe = 0.22f
                 flash = 0.16f; flashColor = Rgb(1f, 0.16f, 0.10f); danger = 0.5f
@@ -395,7 +397,7 @@ class Fx(val particles: Particles) {
             Ev.SERPENT_LOST -> { for (i in 0 until 60) { val a = rnd.nextFloat() * 6.2831855f; particles.add(e.x + cos(a), e.y + sin(a), cos(a) * 3f, sin(a) * 3f, 0.6f + 0.5f * rnd.nextFloat(), 0.05f, 0.25f, 0.9f, 0.55f, 0.8f, dr = 1.5f) } }
             Ev.WIND -> { pulse = 1f; for (i in 0 until 160) { val a = rnd.nextFloat() * 6.2831855f; val d = 6f + 5f * rnd.nextFloat(); particles.add(e.x + cos(a) * d, e.y + sin(a) * d, -cos(a) * 9f, -sin(a) * 9f, 0.7f + 0.3f * rnd.nextFloat(), 0.05f + 0.06f * rnd.nextFloat(), 0.35f, 1f, 0.65f, 1.5f, dr = 0.6f) } }
             Ev.WIND_STAR -> { shock(e.x, e.y, 1.1f, 26f, 2.4f); for (i in 0 until 130) { val a = rnd.nextFloat() * 6.2831855f; val v = 4f + 11f * rnd.nextFloat(); particles.add(e.x, e.y, cos(a) * v, sin(a) * v, 0.8f + 0.6f * rnd.nextFloat(), 0.06f + 0.06f * rnd.nextFloat(), 0.35f, 1f, 0.65f, 1.6f, mv = Particles.FALL, dr = 1.6f) } }
-            Ev.WAYS, Ev.AHEAD, Ev.CHAIN_LOST, Ev.CLUNG -> {}
+            Ev.WAYS, Ev.AHEAD, Ev.CHAIN_LOST, Ev.CLUNG, Ev.CALM_OVER -> {}
         }
     }
 }

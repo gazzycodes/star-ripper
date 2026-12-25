@@ -12,15 +12,17 @@ object Cost {
         Lwjgl3Application(object : StarRipper(DesktopPlatform(false)) {
             override fun render() {
                 if (a.size > 4) { end(a[3].toInt()); return }
-                drawing = false; begin(a[3].toInt())
-                useBot(Bot(3, 0.5f))
-                val pass = LinkedHashMap<String, Double>(); var at = 0L
-                renderer.mark = { n -> Gdx.gl.glFinish(); val t = System.nanoTime(); pass.merge(n, (t - at) / 1e6, Double::plus); at = t }
-                val ms = ArrayList<Double>(); var frames = 0
-                while (sim.time < 60f && mode == Mode.PLAY) {
-                    drawing = frames++ % 20 == 0
-                    if (!drawing) { frame(1 / 60f); continue }
-                    Gdx.gl.glFinish(); val t = System.nanoTime(); at = t; frame(1 / 60f); Gdx.gl.glFinish(); ms += (System.nanoTime() - t) / 1e6
+                val pass = LinkedHashMap<String, Double>(); var at = 0L; val ms = ArrayList<Double>(); drawing = false
+                for (seed in 1L..3L) {          // the same three flights every time, at the sharpness a phone draws them
+                    flyFrom(a[3].toInt(), seed * 77); renderer.resize(a[1].toInt(), a[2].toInt(), 0.79f)
+                    useBot(Bot(seed, com.uruj.starripper.sim.Thumb.SHARP)); var frames = 0
+                    renderer.mark = { n -> Gdx.gl.glFinish(); val t = System.nanoTime(); pass.merge(n, (t - at) / 1e6, Double::plus); at = t }
+                    while (sim.time < 60f && mode == Mode.PLAY && frames < 60 * 90) {
+                        if (sim.mass < 45f) sim.mass = 45f; while (sim.offer != null) sim.choose(0); if (sim.routes != null) sim.take(0)
+                        drawing = frames++ % 30 == 0
+                        if (!drawing) { frame(1 / 60f); continue }
+                        Gdx.gl.glFinish(); val t = System.nanoTime(); at = t; frame(1 / 60f); Gdx.gl.glFinish(); ms += (System.nanoTime() - t) / 1e6
+                    }
                 }
                 ms.sort(); println("depth ${a[3]}: ${ms.size} frames, middle %.1f ms, slowest tenth from %.1f ms, slowest %.1f".format(ms[ms.size / 2], ms[ms.size * 9 / 10], ms.last()))
                 println("   " + pass.entries.joinToString("  ") { "${it.key} %.1f".format(it.value / ms.size) })

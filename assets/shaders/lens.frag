@@ -12,6 +12,8 @@ uniform float u_disk;     // brightness of the disk
 uniform vec3 u_color;
 uniform vec3 u_normal;    // axis of the disk
 uniform float u_time;
+uniform vec3 u_side1, u_side2;      // two directions inside the disk
+uniform float u_fine;     // how many points of the noise one pixel covers, one radius out
 uniform vec4 u_well[3];    // rogue holes: x, y, radius, 1 when there is one
 uniform vec4 u_shock[4];  // x, y, radius, strength (world units)
 
@@ -20,10 +22,8 @@ vec3 diskLight(vec3 h, float r, vec3 rayDir) {
     float x = (r - inner) / (outer - inner);
     if (x < 0.0 || x > 1.0) return vec3(0.0);
     // angle inside the disk plane
-    vec3 e1 = normalize(abs(u_normal.z) < 0.99 ? cross(u_normal, vec3(0.0, 0.0, 1.0)) : vec3(1.0, 0.0, 0.0));
-    vec3 e2 = cross(u_normal, e1);
-    float a = atan(dot(h, e2), dot(h, e1)) * 0.159155;
-    float lod = clamp(log2(NOISE * u_view.x / float(textureSize(u_scene, 0).x) / u_rs * 4.0 / (6.2832 * r)), 0.0, 5.0);          // worked out: rays next to each other take different ways, so their difference says nothing
+    float a = atan(dot(h, u_side2), dot(h, u_side1)) * 0.159155;
+    float lod = clamp(log2(u_fine / r), 0.0, 5.0);          // worked out: rays next to each other take different ways, so their difference says nothing
     // the inside turns faster than the outside, and one picture of the fire would be wound up finer than a pixel within a minute.
     // So there are two, each starts unwound again every few seconds, and one fades in while the other fades out
     float n1 = 0.0, n2 = 0.0, sum = 0.0, turn = 1.15 / pow(r * 0.42, 1.5);
@@ -101,7 +101,7 @@ void main() {
             if (fell) { through = 0.0; }
             else {
                 vec2 ex = (p.xy + v.xy / max(-v.z, 0.12) * max(p.z + 9.0 + max(u_bend - 3.0, 0.5), 0.0)) * u_rs - d;          // measured from one plane for every ray, or the sky behind would break where rays need a step more
-                float pb = u_view.x / float(textureSize(u_scene, 0).x) / u_rs;
+                float pb = u_fine * 1.5708 / NOISE;
                 through *= smoothstep(2.598, 2.598 + 2.0 * pb, b);          // the rim of the shadow, soft over two pixels
                 bend = mix(ex, bend, smoothstep(6.0, 10.0, b));
             }
@@ -117,9 +117,10 @@ void main() {
     vec3 c;
     if (ca > 0.02) {
         vec2 k = off / u_view * 0.18 * min(ca, 1.0);
+        int n = clamp(int(length(k * vec2(textureSize(u_scene, 0))) * 0.8) + 3, 3, 9); float half1 = float(n - 1) * 0.5 + 0.001;          // as many looks as the smear is long
         float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
         vec3 sum = vec3(0.0); c = vec3(0.0);
-        for (int i = 0; i < 9; i++) { float q = (float(i) + j) / 4.0 - 1.0; vec3 w = clamp(vec3(0.5 + q, 1.0 - abs(q) * 1.1, 0.5 - q), 0.0, 1.0); w *= w; c += textureLod(u_scene, uv + k * q, 0.0).rgb * w; sum += w; }
+        for (int i = 0; i < n; i++) { float q = (float(i) + j) / half1 - 1.0; vec3 w = clamp(vec3(0.5 + q, 1.0 - abs(q) * 1.1, 0.5 - q), 0.0, 1.0); w *= w; c += textureLod(u_scene, uv + k * q, 0.0).rgb * w; sum += w; }
         c /= sum;
     } else c = texture(u_scene, uv).rgb;
     o = vec4(c * through + light, 1.0);

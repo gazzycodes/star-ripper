@@ -22,7 +22,7 @@ class Save : Store {
     /** Practice skies finished, one bit for each guide entry. */
     var mastered: Long by L("mastered")
     /** Sharpness the frame-rate guard settled on for this phone, in percent. 0 means not learned yet. */
-    var sharp: Int by I("sharp4")
+    var sharp: Int by I("sharp5")          // a new name when the picture costs something else than before: what an older build learned no longer counts
     /** The tutorial was finished or skipped. */
     var taught: Boolean by B("taught", false)
     /** ... and not left early. */
@@ -42,11 +42,11 @@ class Save : Store {
     override fun keys(): Set<String> = (p.get().keys + now.keys).map { it.removePrefix("p_") }.filter { it !in setOf("music", "sound", "buzz", "shake", "fps", "saver", "hard", "taught", "learned", "hints", "replay", "metSet", "vet") }.toSet()
     // older builds wrote some of these as whole numbers, and Android insists on reading back the same type
     override fun num(k: String): Long = when (k) { "stars" -> stars.toLong(); "giants" -> giants.toLong(); "perfect" -> perfect.toLong(); "reached" -> reached.toLong(); "best" -> best; "dayBest" -> dayBest; "day" -> day; "seen" -> seen; "met" -> met; "mastered" -> mastered
-        "runs" -> runs.toLong(); "timed" -> timed.toLong(); "bestTime" -> bestTime.toLong(); "bestChain" -> bestChain.toLong(); "look" -> look.toLong(); "opened" -> opened.toLong(); "sharp4" -> sharp.toLong()
+        "runs" -> runs.toLong(); "timed" -> timed.toLong(); "bestTime" -> bestTime.toLong(); "bestChain" -> bestChain.toLong(); "look" -> look.toLong(); "opened" -> opened.toLong(); "sharp5" -> sharp.toLong()
         else -> read("p_$k") { p.getLong("p_$k", 0L) } }
     override fun num(k: String, v: Long) { when (k) {
         "stars" -> stars = v.toInt(); "giants" -> giants = v.toInt(); "perfect" -> perfect = v.toInt(); "reached" -> reached = v.toInt(); "best" -> best = v; "dayBest" -> dayBest = v; "day" -> day = v; "seen" -> seen = v; "met" -> met = v; "mastered" -> mastered = v
-        "runs" -> runs = v.toInt(); "timed" -> timed = v.toInt(); "bestTime" -> bestTime = v.toInt(); "bestChain" -> bestChain = v.toInt(); "look" -> look = v.toInt(); "opened" -> opened = v.toInt(); "sharp4" -> sharp = v.toInt()
+        "runs" -> runs = v.toInt(); "timed" -> timed = v.toInt(); "bestTime" -> bestTime = v.toInt(); "bestChain" -> bestChain = v.toInt(); "look" -> look = v.toInt(); "opened" -> opened = v.toInt(); "sharp5" -> sharp = v.toInt()
         else -> { now["p_$k"] = v; p.putLong("p_$k", v) } } }
 
     private inner class L(val k: String) { operator fun getValue(t: Any?, q: Any?) = read(k) { p.getLong(k, 0L) }; operator fun setValue(t: Any?, q: Any?, v: Long) { now[k] = v; p.putLong(k, v) } }

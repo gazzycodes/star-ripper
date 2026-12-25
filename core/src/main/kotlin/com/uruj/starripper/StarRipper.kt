@@ -143,9 +143,9 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (!save.metSet) { save.metSet = true; if (save.runs > 0) { save.vet = true; save.met = Meets.known(save.seen, save.reached) }; save.flush() }
         progress = Progress(save); ledger = Ledger(save); chart = Chart(save, ledger); records = Records(save); shelf = Shelf(Gdx.files.local("flights"), phone.flightLog); pages = Pages(save, progress, chart, records, ledger, shelf)
         fun ideal() = min(1f, kotlin.math.sqrt(1_650_000f / (Gdx.graphics.backBufferWidth.toFloat() * Gdx.graphics.backBufferHeight)))
-        val i = ideal(); guard = FrameGuard(i, if (save.sharp in 50..100) max(save.sharp / 100f + FrameGuard.STEP, i * 0.88f).coerceAtMost(i) else i)
+        val i = ideal(); guard = FrameGuard(i, if (save.sharp in 50..100) max(if (save.sharp / 100f < i) min(i, save.sharp / 100f + FrameGuard.STEP) else save.sharp / 100f, i * 0.88f) else i)
         phone.step("shaders on ${Gdx.graphics.glVersion.rendererString}, ${Gdx.graphics.glVersion.majorVersion}.${Gdx.graphics.glVersion.minorVersion}")
-        r = Renderer(); ui = Ui(); fx = Fx(r.particles); listen()
+        r = Renderer(); if (phone.flightLog) r.clock = com.uruj.starripper.gfx.GpuClock.open(); ui = Ui(); fx = Fx(r.particles); listen()
         phone.step("sound and title")
         fx.shakeOn = save.shake; fx.look = look()
         phone.openAudio()?.let { audio = AudioEngine(it).apply { musicOn = save.music; soundOn = save.sound; start() } }
@@ -162,7 +162,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     fun rebuildGraphics() {
         val hold = painting != null
         painting = null
-        val was = pages.page; pages.close(); r = Renderer(); ui = Ui(); listen(); flight?.note("GRAPHICS REBUILT")
+        val was = pages.page; pages.close(); r = Renderer(); if (phone.flightLog) r.clock = com.uruj.starripper.gfx.GpuClock.open(); ui = Ui(); listen(); flight?.note("GRAPHICS REBUILT")
         if (was != Pages.Page.NONE) pages.open(was)
         val old = fx; fx = Fx(r.particles); fx.shakeOn = save.shake; fx.look = look(); fx.reset(sim); fx.camX = old.camX; fx.camY = old.camY; fx.hole = old.hole; fx.disk = old.disk
         resize(Gdx.graphics.width, Gdx.graphics.height)
@@ -297,7 +297,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         fx.look = look()
         fx.reset(sim)
         floaters.clear(); bannerTime = 9f
-        go(Mode.PLAY); paused = false; settings = false
+        go(Mode.PLAY); paused = false; settings = false; asleep = true; idle = 0f; dozed = false
         maiden = save.runs == 0 && !dailySky; marks = records.now(); record = null; fastest = -1
         lesson = if (save.runs < 2 && !save.learned && save.best < 9000) 0 else 99; lessonTime = 0f
         chainPop = 0f; newBest = false; offerAge = 0f; later = null; last = null; shortTaps = 0; hitGlow = 0f
@@ -417,6 +417,19 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private fun endMeet() { meet = null; placed = null; focus = null; fx.meet = 0f; fx.still = 0f; lessonHold = false; easing = 0f }
 
     // Words that wait. The sky slows, then stands still until a finger says go on, and then it comes back gently.
+    /** A new run waits, with its first star marked, until a thumb comes down. A phone nobody holds neither flies nor scores. */
+    private var asleep = false
+    /** Seconds without any touch, and whether that is why the run is paused. */
+    private var idle = 0f; private var dozed = false
+    private val waits get() = asleep && mode == Mode.PLAY && tutor == null && !sim.waiting && sim.time >= FIRST_LOOK
+    private fun watchful(real: Float) {
+        val down = fingers.isNotEmpty() || tapped
+        if (bot != null || tape != null) { asleep = false; idle = 0f; return }
+        if (mode != Mode.PLAY || paused || sim.dead) { idle = 0f; return }
+        if (asleep && down && !sim.waiting && tutor == null) { asleep = false; flight?.note("FIRST TOUCH after ${tenths(modeTime)}"); Gdx.app.log("StarRipper", "SR first touch, score ${sim.score.toLong()}"); audio?.play("tap", 0.4f, 2f) }
+        idle = if (down || waits || holding || sim.waiting) 0f else idle + real
+        if (idle > DOZE) { setPaused(true); dozed = true; flight?.note("NOBODY THERE"); Gdx.app.log("StarRipper", "SR nobody there") }
+    }
     private var lessonHold = false; private var taughtAt = -1
     private var holdTime = 0f; private var lastFinger = -9f
     /** What the thumb was doing when the sky stopped. It goes on doing that until the sky is moving again. */
@@ -535,7 +548,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     fun setPaused(p: Boolean) {
         if (mode != Mode.PLAY && p) return
         lively = 0f; since = 0
-        paused = p; settings = false; fingers.clear()
+        paused = p; settings = false; fingers.clear(); idle = 0f; if (!p) dozed = false
         if (!p) { awake(); guard.settle(); if (!holding && mode == Mode.PLAY && !sim.waiting && !sim.dead) { held = sim.held; ease(if (sim.tether != null) 0.9f else 0.35f) } }
         flight?.note(if (p) "PAUSED" else "RESUMED"); oddMarked = false
         if (p) { hush(0.25f); shelve() }
@@ -555,17 +568,19 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     override fun render() {
         if (drawn == 0) phone.step("first frame")
         val raw = Gdx.graphics.deltaTime
-        try { frame(raw) } catch (e: Throwable) { flight?.let { it.note("CRASH $e at ${e.stackTrace.take(4).joinToString(" < ")}"); it.marked = true }; shelve(); shelf.sync(); throw e }
+        val t0 = System.nanoTime()
+        try { frame(raw); if (mode == Mode.PLAY && !paused) { busySum += (System.nanoTime() - t0) / 1e6; busyN++ } } catch (e: Throwable) { flight?.let { it.note("CRASH $e at ${e.stackTrace.take(4).joinToString(" < ")}"); it.marked = true }; shelve(); shelf.sync(); throw e }
         if (drawn < 20 && ++drawn == 20) phone.step("")
     }
 
     /** One frame of [raw] real seconds. The test bench calls this with a fixed step. */
     fun frame(raw: Float) {
+        val busy = mode == Mode.DYING || mode == Mode.REPLAY || mode == Mode.PLAY && !paused && !waits; if (busy != alight) { alight = busy; phone.stayLit(busy) }
         val real = raw.coerceIn(0.0005f, 0.066f)
         wall += real; modeTime += real; lively += raw; since++
         ui.begin(); val open = pages.page
         if (backAsked) { backAsked = false; back() }
-        if (guard.frame(raw, phone.refresh, mode == Mode.PLAY && !paused, quiet = sim.waiting || sim.tether == null)) {
+        if (guard.frame(raw, phone.refresh, mode == Mode.PLAY && !paused, quiet = sim.waiting || sim.tether == null, hot = phone.heat >= 2)) {
             save.sharp = (guard.scale * 100).toInt()
             r.resize(r.outW, r.outH, guard.scale)
             if (guard.capped) phone.wantFps(60)
@@ -617,10 +632,11 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     }
 
     private fun world(real: Float) {
-        flight?.let { it.wall += real; paceIn -= real; if (paceIn <= 0f && mode == Mode.PLAY) { paceIn = 5f; it.note("PACE ${pace().replace("   ", ", ")}, heat ${phone.heat}, ${r.particles.count} sparks") } }
+        flight?.let { it.wall += real; paceIn -= real; if (paceIn <= 0f && mode == Mode.PLAY) { paceIn = 5f; it.note("PACE ${pace().replace("   ", ", ")}, heat ${phone.heat}, ${r.particles.count} sparks, cpu ${Flight.tenths((busySum / max(1, busyN)).toFloat())} ms" + (r.clock?.report()?.let { g -> if (g.isEmpty()) "" else ", $g" } ?: "")); busySum = 0.0; busyN = 0 } }
         val dt = real * fx.speed
         acc = min(acc + dt, Tuning.DT * 12f)
         var first = true
+        watchful(real); if (paused) return; if (waits) acc = 0f
         while (acc >= Tuning.DT) {
             val b = bot          // asked at every step: a test that takes the bot away when a gift comes means it from that moment on
             acc -= Tuning.DT
@@ -635,8 +651,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             for (e in sim.events) { fx.on(e, sim); watch?.invoke(e); tally?.on(e); if (mode != Mode.TITLE) { flight?.on(e); react(e) } }
             sim.events.clear()
         }
-        if (mode == Mode.PLAY) { if (tutor != null) lessonWords() else if (tally != null && tape == null) meeting(real); waitFor(real) } else { fx.meet = 0f; fx.still = 0f }
-        tally?.let { if (mode == Mode.PLAY) { if (!sim.waiting) it.look(sim, dt); follow(real, it) } }
+        if (mode == Mode.PLAY) { if (tutor != null) lessonWords() else if (tally != null && tape == null && !asleep) meeting(real); waitFor(real) } else { fx.meet = 0f; fx.still = 0f }
+        tally?.let { if (mode == Mode.PLAY) { if (!sim.waiting && !waits) it.look(sim, dt); follow(real, it) } }
         if (fx.sky < 1f) fx.sky = min(1f, fx.sky + real * 0.55f)
         val low = if (mode == Mode.PLAY && sim.rippedTotal > 0) (1f - (sim.mass - Tuning.STARVE_MASS) / 7f).coerceIn(0f, 1f) else 0f
         // the first lessons, and one of the powers, slow the world while the ring closes
@@ -765,7 +781,11 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
                     else -> { a?.play("skim", 0.45f, -5f, p); floaters += Floater("GOOD", e.x, e.y, false, 1f, 0.75f, 0.55f) }
                 }
             }
-            Ev.HIT -> if (e.n == 0) {          // with 1 the shell took it, and says so itself
+            Ev.CALM_OVER -> say("CRASHES COUNT NOW", "Hold near a star to break it, and stay off big ones", 2.6f)
+            Ev.HIT -> if (e.n == 2) {
+                a?.play("latch", 0.6f, -7f, p); buzz(40, 0.5f); floaters += Floater("NO HARM", e.x, e.y, true, 0.72f, 0.88f, 1f)
+                say("BOUNCED OFF", "Crashes are free until your first star breaks", 1.8f)
+            } else if (e.n == 0) {          // with 1 the shell took it, and says so itself
                 a?.play("hit", 0.95f, 0f, p); buzz(140, 1f); hitGlow = 2.4f; lost(e)
                 val (t, n) = why(sim.cause); say(t, n, 2.0f)
             }
@@ -973,10 +993,10 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             val mark = mx + mw * (Tuning.fatalBelow(sim.hitKeep, sim.blackHole) / full).coerceIn(0f, 1f)
             ui.panel(mark - 2f * u, my - 7f * u, 4f * u, mh + 14f * u, 2f, 1f, 1f, 1f, 0.85f * gone)
             ui.text(if (low) "STARVING" else "MASS ${sim.mass.toInt()}", ui.small, mx + 6f * u, my + 70f * u, mw, Align.left, if (low) 1f else 0.9f, if (low) 0.45f else 0.88f, if (low) 0.4f else 1f, gone, 0.82f)
-            val last = hits == 0; val hot = hitGlow > 0f && sin(wall * 18f) > -0.2f
+            val last = hits == 0 && !sim.beginner; val hot = hitGlow > 0f && sin(wall * 18f) > -0.2f
             if (sim.wind > 0) { val t = if (sim.wind == 1) "NEXT STAR FEEDS DOUBLE" else "NEXT ${sim.wind} STARS FEED DOUBLE"; val pw = ui.width(t, ui.small) * 0.82f + 44f * u; val py = my + 92f * u
                 ui.panel(w / 2 - pw / 2, py, pw, 50f * u, 50f * u, 0.02f, 0.14f, 0.09f, 0.85f * gone, 0.45f, 1f, 0.68f, gone, 2.5f * u, 12f * u * gone, 0.4f); ui.text(t, ui.small, w / 2 - pw / 2, py + 25f * u + ui.small.capHeight * 0.41f, pw, Align.center, 0.70f, 1f, 0.84f, gone, 0.82f) }
-            if (lessonNow == null) ui.text(if (last) "Next crash ends it" else if (hits == 1) "Can take 1 crash" else "Can take $hits crashes", ui.small, mx, my + 70f * u, mw - 6f * u, Align.right, if (last || hot) 1f else 0.82f, if (last) 0.45f else if (hot) 0.75f else 0.80f, if (last) 0.35f else if (hot) 0.55f else 0.95f, gone, 0.82f)
+            if (lessonNow == null) ui.text(if (sim.beginner) "Crashes are free" else if (last) "Next crash ends it" else if (hits == 1) "Can take 1 crash" else "Can take $hits crashes", ui.small, mx, my + 70f * u, mw - 6f * u, Align.right, if (last || hot) 1f else 0.82f, if (last) 0.45f else if (hot) 0.75f else 0.80f, if (last) 0.35f else if (hot) 0.55f else 0.95f, gone, 0.82f)
         }
         sim.giant?.let { g ->
             val gx = sx(g.x); val gy = sy(g.y); val pad = 90f * u
@@ -1008,6 +1028,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             }
         }
         bannerTime += real
+        if (waits) { ready(); if (ui.round(36f * u, top - 104f * u, 104f * u, 0)) setPaused(true); return }
         if (sim.waiting || lessonNow != null && lessonNow.cheer < 1.1f) bannerTime = 99f          // the cards have the floor, and so does the cheer
         else if (easing > 0f && held && fingers.isEmpty() && sim.tether != null && bot == null) { cue("PUT YOUR THUMB DOWN", "to keep holding on", min(1f, (easeLong - easing) * 8f)) }
         else if (bannerTime >= bannerLong && later != null && mode == Mode.PLAY) { say(later!!.first, later!!.second, 2.4f); later = last; last = null }
@@ -1040,6 +1061,14 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     }
 
     private fun cue(t: String, note: String, a: Float) { ui.center(t, ui.huge, ui.h * 0.735f, 0.70f, 0.95f, 1f, a, min(0.9f, (ui.w - 40f * ui.u) / (ui.width(t, ui.huge) + 1f))); ui.center(note, ui.small, ui.h * 0.735f - 116f * ui.u, 0.88f, 0.86f, 1f, a) }
+    /** The sky holds its breath until the first touch. */
+    private fun ready() {
+        val u = ui.u; val b = 0.5f + 0.5f * sin(wall * 3.2f); val a = min(1f, modeTime * 4f); bannerTime = 99f
+        val t = "HOLD TO START"; ui.center(t, ui.huge, ui.h * 0.735f, 1f, 0.95f, 0.88f, a * (0.80f + 0.20f * b), min(0.95f, (ui.w - 60f * u) / (ui.width(t, ui.huge) + 1f)))
+        val (n, m) = if (daily) { val q = Galaxies.dailyTwist(runDay); q.title to q.line } else if (sim.startDepth > 0) name(sim.depth) to sim.galaxy.danger else if (sim.setup.hard) "HARD MODE" to "Danger starts at ${sim.level}. Points count twice" else "" to "Swing around the marked star, then let go to fling"
+        if (n.isNotEmpty()) ui.center(n, ui.mid, ui.h * 0.735f + 62f * u, 1f, 0.72f, 0.42f, a)
+        ui.center(m, ui.small, ui.h * 0.735f - 116f * u, 0.90f, 0.90f, 1f, a, min(0.95f, (ui.w - 50f * u) / (ui.width(m, ui.small) + 1f)))
+    }
     private var toastNow = "\n"; private var toastLow = 0f; private var toastWait = 0f
 
     /** The tutorial's words: what to do now, how far along you are, and what went wrong. */
@@ -1243,7 +1272,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private fun pauseMenu() {
         val u = ui.u; val w = ui.w; val bw = 660f * u; val bh = 142f * u; val x = (w - bw) / 2; var y = ui.h * 0.56f; val half = (bw - 20f * u) / 2; val low = 116f * u; val step = 138f * u
         val click = { audio?.play("tap", 0.5f) }
-        ui.center("PAUSED", ui.huge, ui.h * 0.84f)
+        ui.center(if (dozed) "STILL THERE?" else "PAUSED", ui.huge, ui.h * 0.84f)
+        if (dozed) ui.center("No touch for a while, so the sky waits for you", ui.small, ui.h * 0.84f + 40f * u, 0.80f, 0.88f, 1f)
         val l = tutor
         if (l != null) {
             ui.center(if (l.entry >= 0) "Practice: " + l.lesson.title.lowercase() else "Tutorial, lesson ${min(l.at + 1, l.size)} of ${l.size}", ui.small, ui.h * 0.84f - 125f * u, 0.80f, 0.77f, 0.95f)
@@ -1298,7 +1328,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         ui.text("Star Ripper ${phone.versionName}" + (if (log) "   ·   test build, keeps a flight log" else ""), ui.small, x, y0 + 62f * u, pw, Align.center, 0.60f, 0.57f, 0.76f, 1f, 0.75f)
     }
 
-    private var lastPlay = ""
+    private var alight = false
+    private var lastPlay = ""; private var busySum = 0.0; private var busyN = 0
     private fun pace() = "${guard.fps.toInt()} fps   slowest ${guard.worst.toInt()} ms   sharp ${(guard.scale * 100).toInt()}%   screen ${phone.refresh.toInt()} Hz" + (if (guard.capped) "   held at 60" else "")
     private fun readout() {
         val u = ui.u; val live = mode == Mode.PLAY && !paused
@@ -1420,5 +1451,5 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     private fun tenths(s: Float) = "%.1f s".format(java.util.Locale.US, s)
     private fun num(n: Long) = "%,d".format(java.util.Locale.US, n)
-    private companion object { const val GO = "go on"; const val BEHIND = "Behind the map no two journeys are alike" }
+    private companion object { const val GO = "go on"; const val FIRST_LOOK = 0.34f; const val DOZE = 12f; const val BEHIND = "Behind the map no two journeys are alike" }
 }

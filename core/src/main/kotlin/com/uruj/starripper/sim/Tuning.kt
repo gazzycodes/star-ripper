@@ -6,6 +6,9 @@ object Tuning {
 
     // --- you
     const val START_MASS = 14f
+    /** Before your first star a crash costs nothing, but not for ever: this many seconds of flight or this many crashes, whichever comes first. */
+    const val CALM_SECONDS = 30f
+    const val CALM_CRASHES = 5
     const val STARVE_MASS = 3f
     const val HIT_KEEP = 0.5f
     const val HOLE_SHIELD = 0.80f         // a black hole loses only this much of what a crash would take

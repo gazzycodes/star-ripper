@@ -70,6 +70,8 @@ class Renderer : Disposable {
 
     /** For the bench: the far stars the old way, to compare the two pictures. */
     var slowSky = false
+    /** Set while the flight log is on. */
+    var clock: GpuClock? = null
     /** For the bench: called after each pass with its name. */
     var mark: ((String) -> Unit)? = null
     private val wellNames = Array(3) { "u_well[$it]" }
@@ -116,7 +118,7 @@ class Renderer : Disposable {
 
         // clouds
         Gl.opaque()
-        neb.begin(); Gl.fresh()
+        clock?.from(0); neb.begin(); Gl.fresh()
         sNeb.bind(); noise.bind(0)
         sNeb.setUniformi("u_noise", 0); sNeb.setUniformf("u_cam", cx, cy); sNeb.setUniformf("u_view", vw, vh); sNeb.setUniformf("u_time", t)
         // the more dangerous it gets, the more the clouds burn
@@ -124,9 +126,9 @@ class Renderer : Disposable {
         warm(sNeb, "u_deep", gx.deep, 0.020f, 0.002f, 0.004f, h * 0.7f); warm(sNeb, "u_gasA", gx.gasA, 0.46f, 0.030f, 0.012f, h); warm(sNeb, "u_gasB", gx.gasB, 0.30f, 0.055f, 0.020f, h * 0.8f); warm(sNeb, "u_hot", gx.hot, 1.0f, 0.34f, 0.08f, h * 0.8f)
         sNeb.setUniformf("u_pulse", fx.pulse); sNeb.setUniformf("u_shape", gx.shape)
         full.draw(sNeb)
-        neb.end(); mark?.invoke("clouds")
+        neb.end(); clock?.to(0); mark?.invoke("clouds")
 
-        scene.begin(); Gl.fresh()
+        clock?.from(1); scene.begin(); Gl.fresh()
         sSky.bind(); white.bind(1); neb.colorBufferTexture.bind(0)
         sSky.setUniformi("u_neb", 0); sSky.setUniformi("u_white", 1)
         sSky.setUniformf("u_cam", cx, cy); sSky.setUniformf("u_view", vw, vh); sSky.setUniformf("u_time", t); sSky.setUniformf("u_eclipse", fx.eclipse); sSky.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark))
@@ -166,13 +168,13 @@ class Renderer : Disposable {
         val rs = fx.holeRadius(s)
         val still = wells(s, cx, cy, hw, hh) == 0 && rs <= 0.02f && fx.shocks.all { it.k <= 0.001f }        // nothing bends light now, so the picture is already done
         if (still) { beastly(s, cx, cy, hw, hh, t, alpha); particles.drawOver(noise, t, cx, cy, hw, hh) }
-        scene.end(); mark?.invoke("matter")
+        scene.end(); clock?.to(1); mark?.invoke("matter")
 
         // bend it
         val done = if (still) scene else bent
         if (!still) {
         Gl.opaque()
-        bent.begin(); Gl.fresh()
+        clock?.from(2); bent.begin(); Gl.fresh()
         sLens.bind(); noise.bind(1); scene.colorBufferTexture.bind(0)
         sLens.setUniformi("u_scene", 0); sLens.setUniformi("u_noise", 1)
         sLens.setUniformf("u_view", vw, vh); sLens.setUniformf("u_you", ex - cx, ey - cy)
@@ -181,7 +183,9 @@ class Renderer : Disposable {
         sLens.setUniformf("u_disk", fx.disk)
         sLens.setUniformf("u_color", 0.08f + s.cr, 0.05f + s.cg * 0.9f, 0.03f + s.cb)
         val lean = 0.27f + 0.05f * sin(t * 0.7f); val roll = 0.38f * sin(t * 0.23f) - s.vx * 0.010f
-        sLens.setUniformf("u_normal", -sin(roll) * cos(lean), cos(roll) * cos(lean), sin(lean))
+        val nx = -sin(roll) * cos(lean); val ny = cos(roll) * cos(lean); val nz = sin(lean); sLens.setUniformf("u_normal", nx, ny, nz)
+        val nl = hypot(nx, ny); val sx = ny / nl; val sy = -nx / nl; sLens.setUniformf("u_side1", sx, sy, 0f); sLens.setUniformf("u_side2", -nz * sy, nz * sx, nx * sy - ny * sx)
+        sLens.setUniformf("u_fine", Noise.N * vw / bent.width / max(rs, 0.02f) * 4f / 6.2832f)
         sLens.setUniformf("u_time", t)
         for (i in 0 until 4) { val k = fx.shocks[i]; sLens.setUniformf(shockNames[i], k.x - cx, k.y - cy, k.r, k.k) }
         for (i in 0 until 3) sLens.setUniformf(wellNames[i], well[i * 3], well[i * 3 + 1], well[i * 3 + 2], if (i < wellCount) 1f else 0f)
@@ -189,20 +193,20 @@ class Renderer : Disposable {
         // the timing rings go on top of the bent light, so the hole can never hide them
         beastly(s, cx, cy, hw, hh, t, alpha)
         particles.drawOver(noise, t, cx, cy, hw, hh)
-        bent.end()
+        bent.end(); clock?.to(2)
         }
         mark?.invoke("bend")
 
-        bloom.run(done.colorBufferTexture); mark?.invoke("glow")
+        clock?.from(3); bloom.run(done.colorBufferTexture); clock?.to(3); mark?.invoke("glow")
 
-        Gdx.gl.glViewport(0, 0, Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
+        clock?.from(4); Gdx.gl.glViewport(0, 0, Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
         Gl.fresh()
         develop(done.colorBufferTexture, t, if (fx.fringe > 0.004f) fx.fringe else 0f, fx.flash, fx.flashColor.r, fx.flashColor.g, fx.flashColor.b, fade, grey, 0.105f, (ex - cx) / vw + 0.5f, (ey - cy) / vh + 0.5f, if (fx.hole > 0.05f) rs * 2.62f / vh else 0f, danger = fx.danger, shade = 1f)
-        Gl.premultiplied()
+        mark?.invoke("film"); Gl.premultiplied()
         plates(s, cx, cy, hw, hh, t)
         if (s.trail.it != null) serpent(s, cx, cy, hw, hh, t, alpha, true, grey)
         Gl.premultiplied()
-        particles.drawFinal(noise, t, cx, cy, hw, hh); mark?.invoke("film")
+        particles.drawFinal(noise, t, cx, cy, hw, hh); clock?.to(4); clock?.collect(); mark?.invoke("signs")
     }
 
     /** The last step: glow, contrast, colour, grain. Also used by the light painting. */
@@ -211,8 +215,6 @@ class Renderer : Disposable {
         sFinal.bind(); white.bind(2); bloom.result.bind(1); tex.bind(0)
         sFinal.setUniformi("u_tex", 0); sFinal.setUniformi("u_bloom", 1); sFinal.setUniformi("u_white", 2)
         sFinal.setUniformf("u_bloomAmt", amount); sFinal.setUniformf("u_time", t % 64f); sFinal.setUniformf("u_fringe", fringe)
-        val crisp = tex === bent?.colorBufferTexture && scale < 0.995f || tex === scene?.colorBufferTexture && scale < 0.995f
-        sFinal.setUniformf("u_crisp", if (crisp) 1f / tex.width else 0f, if (crisp) 1f / tex.height else 0f)
         sFinal.setUniformf("u_flash", flash); sFinal.setUniformf("u_flashColor", fr, fg, fb)
         sFinal.setUniformf("u_dark", hx, hy, hr, outW.toFloat() / outH); sFinal.setUniformf("u_danger", danger); sFinal.setUniformf("u_shade", shade); sFinal.setUniformf("u_fade", fade); sFinal.setUniformf("u_grey", grey)
         full.draw(sFinal)

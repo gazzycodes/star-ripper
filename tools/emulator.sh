@@ -6,6 +6,7 @@ mkdir -p shots
 P=com.uruj.starripper.debug
 adb install -r out/StarRipper-debug.apk
 adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell svc power stayon true          # the game lets the screen sleep while nobody plays; here the pictures need it awake
 adb shell wm size 540x1200; adb shell wm density 210          # the emulator draws in software: a smaller screen lets it keep up
 sleep 12          # the new size restarts half the system
 adb logcat -G 4M; adb logcat -c
@@ -36,8 +37,8 @@ grep -E "StarRipper|AndroidRuntime|FATAL|libEGL|GLSL" shots/logcat.txt > shots/g
 tail -40 shots/game.txt; cat shots/memory.txt shots/threads.txt; head -40 shots/crash.txt
 grep -q $P shots/crash.txt && { echo CRASHED; exit 1; }
 for g in 1 2 3 4 5 6 7; do grep -q "ways_$g" scenes.txt || { echo "GALAXY $g NOT SEEN TO ITS END"; exit 1; }; done
-for g in finale hunter serpent missions rare_starfall rare_golden rare_eclipse rare_wormhole danger_9 map map_hard start_later hard map_behind behind_1 behind_2 behind_3 records practice meeting replay; do grep -q "scene $g\$" scenes.txt || { echo "$g NOT SEEN"; exit 1; }; done
-grep -E "NO BUTTON|WRONG START|NO FINISH|WRONG PRACTICE|NO MEETING|NO REPLAY|NO SERPENT" scenes.txt && exit 1
+for g in start finale hunter serpent missions rare_starfall rare_golden rare_eclipse rare_wormhole danger_9 map map_hard start_later hard map_behind behind_1 behind_2 behind_3 records practice meeting replay; do grep -q "scene $g\$" scenes.txt || { echo "$g NOT SEEN"; exit 1; }; done
+grep -E "NO BUTTON|NO WAITING START|WRONG START|NO FINISH|WRONG PRACTICE|NO MEETING|NO REPLAY|NO SERPENT" scenes.txt && exit 1
 grep -q "all done" scenes.txt || { echo "NOT EVERY SCENE CAME"; exit 1; }
 [ -z "${NOLOG:-}" ] || exit 1
 # the same game the way a store build is made: no flight log, no button to it, no file

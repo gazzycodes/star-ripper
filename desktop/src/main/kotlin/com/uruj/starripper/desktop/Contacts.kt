@@ -21,7 +21,7 @@ object Contacts {
                     for (e in s.events) {
                         if (e.type in signs) told = s.time
                         val k = when (e.type) {
-                            Ev.HIT -> if (e.n == 1) "nothing: the shell took a crash" else "it hurt you: ${s.cause}"; Ev.BEAM, Ev.COMET, Ev.BITE, Ev.SCORCH -> "it hurt you: ${s.cause}"; Ev.DEATH -> "it ended the run: ${s.cause}"
+                            Ev.HIT -> if (e.n == 1) "nothing: the shell took a crash" else if (e.n == 2) "nothing: a free crash" else "it hurt you: ${s.cause}"; Ev.BEAM, Ev.COMET, Ev.BITE, Ev.SCORCH -> "it hurt you: ${s.cause}"; Ev.DEATH -> "it ended the run: ${s.cause}"
                             Ev.CLANG -> if (e.value > 0f) "nothing: hunter lunged while you were safe" else "nothing: hunter not open"
                             Ev.GRAZE -> if (e.value > 1.5f) "nothing: faded ghost" else if (e.value > 0.5f) "nothing: giant you don't hold" else "nothing: safe after a hit, ${e.star!!.kind}"
                             Ev.HUNTER_HURT, Ev.HUNTER_DOWN -> "you hurt it: hunter ${listOf("by a blast", "by a star", "rammed")[e.value.toInt()]}" + (if (e.type == Ev.HUNTER_DOWN) ", broken" else "")

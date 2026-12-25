@@ -15,6 +15,8 @@ object Look {
             fun run(sec: Float) { var t = 0f; while (t < sec) { t += 1 / 60f; frame(1 / 60f) } }
             fun shot(name: String) { drawing = true; frame(1 / 60f); drawing = false; Shots.grab("${a[0]}/f%02d_$name.png".format(n++)) }
             fun until(max: Float, f: () -> Boolean): Boolean { var t = 0f; while (t < max && !f()) { t += 1 / 60f; frame(1 / 60f) }; return f() }
+            private var beat = 1
+            private fun touch(secs: Float = 0.05f) { val q = Gdx.input.inputProcessor; q.touchDown(Gdx.graphics.width / 2, Gdx.graphics.height / 2, 0, 0); run(secs); q.touchUp(Gdx.graphics.width / 2, Gdx.graphics.height / 2, 0, 0); frame(1 / 60f) }
             override fun render() {
                 drawing = false; run(0.5f)
                 for (p in a.drop(3)) { val q = p.split(":"); when (q[0]) {
@@ -25,6 +27,12 @@ object Look {
                     "result" -> { save.num("wk_n0", 330L); save.runs = 9; begin(0); useBot(Bot(3, Thumb.KEEN)); until(400f) { mode == Mode.RESULT }; run(4f); shot("result"); useBot(null) }
                     "sharp" -> { flyFrom(1, 5L); while (sim.offer != null) sim.choose(0); useBot(Bot(5, Thumb.SHARP)); run(12f); for (k in listOf(0.62f, 0.80f, 0.92f, 1f)) { renderer.resize(renderer.outW, renderer.outH, k); drawing = true; frame(0.0005f); drawing = false; Shots.grab("${a[0]}/sharp_${(k * 100).toInt()}.png") }; useBot(null) }
                     "signs" -> { begin(2); while (sim.offer != null) sim.choose(0); useBot(Bot(4, Thumb.KEEN)); for (w in listOf(Ev.HIT, Ev.SERPENT_CUT, Ev.HUNTER_HURT, Ev.GRAZE)) { val seen = intArrayOf(0); val was = sim.hitsTaken; until(90f) { sim.dead || (if (w == Ev.HIT) sim.hitsTaken > was else if (w == Ev.SERPENT_CUT) sim.trail.cuts > sim.trail.broken + 0 && sim.trail.it?.hurt ?: 0f > 0.9f else if (w == Ev.HUNTER_HURT) sim.pack.all.any { it.hurt > 0.9f } else sim.pack.all.any { it.bumped > 0f }).also { if (it) seen[0]++ } }; if (sim.dead) { begin(2); while (sim.offer != null) sim.choose(0); useBot(Bot(9, Thumb.KEEN)) } else { run(0.12f); shot("sign_" + w.name.lowercase()) } }; useBot(null) }
+                    "crisp" -> for (d in 0..3) { flyFrom(d, 40L + d); while (sim.offer != null) sim.choose(0); useBot(Bot(5, Thumb.SHARP)); run(8f); useBot(null); run(2.2f)          // the same still moment, drawn small and enlarged, against itself drawn in full
+                        for (k in listOf(0.79f, 0.86f, 1f)) { renderer.resize(renderer.outW, renderer.outH, k); drawing = true; frame(0f); drawing = false; Shots.grab("${a[0]}/crisp${d}_${(k * 100).toInt()}.png") }; useBot(null) }
+                    "start" -> { save.hints = false; begin(0); run(3f); shot("start"); beginDaily(); run(3f); shot("start_daily"); begin(2); while (sim.offer != null) sim.choose(0); run(3f); shot("start_deep"); touch(); run(13f); shot("left_alone"); setPaused(false)
+                        // a thumb that touches now and then and breaks nothing: the first free crash, and the moment crashes begin to count
+                        for (k in 0..9) { flyFrom(0, 100L + k); touch(); var h = 0; watch = { e -> if (e.type == Ev.HIT && e.n == 2) h++ }; while (h == 0 && sim.time < 30f && sim.beginner) { if (beat++ % 420 == 419) touch(0.02f); frame(1 / 60f) }; if (h == 0) continue
+                            run(0.25f); shot("free_crash"); while (sim.beginner && sim.time < 35f) { if (beat++ % 420 == 419) touch(0.02f); frame(1 / 60f) }; if (sim.rippedTotal > 0) continue; run(0.4f); shot("calm_over"); break }; watch = null; save.hints = true }
                     "lesson" -> { learn(); run(1.4f); shot("lesson"); }
                     "sky" -> for (d in listOf(0, 1, 4)) { begin(d); while (sim.offer != null) sim.choose(0); useBot(Bot(5, Thumb.SHARP)); run(9f); useBot(null); for (w in listOf(true, false)) { renderer.slowSky = w; drawing = true; frame(0.0005f); drawing = false; Shots.grab("${a[0]}/sky$d$w.png") } }
                     "practice" -> { practice(q[1].toInt()); run(1.4f); shot("practice"); useBot(Bot(3, Thumb.LATE)); run(7f); shot("practice"); useBot(null) }
