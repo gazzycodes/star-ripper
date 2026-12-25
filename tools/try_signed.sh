@@ -7,6 +7,7 @@ set -u
 P=com.uruj.starripper; mkdir -p shots; BAD=0
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put global hide_error_dialogs 1
+adb shell svc power stayon true
 adb shell wm size 540x1200; adb shell wm density 210; sleep 12; W=540; H=1200
 adb logcat -G 4M; adb logcat -c; adb logcat -b crash -c
 open() { adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
@@ -48,6 +49,10 @@ press Tails && { shot 4_tails; press DONE; }
 press Journey && { shot 5_map; press START; waitfor "SR run started depth=0" "THE MAP DOES NOT START A RUN"; sleep 2; adb shell input keyevent BACK; sleep 2; press Main_menu; }
 press Daily && { shot 5_daily; press Back; }
 press PLAY; waitfor "SR run started" "NO RUN STARTED"; log | grep -q "tutorial started" && bad "TUTORIAL FORCED ON AN OLD PLAYER"
+# a phone nobody touches: no flight, no points, no end; and a player who puts it down finds the run paused
+sleep 45; shot 6_waits_for_a_touch; log | grep -qE "SR first touch|SR result" && bad "A RUN WENT ON WITHOUT A TOUCH"; adb shell pidof $P >/dev/null || bad "GONE WHILE WAITING"
+hold 900; waitfor "SR first touch, score 0$" "THE FIRST TOUCH STARTS NOTHING"; for i in $(seq 1 40); do log | grep -qE "SR nobody there|SR result" && break; sleep 2; done; sleep 2; shot 6_nobody_there
+if log | grep -q "SR nobody there"; then echo "PAUSED WHEN LEFT ALONE" | tee shots/waits.txt; press RESUME; else log | grep -q "SR result" && press PLAY_AGAIN || bad "NEVER PAUSED WHEN LEFT ALONE"; fi
 for i in $(seq 1 10); do hold 1300; sleep 0.3; [ $i = 3 ] && shot 6_playing; done; alive playing
 log | grep -q "SR result" && press PLAY_AGAIN; hold 1500; sleep 2
 adb shell input keyevent BACK; sleep 2; shot 7_paused
@@ -83,7 +88,7 @@ adb shell input keyevent BACK; sleep 2; press Leave; sleep 2; shot 15_left;
 press PLAY; waitfor "SR run started" "NO RUN AFTER THE TUTORIAL"; sleep 2; shot 16_first_run; alive end
 # a first run by someone who left the lessons and only taps: stars must break for them
 adb logcat -c; for i in $(seq 1 14); do adb shell input tap $((W / 2)) $((H / 2)); sleep 0.8; [ $i = 6 ] && shot 16_only_taps; done; alive tapping
-log | grep -q "SR result" || for i in $(seq 1 45); do log | grep -q "SR result" && break; [ $((i % 4)) = 0 ] && adb shell input tap $((W / 2)) $((H / 2)); sleep 4; done; sleep 4; shot 16_first_result
+log | grep -q "SR result" || for i in $(seq 1 45); do log | grep -q "SR result" && break; [ $((i % 2)) = 0 ] && adb shell input tap $((W / 2)) $((H / 2)); sleep 4; done; sleep 4; shot 16_first_result
 adb logcat -d >> shots/logcat.txt; adb logcat -b crash -d > shots/crash.txt
 grep -E "StarRipper|AndroidRuntime|FATAL|GdxRuntime" shots/logcat.txt | grep -v "SR buttons" | tail -60; echo ---- crash buffer; head -60 shots/crash.txt
 grep -q "$P" shots/crash.txt && { echo CRASHED; BAD=1; }
