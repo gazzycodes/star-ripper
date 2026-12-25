@@ -24,7 +24,7 @@ for i in $(seq 1 900); do
 done
 cp scenes.txt shots/
 adb shell run-as $P rm -rf files/flights          # the scenes reach into their runs, so those can't be flown again
-go --ez autoplay true; sleep 14; shot p1_playing; sleep 80
+go --ez autoplay true; sleep 14; shot p1_playing; sleep 110
 adb shell input keyevent HOME; sleep 3; adb shell am start -n $P/com.uruj.starripper.android.StartActivity; sleep 3; shot p2_back_again
 # the flight log: what this Android wrote down is flown again on a computer afterwards, and has to end the same
 mkdir -p shots/flights; for f in $(adb shell run-as $P ls files/flights | tr -d '\r' | grep txt); do adb exec-out run-as $P cat files/flights/$f > shots/flights/$f; done; ls -la shots/flights; cat shots/flights/*.txt > shots/flights.txt
@@ -42,7 +42,8 @@ grep -q "all done" scenes.txt || { echo "NOT EVERY SCENE CAME"; exit 1; }
 [ -z "${NOLOG:-}" ] || exit 1
 # the same game the way a store build is made: no flight log, no button to it, no file
 if [ -f out/StarRipper-store-debug.apk ]; then
-  adb install -r out/StarRipper-store-debug.apk; adb logcat -c; go --ez autoplay true; sleep 60; adb shell input keyevent HOME; sleep 3
+  adb install -r out/StarRipper-store-debug.apk; adb logcat -c; go --ez autoplay true
+  for i in $(seq 1 90); do adb logcat -d -s StarRipper:I | grep -q "SR run started" && break; sleep 2; done; sleep 25; adb shell input keyevent HOME; sleep 3
   adb shell am start -n $P/com.uruj.starripper.android.StartActivity; sleep 4; shot store_paused
   adb logcat -d -s StarRipper:I > shots/store.txt
   grep -q "SR run started" shots/store.txt || { echo "STORE BUILD DID NOT PLAY"; exit 1; }
