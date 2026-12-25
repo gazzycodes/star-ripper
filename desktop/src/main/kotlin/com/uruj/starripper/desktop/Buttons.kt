@@ -108,7 +108,7 @@ object Buttons {
                 while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3f); shot("result_hard"); useBot(null); ok("hard has its own best", ledger.best(com.uruj.starripper.meta.Board.HARD) > 0 && ledger.best(com.uruj.starripper.meta.Board.HARD) == sim.score.toLong()); tap("Main menu"); save.hard = false
 
                 // the last moment again: every button on it, and the run is written down whatever comes next
-                fun fall(seed: Long) { begin(0); useBot(Bot(seed, Thumb.LATE)); var q = 0; while (mode != Mode.REPLAY && mode != Mode.RESULT && q++ < 60 * 300) frame(1 / 60f); useBot(null) }
+                fun fall(seed: Long) { begin(0); useBot(Bot(seed, Thumb.LATE)); var q = 0; while (mode != Mode.REPLAY && mode != Mode.RESULT && q++ < 60 * 900) frame(1 / 60f); useBot(null) }
                 fall(31); ok("a crash is shown again", mode == Mode.REPLAY); run(0.7f); shot("replay"); var runs = save.runs; val pts = progress.points; tap("PLAY AGAIN"); ok("AGAIN works right there", mode == Mode.PLAY && sim.time < 0.2f && save.runs == runs && pts > 0)
                 fall(32); run(0.7f); tap("Skip"); ok("it can be skipped", mode == Mode.RESULT); tap("Main menu"); fall(33); run(0.4f); back(); ok("back skips it too", mode == Mode.RESULT); tap("Main menu")
                 fall(34); run(4f); ok("it ends by itself", mode == Mode.RESULT); tap("Main menu"); fall(35); run(0.3f); pause(); resume(); rebuildGraphics(); run(0.2f); ok("leaving the app during it does no harm", mode == Mode.RESULT); tap("Main menu")

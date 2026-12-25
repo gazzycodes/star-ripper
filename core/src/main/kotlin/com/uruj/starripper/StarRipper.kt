@@ -903,7 +903,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             val font = if (f.big) ui.big else ui.mid
             val sign = if (f.r > 0.95f && f.g < 0.45f) -1 else if (f.r > 0.95f && f.g == 0.80f) 1 else if (f.b > 0.97f && f.r == 0.72f) 2 else 0
             val room = ui.width(f.text, font) / 2 + (if (sign != 0) font.capHeight * 1.45f else 0f) + 24f * u          // never cut off at the edge
-            val fx0 = sx(f.x).coerceIn(min(room, w / 2), max(w - room, w / 2)); val fy0 = (sy(f.y) + (40f + 90f * f.t) * u).coerceIn(ui.bottom + 190f * u, top - 230f * u).let { y -> if (mode == Mode.PLAY && bannerTime < bannerLong && y > ui.h * 0.735f - 165f * u) ui.h * 0.735f - 165f * u else y }
+            val fx0 = sx(f.x).coerceIn(min(room, w / 2), max(w - room, w / 2)); val fy0 = (sy(f.y) + (40f + 90f * f.t) * u).coerceIn(ui.bottom + 190f * u, top - 230f * u).let { y -> if (mode == Mode.PLAY && bannerTime < bannerLong && y > ui.h * 0.735f - 190f * u) ui.h * 0.735f - 190f * u else y }
             f.px = fx0; f.half = room - 14f * u; f.py = fy0 - max(0f, f.low)
             if (f.low < 0f) {          // two things said in the same place stand below each other, not on top
                 f.low = 0f; var again = true
