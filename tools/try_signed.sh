@@ -41,6 +41,7 @@ open; started; shot 1_title; alive title
 if [ -n "$SCORE" ]; then log | grep "SR started" | grep -q "best=$SCORE\b" && echo "BEST SCORE KEPT $SCORE" | tee shots/best.txt || { echo "BEST SCORE LOST" > shots/best.txt; bad "BEST SCORE LOST"; }; fi
 [ "$(log | grep "SR started" | tail -1 | sed 's/.*asked=//' | tr ',' '\n' | sort -u | grep -c .)" = 3 ] || bad "NOT THREE DIFFERENT MISSIONS"
 press Guide && { shot 2_guide; press try_STAR && { waitfor "practice started 0" "NO PRACTICE"; sleep 1; hold 1500; shot 2_practice; press Leave; }; press RARE; shot 2_guide_rare; press POWERS; shot 2_guide_powers; press DONE; }
+press Records && { shot 2_records; press DONE; }
 press Missions && { shot 3_missions; press Swap; shot 3_missions_swapped; press DONE; }
 press Tails && { shot 4_tails; press DONE; }
 press Journey && { shot 5_map; press START; waitfor "SR run started depth=0" "THE MAP DOES NOT START A RUN"; sleep 2; adb shell input keyevent BACK; sleep 2; press Main_menu; }
@@ -66,6 +67,9 @@ for i in $(seq 1 6); do hold 2600; sleep 0.3; done; shot 13_lesson_later; alive 
 adb shell input keyevent HOME; sleep 2; open; sleep 3; shot 14_tutorial_after_leaving; press RESUME
 adb shell input keyevent BACK; sleep 2; press Leave; sleep 2; shot 15_left;
 press PLAY; waitfor "SR run started" "NO RUN AFTER THE TUTORIAL"; sleep 2; shot 16_first_run; alive end
+# a first run by someone who left the lessons and only taps: stars must break for them
+adb logcat -c; for i in $(seq 1 14); do adb shell input tap $((W / 2)) $((H / 2)); sleep 0.8; [ $i = 6 ] && shot 16_only_taps; done; alive tapping
+log | grep -q "SR result" || for i in $(seq 1 45); do log | grep -q "SR result" && break; sleep 4; done; sleep 4; shot 16_first_result
 adb logcat -d >> shots/logcat.txt; adb logcat -b crash -d > shots/crash.txt
 grep -E "StarRipper|AndroidRuntime|FATAL|GdxRuntime" shots/logcat.txt | grep -v "SR buttons" | tail -60; echo ---- crash buffer; head -60 shots/crash.txt
 grep -q "$P" shots/crash.txt && { echo CRASHED; BAD=1; }
