@@ -262,6 +262,22 @@ def fx_smack():     # you got it: a heavy thump, a crack, and something wet
     y += bp(noise(len(t)), 900, 7000) * np.exp(-t / .018) * 1.5 + bp(noise(len(t)), 200, 900) * np.exp(-((t - .05) / .05) ** 2) * .9
     y += saw(190 * np.exp(-t / .22) + 60, len(t)) * np.exp(-t / .14) * .35
     return np.tanh(mono(reverb(y, 1.0, .22))[:len(t)] * 1.7)
+def fx_slither():   # the serpent has found your trail: scales over glass from far off, and a low breath under it
+    t = T(2.1); r = np.clip(t / 1.5, 0, 1); g = .5 + .5 * np.sin(2 * np.pi * np.cumsum(19 + 15 * r) / SR); body = np.clip(t / .5, 0, 1) * np.exp(-np.clip(t - 1.35, 0, 9) / .22)
+    y = sweep_lp(hp(noise(len(t)), 1700), 2300 + 3900 * r) * (.25 + .75 * g ** 3) * body * 1.1
+    f = 62 + 34 * np.sin(np.pi * r); y += bp(saw(f, len(t)) + .6 * saw(f * 1.335, len(t), .3), 120, 620) * body * 1.0
+    return np.tanh(mono(reverb(y, 1.9, .42, 6500))[:int(2.5 * SR)] * 1.7)
+def fx_hiss():      # right behind you: two short tight hisses and dry clicks. Nothing else in the game breathes like it
+    t = T(.62); y = 0
+    for s in (0, .25):
+        k = np.clip(t - s, 0, 9); y = y + (t >= s) * hp(noise(len(t)), 3400) * (1 - np.exp(-k / .015)) * np.exp(-k / .085) * 1.3 + (t >= s) * bp(noise(len(t)), 1500, 3200) * np.exp(-((k - .05) / .03) ** 2) * .8
+    r = (np.sin(2 * np.pi * 52 * t) > .93) * np.exp(-t / .3); y += fftconvolve(r, np.exp(-T(.01) / .0016) * np.sin(2 * np.pi * 2100 * T(.01)))[:len(t)] * .25
+    return np.tanh(y * 1.5)
+def fx_slice():     # you cut it: a bright blade that rings on
+    t = T(1.0); f = 2600 * np.exp(-t / .5) + 900; y = hp(noise(len(t)), 2800) * np.exp(-((t - .045) / .035) ** 2) * 1.5
+    k = np.clip(t - .06, 0, 9); y += (t > .06) * (np.sin(2 * np.pi * 1760 * k + 1.8 * np.sin(2 * np.pi * 2637 * k)) * np.exp(-k / .16) * .55 + np.sin(2 * np.pi * 880 * k) * np.exp(-k / .30) * .45)
+    y += (t > .05) * np.sin(2 * np.pi * (52 * t + 6 * (1 - np.exp(-t / .03)))) * np.exp(-k / .11) * 1.1
+    return np.tanh(mono(reverb(y, 1.2, .26))[:len(t)] * 1.6)
 def fx_tap():
     t = T(.09); return np.sin(2 * np.pi * 880 * t) * np.exp(-t / .016) * .7 + hp(noise(len(t)), 4000) * np.exp(-t / .004) * .3
 def fx_count():     # score ticking up on the results

@@ -11,7 +11,7 @@ class FrameGuard(
     /** Where to begin, for example where the last session ended. */
     start: Float = design,
     /** As sharp as it may ever get. */
-    val best: Float = (design * 1.15f).coerceAtMost(1f),
+    val best: Float = (design * 1.30f).coerceAtMost(1f),
 ) {
     companion object { const val FLOOR = 0.62f; const val STEP = 0.06f; private const val WINDOW = 90 }
 

@@ -44,6 +44,8 @@ object Crash {
     fun pending(c: Context): String? {
         val r = report(c); val s = step(c)
         if (!r.exists() && !s.exists()) return null
+        // an update that arrives while the game is opening shuts it down, and so does a clean new install over it: nobody crashed
+        if (!r.exists() && updatedSince(c, s.lastModified())) { s.delete(); return null }
         val body = if (r.exists()) r.readText() else {
             val why = exitReason(c)
             // leaving the app while it is still opening isn't a crash
@@ -52,6 +54,7 @@ object Crash {
         }
         return "Star Ripper ${BuildConfig.VERSION_NAME}\n${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}), ${Build.SUPPORTED_ABIS.firstOrNull()}\n$body"
     }
+    private fun updatedSince(c: Context, at: Long) = try { c.packageManager.getPackageInfo(c.packageName, 0).lastUpdateTime >= at } catch (_: Throwable) { false }
     fun clear(c: Context) { report(c).delete(); step(c).delete() }
 
     private fun exitReason(c: Context): String? {

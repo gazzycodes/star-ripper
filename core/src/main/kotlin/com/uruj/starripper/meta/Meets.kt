@@ -5,17 +5,19 @@ import com.uruj.starripper.sim.Kind
 import com.uruj.starripper.sim.Sim
 import com.uruj.starripper.sim.Star
 import com.uruj.starripper.sim.Step
+import com.uruj.starripper.sim.Trail
 import com.uruj.starripper.sim.Tuning
 import com.uruj.starripper.sim.Wonder
 import com.uruj.starripper.sim.Galaxies
 import kotlin.math.hypot
 
 /** What a first meeting points at. It is followed while the sky waits. */
-class Focus(val star: Star? = null, val hunter: Hunter? = null, /** A second one of the same kind. */ val other: Hunter? = null, private val px: Float = 0f, private val py: Float = 0f, private val pr: Float = 0f, /** Nothing in the sky: the words stand alone. */ val sky: Boolean = false, /** It is about your mass bar. */ val bar: Boolean = false) {
-    val x get() = star?.x ?: hunter?.x ?: px
-    val y get() = star?.y ?: hunter?.y ?: py
+class Focus(val star: Star? = null, val hunter: Hunter? = null, /** A second one of the same kind. */ val other: Hunter? = null, private val px: Float = 0f, private val py: Float = 0f, private val pr: Float = 0f, /** The one in your trail. */ val serpent: Trail? = null, /** Nothing in the sky: the words stand alone. */ val sky: Boolean = false, /** It is about your mass bar. */ val bar: Boolean = false) {
+    private val head get() = serpent?.it?.let { serpent.x(it.lag) to serpent.y(it.lag) }
+    val x get() = star?.x ?: hunter?.x ?: head?.first ?: px
+    val y get() = star?.y ?: hunter?.y ?: head?.second ?: py
     val r get() = star?.r ?: hunter?.r ?: pr
-    val gone get() = star?.dead == true || hunter?.life == 0
+    val gone get() = star?.dead == true || hunter?.life == 0 || serpent != null && serpent.it == null
 }
 
 /** One thing you meet for the first time: a word, a line, and how to find it in the sky. [id] is its bit in the save, and never changes. */
@@ -38,8 +40,9 @@ object Meets {
     val all: List<Meet> = listOf(
         Meet(36, "NOW IT IS OPEN", "Fly right into it while the blue ring closes! The red lights over its head are the hits it can still take", false) { s, on -> s.pack.all.firstOrNull { it.mood == Hunter.Mood.TIRED && it.openLeft > 0.45f && it.life > 0 && on(it.x, it.y, it.r) }?.let { Focus(hunter = it) } },
         Meet(13, "THE HUNTER", "It aims a line at you, then it lunges. When the line turns solid, change what you do, and it misses. Then it is your turn") { s, on -> hunter(s, on) },
+        Meet(19, "THE SERPENT", "It swims along the path you flew and gains on you. Breaking stars throws it back. Swing a full circle and you cut it") { s, on -> s.trail.it?.takeIf { !it.leaving && it.age > 0.5f && s.trail.let { q -> on(q.x(it.lag), q.y(it.lag), q.wide()) } }?.let { Focus(serpent = s.trail, pr = s.trail.wide() * 1.6f) } },
         Meet(37, "ITS HIDE HOLDS", "Bumping into it does nothing yet. Wait until it has lunged, or burst a star right beside it", false) { s, on -> s.pack.all.firstOrNull { it.bumped > 0f && it.mood == Hunter.Mood.STALK && on(it.x, it.y, it.r) }?.let { Focus(hunter = it) } },
-        Meet(38, "THREE SIGNS", "Red number: that touch cost you mass. Gold words: you hurt it. Pale blue: nothing happened, you are safe", false) { s, _ -> if (s.brushed) Focus(px = s.x, py = s.y, pr = s.radius * 1.4f) else null },
+        Meet(38, "THREE SIGNS", "Red, arrow down: it cost you mass. Gold, arrow up: you hurt it. Pale blue, a ring: nothing happened", false) { s, _ -> if (s.brushed) Focus(px = s.x, py = s.y, pr = s.radius * 1.4f) else null },
         Meet(9, "PULSAR", "Dashed line first, then a beam. Be out of that line when it fires") { s, on -> star(s, on) { it.kind == Kind.PULSAR } },
         Meet(10, "COMET", "It flies straight along its dashes, and never turns") { s, on -> star(s, on) { it.kind == Kind.COMET && it.delay <= 0f } },
         Meet(11, "ROGUE HOLE", "It pulls you in, and touching it is a crash. Swing wide around it, or hold a star to stay safe") { s, on -> star(s, on) { it.kind == Kind.WELL } },
@@ -72,7 +75,7 @@ object Meets {
     /** What the tutorial already taught. */
     val taught = listOf(1, 7, 13, 20, 36).fold(0L) { a, i -> a or (1L shl i) }
     /** The meeting that announces what a danger level or a wonder brings, so nothing is said twice. */
-    fun of(p: Step) = when (p) { Step.HUNTER -> 13; Step.DRIFT -> 30; Step.PAIRS -> 31; Step.BURN -> 14; Step.THIN -> 32; Step.BOLD -> 33; Step.RAIN -> 10; Step.PACK -> 34; Step.STORM -> 35 }
+    fun of(p: Step) = when (p) { Step.HUNTER -> 13; Step.DRIFT -> 30; Step.PAIRS -> 31; Step.BURN -> 14; Step.THIN -> 32; Step.SERPENT -> 19; Step.BOLD -> 33; Step.RAIN -> 10; Step.PACK -> 34; Step.STORM -> 35 }
     fun of(w: Wonder) = 15 + w.ordinal
 
     /** Whoever played before these lessons existed has met what older builds had. Only what is newer, or was never seen, is still to come. */

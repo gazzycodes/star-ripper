@@ -1,5 +1,6 @@
 in vec2 v_uv; out vec4 o;
 uniform sampler2D u_tex, u_bloom, u_white;
+uniform vec2 u_crisp;      // one pixel of the picture, and nothing when it is drawn at the full size of the screen
 uniform float u_bloomAmt, u_time, u_fringe, u_flash, u_fade, u_grey, u_danger, u_shade;
 uniform vec3 u_flashColor;
 uniform vec4 u_dark;      // the hole on screen: x, y, radius in screen heights, aspect
@@ -10,8 +11,19 @@ void main() {
     vec3 col;
     if (u_fringe > 0.0005) {
         vec2 k = c * dot(c, c) * u_fringe * 0.55;
-        col = vec3(texture(u_tex, v_uv + k).r, texture(u_tex, v_uv).g, texture(u_tex, v_uv - k).b);
-    } else col = texture(u_tex, v_uv).rgb;
+        // a smear through the whole rainbow. Three single pictures, one for each colour, would show every star three times
+        float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5;          // each pixel looks a little beside its neighbour, so the steps melt into one smear
+        vec3 sum = vec3(0.0); col = vec3(0.0);
+        for (int i = 0; i < 11; i++) { float q = (float(i) + j) / 5.0 - 1.0; vec3 w = clamp(vec3(0.5 + q, 1.0 - abs(q) * 1.1, 0.5 - q), 0.0, 1.0); w *= w; col += textureLod(u_tex, v_uv + k * q, 0.0).rgb * w; sum += w; }
+        col /= sum;
+    } else {
+        col = texture(u_tex, v_uv).rgb;
+        if (u_crisp.x > 0.0) {          // drawn a little smaller than the screen: what the stretching softened gets its edge back, never brighter or darker than what stands around it
+            vec3 n = textureLod(u_tex, v_uv + vec2(0.0, u_crisp.y), 0.0).rgb, s = textureLod(u_tex, v_uv - vec2(0.0, u_crisp.y), 0.0).rgb, e = textureLod(u_tex, v_uv + vec2(u_crisp.x, 0.0), 0.0).rgb, w = textureLod(u_tex, v_uv - vec2(u_crisp.x, 0.0), 0.0).rgb;
+            vec3 lo = min(col, min(min(n, s), min(e, w))), hi = max(col, max(max(n, s), max(e, w)));
+            col = clamp(col + (col * 4.0 - n - s - e - w) * 0.30 / (1.0 + dot(hi - lo, vec3(0.5))), lo, hi);
+        }
+    }
     vec3 b = texture(u_bloom, v_uv).rgb;
     if (u_dark.z > 0.0) {     // glow must not fog the one thing that is truly black
         float q = length((v_uv - u_dark.xy) * vec2(u_dark.w, 1.0)) / u_dark.z;

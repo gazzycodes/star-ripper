@@ -5,7 +5,10 @@ uniform sampler2D u_noise;
 uniform sampler2D u_white;
 uniform vec3 u_a, u_b, u_hot;
 uniform float u_time, u_lit, u_seed;
+// Reads the noise round a circle. The angle jumps once per turn, and there a phone would guess a far too coarse picture and leave a seam: so the size of a pixel is worked out, never guessed.
+vec4 around(vec2 uv, float turns, float r, float px) { return textureLod(u_noise, uv, clamp(log2(NOISE * turns * px / (6.2832 * max(r, 0.02))), 0.0, 5.0)); }
 void main() {
+    float px = 2.0 * fwidth(v_uv.x);
     vec2 p = (v_uv - 0.5) * 2.0;
     float tilt = 0.45 + u_seed * 0.9; float c = cos(tilt), s = sin(tilt);
     p = vec2(c * p.x + s * p.y, (-s * p.x + c * p.y) * (1.25 + 0.45 * fract(u_seed * 7.3)));
@@ -14,7 +17,7 @@ void main() {
     float arm = pow(0.5 + 0.5 * cos(sw * 2.0), 2.2);
     float arm2 = pow(0.5 + 0.5 * cos(sw * 2.0 + 1.9), 5.0);
     vec2 q = vec2(cos(sw - an * 0.0) , sin(sw)) * r;
-    float n = texture(u_noise, vec2(sw * 0.3183, r * 0.55 + u_seed)).r, n2 = texture(u_noise, q * 0.42 + u_seed * 3.0).g;
+    float n = around(vec2(sw * 0.3183, r * 0.55 + u_seed), 2.0, r, px).r, n2 = texture(u_noise, q * 0.42 + u_seed * 3.0).g;
     float fall = exp(-r * 2.7) * smoothstep(1.0, 0.72, r);
     float gas = arm * (0.30 + 1.25 * n * n) + 0.10;
     vec3 col = mix(u_b, u_a, smoothstep(0.12, 0.62, r + (n - 0.5) * 0.3)) * gas * fall * 9.0;

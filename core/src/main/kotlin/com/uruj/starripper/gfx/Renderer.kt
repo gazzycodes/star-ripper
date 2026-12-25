@@ -11,6 +11,7 @@ import com.uruj.starripper.sim.Hunter
 import com.uruj.starripper.sim.Kind
 import com.uruj.starripper.sim.Pack
 import com.uruj.starripper.sim.Sim
+import com.uruj.starripper.sim.Trail
 import com.uruj.starripper.sim.Tuning
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -51,6 +52,7 @@ class Renderer : Disposable {
     private val sSun = Gl.shader("sun", "sun")
     private val sHead = Gl.shader("sun", "head")
     private val sHunt = Gl.shader("sun", "hunter")
+    private val sSnake = Gl.shader("sun", "serpent")
     private val sLens = Gl.shader("full", "lens")
     val sFinal = Gl.shader("full", "final")
     private val sGalaxy = Gl.shader("full", "galaxy")
@@ -73,8 +75,9 @@ class Renderer : Disposable {
     private val wellNames = Array(3) { "u_well[$it]" }
     private val shockNames = Array(4) { "u_shock[$it]" }
     private val maxSuns = 90
-    private val sunV = FloatArray(maxSuns * 4 * 13)
-    private val suns = quads(maxSuns); private val heads = quads(1); private val beasts = quads(3)
+    private val sunV = FloatArray(maxSuns * 8 * 13)
+    /** Eight corners each: a star fills its circle, and the four corners of a square would be painted for nothing. */
+    private val suns = shapes(maxSuns, 8); private val heads = quads(1); private val beasts = quads(3)
 
     private var neb: FrameBuffer? = null
     private var scene: FrameBuffer? = null
@@ -84,9 +87,10 @@ class Renderer : Disposable {
     /** Sharpness of the light picture against the screen. The only thing the frame-rate guard may touch. */
     var scale = 0.8f; private set
 
-    private fun quads(n: Int) = Mesh(false, n * 4, n * 6, Gl.attr(2, "a_pos"), Gl.attr(2, "a_uv"), Gl.attr(3, "a_color"), Gl.attr(4, "a_misc"), Gl.attr(2, "a_tear")).apply {
-        val ix = ShortArray(n * 6)
-        for (i in 0 until n) { val v = i * 4; intArrayOf(v, v + 1, v + 2, v + 2, v + 3, v).forEachIndexed { k, j -> ix[i * 6 + k] = j.toShort() } }
+    private fun quads(n: Int) = shapes(n, 4)
+    private fun shapes(n: Int, c: Int) = Mesh(false, n * c, n * (c - 2) * 3, Gl.attr(2, "a_pos"), Gl.attr(2, "a_uv"), Gl.attr(3, "a_color"), Gl.attr(4, "a_misc"), Gl.attr(2, "a_tear")).apply {
+        val ix = ShortArray(n * (c - 2) * 3); var k = 0
+        for (i in 0 until n) for (j in 1..c - 2) { ix[k++] = (i * c).toShort(); ix[k++] = (i * c + j).toShort(); ix[k++] = (i * c + j + 1).toShort() }
         setIndices(ix)
     }
 
@@ -196,6 +200,7 @@ class Renderer : Disposable {
         develop(done.colorBufferTexture, t, if (fx.fringe > 0.004f) fx.fringe else 0f, fx.flash, fx.flashColor.r, fx.flashColor.g, fx.flashColor.b, fade, grey, 0.105f, (ex - cx) / vw + 0.5f, (ey - cy) / vh + 0.5f, if (fx.hole > 0.05f) rs * 2.62f / vh else 0f, danger = fx.danger, shade = 1f)
         Gl.premultiplied()
         plates(s, cx, cy, hw, hh, t)
+        if (s.trail.it != null) serpent(s, cx, cy, hw, hh, t, alpha, true, grey)
         Gl.premultiplied()
         particles.drawFinal(noise, t, cx, cy, hw, hh); mark?.invoke("film")
     }
@@ -206,6 +211,8 @@ class Renderer : Disposable {
         sFinal.bind(); white.bind(2); bloom.result.bind(1); tex.bind(0)
         sFinal.setUniformi("u_tex", 0); sFinal.setUniformi("u_bloom", 1); sFinal.setUniformi("u_white", 2)
         sFinal.setUniformf("u_bloomAmt", amount); sFinal.setUniformf("u_time", t % 64f); sFinal.setUniformf("u_fringe", fringe)
+        val crisp = tex === bent?.colorBufferTexture && scale < 0.995f || tex === scene?.colorBufferTexture && scale < 0.995f
+        sFinal.setUniformf("u_crisp", if (crisp) 1f / tex.width else 0f, if (crisp) 1f / tex.height else 0f)
         sFinal.setUniformf("u_flash", flash); sFinal.setUniformf("u_flashColor", fr, fg, fb)
         sFinal.setUniformf("u_dark", hx, hy, hr, outW.toFloat() / outH); sFinal.setUniformf("u_danger", danger); sFinal.setUniformf("u_shade", shade); sFinal.setUniformf("u_fade", fade); sFinal.setUniformf("u_grey", grey)
         full.draw(sFinal)
@@ -217,10 +224,40 @@ class Renderer : Disposable {
     /** Hunters are drawn after the light is bent: whatever you are, you always see them as they are. */
     private fun beastly(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float, alpha: Float) {
         Gl.additive()
+        if (s.trail.it != null) { serpent(s, cx, cy, hw, hh, t, alpha); Gl.additive() }
         if (s.pack.all.isEmpty()) return
         ribbons.begin(); lanes(s, alpha); wakes(s, t); ribbons.draw(noise, t, cx, cy, hw, hh)
         hunters(s, cx, cy, hw, hh, t, alpha)
         Gl.additive()
+    }
+
+    private val spine = Array(3) { FloatArray(200) }; private val snakeV = FloatArray(4 * 13)
+    /** What swims in your trail: its body lies on the path you flew, its head points along it. */
+    private fun serpent(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float, alpha: Float, over: Boolean = false, grey: Float = 0f) {
+        val b = s.trail.it ?: return; val q = s.trail; val w = q.wide(); val back = (1f - alpha) * Tuning.DT; val k = b.shown; if (k < 0.01f) return
+        val n = (b.length / 0.0065f).toInt().coerceIn(12, 199); val sx = spine[0]; val sy = spine[1]; val sl = spine[2]; var far = 0f; var seen = false
+        for (i in 0..n) {          // it winds a little inside your trail, and never leaves it
+            val ago = b.lag + back + b.length * i / n; val e = 0.02f
+            var x = q.x(ago); var y = q.y(ago); var dx = q.x(ago - e) - q.x(ago + e); var dy = q.y(ago - e) - q.y(ago + e); val l = hypot(dx, dy) + 1e-4f; dx /= l; dy /= l
+            if (i > 0) far += hypot(x - sx[i - 1], y - sy[i - 1])
+            val wind = sin(far * 1.1f / w - t * 9f) * 0.30f * w * min(1f, far / (2f * w)); x -= dy * wind; y += dx * wind
+            sx[i] = x; sy[i] = y; sl[i] = far; if (kotlin.math.abs(x - cx) < hw + 4f * w && kotlin.math.abs(y - cy) < hh + 4f * w) seen = true
+        }
+        if (!seen) return
+        val hurt = b.hurt; val gold = 0.75f + 0.25f * sin(t * 8f); val tip = max(0.45f, Trail.PIECE / max(0.1f, b.length)).coerceAtMost(1f)
+        ribbons.pix = 2f * hw / (outW * (if (over) 1f else scale)) / w; ribbons.over = if (over) 1f else 0f; ribbons.grey = grey
+        ribbons.begin(); ribbons.start(7f)
+        for (i in 0..n) {
+            val a = max(0, i - 1); val c = min(n, i + 1); var dx = sx[a] - sx[c]; var dy = sy[a] - sy[c]; val l = hypot(dx, dy) + 1e-4f; dx /= l; dy /= l
+            val g = i.toFloat() / n; val slim = (0.72f + 0.30f * sin(3.1416f * min(1f, 0.08f + g * 0.95f))) * (1f - g * g * g * 0.90f) * min(1f, 0.80f + g * 3f); val m = ((g - (1f - tip)) / tip).coerceIn(0f, 1f) * gold
+            ribbons.point(sx[i], sy[i], -dy, dx, w * 2.3f * slim, sl[i] / w, g, k, 0.10f + 1.15f * m + 0.9f * hurt, 1.05f - 0.25f * m, 0.48f - 0.32f * m + 0.4f * hurt)
+        }
+        ribbons.end(); Gl.premultiplied(); ribbons.draw(noise, t, cx, cy, hw, hh); ribbons.over = 0f
+        val dx = sx[0] - sx[2]; val dy = sy[0] - sy[2]; val l = hypot(dx, dy) + 1e-4f; val shiver = if (b.near) 0.05f * w * sin(t * 80f) else 0f
+        quad(snakeV, 0, sx[0] + dx / l * w * 0.7f + shiver, sy[0] + dy / l * w * 0.7f, w * 1.55f, 2.6f, 0.10f + 0.9f * hurt, 1.05f, 0.48f, b.seed, b.ready, hurt, k, dx / l, dy / l, 4)
+        heads.setVertices(snakeV); sSnake.bind(); noise.bind(0)
+        sSnake.setUniformi("u_noise", 0); sSnake.setUniformf("u_time", t); sSnake.setUniformf("u_over", if (over) 1f else 0f); sSnake.setUniformf("u_grey", grey); sSnake.setUniformf("u_cam", cx, cy); sSnake.setUniformf("u_half", hw, hh)
+        heads.render(sSnake, GL20.GL_TRIANGLES)
     }
 
     /** Embers it drags along. */
@@ -255,7 +292,7 @@ class Renderer : Disposable {
             val m = h.r * 3.2f; val back = (1f - alpha) * Tuning.DT; val x = h.x - h.vx * back; val y = h.y - h.vy * back
             if (n >= 3 || x < cx - hw - m || x > cx + hw + m || y < cy - hh - m || y > cy + hh + m) continue
             val shiver = if (h.locked) 0.06f * sin(t * 90f) else 0f
-            quad(beastV, n * 4 * stride, x + shiver, y - shiver, h.r * (1f + 0.10f * h.ready), 3.2f, 1.25f, 0.13f, 0.06f, h.seed, h.ready, h.hurt, when (h.mood) { Hunter.Mood.TIRED -> 1f; Hunter.Mood.LUNGE -> 2f; else -> 0f }, cos(h.look), sin(h.look))
+            quad(beastV, n * 4 * stride, x + shiver, y - shiver, h.r * (1f + 0.10f * h.ready), 3.2f, 1.25f, 0.13f, 0.06f, h.seed, h.ready, h.hurt, when (h.mood) { Hunter.Mood.TIRED -> 1f; Hunter.Mood.LUNGE -> 2f; else -> 0f }, cos(h.look), sin(h.look), 4)
             // one spark over its head for every hit it still takes
             for (i in 0 until h.most) { val px = x + (i - (h.most - 1) * 0.5f) * h.r * 0.52f; val py = y + h.r * 2.05f; val on = i < h.life; particles.hoop(px, py, h.r * 0.17f, h.r * (if (on) 0.17f else 0.05f), 1f, if (on) 0.34f else 0.25f, if (on) 0.16f else 0.2f, if (on) 1f else 0.4f) }
             if (h.open) {          // open: a ring that closes shows for how long
@@ -318,6 +355,13 @@ class Renderer : Disposable {
             val age = (n - i) / 900f
             val k = 0.30f * (1f - age)
             ribbons.point(b.x, b.y, -ty, tx, 0.10f, 0f, 0f, k, b.r, b.g, b.b)
+            // where it can be seen the points are joined by curves, or a tight swing would show its corners
+            if (i + 2 < n && kotlin.math.abs(b.x - cx) < hw + 1.5f && kotlin.math.abs(b.y - cy) < hh + 1.5f) { val e = p[i + 2]
+                if (hypot(c.x - b.x, c.y - b.y) < 3f) for (j in 1..2) { val q = j / 3f; val q2 = q * q; val q3 = q2 * q
+                    val m0x = (c.x - a.x) * 0.5f; val m0y = (c.y - a.y) * 0.5f; val m1x = (e.x - b.x) * 0.5f; val m1y = (e.y - b.y) * 0.5f
+                    val x = (2 * q3 - 3 * q2 + 1) * b.x + (q3 - 2 * q2 + q) * m0x + (3 * q2 - 2 * q3) * c.x + (q3 - q2) * m1x; val y = (2 * q3 - 3 * q2 + 1) * b.y + (q3 - 2 * q2 + q) * m0y + (3 * q2 - 2 * q3) * c.y + (q3 - q2) * m1y
+                    var ux = (6 * q2 - 6 * q) * (b.x - c.x) + (3 * q2 - 4 * q + 1) * m0x + (3 * q2 - 2 * q) * m1x; var uy = (6 * q2 - 6 * q) * (b.y - c.y) + (3 * q2 - 4 * q + 1) * m0y + (3 * q2 - 2 * q) * m1y; val ul = hypot(ux, uy) + 1e-4f; ux /= ul; uy /= ul
+                    ribbons.point(x, y, -uy, ux, 0.10f, 0f, 0f, k, b.r + (c.r - b.r) * q, b.g + (c.g - b.g) * q, b.b + (c.b - b.b) * q) } }
             broken = false
             i++
         }
@@ -364,7 +408,7 @@ class Renderer : Disposable {
                     val l = hypot(tx, ty) + 1e-4f; tx /= l; ty /= l
                     val w = t.r * 0.62f * p * p + s.radius * 0.75f * q + 0.12f
                     val r = t.color.r + (s.cr - t.color.r) * q * 0.4f; val g = t.color.g + (s.cg - t.color.g) * q * 0.4f; val b = t.color.b + (s.cb - t.color.b) * q * 0.4f
-                    ribbons.point(x, y, -ty, tx, w, q * 9f + strand * 31f, 0.12f, t.tear * (if (strand == 0) 1.25f else 0.8f), r, g, b)
+                    ribbons.point(x, y, -ty, tx, w, q * 9f + strand * 31f, 0.12f, t.tear * (if (strand == 0) 1.25f else 0.8f) * min(1f, q * 5f).let { it * it * (3f - 2f * it) }, r, g, b)
                 }
                 ribbons.end()
             }
@@ -530,7 +574,7 @@ class Renderer : Disposable {
                 d <= Tuning.GOOD -> { r = 1.5f; g = 0.55f; b = 0.06f }
                 else -> { r = 0.85f; g = 0.95f; b = 1.05f }
             }
-            val thick = if (d <= now) 0.17f else 0.11f
+            val thick = if (d <= now) 0.21f else 0.11f
             particles.hoop(ex, ey, home, 0.10f * z, r, g, b, 0.95f * on)
             particles.hoop(ex, ey, home + max(0f, d) * 4.6f * z, thick * z, r, g, b, (0.6f + 0.6f * (1f - d / 1.35f)) * on)
             // and what you would hit lights up red
@@ -560,7 +604,7 @@ class Renderer : Disposable {
         light.begin(); Gdx.gl.glClearColor(0.006f, 0.004f, 0.016f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
         Gl.additive(); ribbons.begin(); circles(s, cx, cy, hw, hh, t); for (k in tails) swatch(k.first, k.second, k.third, cw, t); ribbons.draw(noise, t, cx, cy, hw, hh)
         Gl.premultiplied(); drawSuns(s, cx, cy, hw, hh, t, cx, cy, 0f)
-        Gl.additive(); ribbons.begin(); beams(s, cx, cy, hw, hh, t); dangers(s, cx, cy, hw, hh, t); lanes(s, 1f); ribbons.draw(noise, t, cx, cy, hw, hh); hunters(s, cx, cy, hw, hh, t, 1f); Gl.additive(); fuses(s, cx, cy, hw, hh, t)
+        Gl.additive(); ribbons.begin(); beams(s, cx, cy, hw, hh, t); dangers(s, cx, cy, hw, hh, t); lanes(s, 1f); ribbons.draw(noise, t, cx, cy, hw, hh); hunters(s, cx, cy, hw, hh, t, 1f); if (s.trail.it != null) serpent(s, cx, cy, hw, hh, t, 1f); Gl.additive(); fuses(s, cx, cy, hw, hh, t)
         light.end()
         var done = light
         if (hole != null || wells(s, cx, cy, hw, hh) > 0) {
@@ -577,16 +621,16 @@ class Renderer : Disposable {
         bloom.run(done.colorBufferTexture)
         film.begin(); Gl.fresh()
         develop(done.colorBufferTexture, t, 0f, 0f, 0f, 0f, 0f, 1f, 0f, 0.09f, bloom = bloom)
-        plates(s, cx, cy, hw, hh, t); Gl.premultiplied()
+        plates(s, cx, cy, hw, hh, t); if (s.trail.it != null) serpent(s, cx, cy, hw, hh, t, 1f, true); Gl.premultiplied()
         for (h in hoops) particles.hoop(h[0], h[1], h[2], h[3], h[4], h[5], h[6], 0.95f, h[7] > 0.5f)
         particles.drawFinal(noise, t, cx, cy, hw, hh)
         film.end()
     }
 
-    private fun quad(v: FloatArray, at: Int, x: Float, y: Float, r: Float, q: Float, cr: Float, cg: Float, cb: Float, a: Float, b: Float, c: Float, d: Float, tx: Float, ty: Float) {
-        var n = at
-        for (k in 0 until 4) {
-            val sx = if (k == 0 || k == 3) -q else q; val sy = if (k < 2) -q else q
+    private fun quad(v: FloatArray, at: Int, x: Float, y: Float, r: Float, q: Float, cr: Float, cg: Float, cb: Float, a: Float, b: Float, c: Float, d: Float, tx: Float, ty: Float, corners: Int) {
+        var n = at; val far = q / cos(3.1415927f / corners)
+        for (k in 0 until corners) {
+            val g = (k + 0.5f) * 6.2831855f / corners; val sx = far * cos(g); val sy = far * sin(g)
             v[n] = x + sx * r; v[n + 1] = y + sy * r; v[n + 2] = sx; v[n + 3] = sy; v[n + 4] = cr; v[n + 5] = cg; v[n + 6] = cb
             v[n + 7] = a; v[n + 8] = b; v[n + 9] = c; v[n + 10] = d; v[n + 11] = tx; v[n + 12] = ty
             n += stride
@@ -607,22 +651,22 @@ class Renderer : Disposable {
             if (dark > 0.01f && o.kind != Kind.COMET) k *= 1f - dark * (0.86f * ((hypot(o.x - ex, o.y - ey) - o.r - 8f) / 9f).coerceIn(0f, 1f))
             val comet = o.kind == Kind.COMET; val sp = if (comet) hypot(o.vx, o.vy) + 1e-3f else 1f
             if (comet && o.delay > 0f) continue
-            quad(sunV, n * 4 * stride, o.x, o.y, o.r, 2.6f, o.color.r * k, o.color.g * k, o.color.b * k, o.seed, if (o.kind == Kind.GIANT) 0.55f * (1f - o.h) + 0.45f * (1f - o.shell) else 1f - o.h, o.tear, kind, if (comet) o.vx / sp else cos(o.tearAngle), if (comet) o.vy / sp else sin(o.tearAngle))
+            quad(sunV, n * 8 * stride, o.x, o.y, o.r, 2.6f, o.color.r * k, o.color.g * k, o.color.b * k, o.seed, if (o.kind == Kind.GIANT) 0.55f * (1f - o.h) + 0.45f * (1f - o.shell) else 1f - o.h, o.tear, kind, if (comet) o.vx / sp else cos(o.tearAngle), if (comet) o.vy / sp else sin(o.tearAngle), 8)
             n++
         }
-        if (s.rare.open > 0.01f && n < maxSuns) { quad(sunV, n * 4 * stride, s.rare.hx, s.rare.hy, 2.2f * s.rare.open, 2.6f, 0.18f, 0.55f, 1.3f, 0.4f, 0f, 0f, 5f, 1f, 0f); n++ }
+        if (s.rare.open > 0.01f && n < maxSuns) { quad(sunV, n * 8 * stride, s.rare.hx, s.rare.hy, 2.2f * s.rare.open, 2.6f, 0.18f, 0.55f, 1.3f, 0.4f, 0f, 0f, 5f, 1f, 0f, 8); n++ }
         if (n == 0) return
-        suns.setVertices(sunV, 0, n * 4 * stride)
+        suns.setVertices(sunV, 0, n * 8 * stride)
         sSun.bind(); noise.bind(0)
         sSun.setUniformi("u_noise", 0); sSun.setUniformf("u_time", t); sSun.setUniformf("u_cam", cx, cy); sSun.setUniformf("u_half", hw, hh)
-        suns.render(sSun, GL20.GL_TRIANGLES, 0, n * 6)
+        suns.render(sSun, GL20.GL_TRIANGLES, 0, n * 18)
     }
 
     private val headV = FloatArray(4 * 13)
     private fun drawHead(s: Sim, fx: Fx, ex: Float, ey: Float, cx: Float, cy: Float, hw: Float, hh: Float, k: Float) {
         val sp = hypot(s.vx, s.vy) + 1e-3f
         val blink = if (s.safe > 0f) 0.65f + 0.35f * sin(fx.time * 40f) else 1f
-        quad(headV, 0, ex, ey, s.radius * 0.95f, 6f, s.cr, s.cg, s.cb, fx.dense, k * blink, min(1f, sp / 32f), 0f, s.vx / sp, s.vy / sp)
+        quad(headV, 0, ex, ey, s.radius * 0.95f, 6f, s.cr, s.cg, s.cb, fx.dense, k * blink, min(1f, sp / 32f), 0f, s.vx / sp, s.vy / sp, 4)
         heads.setVertices(headV)
         sHead.bind(); noise.bind(0)
         sHead.setUniformi("u_noise", 0); sHead.setUniformf("u_time", fx.time); sHead.setUniformf("u_cam", cx, cy); sHead.setUniformf("u_half", hw, hh)
@@ -631,6 +675,6 @@ class Renderer : Disposable {
 
     override fun dispose() {
         neb?.dispose(); scene?.dispose(); bent?.dispose()
-        listOf(full, noise, white, particles, ribbons, bloom, sNeb, sSky, sFar, far, sSun, sHead, sHunt, beasts, sLens, sFinal, sGalaxy, suns, heads).forEach { (it as Disposable).dispose() }
+        listOf(full, noise, white, particles, ribbons, bloom, sNeb, sSky, sFar, far, sSun, sHead, sHunt, sSnake, beasts, sLens, sFinal, sGalaxy, suns, heads).forEach { (it as Disposable).dispose() }
     }
 }

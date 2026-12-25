@@ -9,18 +9,19 @@ enum class Step(val level: Int, val title: String, val line: String) {
     DRIFT(3, "STARS DRIFT", "Nothing stands still from here on"),
     PAIRS(4, "HEAVY PAIRS", "Armored stars come in twos"),
     BURN(5, "STARS BURN OUT", "When a red ring closes on one, rip it or get away"),
-    THIN(6, "THIN STARS", "Every star feeds you less from here on"),
-    BOLD(7, "THE HUNTER GROWS", "It takes three hits now, and it waits less"),
+    SERPENT(6, "THE SERPENT", "It swims in your trail. Swing a full circle and cut it"),
+    THIN(7, "THIN STARS", "Every star feeds you less from here on"),
     RAIN(8, "COMET RAIN", "Comets cross the sky. Watch their dashes"),
     PACK(9, "TWO HUNTERS", "While you watch one, the other aims"),
-    STORM(10, "THE STORM", "Every dive is quicker, and it only gets worse");
+    STORM(10, "THE STORM", "Every dive is quicker, and it only gets worse"),
+    BOLD(11, "THE HUNTER GROWS", "It takes three hits now, and it waits less");
 
     companion object { fun at(level: Int) = values().firstOrNull { it.level == level } }
 }
 
 /** The numbers behind the levels. */
 object Heat {
-    const val SECONDS = 9.2f              // of flight for one level
+    const val SECONDS = 9.0f              // of flight for one level
     const val IN_FIGHT = 0.4f             // the climb is slower while a giant is awake
     const val RELIEF = 1.8f               // a beaten giant calms the sky by this much
     const val PER_GALAXY = 1.6f           // where a later start begins: about where you would be if you had flown there
@@ -33,7 +34,7 @@ object Heat {
     fun armor(level: Int) = 0.025f * (level - 1)
     fun pace(level: Int) = 1f + 0.06f * maxOf(0, level - Step.STORM.level + 1)
     /** What a star is worth to you. */
-    fun food(level: Int) = if (level < Step.THIN.level) 1f else (0.70f - 0.075f * (level - 6)).coerceAtLeast(0.18f)
+    fun food(level: Int) = if (level < Step.THIN.level) 1f else (0.625f - 0.075f * (level - Step.THIN.level)).coerceAtLeast(0.18f)
     fun comets(level: Int) = if (level < Step.RAIN.level) 0f else 0.70f + 0.12f * (level - 8)
 
     /** Seconds a star burns once you are near, and the share of stars that do. */
@@ -44,6 +45,6 @@ object Heat {
     const val NOVA_KEEP = 0.68f
 
     fun hunters(level: Int) = if (level < Step.HUNTER.level) 0 else if (level < Step.PACK.level) 1 else if (level < 13) 2 else 3
-    fun hunterLife(level: Int) = if (level < Step.BOLD.level) 2 else if (level < 12) 3 else 4
+    fun hunterLife(level: Int) = if (level < Step.BOLD.level) 2 else if (level < 14) 3 else 4
     const val BITE_KEEP = 0.60f
 }

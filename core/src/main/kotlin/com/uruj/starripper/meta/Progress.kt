@@ -20,7 +20,7 @@ interface Store {
 }
 
 /** Everything one run can count toward a mission or a rank. */
-enum class Count { STARS, ARMORED, TWINS, PULSARS, GHOSTS, PERFECT, GREAT, CLOSE, GIANTS, WILD, CLEAN, HOLE_SECONDS, SECONDS, CHAIN, ROW, MASS, SCORE, GALAXY, DAILY, HUNTERS, DODGES, DANGER, WONDERS, GOLD, FINISH, HARD }
+enum class Count { STARS, ARMORED, TWINS, PULSARS, GHOSTS, PERFECT, GREAT, CLOSE, GIANTS, WILD, CLEAN, HOLE_SECONDS, SECONDS, CHAIN, ROW, MASS, SCORE, GALAXY, DAILY, HUNTERS, DODGES, DANGER, WONDERS, GOLD, FINISH, HARD, SERPENTS, CUTS }
 
 /** Counts while you play. Never touches storage. */
 class Tally(val daily: Boolean = false, /** The missions this run was asked for. New ones wait for the next run. */ private val asked: Set<String>? = null, val hard: Boolean = false) {
@@ -43,6 +43,8 @@ class Tally(val daily: Boolean = false, /** The missions this run was asked for.
             Ev.HIT -> row = 0
             Ev.NERVE -> add(Count.CLOSE)
             Ev.HUNTER_DOWN -> add(Count.HUNTERS)
+            Ev.SERPENT_DOWN -> add(Count.SERPENTS)
+            Ev.SERPENT_CUT -> add(Count.CUTS)
             Ev.DODGE -> add(Count.DODGES)
             Ev.WONDER -> add(Count.WONDERS)
             Ev.GOLD -> add(Count.GOLD)
@@ -72,8 +74,9 @@ enum class Look(val title: String, val how: Unlock, val amount: Int) {
     // added later. New ones always go to the end, because the phone remembers the chosen one by its number
     MAGMA("MAGMA", Unlock.RANK, 24), VENOM("VENOM", Unlock.RANK, 28), ROSE("ROSE FIRE", Unlock.RANK, 32), SIGNAL("SIGNAL", Unlock.RANK, 37),
     DUEL("FIRE AND ICE", Unlock.RANK, 42), GLITTER("STARLIGHT", Unlock.RANK, 48), NOVA("SUPERNOVA", Unlock.RANK, 55), NORTH("TRUE NORTH", Unlock.MASTER, 21),
+    MOTES("COMET DUST", Unlock.WEEKS, 1), CHART("STAR CHART", Unlock.WEEKS, 4), MILKY("MILKY WAY", Unlock.WEEKS, 10),
 }
-enum class Unlock { RANK, GIANTS, PERFECT, SEALS, GALAXY, MASTER }
+enum class Unlock { RANK, GIANTS, PERFECT, SEALS, GALAXY, MASTER, WEEKS }
 
 /** One thing to chase, and how close it is. */
 class Goal(val text: String, val have: Double, val need: Double, val kind: Int) { val part get() = (have / need).coerceIn(0.0, 1.0) }
@@ -149,6 +152,7 @@ class Progress(private val st: Store) {
     }
 
     private val slots = 3
+    val week = Week(st)
 
     init {
         // people who played before ranks existed start with what they already did
@@ -203,7 +207,7 @@ class Progress(private val st: Store) {
     }
 
     /** What one banking changed, for the result screen. */
-    class Gain(val before: Long, val after: Long, val done: List<Mission>, val newSeal: Boolean) {
+    class Gain(val before: Long, val after: Long, val done: List<Mission>, val newSeal: Boolean, val week: Week.Gain? = null) {
         val rankBefore get() = rankOf(before); val rankAfter get() = rankOf(after)
     }
 
@@ -225,20 +229,21 @@ class Progress(private val st: Store) {
         var seal = false
         if (t.daily && t[Count.DAILY] > 0 && st.num("sealDay") != day) { st.num("sealDay", day); st.num("seals", st.num("seals") + 1); p += 60; seal = true }
         if (first && t[Count.STARS] > 0) p = max(p, at(2))
+        val wk = week.bank(t, day); if (wk != null) p += wk.points
         for (k in t.n.indices) t.banked[k] = t.n[k]
         st.num("xp", p)
         refill()
         st.flush()
-        return Gain(before, p, done, seal)
+        return Gain(before, p, done, seal, wk)
     }
 
     // ---------------------------------------------------------------- unlocks
 
     fun open(l: Look): Boolean = have(l) >= l.amount
-    fun have(l: Look): Long = when (l.how) { Unlock.RANK -> rank.toLong(); Unlock.GIANTS -> st.num("giants"); Unlock.PERFECT -> st.num("perfect"); Unlock.SEALS -> st.num("seals"); Unlock.GALAXY -> st.num("reached") + 1; Unlock.MASTER -> java.lang.Long.bitCount(st.num("mastered")).toLong() }
+    fun have(l: Look): Long = when (l.how) { Unlock.RANK -> rank.toLong(); Unlock.GIANTS -> st.num("giants"); Unlock.PERFECT -> st.num("perfect"); Unlock.SEALS -> st.num("seals"); Unlock.GALAXY -> st.num("reached") + 1; Unlock.WEEKS -> week.done.toLong(); Unlock.MASTER -> java.lang.Long.bitCount(st.num("mastered")).toLong() }
     fun need(l: Look): String = when (l.how) {
         Unlock.RANK -> "Rank ${l.amount}"; Unlock.GIANTS -> "Beat ${l.amount} giants"; Unlock.PERFECT -> "${l.amount} PERFECTs"
-        Unlock.SEALS -> if (l.amount == 1) "1 daily seal" else "${l.amount} daily seals"; Unlock.GALAXY -> "Reach " + Galaxies.label(l.amount - 1); Unlock.MASTER -> "Master the Guide"
+        Unlock.SEALS -> if (l.amount == 1) "1 daily seal" else "${l.amount} daily seals"; Unlock.GALAXY -> "Reach " + Galaxies.label(l.amount - 1); Unlock.MASTER -> "Master the Guide"; Unlock.WEEKS -> if (l.amount == 1) "1 weekly goal" else "${l.amount} weekly goals"
     }
     val pool: Set<Power> get() = rank.let { r -> Power.values().filter { it.rank <= r }.toSet() }
     /** What a rank brings, or null. */
@@ -249,11 +254,12 @@ class Progress(private val st: Store) {
     // ---------------------------------------------------------------- the next thing to chase
 
     /** Everything within reach, the closest first. [best] is the best score to beat, 0 when there is none. */
-    fun goals(s: Sim, t: Tally, best: Long, reached: Int, num: (Long) -> String): List<Goal> {
+    fun goals(s: Sim, t: Tally, best: Long, reached: Int, num: (Long) -> String, day: Long = 0): List<Goal> {
         val out = ArrayList<Goal>()
         val sc = s.score.toLong()
         if (best > sc) out += Goal("${num(best - sc)} points short of ${if (t.daily) "today's best" else "your best"}", s.score, best.toDouble(), 0)
         for (m in active) { val h = max(have(m), if (m.oneRun) t[m.count] else 0); if (h in 1 until m.need) out += Goal(m.text + ":  ${num(min(h, m.need))} of ${num(m.need)}", h.toDouble(), m.need.toDouble(), 1) }
+        if (!week.resting(day)) { val h = week.have(t); if (h * 2 > week.need && h < week.need) out += Goal("This week: " + week.text + ",  ${num(h)} so far", h.toDouble(), week.need.toDouble(), 4) }
         val p = points; val r = rankOf(p)
         out += Goal("${num(at(r + 1) - p)} rank points to rank ${r + 1}" + (gift(r + 1)?.let { ": $it" } ?: ""), (p - at(r)).toDouble(), (at(r + 1) - at(r)).toDouble(), 2)
         s.giant?.let { if (it.h < 0.75f) out += Goal(if (it.layersLeft == 1) "The giant was on its last layer" else "The giant had ${it.layersLeft} of ${it.layers} layers left", 1.0 - it.h, 1.0, 3) }

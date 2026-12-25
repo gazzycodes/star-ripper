@@ -99,12 +99,12 @@ class Star(var x: Float, var y: Float, val r0: Float, val kind: Kind, val color:
     fun birth(): Float { val t = (age / 0.9f).coerceIn(0f, 1f); return 0.15f + 0.85f * t * t * (3f - 2f * t) }
 }
 
-enum class Ev { AHEAD, LATCH, RELEASE, BURST, SWALLOW, CRUMBLE, HIT, TIMED, WARN, EVOLVE, DEVOLVE, DEATH, GIANT_WAKES, GIANT_LAYER, WARP, OFFER, POWER, BEAM, TWINS, SAVED, CHAIN_LOST, COMET, NERVE, SHELL, REGROW, HURL, FADED, WAYS, ROUTE, ECHO, DANGER, HUNTER, HUNTER_AIMS, HUNTER_LOCKS, HUNTER_LUNGES, HUNTER_HURT, HUNTER_DOWN, BITE, DODGE, NOVA, WONDER, WONDER_ENDS, SPARK, GOLD, JUMP, FINISH, CLUNG, CLANG, GRAZE, SCORCH }
+enum class Ev { AHEAD, LATCH, RELEASE, BURST, SWALLOW, CRUMBLE, HIT, TIMED, WARN, EVOLVE, DEVOLVE, DEATH, GIANT_WAKES, GIANT_LAYER, WARP, OFFER, POWER, BEAM, TWINS, SAVED, CHAIN_LOST, COMET, NERVE, SHELL, REGROW, HURL, FADED, WAYS, ROUTE, ECHO, DANGER, HUNTER, HUNTER_AIMS, HUNTER_LOCKS, HUNTER_LUNGES, HUNTER_HURT, HUNTER_DOWN, BITE, DODGE, NOVA, WONDER, WONDER_ENDS, SPARK, GOLD, JUMP, FINISH, CLUNG, CLANG, GRAZE, SCORCH, SERPENT, SERPENT_NEAR, SERPENT_BACK, SERPENT_CUT, SERPENT_DOWN, SERPENT_LOST, WIND, WIND_STAR }
 
 class Event(val type: Ev, val x: Float, val y: Float, val value: Float, val star: Star?, val vx: Float = 0f, val vy: Float = 0f, val n: Int = 0)
 
 /** Why the last hit or the end came, so the game can say it plainly. */
-enum class Cause { NONE, HUNGER, GIANT, HEAVY, STAR, CINDER, TWIN, MOON, BEAM, COMET, WELL, PLATE, HUNTER, NOVA }
+enum class Cause { NONE, HUNGER, GIANT, HEAVY, STAR, CINDER, TWIN, MOON, BEAM, COMET, WELL, PLATE, HUNTER, NOVA, SERPENT }
 
 /** One point of the path, kept for the light painting. */
 class PathPoint(val x: Float, val y: Float, val speed: Float, val mass: Float, val r: Float, val g: Float, val b: Float)
@@ -113,7 +113,7 @@ class Splash(val x: Float, val y: Float, val r: Float, val color: Rgb, val at: I
 
 /** The safe sky of the tutorial: which stars there are, and whether you get hungry. */
 class Drill(val armored: Float = 0f, val cinders: Float = 0f, val hungry: Boolean = false, val empty: Boolean = false, val hunter: Boolean = false,
-            /** Practice borrows the sky of the galaxy where a danger lives. */ val sky: Galaxy? = null, val moons: Boolean = false, val comets: Float = 0f, val burning: Float = 0f)
+            /** Practice borrows the sky of the galaxy where a danger lives. */ val sky: Galaxy? = null, val moons: Boolean = false, val comets: Float = 0f, val burning: Float = 0f, val serpent: Boolean = false)
 
 /** What a run starts from. The daily sky fixes the map, so everyone flies the same one. */
 class Setup(val seed: Long, val depth: Int = 0, val pool: Set<Power> = BASE, val twists: List<Twist> = emptyList(), val fixed: Boolean = false, val training: Boolean = false,
@@ -176,6 +176,7 @@ class Sim(val setup: Setup) {
     val level get() = heat.toInt()
     var peakLevel = heat.toInt(); private set
     val pack = Pack(this, setup.seed xor 0x2545F491L)
+    val trail = Trail(this, setup.seed xor 0x6A09E667L)
     val rare = Rare(this, setup.seed xor 0x9E3779B9L)
     /** What a point is worth right now. */
     val worthNow get() = bonus * (1.0 + Heat.PAYS * (level - 1)) * (if (rare.eclipse) 3.0 else 1.0) * (if (setup.hard) 2.0 else 1.0)
@@ -228,6 +229,7 @@ class Sim(val setup: Setup) {
     /** What hurt you last: the star, or the hunter. */
     var by: Star? = null; private set
     var byHunter: Hunter? = null; private set
+    val byBeast get() = byHunter != null || cause == Cause.SERPENT
 
     private var diving = false
     private var tetherTime = 0f
@@ -543,6 +545,7 @@ class Sim(val setup: Setup) {
     fun shelter() { if (dead || waiting) return; tap?.invoke(50); safe = max(safe, 0.45f)
         for (o in stars) if (o.fuse < 2.4f && !o.golden) o.fuse = 2.4f
         for (h in pack.all) if (h.mood == Hunter.Mood.AIM) { h.turn(Hunter.Mood.STALK); h.cool = 0.9f }
+        trail.it?.let { if (!it.leaving) it.lag = max(it.lag, Trail.NEAR + 0.35f) }
     }
 
     fun step(thumb: Boolean) {
@@ -562,6 +565,7 @@ class Sim(val setup: Setup) {
         moveStars(dt)
         if (burnt.isNotEmpty()) { for (s in burnt) nova(s); burnt.clear(); if (dead) return }
         pack.step(dt); if (dead) return
+        trail.step(dt); if (dead) return
         rare.step(dt)
         if (hurled.isNotEmpty()) { stars += hurled; hurled.clear() }
         comets(dt)
@@ -702,7 +706,7 @@ class Sim(val setup: Setup) {
         val points = when (g) { 3 -> 150.0; 2 -> 70.0; else -> 25.0 }
         gain(points * mult)
         if (chain > 0) chainLeft = max(chainLeft, chainTime())
-        events += Event(Ev.TIMED, x, y, g.toFloat(), s, vx, vy)
+        events += Event(Ev.TIMED, x, y, g.toFloat(), s, vx, vy); trail.thrown(0.10f * g)
         if (s.kind == Kind.GIANT) {
             val part = when (g) { 3 -> 1.0f; 2 -> 0.62f; else -> 0.34f }
             eat(s, min(s.h, part / s.layers), true)
@@ -1110,6 +1114,13 @@ class Sim(val setup: Setup) {
         else if (blackHole && mass < Tuning.BLACK_HOLE_LOST) { blackHole = false; events += Event(Ev.DEVOLVE, x, y, mass, null) }
     }
 
+    /** Second wind: stars that still feed you double. It comes once in a galaxy, when hits have left you small. */
+    var wind = 0; private set
+    private var windIn = -1
+    private fun fallen() {
+        if (training || dead || wind > 0 || windIn == depth || peakMass < 50f || mass > 0.36f * peakMass) return
+        windIn = depth; wind = 3; events += Event(Ev.WIND, x, y, 3f, null)
+    }
     private fun feed(m: Float) { mass += m * (if (training) 1f else Heat.food(level)) }
 
     /** How much mass a whole star holds. */
@@ -1126,7 +1137,7 @@ class Sim(val setup: Setup) {
         if (s.dead) return
         s.dead = true
         calm = false
-        pack.blast(s.x, s.y, s.r0 * 0.9f + Pack.BLAST)
+        pack.blast(s.x, s.y, s.r0 * 0.9f + Pack.BLAST); trail.thrown(0.46f)
         chain++
         bestChain = max(bestChain, chain)
         chainLeft = chainTime()
@@ -1136,6 +1147,7 @@ class Sim(val setup: Setup) {
         splashes += Splash(s.x, s.y, s.r0, s.color, path.size)
         if (s === tether) release(true)
         events += Event(Ev.BURST, s.x, s.y, s.r0, s, vx, vy, chain)      // a crash in the same step sets the chain back to 0
+        if (wind > 0 && !s.shard && s.kind != Kind.CINDER && s.kind != Kind.GIANT) { wind--; val was = mass; feed(worth(s)); events += Event(Ev.WIND_STAR, s.x, s.y, mass - was, s, n = wind) }
         s.twin?.let { t -> twinBurst = t; twinAt = time; free(t) }
         if (twinBurst === s && time - twinAt < 3f) { gain(300.0 * chain); feed(4f); twinBurst = null; events += Event(Ev.TWINS, s.x, s.y, 300f * chain, s, n = chain) }
         val blast = has(Power.BLAST)
@@ -1207,17 +1219,34 @@ class Sim(val setup: Setup) {
         wound(lost, Cause.HUNTER, h.vx, h.vy)
     }
 
+    /** The serpent caught up with you. */
+    fun eaten(b: Serpent, nx: Float, ny: Float) {
+        val lost = mass * (1f - Heat.BITE_KEEP) * harm * (1f - 0.3f * min(1, has(Power.CORE)))
+        by = null; byHunter = null
+        if (!(has(Power.SHELL) > 0 && shellIn <= 0f)) events += Event(Ev.BITE, x, y, if (training) 0f else lost, null, nx * 60f, ny * 60f, 1)
+        wound(lost, Cause.SERPENT, nx, ny)
+    }
+    /** You cut the serpent: what falls off is food. */
+    fun cut(px: Float, py: Float, lost: Int, left: Int) {
+        gain(120.0 * mult * lost); feed((0.8f + 0.010f * mass) * lost); if (chain > 0) chainLeft = max(chainLeft, chainTime())
+        events += Event(Ev.SERPENT_CUT, px, py, lost.toFloat(), null, vx, vy, left)
+    }
+    fun serpentDown(px: Float, py: Float) { gain(250.0 * mult); feed(1f + 0.010f * mass); events += Event(Ev.SERPENT_DOWN, px, py, 0f, null, vx, vy) }
+    /** It gave up. */
+    fun shaken(px: Float, py: Float) { gain(100.0 * mult); events += Event(Ev.SERPENT_LOST, px, py, (100.0 * mult * worthNow).toFloat(), null) }
+
     /** Loses matter without a crash: you keep your star if you hold one. */
     private fun wound(lost: Float, why: Cause, nx: Float, ny: Float) {
         cause = why
         if (has(Power.SHELL) > 0 && shellIn <= 0f) { shellIn = 25f; safe = 1f; events += Event(Ev.SHELL, x, y, 0f, null); return }
         if (training) { safe = 1f; return }
         val before = mass
-        mass -= lost; safe = 1.0f; hitsTaken++; if (why == Cause.HUNTER) chain = 0 else events += Event(Ev.SCORCH, x, y, lost, by, nx, ny)
+        mass -= lost; safe = 1.0f; hitsTaken++; if (why == Cause.HUNTER || why == Cause.SERPENT) chain = 0 else events += Event(Ev.SCORCH, x, y, lost, by, nx, ny)
         val d = hypot(nx, ny).coerceAtLeast(0.01f); if (tether == null) { vx += nx / d * 7f; vy += ny / d * 7f }
         if (mass < Tuning.HIT_KILL_MASS) {
             if (has(Power.SPARE) > 0) { powers.remove(Power.SPARE); mass = max(before, 30f); events += Event(Ev.SAVED, x, y, 0f, null) } else die()
         }
+        fallen()
     }
 
     /** Its jaws closed on nothing. */
@@ -1231,7 +1260,7 @@ class Sim(val setup: Setup) {
     /** Through the wormhole: a new place, five stars closer to the giant, and nothing on your heels. */
     fun jump() {
         gain(1500.0 * mult); ripped = min(galaxy.quota, ripped + 5); if (chain > 0) chainLeft = chainTime() + 2f
-        pack.clear(); heat = max(coldest, heat - Heat.RELIEF)
+        pack.clear(); trail.clear(); heat = max(coldest, heat - Heat.RELIEF)
         for (o in stars) if (o.kind != Kind.GIANT) o.dead = true
         stars.removeAll { it.dead }; tether = null; populate(9f); safe = 2f
         events += Event(Ev.JUMP, x, y, 5f, null)
@@ -1259,7 +1288,7 @@ class Sim(val setup: Setup) {
         giantsKilled++
         if (s.brushed == hitsTaken.toFloat()) cleanGiants++
         depth++
-        heat = max(coldest, heat - Heat.RELIEF); pack.clear(); rare.stop()
+        heat = max(coldest, heat - Heat.RELIEF); pack.clear(); trail.clear(); rare.stop()
         if (!finished && setup.first == null && depth >= Galaxies.all.size && startDepth < Galaxies.all.size) { finished = true; finaleNext = true }
         gates += path.size
         gifts = if (wild) 2 else 1; giftsAll = gifts; fork = true
@@ -1387,6 +1416,7 @@ class Sim(val setup: Setup) {
         val want = sp.coerceIn(17f, 26f)
         vx *= want / sp; vy *= want / sp
         events += Event(Ev.HIT, x, y, before - mass, s, vx, vy, if (shielded) 1 else 0)
+        fallen()
     }
 
     private fun hunger(dt: Float) {

@@ -37,6 +37,9 @@ object Looks {
             Look.DUEL -> { val s = (0.5f + 0.5f * sin(along * 0.22f)).let { it * it * (3f - 2f * it) }; set(1.15f * s + 0.12f * (1f - s), 0.34f * s + 0.62f * (1f - s), 0.05f * s + 1.25f * (1f - s)) }
             Look.GLITTER -> { val s = max(0f, sin(along * 3.1f) * sin(along * 1.13f + t)); val k = 0.40f + 1.6f * s * s; hue(along * 0.02f); for (i in 0..2) out[i] = (0.75f + 0.25f * out[i]) * k }
             Look.NOVA -> { val w = max(0f, 1f - kotlin.math.abs(((q * 2.2f - t * 0.9f) % 1f + 1f) % 1f - 0.5f) * 3.2f); set(0.95f + 0.45f * w, 0.30f + 0.95f * w, 0.08f + 1.1f * w) }
+            Look.MOTES -> { val s = max(0f, sin(along * 2.3f + t * 2f) * sin(along * 0.77f)); val k = 0.55f + 1.3f * s * s; set((0.95f - 0.55f * q) * k, 0.80f * k, (0.55f + 0.75f * q) * k) }
+            Look.CHART -> { val f = ((along * 0.28f) % 1f + 1f) % 1f; val star = max(0f, 1f - kotlin.math.abs(f - 0.5f) * 9f); set(0.16f + 1.25f * star, 0.26f + 1.0f * star, 0.62f + 0.75f * star) }
+            Look.MILKY -> { val s = 0.5f + 0.5f * sin(along * 0.19f + 2f * sin(along * 0.07f)); val d = max(0f, sin(along * 3.7f) * sin(along * 1.31f)); set(0.75f - 0.30f * s + d * 0.7f, 0.58f - 0.05f * s + d * 0.7f, 0.70f + 0.45f * s + d * 0.6f) }
             Look.NORTH -> { val s = 0.5f + 0.5f * sin(along * 0.12f + t); set(0.85f + 0.3f * s, 1.0f, 1.15f - 0.35f * s); for (k in 0..2) out[k] *= 1f - 0.25f * q }
         }
         for (k in 0..2) out[k] *= heat

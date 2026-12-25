@@ -10,6 +10,7 @@ import com.uruj.starripper.meta.Ledger
 import com.uruj.starripper.meta.Look
 import com.uruj.starripper.meta.Records
 import com.uruj.starripper.meta.Shelf
+import com.uruj.starripper.meta.Week
 import com.uruj.starripper.meta.Progress
 import com.uruj.starripper.sim.Galaxies
 import com.uruj.starripper.sim.Tutor
@@ -120,7 +121,8 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
     private fun missions(ui: Ui, click: () -> Unit): String {
         val u = ui.u; val w = ui.w; var y = head(ui, "MISSIONS"); val m = 48f * u; val bw = w - 2 * m
         y -= 84f * u; rankBar(ui, m, y, bw); y -= 34f * u
-        val h = 182f * u
+        y = weekly(ui, m, y, bw) - 20f * u
+        val h = 172f * u
         for (q in progress.active) {
             y -= h
             ui.panel(m, y, bw, h, 34f * u, 0.085f, 0.055f, 0.165f, 1f, 1f, 0.62f, 0.30f, 0.55f, 2f * u)
@@ -147,6 +149,37 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
             r++
         }
         return ""
+    }
+
+    /** The goal of the week and the star picture it fills. Returns where it ends. */
+    private fun weekly(ui: Ui, m: Float, top: Float, bw: Float): Float {
+        val u = ui.u; val k = progress.week; val h = 262f * u; val y = top - h; val rest = k.resting(today); k.look(today)
+        ui.panel(m, y, bw, h, 34f * u, 0.060f, 0.050f, 0.170f, 1f, 0.50f, 0.80f, 1f, 0.75f, 3f * u, 14f * u, 0.35f)
+        // the picture: every goal you finish lights one of its stars, and none ever goes out
+        val (fi, lit) = k.figure(); val f = Week.figures[fi % Week.figures.size]; val pic = h - 74f * u; val px = m + 34f * u; val py = y + 54f * u
+        fun fx(i: Int) = px + f.x[i] * pic
+        fun fy(i: Int) = py + f.y[i] * (pic - 10f * u)
+        for (q in f.lines.indices step 2) { val a = f.lines[q]; val b = f.lines[q + 1]; val on = a < lit && b < lit; val dx = fx(b) - fx(a); val dy = fy(b) - fy(a); val l = kotlin.math.hypot(dx, dy); val t = (if (on) 4f else 2.5f) * u
+            ui.panel((fx(a) + fx(b)) / 2 - l / 2, (fy(a) + fy(b)) / 2 - t / 2, l, t, t, if (on) 1f else 0.40f, if (on) 0.82f else 0.42f, if (on) 0.50f else 0.75f, if (on) 0.9f else 0.55f, 0f, 0f, 0f, 0f, 0f, if (on) 10f * u else 0f, 0.4f, kotlin.math.atan2(dy, dx)) }
+        for (i in 0 until f.size) { val on = i < lit; val next = i == lit && !rest; val d = (if (on) 24f else if (next) 24f else 15f) * u
+            ui.panel(fx(i) - d / 2, fy(i) - d / 2, d, d, d, if (on) 1f else 0.10f, if (on) 0.90f else 0.09f, if (on) 0.66f else 0.24f, 1f, if (on) 1f else 0.62f, if (on) 0.75f else 0.72f, if (on) 0.35f else 1f, if (on || next) 1f else 0.7f, 2.5f * u, if (on) 22f * u else if (next) 12f * u else 0f, 0.7f) }
+        ui.text(f.name + "   $lit / ${f.size}", ui.small, m + 24f * u, y + 40f * u, pic + 20f * u, Align.center, 0.80f, 0.85f, 1f, 1f, min(0.74f, (pic + 20f * u) / (ui.width(f.name + "   $lit / ${f.size}", ui.small) + 1f)))
+        val tx = px + pic + 34f * u; val wide = m + bw - 30f * u - tx
+        ui.text("THIS WEEK", ui.mid, tx, y + h - 26f * u, wide, Align.left, 0.60f, 0.90f, 1f, 1f, 0.82f)
+        if (rest) {
+            val d = Week.daysLeft(today)
+            ui.text("Done", ui.mid, tx, y + h - 26f * u, wide, Align.right, 1f, 0.85f, 0.50f, 1f, 0.82f)
+            ui.para("You lit a star. The next goal comes " + (if (d == 1) "tomorrow." else "in $d days, on Monday."), ui.small, tx, y + h - 88f * u, wide, 120f * u, 0.95f, 0.93f, 1f, 1f, 1f)
+        } else {
+            val have = k.have(); val n = k.need; val part = have.toFloat() / n
+            ui.text("+${Week.pays.sum()}", ui.mid, tx, y + h - 26f * u, wide, Align.right, 0.55f, 0.85f, 1f)
+            ui.para(k.text, ui.mid, tx, y + h - 78f * u, wide, 90f * u, 0.97f, 0.95f, 1f, 1f, 0.90f)
+            ui.text("${num(have)} of ${num(n)}", ui.small, tx, y + 100f * u, wide, Align.left, 0.85f, 0.88f, 1f, 1f, 0.84f)
+            ui.text("Stays until it's done", ui.small, tx, y + 100f * u, wide, Align.right, 0.66f, 0.95f, 0.82f, 1f, 0.76f)
+            val by = y + 38f * u; ui.bar(tx, by, wide, 18f * u, part, 0.45f, 0.85f, 1f)
+            for (i in 1..2) { val x = tx + wide * i / 3; ui.panel(x - 2f * u, by - 5f * u, 4f * u, 28f * u, 2f, 1f, 1f, 1f, if (part >= i / 3f) 0.95f else 0.45f) }
+        }
+        return y
     }
 
     // ---------------------------------------------------------------- records

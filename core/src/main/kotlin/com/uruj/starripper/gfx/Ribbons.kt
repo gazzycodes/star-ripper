@@ -6,7 +6,7 @@ import com.badlogic.gdx.utils.Disposable
 
 /** Smooth bands of light. Several are packed into one upload and drawn by range. */
 class Ribbons : Disposable {
-    companion object { private const val F = 9; private const val MAXV = 5200 }
+    companion object { private const val F = 9; private const val MAXV = 9000 }
     private val v = FloatArray(MAXV * F)
     private var n = 0
     private val mesh = Mesh(false, MAXV, 0, Gl.attr(2, "a_pos"), Gl.attr(4, "a_uv"), Gl.attr(3, "a_color"))
@@ -15,6 +15,7 @@ class Ribbons : Disposable {
     private val ranges = ArrayList<Range>()
     private var open: Range? = null
 
+    var pix = 0.03f; var over = 0f; var grey = 0f
     fun begin() { n = 0; ranges.clear() }
     fun start(kind: Float, flow: Float = 0f) { open = Range(n / F, 0, kind, flow) }
 
@@ -35,7 +36,7 @@ class Ribbons : Disposable {
         if (ranges.isEmpty()) return
         mesh.setVertices(v, 0, n)
         shader.bind(); noise.bind(0)
-        shader.setUniformi("u_noise", 0); shader.setUniformf("u_time", time)
+        shader.setUniformi("u_noise", 0); shader.setUniformf("u_time", time); shader.setUniformf("u_pix", pix); shader.setUniformf("u_over", over); shader.setUniformf("u_grey", grey)
         shader.setUniformf("u_cam", cx, cy); shader.setUniformf("u_half", hw, hh)
         for (r in ranges) {
             shader.setUniformf("u_kind", r.kind); shader.setUniformf("u_flow", r.flow)

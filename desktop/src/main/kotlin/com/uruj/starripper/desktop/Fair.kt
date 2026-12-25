@@ -26,7 +26,7 @@ object Fair {
     private val fields = java.util.concurrent.ConcurrentHashMap<Class<*>, List<Field>>()
     private fun of(c: Class<*>) = fields.getOrPut(c) { generateSequence(c as Class<*>?) { it.superclass }.flatMap { it.declaredFields.asSequence() }.filter { !Modifier.isStatic(it.modifiers) }.onEach { it.isAccessible = true }.toList() }
     private val seedOf = Random::class.java.getDeclaredField("seed").also { it.isAccessible = true }
-    private val deep = setOf("Sim", "Star", "Pack", "Hunter", "Rare", "Drill")
+    private val deep = setOf("Sim", "Star", "Pack", "Hunter", "Rare", "Drill", "Trail", "Serpent")
     @Suppress("UNCHECKED_CAST")
     fun <T : Any> copy(o: T, seen: IdentityHashMap<Any, Any> = IdentityHashMap()): T {
         seen[o]?.let { return it as T }
@@ -57,15 +57,23 @@ object Fair {
         return ok to best
     }
 
+    /** The serpent takes seconds, not a moment: from its first hiss, how many of 24 good thumbs get away from it? */
+    private fun flee(from: Sim, secs: Float): Int = (0 until 24).count { i ->
+        val s = copy(from); val b = Bot(i * 31L + 7, if (i % 2 == 0) Thumb.AVERAGE else Thumb.LATE); var t = 0f; var bitten = false
+        while (t < secs && !s.dead && !s.waiting && !bitten) { s.step(b.press(s)); if (s.events.any { it.type == Ev.BITE && it.n == 1 }) bitten = true; s.events.clear(); t += Tuning.DT }
+        !bitten && !s.dead }
+
     private class Tally { var n = 0; var none = 0; var trap = 0; var narrow = 0; var hidden = 0; var idle = 0; var crowd = 0; var unfair = 0 }
 
     @JvmStatic fun main(a: Array<String>) {
         val runs = a[0].toInt(); val from = a[1].toInt(); val hard = "hard" in a; val cap = 260f
         for (th in a[2].split(",").map { Thumb.valueOf(it) }) {
             val by = java.util.TreeMap<String, Tally>(); val end = java.util.TreeMap<String, Int>(); var secs = 0f
+            val coil = ArrayList<Pair<Float, Int>>()
             (0 until runs).toList().parallelStream().forEach { i ->
                 val s = Sim(Setup(i * 7919L + 13, from, hard = hard)); val b = Bot(i.toLong(), th)
                 val snaps = java.util.ArrayDeque<Triple<Sim, Boolean, Float>>(); var step = 0
+                var hiss: Sim? = null; var hissAt = 0f
                 val seenAt = IdentityHashMap<Any, Float>()
                 while (!s.dead && s.time < cap) {
                     val p = b.press(s)
@@ -75,6 +83,8 @@ object Fair {
                         for (h in s.pack.all) if (abs(h.x - cx) < hw && abs(h.y - cy) < hw * VIEW) seenAt.putIfAbsent(h, s.time) else seenAt.remove(h) }
                     val held = s.held
                     s.step(p)
+                    if (s.events.any { it.type == Ev.SERPENT_NEAR }) { hiss = copy(s); hissAt = s.time }
+                    if (s.events.any { it.type == Ev.BITE && it.n == 1 }) hiss?.let { h -> val k = flee(h, s.time - hissAt + 0.4f); synchronized(coil) { coil += (s.time - hissAt) to k } }
                     val e = s.events.firstOrNull { hurt(it, s) && !(it.type == Ev.DEATH && (s.cause == Cause.HUNGER || s.retired)) }
                     if (e != null) {
                         val at = s.time
@@ -99,6 +109,8 @@ object Fair {
                 synchronized(by) { secs += s.time }
             }
             println("$th from ${from + 1}${if (hard) " hard" else ""}: a hit every ${"%.1f".format(secs / (by["all"]?.n ?: 1))} s; the last hit of a run: $end")
+            if (coil.isNotEmpty()) { val w = coil.map { it.first }.sorted(); val k = coil.map { it.second }.sorted()
+                println("all serpent bites ${coil.size}: seconds from its first hiss to the bite, shortest %.2f, tenth %.2f, middle %.2f; of 24 other thumbs from that hiss on, %d got away in the middle, nobody in %.1f%% of them, under 4 in %.1f%%".format(w[0], w[w.size / 10], w[w.size / 2], k[k.size / 2], k.count { it == 0 } * 100f / k.size, k.count { it < 4 } * 100f / k.size)) }
             println("%-16s %6s | %-24s %-22s | %-14s | %s".format("", "hits", "no way out ${REACT}s before", "nor ${PLAN}s before", "tiny window", "seen < 0.6 s | ANY OF THESE | of no way out: flying, crowded"))
             for ((k, t) in by) if (t.n >= 8) println("%-16s %6d | %5.1f%% %18s %5.1f%% %15s | %5.1f%%        | %5.1f%%  | %5.1f%% | %d, %d".format(k, t.n, t.none * 100f / t.n, "", t.trap * 100f / t.n, "", t.narrow * 100f / t.n, t.hidden * 100f / t.n, t.unfair * 100f / t.n, t.idle, t.crowd))
         }

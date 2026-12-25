@@ -56,7 +56,7 @@ class AudioEngine(private val out: PcmOut) {
     }
 
     private fun loadAll() {
-        for (n in listOf("tap", "latch", "fling", "bell", "boom", "hit", "skim", "pad", "death", "crumble", "evolve", "wake", "giant", "warp", "count", "tick", "now", "perfect", "layer", "zap", "power", "howl", "aim", "snap", "rise", "wonder", "clang", "smack", "pulse", "drums", "sky")) {
+        for (n in listOf("tap", "latch", "fling", "bell", "boom", "hit", "skim", "pad", "death", "crumble", "evolve", "wake", "giant", "warp", "count", "tick", "now", "perfect", "layer", "zap", "power", "howl", "aim", "snap", "rise", "wonder", "clang", "smack", "slither", "hiss", "slice", "pulse", "drums", "sky")) {
             try { clips[n] = read(n) } catch (e: Throwable) { Gdx.app.error("StarRipper", "sound $n: $e") }
             if (!alive) return
         }

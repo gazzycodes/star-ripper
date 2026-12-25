@@ -99,7 +99,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private fun sendFlights(keep: Boolean) { try { val f = flightFile(); if (keep) phone.keepFlights(f) else phone.shareFlights(f) } catch (e: Throwable) { Gdx.app.error("StarRipper", "flights not sent", e) } }
     /** The day this run belongs to. A run that crosses midnight still counts for the day it began. */
     private var daily = false; private var runDay = 0L
-    private var counted = false; private var pointsBefore = 0L; private var openBefore = emptySet<Look>(); private var gained = ArrayList<Mission>(); private var told = HashSet<String>(); private var sealNow = false
+    private var counted = false; private var pointsBefore = 0L; private var openBefore = emptySet<Look>(); private var gained = ArrayList<Mission>(); private var told = HashSet<String>(); private var sealNow = false; private var weekNow: com.uruj.starripper.meta.Week.Gain? = null
     private val toasts = ArrayList<String>(); private var toastTime = 9f
     private var chase: Triple<String, String, Float>? = null; private var chaseIn = 0f; private var beaten = false; private var topped = false
     private var goal: Goal? = null; private var gifts = emptyList<String>()
@@ -126,7 +126,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private var backAsked = false
     private var sharing = false
 
-    private class Floater(val text: String, val x: Float, val y: Float, val big: Boolean, val r: Float, val g: Float, val b: Float) { var t = 0f }
+    private class Floater(val text: String, val x: Float, val y: Float, val big: Boolean, val r: Float, val g: Float, val b: Float) { var t = 0f; var px = 0f; var py = -1f; var half = 0f; /** How far it gave way to words that were there first. */ var low = -1f }
     private val floaters = ArrayList<Floater>()
     private var banner = ""; private var bannerNote = ""; private var bannerTime = 9f; private var bannerLong = 1.6f
     private var chainPop = 0f
@@ -292,7 +292,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         bot = null; echo = if (save.replay) Echo(s) else null
         sim = s; daily = dailySky; runDay = day; record(if (dailySky) "daily" else "run", if (dailySky) day else 0L)
         val depth = s.depth
-        tally = Tally(dailySky, progress.active.map { it.id }.toSet(), s.setup.hard); hinted = false; counted = false; pointsBefore = progress.points; openBefore = Look.values().filter { progress.open(it) }.toSet(); gained = ArrayList(); told = HashSet(); sealNow = false
+        tally = Tally(dailySky, progress.active.map { it.id }.toSet(), s.setup.hard); hinted = false; counted = false; pointsBefore = progress.points; openBefore = Look.values().filter { progress.open(it) }.toSet(); gained = ArrayList(); told = HashSet(); sealNow = false; weekNow = null
         oldBest = if (dailySky) (if (save.day == day) save.dayBest else 0L) else ledger.best(board); beaten = false; todayBest = if (!dailySky && save.num("jday") == day) save.num("jbest") else 0L; if (todayBest >= oldBest || todayBest < oldBest * 0.15) todayBest = 0L; topped = false; chase = null; chaseIn = 0f; toasts.clear(); toastTime = 9f
         fx.look = look()
         fx.reset(sim)
@@ -326,7 +326,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         val t = tally!!
         gifts = (Progress.rankOf(pointsBefore) + 1..progress.rank).mapNotNull { progress.gift(it) } + Look.values().filter { it.how != com.uruj.starripper.meta.Unlock.RANK && progress.open(it) && it !in openBefore }.map { "new tail " + it.title }
         records.landed(sc); record = if (save.runs > 3) records.news(marks) else null; save.flush()
-        goal = progress.goals(sim, t, oldBest, save.reached, ::num).firstOrNull()
+        goal = progress.goals(sim, t, oldBest, save.reached, ::num, today()).firstOrNull()
         lastPlay = pace(); flight?.note("RESULT $sc, ${lastPlay}"); shelve()
         phone.services.runEnded(Report(board, sc, sim.time.toInt(), sim.rippedTotal, sim.giantsKilled, sim.depth, sim.startDepth, sim.peakLevel, sim.finished, runDay, sim.seed)); phone.services.saved(ledger)
         Gdx.app.log("StarRipper", "SR result score=$sc time=${sim.time} ripped=${sim.rippedTotal} cause=${sim.cause} giants=${sim.giantsKilled} perfects=${sim.perfects} powers=${sim.powers} danger=${sim.peakLevel} hunters=${sim.pack.broken}/${sim.pack.bites} finished=${sim.finished}")
@@ -343,7 +343,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     private var backFx: Fx? = null; private var endHold = 0f; private var replayAcc = 0f; private var culpritSeed = -1f; private var culpritR = 0f
     /** Ready when the run behind still has its last moment ahead of it, and something hit you. */
-    private fun canReplay(): Boolean { val e = echo ?: return false; return save.replay && !e.broken && !e.sim.dead && e.left > 150 && (sim.by != null || sim.byHunter != null) }
+    private fun canReplay(): Boolean { val e = echo ?: return false; return save.replay && !e.broken && !e.sim.dead && e.left > 150 && (sim.by != null || sim.byBeast) }
 
     private fun startReplay() {
         val e = echo!!
@@ -370,7 +370,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         // whoever did it
         val star: Star? = if (sim.by != null) e.sim.stars.firstOrNull { it.seed == culpritSeed && it.r0 == culpritR } ?: (if (e.sim.dead) e.sim.by else null) else null
         val beast = if (sim.byHunter != null) e.sim.pack.all.firstOrNull { it.seed == culpritSeed } else null
-        val x = star?.x ?: beast?.x; val y = star?.y ?: beast?.y; val rad = star?.r ?: beast?.r ?: 0f
+        val coil = if (sim.cause == Cause.SERPENT) e.sim.trail.let { q -> q.it?.let { floatArrayOf(q.x(it.lag), q.y(it.lag), q.wide()) } } else null
+        val x = star?.x ?: beast?.x ?: coil?.get(0); val y = star?.y ?: beast?.y ?: coil?.get(1); val rad = star?.r ?: beast?.r ?: coil?.get(2) ?: 0f
         val (what, advice) = why(sim.cause)
         if (x != null && y != null) ring(f, x, y, rad, 1f, 0.24f, 0.12f, a, name(sim.cause))
         // nobody may take this for the game itself: no colour, dark bars, and it says what it is
@@ -400,13 +401,13 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             ui.panel(lx, ly, tw, th, th, 0.10f, 0.02f, 0.03f, 0.86f * a, cr, cg, cb, a, 3f * u); ui.text(word, ui.mid, lx, ly + th / 2 + ui.mid.capHeight / 2, tw, Align.center, 1f, 0.86f, 0.76f, a)
         }
     }
-    private fun name(c: Cause) = when (c) { Cause.GIANT -> "THE GIANT"; Cause.HEAVY -> "ARMORED STAR"; Cause.STAR -> "THIS STAR"; Cause.CINDER -> "DEAD STAR"; Cause.TWIN -> "THE OTHER TWIN"; Cause.MOON -> "THE MOON"; Cause.BEAM -> "ITS BEAM"; Cause.COMET -> "COMET"; Cause.WELL -> "ROGUE HOLE"; Cause.PLATE -> "A PLATE"; Cause.HUNTER -> "THE HUNTER"; Cause.NOVA -> "IT BLEW UP"; else -> "" }
+    private fun name(c: Cause) = when (c) { Cause.GIANT -> "THE GIANT"; Cause.HEAVY -> "ARMORED STAR"; Cause.STAR -> "THIS STAR"; Cause.CINDER -> "DEAD STAR"; Cause.TWIN -> "THE OTHER TWIN"; Cause.MOON -> "THE MOON"; Cause.BEAM -> "ITS BEAM"; Cause.COMET -> "COMET"; Cause.WELL -> "ROGUE HOLE"; Cause.PLATE -> "A PLATE"; Cause.HUNTER -> "THE HUNTER"; Cause.SERPENT -> "THE SERPENT"; Cause.NOVA -> "IT BLEW UP"; else -> "" }
     /** Which of the six giants this one fights like. */
     private fun kin(s: Sim): Int { val g = s.galaxy; return if (s.setup.first != null && s.depth == 0) 0 else if (s.depth < Galaxies.all.size) s.depth else if (g.giantPlates) 5 else if (g.giantHurls) 3 else if (g.giantBreathes) 4 else if (g.giantBeams) 2 else 1 }
     /** The practice sky for what ended this run, or -1. */
     private fun drillFor(s: Sim): Int = when (s.cause) {
         Cause.GIANT, Cause.PLATE -> 20 + kin(s); Cause.HEAVY -> 1; Cause.CINDER -> 7; Cause.TWIN -> 2; Cause.MOON -> 8; Cause.BEAM -> if (s.by?.kind == Kind.GIANT) 22 else 9
-        Cause.COMET -> 10; Cause.WELL -> 11; Cause.HUNTER -> 13; Cause.NOVA -> 14; Cause.HUNGER -> 6; Cause.STAR -> 0; else -> -1 }
+        Cause.COMET -> 10; Cause.WELL -> 11; Cause.HUNTER -> 13; Cause.SERPENT -> 19; Cause.NOVA -> 14; Cause.HUNGER -> 6; Cause.STAR -> 0; else -> -1 }
 
     // ------------------------------------------------------------------ first meetings
 
@@ -474,7 +475,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         }
     }
     /** No ring closing, nothing about to hit, no hunter about to jump: a moment in which stopping the sky takes nothing away. */
-    private fun calmNow() = (sim.tether?.let { sim.danger > 1.3f && !sim.badFling && it.h > 0.45f && it.fuse > 1.5f && !(it.ghost && it.ghostClock > Tuning.GHOST_LIT - 1f) } ?: (sim.fear > 1.1f)) && sim.pack.all.none { it.locked || it.mood == Hunter.Mood.LUNGE } && sim.time > 2f
+    private fun calmNow() = (sim.tether?.let { sim.danger > 1.3f && !sim.badFling && it.h > 0.45f && it.fuse > 1.5f && !(it.ghost && it.ghostClock > Tuning.GHOST_LIT - 1f) } ?: (sim.fear > 1.1f)) && sim.pack.all.none { it.locked || it.mood == Hunter.Mood.LUNGE } && (sim.trail.it?.near != true) && sim.time > 2f
 
     private var placed: Meet? = null; private var place = 0.18f
     /** The ring round the new thing, a line to it, and one sentence. */
@@ -523,7 +524,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         else { if (save.num("jday") != runDay) { if (runDay > save.num("jday")) { save.num("jday", runDay); save.num("jbest", sc) } } else save.num("jbest", max(save.num("jbest"), sc)); ledger.score(board, sc); save.reached = max(save.reached, sim.depth) }
         if (!counted && sim.time > 3f) { counted = true; save.runs++ }
         records.write(t)
-        val g = progress.bank(t, runDay, maiden); gained += g.done; if (g.newSeal) sealNow = true
+        val g = progress.bank(t, runDay, maiden); gained += g.done; if (g.newSeal) sealNow = true; if (g.week != null) weekNow = g.week
         save.flush()
         Gdx.app.log("StarRipper", "SR written points=${progress.points} best=${save.best} missions=${progress.missionsDone}")
     }
@@ -681,7 +682,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (near != null) { val m = near.first; return Triple("MISSION", num(min(progress.have(m, t), m.need)) + " / " + num(m.need) + " " + unit(m.count), near.second) }
         return null
     }
-    private fun unit(c: Count) = when (c) { Count.STARS -> "stars"; Count.ARMORED -> "armored"; Count.TWINS -> "twins"; Count.PULSARS -> "pulsars"; Count.GHOSTS -> "ghosts"; Count.PERFECT -> "perfect"; Count.GREAT -> "great"; Count.CLOSE -> "close"; Count.GIANTS, Count.WILD, Count.CLEAN, Count.DAILY -> "giants"; Count.HUNTERS -> "hunters"; Count.DODGES -> "dodged"; Count.DANGER -> "danger"; Count.WONDERS -> "seen"; Count.GOLD -> "golden"; Count.FINISH, Count.HARD -> "journey"
+    private fun unit(c: Count) = when (c) { Count.STARS -> "stars"; Count.ARMORED -> "armored"; Count.TWINS -> "twins"; Count.PULSARS -> "pulsars"; Count.GHOSTS -> "ghosts"; Count.PERFECT -> "perfect"; Count.GREAT -> "great"; Count.CLOSE -> "close"; Count.GIANTS, Count.WILD, Count.CLEAN, Count.DAILY -> "giants"; Count.HUNTERS -> "hunters"; Count.SERPENTS -> "serpents"; Count.CUTS -> "cuts"; Count.DODGES -> "dodged"; Count.DANGER -> "danger"; Count.WONDERS -> "seen"; Count.GOLD -> "golden"; Count.FINISH, Count.HARD -> "journey"
         Count.HOLE_SECONDS, Count.SECONDS -> "s"; Count.CHAIN -> "chain"; Count.ROW -> "in a row"; Count.MASS -> "mass"; Count.SCORE -> ""; Count.GALAXY -> "galaxy" }
 
     /** What is near you is no mystery any more: the guide shows it from now on. */
@@ -693,7 +694,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             when { o.kind == Kind.PULSAR -> { met(3); met(9) }; o.kind == Kind.COMET -> met(10); o.kind == Kind.WELL -> met(11); o.host != null -> met(8); o.twin != null -> met(2); o.ghost -> met(4)
                 o.kind == Kind.GIANT && !daily -> { if (sim.depth < Galaxies.all.size) met(20 + sim.depth); if (o.plates) met(12); if (o.beams) met(9) } }
         }
-        if (sim.pack.all.isNotEmpty()) met(13); if (sim.level >= Step.BURN.level) met(14); for (k in 0..3) if (sim.rare.seen shr k and 1 == 1) met(15 + k)
+        if (sim.pack.all.isNotEmpty()) met(13); if (sim.trail.it != null) met(19); if (sim.level >= Step.BURN.level) met(14); for (k in 0..3) if (sim.rare.seen shr k and 1 == 1) met(15 + k)
         if (v != save.seen) save.seen = v
     }
 
@@ -800,7 +801,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             // the three signs: red numbers cost you, gold words cost them, and pale blue means that this touch did nothing
             Ev.GRAZE -> { val gone = e.value > 1.5f; a?.play("clang", if (gone) 0.16f else 0.40f, if (gone) 12f else -5f, p); buzz(20, 0.4f); floaters += Floater(if (gone) "FADED" else "SAFE", e.x, e.y, false, 0.72f, 0.80f, 0.98f) }
             Ev.SCORCH -> { a?.play("hit", 0.9f, -2f, p); buzz(160, 1f); hitGlow = 2.0f; lost(e); val (t, n) = why(Cause.NOVA); say(t, n, 2.0f) }
-            Ev.BITE -> { a?.play("hit", 0.95f, -3f, p); a?.play("snap", 0.6f, -5f, p); buzz(180, 1f); hitGlow = 2.4f; lost(e); val (t, n) = why(Cause.HUNTER); say(t, n, 2.0f) }
+            Ev.BITE -> { a?.play("hit", 0.95f, -3f, p); a?.play("snap", 0.6f, -5f, p); buzz(180, 1f); hitGlow = 2.4f; lost(e); val (t, n) = why(if (e.n == 1) Cause.SERPENT else Cause.HUNTER); say(t, n, 2.0f) }
             Ev.DODGE -> { a?.play("skim", 0.85f, 5f, p); buzz(24, 0.7f); floaters += Floater("DODGED +${num(e.value.toLong())}", e.x, e.y, true, 0.65f, 1f, 0.85f) }
             Ev.NOVA -> { a?.play("boom", 0.75f, -5f, p); if (sim.training && sim.cause == Cause.NOVA && sim.safe > 0.98f) { buzz(160, 1f); hitGlow = 2.0f; val (t, n) = why(Cause.NOVA); say(t, n, 2.0f) } else buzz(40, 0.5f) }
             Ev.WONDER -> { a?.play("wonder", 0.9f); buzz(120, 0.6f); val w = Wonder.values()[e.value.toInt()]; val soon = pending(Meets.of(w)); say(w.title, if (soon) "" else w.line, if (soon) 1.2f else 2.8f, "RARE") }
@@ -810,6 +811,14 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             Ev.JUMP -> { a?.play("warp", 0.9f, 5f); buzz(260, 1f); say("THROUGH!", "Five stars closer to the giant, and nothing behind you", 2.2f) }
             Ev.FINISH -> { a?.play("wonder", 1f); a?.play("giant", 0.8f, -3f); buzz(500, 1f); firstFinish = !ledger.hardOpen; ledger.finish(sim.setup.hard); save.flush() }
             Ev.CLUNG -> { buzz(40, 0.6f); if (e.value < 3f) say(if (e.value < 2f) "LIKE THAT" else "NOW YOU", "Keep your thumb down until the star breaks", 2.4f) }
+            Ev.SERPENT -> { a?.play("slither", 0.85f, 0f, p); buzz(90, 0.5f); if (!pending(19) && sim.trail.broken + sim.trail.shaken + sim.trail.bites == 0 && tutor == null) later = "THE SERPENT" to "Break stars to throw it back. A full circle cuts it" }
+            Ev.SERPENT_NEAR -> { a?.play("hiss", 0.95f, 0f, p); buzz(70, 0.9f); floaters += Floater("RIGHT BEHIND YOU", e.x, e.y, true, 1f, 0.42f, 0.30f) }
+            Ev.SERPENT_BACK -> { a?.play("latch", 0.35f, -5f, p); floaters += Floater("IT FALLS BACK", e.x, e.y, false, 1f, 0.80f, 0.45f) }
+            Ev.SERPENT_CUT -> { a?.play("slice", 0.95f, (if (e.n == 0) 5f else 0f), p); buzz(80, 1f); if (e.n > 0) floaters += Floater("CUT! ${e.n} TO GO", e.x, e.y, true, 1f, 0.80f, 0.45f) }
+            Ev.SERPENT_DOWN -> { a?.play("smack", 0.85f, -4f, p); a?.play("giant", 0.6f, 5f, p); a?.play("perfect", 0.6f, -5f, p); buzz(220, 1f); say("SERPENT CUT DOWN", "You swung round into its trail. Another will come", 1.7f) }
+            Ev.WIND -> { a?.play("evolve", 0.45f, 4f, p); buzz(120, 0.7f); later = "SECOND WIND" to "You got small. The next 3 stars feed you double" }
+            Ev.WIND_STAR -> { a?.play("power", 0.55f, 3f + 2f * (2 - e.n), p); floaters += Floater("FED DOUBLE", e.x, e.y, true, 0.50f, 1f, 0.70f) }
+            Ev.SERPENT_LOST -> { a?.play("skim", 0.6f, -3f, p); floaters += Floater("IT GAVE UP", e.x, e.y, true, 0.65f, 1f, 0.85f) }
             Ev.CHAIN_LOST -> {}
         }
     }
@@ -834,7 +843,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         for (i in doors.indices) {
             val (t, p) = doors[i]; val x = m + i * (tw + gap)
             if (ui.secondary(t, x, by, tw, th, ui.small)) { if (p == null) learn() else { pages.open(p); click() }; return }
-            if (if (p == null) !save.taught && save.runs > 0 else save.runs > 0 && pages.fresh(p)) ui.dot(x + tw - 16f * u, by + th - 10f * u, beat)
+            if (if (p == null) !save.taught && save.runs > 0 else save.runs > 0 && (pages.fresh(p) || p == Pages.Page.MISSIONS && progress.week.fresh(today()))) ui.dot(x + tw - 16f * u, by + th - 10f * u, beat)
         }
         by += th + 26f * u
         // today's sky
@@ -891,9 +900,20 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             val f = it.next(); f.t += real
             if (f.t > 0.95f) { it.remove(); continue }
             val k = min(1f, f.t * 9f); val a = min(1f, (0.95f - f.t) * 3f)
-            val font = if (f.big) ui.big else ui.mid; val room = ui.width(f.text, font) / 2 + 24f * u          // never cut off at the edge
+            val font = if (f.big) ui.big else ui.mid
+            val sign = if (f.r > 0.95f && f.g < 0.45f) -1 else if (f.r > 0.95f && f.g == 0.80f) 1 else if (f.b > 0.97f && f.r == 0.72f) 2 else 0
+            val room = ui.width(f.text, font) / 2 + (if (sign != 0) font.capHeight * 1.45f else 0f) + 24f * u          // never cut off at the edge
             val fx0 = sx(f.x).coerceIn(min(room, w / 2), max(w - room, w / 2)); val fy0 = (sy(f.y) + (40f + 90f * f.t) * u).coerceIn(ui.bottom + 190f * u, top - 230f * u).let { y -> if (mode == Mode.PLAY && bannerTime < bannerLong && y > ui.h * 0.735f - 165f * u) ui.h * 0.735f - 165f * u else y }
-            ui.text(f.text, font, fx0 - 400f * u, fy0, 800f * u, Align.center, f.r, f.g, f.b, a, 0.7f + 0.3f * k)
+            f.px = fx0; f.half = room - 14f * u; f.py = fy0 - max(0f, f.low)
+            if (f.low < 0f) {          // two things said in the same place stand below each other, not on top
+                f.low = 0f; var again = true
+                while (again) { again = false; for (o in floaters) if (o !== f && o.low >= 0f && o.py >= 0f && abs(o.px - f.px) < o.half + f.half && abs(o.py - f.py) < 60f * u) { f.low += f.py - (o.py - 62f * u); f.py = o.py - 62f * u; again = f.low < 400f * u } }
+            }
+            // and a shape beside it for people who see these colours alike: pointing down, it cost you; pointing up, it cost them; a ring, nothing happened
+            if (sign != 0) { val z = font.capHeight * (0.7f + 0.3f * k); val cy = f.py - z / 2; val cx = fx0 - ui.width(f.text, font) * (0.7f + 0.3f * k) / 2 - z * 0.95f
+                if (sign == 2) ui.panel(cx - z * 0.42f, cy - z * 0.42f, z * 0.84f, z * 0.84f, z, 0f, 0f, 0f, 0f, f.r, f.g, f.b, a, z * 0.17f)
+                else for (side in -1..1 step 2) ui.panel(cx + side * z * 0.24f - z * 0.42f, cy - z * 0.10f, z * 0.84f, z * 0.24f, z * 0.12f, f.r, f.g, f.b, a, 0f, 0f, 0f, 0.7f * a, 2f * u, 0f, 0f, side * sign * -0.80f) }
+            ui.text(f.text, font, fx0 - 400f * u, f.py, 800f * u, Align.center, f.r, f.g, f.b, a, 0.7f + 0.3f * k)
         }
         val lessonNow = tutor
         if (gone > 0f && lessonNow == null) {
@@ -954,6 +974,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             ui.panel(mark - 2f * u, my - 7f * u, 4f * u, mh + 14f * u, 2f, 1f, 1f, 1f, 0.85f * gone)
             ui.text(if (low) "STARVING" else "MASS ${sim.mass.toInt()}", ui.small, mx + 6f * u, my + 70f * u, mw, Align.left, if (low) 1f else 0.9f, if (low) 0.45f else 0.88f, if (low) 0.4f else 1f, gone, 0.82f)
             val last = hits == 0; val hot = hitGlow > 0f && sin(wall * 18f) > -0.2f
+            if (sim.wind > 0) { val t = if (sim.wind == 1) "NEXT STAR FEEDS DOUBLE" else "NEXT ${sim.wind} STARS FEED DOUBLE"; val pw = ui.width(t, ui.small) * 0.82f + 44f * u; val py = my + 92f * u
+                ui.panel(w / 2 - pw / 2, py, pw, 50f * u, 50f * u, 0.02f, 0.14f, 0.09f, 0.85f * gone, 0.45f, 1f, 0.68f, gone, 2.5f * u, 12f * u * gone, 0.4f); ui.text(t, ui.small, w / 2 - pw / 2, py + 25f * u + ui.small.capHeight * 0.41f, pw, Align.center, 0.70f, 1f, 0.84f, gone, 0.82f) }
             if (lessonNow == null) ui.text(if (last) "Next crash ends it" else if (hits == 1) "Can take 1 crash" else "Can take $hits crashes", ui.small, mx, my + 70f * u, mw - 6f * u, Align.right, if (last || hot) 1f else 0.82f, if (last) 0.45f else if (hot) 0.75f else 0.80f, if (last) 0.35f else if (hot) 0.55f else 0.95f, gone, 0.82f)
         }
         sim.giant?.let { g ->
@@ -974,6 +996,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (mode == Mode.PLAY && !sim.waiting) {
             saidN = 0
             for (h in sim.pack.all) if (h.mood != Hunter.Mood.LEAVE) point(h.x, h.y, h.r, if (h.mood == Hunter.Mood.AIM) "IT AIMS" else "HUNTER", 1f, 0.24f, 0.12f, if (h.mood == Hunter.Mood.AIM) 1.25f else 0.85f)
+            sim.trail.it?.let { b -> if (!b.leaving) point(sim.trail.x(b.lag), sim.trail.y(b.lag), sim.trail.wide(), "SERPENT", 0.30f, 1f, 0.62f, 0.95f) }
             for (h in sim.pack.all) if (h.open) open(h)
             clocks()
             sim.rare.golden?.let { if (!it.dead) point(it.x, it.y, it.r, "GOLD", 1f, 0.78f, 0.25f, 1f) }
@@ -1111,6 +1134,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         Cause.COMET -> "A COMET HIT YOU" to "The dashes show where it flies"
         Cause.WELL -> "CRASHED INTO A ROGUE HOLE" to "It pulls you in. Swing wide around it"
         Cause.HUNTER -> "THE HUNTER BIT YOU" to "When its line turns solid, change what you are doing"
+        Cause.SERPENT -> "THE SERPENT CAUGHT YOU" to "Break stars to throw it back, or swing a full circle and cut it"
         Cause.NOVA -> "A STAR BLEW UP ON YOU" to "When a red ring closes on a star, leave the big circle"
         Cause.PLATE -> "CRASHED INTO A PLATE" to "Plates stand higher than its skin. Let go before one comes round"
         else -> "YOU STARVED" to "You shrink all the time. Keep ripping"
@@ -1304,7 +1328,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
         // the picture, as large as the screen allows above the words and buttons
         val news = record != null && !newBest && gained.size + gifts.size < 3          // a new best score says it all
-        val g = goal; val extra = gained.size.coerceAtMost(2) + gifts.size.coerceAtMost(2) + (if (sealNow) 1 else 0) + (if (news) 1 else 0)
+        val g = goal; val extra = gained.size.coerceAtMost(2) + gifts.size.coerceAtMost(2) + (if (sealNow) 1 else 0) + (if (weekNow != null) 1 else 0) + (if (news) 1 else 0)
         val need = (842f + 50f * extra) * u + ui.bottom
         val ih = min(ui.top - need, (w - 64f * u) * Painting.H / Painting.W).coerceAtLeast(300f * u); val iw = ih * Painting.W / Painting.H
         val ix = (w - iw) / 2; val iy = ui.top - ih
@@ -1331,6 +1355,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         ui.center(end, ui.small, y, 1f, 0.70f, 0.52f, 1f, min(0.92f, (w - 60f * u) / (ui.width(end, ui.small) + 1f))); y -= 46f * u
         // what this run brought
         fun won(t: String, r: Float, g: Float, b: Float) { ui.center(t, ui.small, y, r, g, b, min(1f, max(0f, modeTime * 2f - 1f)), min(1f, (w - 60f * u) / (ui.width(t, ui.small) + 1f))); y -= 50f * u }
+        weekNow?.let { won(if (it.finished) "This week's goal is done. You lit a star!  +${it.points}" else (if (it.third == 1) "A third" else "Two thirds") + " of this week's goal done  +${it.points}", 0.55f, 0.92f, 1f) }
         if (sealNow) won("Today's seal earned", 0.65f, 1f, 0.8f)
         if (news) record?.let { won("Record: ${it.news.replaceFirstChar { c -> c.lowercase() }}, " + pages.show(it), 0.70f, 0.95f, 1f) }
         for (q in gained.take(2)) won("Mission done: ${q.text}  +${q.points}", 1f, 0.80f, 0.42f)

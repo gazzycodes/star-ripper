@@ -71,7 +71,7 @@ class Pack(private val s: Sim, seed: Long) {
     fun step(dt: Float) {
         val level = s.level
         idle += dt
-        val most = if (s.training) (if (s.drill.hunter) 1 else 0) else if (s.giant != null && level < Step.PACK.level) 0 else Heat.hunters(level) + (if (Twist.HUNTED in s.galaxy.twists) 1 else 0)
+        val most = if (s.training) (if (s.drill.hunter) 1 else 0) else if (s.giant != null && level < Step.PACK.level) 0 else max(0, Heat.hunters(level) + (if (Twist.HUNTED in s.galaxy.twists) 1 else 0) - (if (s.trail.it != null && level < 8) 1 else 0))          // at first the serpent comes alone
         if (all.count { it.mood != Hunter.Mood.LEAVE } < most) {
             backIn -= dt
             if (backIn <= 0f && s.safe <= 0f) {

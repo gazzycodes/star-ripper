@@ -4,7 +4,7 @@ package com.uruj.starripper.sim
  *  With one lesson from [practice] it is the practice sky of the guide. */
 class Tutor(seed: Long, private val course: List<Lesson> = lessons, /** The guide entry being practised, or -1 for the tutorial. */ val entry: Int = -1) {
     /** What counts as done in a lesson. */
-    enum class Aim { BURST, TIMED, GREAT, GIANT, FULL, HUNTER, TWINS, PULSAR, GHOST, NERVE, BURNING, DODGE }
+    enum class Aim { BURST, TIMED, GREAT, GIANT, FULL, HUNTER, TWINS, PULSAR, GHOST, NERVE, BURNING, DODGE, CUT }
     class Lesson(val title: String, val line: String, val need: Int, val word: String, val drill: Drill, val aim: Aim = Aim.BURST, val layers: Int = 0, val mass: Float = Tuning.START_MASS,
                  /** Said after something hurt you. */ val hurt: String = "", /** Shows your mass. */ val bar: Boolean = false, /** The world slows while the ring closes. */ val slow: Boolean = false)
 
@@ -40,6 +40,7 @@ class Tutor(seed: Long, private val course: List<Lesson> = lessons, /** The guid
             12 to giant(5, "Dark plates circle it. The ring counts them in, so trust the ring.", "That was a plate, or too late. Trust the ring."),
             13 to Lesson("THE HUNTER", "When its line turns solid, change what you are doing. After the lunge it lies open: fly right into it. A star that bursts beside it hurts it too.", 2, "hunters", Drill(hunter = true), Aim.HUNTER, mass = 24f, hurt = "It got you. Move the moment its line turns solid."),
             14 to Lesson("BURNING STAR", "Red heat grows until it fills the circle, then it blows. Hold it and the clock stops: rip it, or leave the circle.", 4, "stars", Drill(burning = 1f), Aim.BURNING, hurt = "It blew up on you. Rip it sooner, or get out of the circle."),
+            19 to Lesson("THE SERPENT", "It swims along your own path. Hold a star for one full circle, and you cut right through its body. Do it twice.", 2, "cuts", Drill(serpent = true, sky = sky(0)), Aim.CUT, mass = 24f, hurt = "It caught you. Break stars to throw it back, or turn sooner."),
             20 to giant(0, "Dive in, let go on the ring, turn back and dive again.", "Let go when the rings meet, then turn back to it."),
             21 to giant(1, "Dive just after its moon has passed you.", "Watch the moon as well as the ring."),
             22 to giant(2, "It fires from both ends. The dashed line comes first.", "Leave when its dashed line sweeps toward you."),
@@ -91,6 +92,7 @@ class Tutor(seed: Long, private val course: List<Lesson> = lessons, /** The guid
             Aim.GHOST -> { if (e.type == Ev.BURST && s?.ghost == true) { have++; hint = "" }; if (e.type == Ev.FADED) hint = "It faded. Grab one that has just lit up." }
             Aim.NERVE -> if (e.type == Ev.NERVE) { have++; hint = "" }
             Aim.BURNING -> if (e.type == Ev.BURST && s != null && s.fuse < 90f) { have++; hint = "" }
+            Aim.CUT -> { if (e.type == Ev.SERPENT_CUT) { have++; hint = "" }; if (e.type == Ev.SERPENT_NEAR) hint = "Its jaws are right behind you. Break a star, or hold on and swing round." }
             Aim.FULL -> {}
         }
         if (l.hurt.isNotEmpty() && (e.type == Ev.HIT || e.type == Ev.BEAM || e.type == Ev.COMET || e.type == Ev.BITE || (e.type == Ev.NOVA && sim.cause == Cause.NOVA && sim.safe > 0.98f))) hint = l.hurt

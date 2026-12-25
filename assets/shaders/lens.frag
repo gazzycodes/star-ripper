@@ -24,8 +24,9 @@ vec3 diskLight(vec3 h, float r, vec3 rayDir) {
     vec3 e2 = cross(u_normal, e1);
     float a = atan(dot(h, e2), dot(h, e1)) * 0.159155;
     float spin = u_time * 1.15 / pow(r * 0.42, 1.5);
-    float n1 = texture(u_noise, vec2(a * 2.0 + spin * 0.5, r * 0.085)).r;
-    float n2 = texture(u_noise, vec2(a * 4.0 + spin * 0.9, r * 0.30 + 0.3)).g;
+    float lod = clamp(log2(NOISE * u_view.x / float(textureSize(u_scene, 0).x) / u_rs * 4.0 / (6.2832 * r)), 0.0, 5.0);          // worked out: rays next to each other take different ways, so their difference says nothing
+    float n1 = textureLod(u_noise, vec2(a * 2.0 + spin * 0.5, r * 0.085), max(lod - 1.0, 0.0)).r;
+    float n2 = textureLod(u_noise, vec2(a * 4.0 + spin * 0.9, r * 0.30 + 0.3), lod).g;
     float rings = 0.55 + 0.45 * sin(r * 7.5 + n1 * 5.0);
     float dens = (0.30 + 1.25 * n1 * n1 + 1.5 * pow(n2, 3.0)) * (0.65 + 0.35 * rings);
     dens *= smoothstep(0.0, 0.07, x) * pow(1.0 - x, 1.5);
@@ -70,7 +71,7 @@ void main() {
             vec3 p = vec3(d / u_rs, 11.0), v = vec3(0.0, 0.0, -1.0);
             vec3 L = cross(p, v); float h2 = dot(L, L);
             float side = dot(p, u_normal);
-            bool fell = false;
+            bool fell = false; int seen = 0;
             for (int i = 0; i < 44; i++) {
                 float r2 = dot(p, p), r = sqrt(r2);
                 if (r < 1.0) { fell = true; break; }
@@ -80,7 +81,8 @@ void main() {
                 v += acc * st;
                 vec3 np = p + v * st;
                 float ns = dot(np, u_normal);
-                if (side * ns < 0.0) {
+                if (side * ns < 0.0 && seen < 3) {          // the light of later turns is a line thinner than a pixel, and only glitters
+                    seen++;
                     vec3 hit = mix(p, np, side / (side - ns));
                     vec3 e = diskLight(hit, length(hit), normalize(v)) * u_disk;
                     light += e * through;
@@ -90,7 +92,9 @@ void main() {
             }
             if (fell) { through = 0.0; }
             else {
-                vec2 ex = (p.xy + v.xy / max(-v.z, 0.12) * max(u_bend - 3.0, 0.5)) * u_rs - d;
+                vec2 ex = (p.xy + v.xy / max(-v.z, 0.12) * max(p.z + 9.0 + max(u_bend - 3.0, 0.5), 0.0)) * u_rs - d;          // measured from one plane for every ray, or the sky behind would break where rays need a step more
+                float pb = u_view.x / float(textureSize(u_scene, 0).x) / u_rs;
+                through *= smoothstep(2.598, 2.598 + 2.0 * pb, b);          // the rim of the shadow, soft over two pixels
                 bend = mix(ex, bend, smoothstep(6.0, 10.0, b));
             }
             // the photon ring
@@ -105,7 +109,10 @@ void main() {
     vec3 c;
     if (ca > 0.02) {
         vec2 k = off / u_view * 0.18 * min(ca, 1.0);
-        c = vec3(texture(u_scene, uv + k).r, texture(u_scene, uv).g, texture(u_scene, uv - k).b);
+        float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
+        vec3 sum = vec3(0.0); c = vec3(0.0);
+        for (int i = 0; i < 9; i++) { float q = (float(i) + j) / 4.0 - 1.0; vec3 w = clamp(vec3(0.5 + q, 1.0 - abs(q) * 1.1, 0.5 - q), 0.0, 1.0); w *= w; c += textureLod(u_scene, uv + k * q, 0.0).rgb * w; sum += w; }
+        c /= sum;
     } else c = texture(u_scene, uv).rgb;
     o = vec4(c * through + light, 1.0);
 }

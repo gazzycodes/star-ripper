@@ -25,6 +25,8 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.14.3" }
+      - name: No shader may leave early before it measures a pixel
+        run: python3 tools/check_shaders.py
       - name: Test and build
         run: gradle --no-daemon :core:test :android:assembleRelease :android:assembleDebug
       - name: And once the way a store build is made, without the flight log

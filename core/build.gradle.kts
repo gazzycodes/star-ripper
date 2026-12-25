@@ -7,3 +7,4 @@ dependencies {
     api("com.badlogicgames.gdx:gdx-freetype:$gdx")
     testImplementation("junit:junit:4.13.2")
 }
+tasks.withType<Test> { maxParallelForks = 3 }

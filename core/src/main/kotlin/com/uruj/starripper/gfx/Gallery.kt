@@ -34,7 +34,7 @@ class Gallery(private val r: Renderer, val cols: Int, val rows: Int, private val
     private fun cx(i: Int) = ((i % cols) + 0.5f) * cw
     private fun cy(i: Int) = (rows - 1 - (i / cols) + 0.5f) * ch
 
-    fun clear() { s.stars.clear(); s.pack.all.clear(); s.giant = null; hole = null; hoops.clear(); tails.clear() }
+    fun clear() { s.stars.clear(); s.pack.all.clear(); s.trail.clear(); coil = null; s.giant = null; hole = null; hoops.clear(); tails.clear() }
 
     /** Puts the picture of one guide entry into cell [i]. */
     fun entry(i: Int, id: Int) {
@@ -60,6 +60,7 @@ class Gallery(private val r: Renderer, val cols: Int, val rows: Int, private val
             16 -> sun(2.1f, Rgb(1.9f, 1.15f, 0.22f)).golden = true
             17 -> { sun(2.7f, Rgb(1f, 0.7f, 0.4f), Kind.WELL) }
             18 -> { sun(2.0f, Rgb(0.18f, 0.55f, 1.3f), Kind.WELL) }
+            19 -> coil = x to y
             in 20..25 -> { val q = g[id - 20]; val o = sun(2.9f, q.giant, Kind.GIANT); o.layers = 4; o.h = 1f
                 if (id == 21) sun(0.85f, q.giant, Kind.CINDER).also { it.host = o; it.cx = x; it.cy = y; it.orbit = 5.1f; it.turn = 0.8f }
                 if (id == 22) { o.beams = true; o.beamPeriod = 3.2f; o.beamAngle = 0.7f; o.turn = 0.3f }
@@ -67,11 +68,15 @@ class Gallery(private val r: Renderer, val cols: Int, val rows: Int, private val
                 if (id == 25) { o.plates = true; o.layers = 2 } }
         }
     }
+    private var coil: Pair<Float, Float>? = null
+    private val beast = com.uruj.starripper.sim.Serpent(3, 0.4f, 0.12f)
     fun tail(i: Int, l: Look) { tails += Triple(l, cx(i), cy(i)) }
 
     fun draw(dt: Float) {
         t += dt
         for (h in s.pack.all) { h.look = 2.9f + 0.35f * sin(t * 0.7f); h.ready = 0.5f + 0.5f * sin(t * 1.3f) }
+        coil?.let { (x, y) -> beast.ready = 0.45f + 0.45f * sin(t * 1.3f); beast.lag = 0.1f          // it swims a lying eight
+            s.trail.stage(beast) { ago -> val q = t * 1.5f - ago * 4.6f; x + 3.9f * sin(q) to y + 2.1f * sin(2f * q) } }
         for (o in s.stars) {
             o.age += dt
             if (o.ghost) { o.ghostClock = (o.ghostClock + dt) % Tuning.GHOST_ROUND }

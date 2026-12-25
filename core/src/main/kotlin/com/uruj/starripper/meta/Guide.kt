@@ -18,6 +18,7 @@ object Guide {
     )
     val dangers = listOf(
         Entry(13, "THE HUNTER", "Fly into it while its blue ring shows, burst a star beside it, or let it crash into one. Else your touch does nothing.", 0),
+        Entry(19, "THE SERPENT", "From danger 6. Swims along the path you flew. Breaking stars throws it back, a full circle cuts it where you touch it.", 0),
         Entry(14, "BURNING STAR", "From danger 5. When a red ring closes on a star, rip it or leave the big circle: it explodes.", 0),
         Entry(6, "HUNGER", "You shrink all the time, faster with every danger level. At nothing the run is over. A PERFECT stops it for a moment.", 0),
         Entry(7, "DEAD STAR", "Dark, with red cracks. Never food. It holds you for one swing, then falls apart. Touching it is a crash.", 0),

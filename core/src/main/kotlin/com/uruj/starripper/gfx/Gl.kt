@@ -26,7 +26,7 @@ object Gl {
     fun shader(vert: String, frag: String): ShaderProgram {
         // Drivers may drop an input they find unused. By default libGDX then throws when we set it, so a harmless difference becomes a crash.
         ShaderProgram.pedantic = false
-        val h = head()
+        val h = head() + "#define NOISE ${Noise.N}.0\n"
         val p = ShaderProgram(h + Gdx.files.internal("shaders/$vert.vert").readString(), h + Gdx.files.internal("shaders/$frag.frag").readString())
         if (!p.isCompiled) throw IllegalStateException("shader $vert/$frag: ${p.log}")
         return p
@@ -117,10 +117,13 @@ class Bloom(private val full: FullScreen) : Disposable {
 
 /** Textures of tileable noise, made once at start so there is nothing to download or ship. */
 object Noise {
-    private const val N = 256
+    const val N = 512
 
     fun fields(): Texture {
-        val r = fbm(4, 6, 11, false); val g = fbm(5, 5, 57, true); val b = fbm(4, 6, 93, false); val a = fbm(9, 4, 171, true)
+        // four pictures at once, or a slow phone would wait for them
+        val all = arrayOfNulls<FloatArray>(4); val jobs = arrayOf({ fbm(4, 7, 11, false) }, { fbm(5, 6, 57, true) }, { fbm(4, 7, 93, false) }, { fbm(9, 5, 171, true) })
+        jobs.mapIndexed { i, j -> Thread { all[i] = j() }.apply { start() } }.forEach { it.join() }
+        val r = all[0]!!; val g = all[1]!!; val b = all[2]!!; val a = all[3]!!
         val p = Pixmap(N, N, Pixmap.Format.RGBA8888)
         val buf = p.pixels
         for (i in 0 until N * N) { buf.put(byte(r[i])); buf.put(byte(g[i])); buf.put(byte(b[i])); buf.put(byte(a[i])) }

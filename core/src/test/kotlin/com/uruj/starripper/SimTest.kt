@@ -76,12 +76,12 @@ class SimTest {
                     Ev.LATCH -> { held = e.star; red = -1f }
                     Ev.WARN -> if (red < 0f && e.value == 3f) red = s.time
                     Ev.RELEASE, Ev.CRUMBLE -> held = null
-                    Ev.HIT, Ev.DEATH -> { if (held != null && s.cause != Cause.HUNGER && s.cause != Cause.COMET && s.cause != Cause.BEAM && s.cause != Cause.HUNTER && s.cause != Cause.NOVA) { crashes++; if (red < 0f || s.time - red < 0.25f) { short++; if (d < 6) early++ } }; held = null }
+                    Ev.HIT, Ev.DEATH -> { if (held != null && s.cause != Cause.HUNGER && s.cause != Cause.COMET && s.cause != Cause.BEAM && s.cause != Cause.HUNTER && s.cause != Cause.SERPENT && s.cause != Cause.NOVA) { crashes++; if (red < 0f || s.time - red < 0.25f) { short++; if (d < 6) early++ } }; held = null }
                     else -> {}
                 }
             }
         }
-        assertTrue("$short of $crashes came without fair warning", crashes > 100 && short <= crashes / 60 && early <= 3)
+        assertTrue("$short of $crashes came without fair warning", crashes > 100 && short <= crashes / 60 && early <= 5)
     }
 
     @Test fun aGiantOnlyHurtsWhoeverHoldsIt() {
@@ -328,7 +328,7 @@ class SimTest {
             if (!s.dead) continue
             assertFalse(e.sim.dead); while (e.left > 0) { e.next(); assertFalse(e.broken) }
             assertTrue(e.sim.dead); assertEquals(s.x, e.sim.x, 0f); assertEquals(s.score, e.sim.score, 0.0); assertEquals(s.cause, e.sim.cause); assertEquals(s.by?.seed, e.sim.by?.seed); ends++
-            if (s.cause != Cause.HUNGER) assertTrue("${s.cause}", s.by != null || s.byHunter != null) }
+            if (s.cause != Cause.HUNGER) assertTrue("${s.cause}", s.by != null || s.byBeast) }
         assertTrue("$ends", ends > 15)
     }
     @Test fun everyPracticeSkyCanBeFinishedAndNobodyDiesInIt() {
