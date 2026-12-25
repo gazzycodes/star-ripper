@@ -106,7 +106,7 @@ class Star(var x: Float, var y: Float, val r0: Float, val kind: Kind, val color:
 
 enum class Ev { AHEAD, LATCH, RELEASE, BURST, SWALLOW, CRUMBLE, HIT, TIMED, WARN, EVOLVE, DEVOLVE, DEATH, GIANT_WAKES, GIANT_LAYER, WARP, OFFER, POWER, BEAM, TWINS, SAVED, CHAIN_LOST, COMET, NERVE, SHELL, REGROW, HURL, FADED, WAYS, ROUTE, ECHO, DANGER, HUNTER, HUNTER_AIMS, HUNTER_LOCKS, HUNTER_LUNGES, HUNTER_HURT, HUNTER_DOWN, BITE, DODGE, NOVA, WONDER, WONDER_ENDS, SPARK, GOLD, JUMP, FINISH, CLUNG }
 
-class Event(val type: Ev, val x: Float, val y: Float, val value: Float, val star: Star?, val vx: Float = 0f, val vy: Float = 0f)
+class Event(val type: Ev, val x: Float, val y: Float, val value: Float, val star: Star?, val vx: Float = 0f, val vy: Float = 0f, val n: Int = 0)
 
 /** Why the last hit or the end came, so the game can say it plainly. */
 enum class Cause { NONE, HUNGER, GIANT, HEAVY, STAR, CINDER, TWIN, MOON, BEAM, COMET, WELL, PLATE, HUNTER, NOVA }
@@ -1125,9 +1125,9 @@ class Sim(val setup: Setup) {
         gain((30.0 + s.r0 * 25.0) * chain * (if (oneGo) 1.5 else 1.0) * (if (s.kind == Kind.PULSAR) 3.0 else if (s.dense) 2.0 else 1.0))
         splashes += Splash(s.x, s.y, s.r0, s.color, path.size)
         if (s === tether) release(true)
-        events += Event(Ev.BURST, s.x, s.y, s.r0, s, vx, vy)
+        events += Event(Ev.BURST, s.x, s.y, s.r0, s, vx, vy, chain)      // a crash in the same step sets the chain back to 0
         s.twin?.let { t -> twinBurst = t; twinAt = time; free(t) }
-        if (twinBurst === s && time - twinAt < 3f) { gain(300.0 * chain); feed(4f); twinBurst = null; events += Event(Ev.TWINS, s.x, s.y, 300f * chain, s) }
+        if (twinBurst === s && time - twinAt < 3f) { gain(300.0 * chain); feed(4f); twinBurst = null; events += Event(Ev.TWINS, s.x, s.y, 300f * chain, s, n = chain) }
         val blast = has(Power.BLAST)
         if (blast > 0) for (o in stars) if (!o.dead && o !== s && o.kind != Kind.CINDER) {
             val g = hypot(o.x - s.x, o.y - s.y) - o.r

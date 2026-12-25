@@ -368,6 +368,18 @@ class SimTest {
         }
         val met = (0 until 40).toList().parallelStream().mapToInt { play(it.toLong(), Thumb.AVERAGE, 0).rare.seen }.reduce(0) { a, b -> a or b }; assertEquals(15, met)
     }
+    /** A star can break in the very step in which you crash. The game once closed on that. */
+    @Test fun aStarThatBreaksWhileYouCrashStillCounts() {
+        val same = (0 until 160).toList().parallelStream().mapToInt { i ->
+            val s = Sim(Setup(i * 31L + 5)); val b = Bot(i * 7L, Thumb.AVERAGE); var n = 0
+            while (!s.dead && s.time < 400f) { s.step(b.press(s)); while (s.offer != null) s.choose(0); if (s.routes != null) s.take(0); if (s.finale) s.flyOn(true)
+                for (e in s.events) if (e.type == Ev.BURST || e.type == Ev.TWINS) { assertTrue(e.n >= 1); if (s.chain == 0) n++ }; s.events.clear() }
+            n
+        }.sum()
+        assertTrue("never came up in the test", same > 0)
+        val a = com.uruj.starripper.audio.AudioEngine(object : com.uruj.starripper.PcmOut { override val rate = 48000; override fun write(stereo: ShortArray, samples: Int) {}; override fun pause() {}; override fun resume() {}; override fun close() {} })
+        for (n in -3..40) a.bell(n, 1f, 0f)
+    }
     @Test fun hardIsHarder() {
         fun far(hard: Boolean): Int = (0 until 40).toList().parallelStream().mapToInt { i ->
             val s = Sim(Setup(i.toLong(), hard = hard)); val b = Bot(i.toLong(), Thumb.AVERAGE)

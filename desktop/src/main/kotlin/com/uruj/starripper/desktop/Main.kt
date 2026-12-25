@@ -9,7 +9,13 @@ import com.uruj.starripper.StarRipper
 
 class DesktopPlatform(private val sound: Boolean) : Platform {
     override fun openAudio(): PcmOut? {
-        if (!sound) return null
+        if (!sound) return object : PcmOut {      // no speaker, but every sound is still made, so a test finds what breaks in it
+            override val rate = 48000
+            override fun write(stereo: ShortArray, samples: Int) = Thread.sleep(samples / 2 * 1000L / 48000)
+            override fun pause() {}
+            override fun resume() {}
+            override fun close() {}
+        }
         val d = Gdx.audio.newAudioDevice(48000, false)
         return object : PcmOut {
             override val rate = 48000

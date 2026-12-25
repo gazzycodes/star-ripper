@@ -121,7 +121,7 @@ class MainActivity : AndroidApplication(), Platform {
             begin(0); useBot(Bot(3, Thumb.HOLDER)); drawing = false; yieldAll(sequence { while (mode != Mode.RESULT && mode != Mode.REPLAY) { repeat(30) { if (mode != Mode.RESULT && mode != Mode.REPLAY) frame(1 / 60f) }; yield(Unit) } }); if (mode != Mode.REPLAY) log("NO REPLAY"); yieldAll(wait("replay", 1.2f)); if (mode == Mode.REPLAY) press("Skip")
             drawing = false; yieldAll(sequence { while (mode != Mode.RESULT) { repeat(30) { if (mode != Mode.RESULT) frame(1 / 60f) }; yield(Unit) } }); yieldAll(wait("result", 8f)); log("all done")
         }.iterator()
-        override fun render() { super.render(); if (script.hasNext()) script.next() }
+        override fun render() { super.render(); com.badlogic.gdx.Gdx.graphics.isContinuousRendering = true; if (script.hasNext()) script.next() }      // a still page draws nothing until a finger comes, and no finger comes here
     }
 
     private fun currentHz(): Float {

@@ -51,7 +51,7 @@ class AudioEngine(private val out: PcmOut) {
     private val scale = intArrayOf(0, 3, 5, 7, 10)
     /** The bell for the nth rip in a chain: climbs the scale the music is in. */
     fun bell(chain: Int, gain: Float, pan: Float) {
-        val n = min(chain - 1, 14)
+        val n = (chain - 1).coerceIn(0, 14)
         play("bell", gain, (scale[n % 5] + 12 * (n / 5) - 12 + key).toFloat(), pan)
     }
 

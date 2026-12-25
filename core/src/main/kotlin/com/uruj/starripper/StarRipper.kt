@@ -650,12 +650,12 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
                 if (gripped < 0.24f && sim.ripping < 0.05f) { if (++shortTaps == (if (sim.setup.gentle) 3 else 5) && mode == Mode.PLAY && !sim.clinging) { say("HOLD LONGER", "Keep your thumb down until the star breaks", 2.4f); shortTaps = 0 } } else shortTaps = 0 }
             Ev.BURST -> {
                 val s = e.star!!
-                a?.bell(sim.chain, 0.42f, p * 0.6f)
+                a?.bell(e.n, 0.42f, p * 0.6f)
                 if (s.kind == Kind.GIANT) { a?.play("giant", 1.0f); buzz(420, 1f) }
                 else if (s.dense) { a?.play("layer", 0.55f, 5f, p); a?.play("boom", 0.6f, -2f, p); buzz(60, 1f) }
                 else { a?.play("boom", 0.40f + 0.06f * s.r0, 5f - s.r0 * 1.8f, p); buzz(34, 0.75f) }
                 chainPop = 1f
-                val pts = ((30.0 + s.r0 * 25.0) * sim.chain).toInt()
+                val pts = ((30.0 + s.r0 * 25.0) * e.n).toInt()
                 floaters += Floater("+$pts", e.x, e.y, false, 0.6f + s.color.r * 0.4f, 0.6f + s.color.g * 0.4f, 0.6f + s.color.b * 0.4f)
                 if (lesson == 2) { lesson = 3; lessonTime = 0f }
             }
@@ -680,7 +680,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
                 val (t, n) = why(sim.cause); say(t, n, 2.0f)
             }
             Ev.BEAM -> { a?.play("zap", 0.9f, 0f, p); buzz(110, 1f); hitGlow = 1.6f; floaters += Floater("-${e.value.toInt()} MASS", e.x, e.y, true, 0.55f, 0.80f, 1f); if (sim.giant == null || bannerTime > bannerLong) { val (t, n) = why(Cause.BEAM); say(t, n, 1.7f) } }
-            Ev.TWINS -> { a?.bell(sim.chain + 2, 0.5f, p); floaters += Floater("BOTH TWINS +${e.value.toInt()}", e.x, e.y, true, 0.6f, 1f, 0.85f) }
+            Ev.TWINS -> { a?.bell(e.n + 2, 0.5f, p); floaters += Floater("BOTH TWINS +${e.value.toInt()}", e.x, e.y, true, 0.6f, 1f, 0.85f) }
             Ev.SAVED -> { a?.play("power", 0.9f); buzz(260, 1f); hitGlow = 2.4f; say("SECOND LIFE", "That crash would have ended the run", 2.2f) }
             Ev.OFFER -> { a?.play("power", 0.55f, -5f); buzz(40, 0.5f) }
             Ev.POWER -> { a?.play("power", 0.95f); buzz(90, 0.9f); val w = Power.values()[e.value.toInt()]; say(w.title, w.line, 1.6f); if (sim.depth > sim.startDepth || sim.offer == null) later = name(sim.depth) to sim.galaxy.danger; if (sim.depth == sim.startDepth && sim.offer == null && sim.startDepth > 0) { later = name(sim.depth) to "Danger ${sim.level} from the start. ${sim.galaxy.danger}"; last = law() } }
