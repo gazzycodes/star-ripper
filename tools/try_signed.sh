@@ -49,7 +49,7 @@ press Journey && { shot 5_map; press START; waitfor "SR run started depth=0" "TH
 press Daily && { shot 5_daily; press Back; }
 press PLAY; waitfor "SR run started" "NO RUN STARTED"; log | grep -q "tutorial started" && bad "TUTORIAL FORCED ON AN OLD PLAYER"
 for i in $(seq 1 10); do hold 1300; sleep 0.3; [ $i = 3 ] && shot 6_playing; done; alive playing
-log | grep -q "SR result" && press AGAIN; hold 1500; sleep 2
+log | grep -q "SR result" && press PLAY_AGAIN; hold 1500; sleep 2
 adb shell input keyevent BACK; sleep 2; shot 7_paused
 if press Tutorial; then sleep 2; shot 8_tutorial_from_run; waitfor "tutorial started" "NO TUTORIAL"; adb shell input keyevent BACK; sleep 3; press Back_to; sleep 1; shot 9_run_waits; press RESUME; fi
 hold 1500
@@ -59,6 +59,19 @@ adb shell am kill $P; sleep 2; adb shell pidof $P >/dev/null && adb shell am for
 open; started; NOW=$(log | grep "SR started" | tail -1 | sed 's/.*points=\([0-9]*\) .*/\1/'); echo "points before the kill $WAS, after $NOW" | tee shots/points.txt
 [ -n "$WAS" ] && [ "$WAS" = "$NOW" ] || bad "POINTS LOST"
 shot 10_after_kill
+# the flight log: take it off the phone the way a player does, through Android's own file window, so it can be flown again on a computer
+press settings && { shot 18_settings; press Flight_log; sleep 2; shot 18_flight_log
+  adb shell rm -f /sdcard/Download/star-ripper-flights*; press Save_to_phone; sleep 8; shot 18_where_to
+  for t in 1 2 3 4; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    B=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -iE 'text="save"' | grep -o 'bounds="[^"]*"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+    [ -n "$B" ] && { set -- "$1" $B; adb shell input tap $((($2 + $4) / 2)) $((($3 + $5) / 2)); sleep 6; }
+    F=$(adb shell find /sdcard/Download /sdcard/Documents -name 'star-ripper-flights*' 2>/dev/null | tr -d '\r' | head -1); [ -n "$F" ] && break; sleep 3
+  done
+  shot 18_saved; [ -n "$F" ] && adb pull "$F" shots/flights.txt; grep -q "^END" shots/flights.txt 2>/dev/null && echo "FLIGHTS SAVED $(grep -c '^END' shots/flights.txt)" | tee shots/flights_saved.txt || bad "FLIGHTS NOT SAVED"
+  for t in 1 2 3; do log | grep "SR buttons" | tail -1 | grep -q DONE && break; open; sleep 4; done
+  press Send; sleep 6; shot 18_send; adb shell dumpsys activity activities | grep -iE "ResumedActivity" | grep -qiE "chooser|resolver|intentresolver" && echo "SHARE WINDOW OPENS" | tee shots/share.txt || bad "NO SHARE WINDOW"
+  adb shell input keyevent BACK; sleep 3; press DONE; }
 for r in 1 2 3; do adb shell input keyevent HOME; sleep 2; open; sleep 3; done; alive resume
 adb logcat -d >> shots/logcat.txt
 # someone who never played
@@ -70,7 +83,7 @@ adb shell input keyevent BACK; sleep 2; press Leave; sleep 2; shot 15_left;
 press PLAY; waitfor "SR run started" "NO RUN AFTER THE TUTORIAL"; sleep 2; shot 16_first_run; alive end
 # a first run by someone who left the lessons and only taps: stars must break for them
 adb logcat -c; for i in $(seq 1 14); do adb shell input tap $((W / 2)) $((H / 2)); sleep 0.8; [ $i = 6 ] && shot 16_only_taps; done; alive tapping
-log | grep -q "SR result" || for i in $(seq 1 45); do log | grep -q "SR result" && break; sleep 4; done; sleep 4; shot 16_first_result
+log | grep -q "SR result" || for i in $(seq 1 45); do log | grep -q "SR result" && break; [ $((i % 4)) = 0 ] && adb shell input tap $((W / 2)) $((H / 2)); sleep 4; done; sleep 4; shot 16_first_result
 adb logcat -d >> shots/logcat.txt; adb logcat -b crash -d > shots/crash.txt
 grep -E "StarRipper|AndroidRuntime|FATAL|GdxRuntime" shots/logcat.txt | grep -v "SR buttons" | tail -60; echo ---- crash buffer; head -60 shots/crash.txt
 grep -q "$P" shots/crash.txt && { echo CRASHED; BAD=1; }
