@@ -116,6 +116,10 @@ class MainActivity : AndroidApplication(), Platform {
             // behind the map: three skies nobody has seen, started through the gate, and the page with every record
             for (k in 1..3) { menu(); yieldAll(wait("title_gate", 1f)); press("Journey map"); press("behind the map"); if (k == 1) yieldAll(wait("map_behind", 3f)); press("START HERE"); yieldAll(wait("gate", 1f)); if (sim.depth != 6) log("WRONG START"); while (sim.offer != null) sim.choose(0)
                 useBot(Bot(10L + k, Thumb.SHARP)); yieldAll(wait("behind_$k", 6f)); if (k == 1 && mode == Mode.PLAY) { sim.mass = 60f; sim.ripped = 99; yieldAll(until(60f) { sim.giant?.let { it.shown > 2f } == true || mode != Mode.PLAY }); yieldAll(wait("behind_giant", 5f)) }; useBot(null) }
+            // the serpent close behind, which only draws with its own shader
+            var coil = false; for (k in 0 until 6) { begin(3); while (sim.offer != null) sim.choose(0); useBot(Bot(5L + k, Thumb.KEEN)); yieldAll(until(45f) { sim.dead || sim.trail.it.let { it != null && it.age > 1.5f && it.lag < 1.2f } }); if (sim.trail.it != null && !sim.dead) { coil = true; break } }
+            if (!coil) log("NO SERPENT"); yieldAll(wait("serpent", 2f)); useBot(null)
+            menu(); yieldAll(wait("title_week", 1f)); press("Missions"); yieldAll(wait("missions", 2f)); press("DONE")
             menu(); yieldAll(wait("title_records", 1f)); press("Records"); yieldAll(wait("records", 3f)); press("DONE")
             learn(); useBot(Bot(4, Thumb.LATE)); yieldAll(wait("tutorial", 8f)); yieldAll(until(200f) { tutor?.done != false }); yieldAll(wait("tutorial_end", 5f)); useBot(null)
             // practice from the guide, a first meeting, and the last moment again

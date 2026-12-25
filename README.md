@@ -17,9 +17,11 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 - **Let go in time:** armored stars and giants have an orange ring. Hold and you dive; a ring closes on you, white, orange, then red. Let go before the rings meet. The later you dare, the bigger the piece you tear off: good, great, perfect.
 - **Fling:** let go and you leave along the dots.
 - **Chain:** each star ripped soon after the last raises the multiplier.
-- **Danger:** a level you always see. It climbs while you fly, and every step adds something to the sky: a hunter, drifting stars, armored pairs, stars that burn out, comets, a second hunter. Points climb with it.
+- **Danger:** a level you always see. It climbs while you fly, and every step adds something to the sky: a hunter, drifting stars, armored pairs, stars that burn out, a serpent, comets, a second hunter. Points climb with it.
 - **Hunters:** they circle you, show the line of their lunge, then go. Burst a star beside one, let it crash into a star, or fly into it in the moment after its lunge, when it lies open inside a blue ring.
-- **Three signs:** red numbers mean a touch cost you mass, gold words mean you hurt it, pale blue means nothing happened. Every touch in the game shows one of them.
+- **The serpent:** from danger 6. It swims along the path you flew and gains on you. Every star you break throws it back, and where you swing a full circle into its body, you cut it.
+- **Three signs:** red with an arrow down means a touch cost you mass, gold with an arrow up means you hurt it, a pale blue ring means nothing happened. Every touch in the game shows one of them, and nobody needs to see the colours to tell them apart.
+- **Second wind:** when crashes have left you small, the next three stars feed you double. Once in each galaxy.
 - **Burning stars:** red heat grows until it fills a toothed circle, and seconds count down on the star. Hold it and the clock stops: rip it, or get out of the circle.
 - **Hunger:** you lose mass all the time. A perfect release stops it for a few seconds.
 - **Crashes:** a crash halves you, or takes about a third once you are a black hole. The mark on the mass bar shows where the next one ends the run.
@@ -30,6 +32,7 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 - **Rare events:** a rain of sparks, a golden star with a power inside, an eclipse, a wormhole.
 - **Records:** the best of everything one flight can show, your last twelve flights, and your fastest win over each giant.
 - **What stays:** missions that never run out (swap one you don't like after each run), a rank that adds new powers to the gifts of giants, and tail looks. Everything is earned by playing and kept on the phone.
+- **The week:** one big goal, a new one from Monday on. It stays until it is done, however many weeks that takes, and every finished one lights a star in a picture that never goes out.
 - **Daily sky:** one map a day, the same for everyone, made from the date. No server, and missing a day costs nothing.
 - **Fair:** whatever can hurt you is on the screen before it does. Something you are about to fly into lights up red, and so do the dots when letting go now would fling you into something.
 - **Learning:** a playable tutorial that starts by itself the first time. After that the sky stands still the first time you ever meet something, says in a line or two what to do, and waits for your tap. The guide knows every star, danger, giant and power, and has a safe practice sky for each one.
@@ -46,6 +49,7 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 | `assets/shaders` | All shaders. `lens.frag` marches light around the black hole. |
 | `android`, `desktop` | The phone app, and the desktop bench. |
 | `tools/make_audio.py` | Makes every sound from scratch. |
+| `tools/check_shaders.py` | Finds shader code that measures a pixel after others have left. Desktop cards forgive it, phones show broken lines. |
 
 ## Work on it
 
