@@ -620,9 +620,9 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         flight?.let { it.wall += real; paceIn -= real; if (paceIn <= 0f && mode == Mode.PLAY) { paceIn = 5f; it.note("PACE ${pace().replace("   ", ", ")}, heat ${phone.heat}, ${r.particles.count} sparks") } }
         val dt = real * fx.speed
         acc = min(acc + dt, Tuning.DT * 12f)
-        val b = bot
         var first = true
         while (acc >= Tuning.DT) {
+            val b = bot          // asked at every step: a test that takes the bot away when a gift comes means it from that moment on
             acc -= Tuning.DT
             if (!sim.dead) {
                 val press = if (tape != null) tape!!() else if (frozen) held else b?.press(sim) ?: (fingers.isNotEmpty() || (tapped && first))
