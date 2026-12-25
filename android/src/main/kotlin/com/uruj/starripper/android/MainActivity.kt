@@ -110,6 +110,10 @@ class MainActivity : AndroidApplication(), Platform {
             menu(); yieldAll(wait("title_again", 2f)); press("Journey map"); yieldAll(wait("map", 3f)); press("Hard mode"); press("galaxy 4"); yieldAll(wait("map_hard", 3f)); press("START HERE"); yieldAll(wait("start_later", 3f))
             if (sim.depth != 3 || !sim.setup.hard || sim.offer == null) log("WRONG START")
             while (sim.offer != null) sim.choose(0); useBot(Bot(6, Thumb.SHARP)); yieldAll(wait("hard", 6f)); useBot(null); save.hard = false
+            // behind the map: three skies nobody has seen, started through the gate, and the page with every record
+            for (k in 1..3) { menu(); yieldAll(wait("title_gate", 1f)); press("Journey map"); press("behind the map"); if (k == 1) yieldAll(wait("map_behind", 3f)); press("START HERE"); yieldAll(wait("gate", 1f)); if (sim.depth != 6) log("WRONG START"); while (sim.offer != null) sim.choose(0)
+                useBot(Bot(10L + k, Thumb.SHARP)); yieldAll(wait("behind_$k", 6f)); if (k == 1 && mode == Mode.PLAY) { sim.mass = 60f; sim.ripped = 99; yieldAll(until(60f) { sim.giant?.let { it.shown > 2f } == true || mode != Mode.PLAY }); yieldAll(wait("behind_giant", 5f)) }; useBot(null) }
+            menu(); yieldAll(wait("title_records", 1f)); press("Records"); yieldAll(wait("records", 3f)); press("DONE")
             learn(); useBot(Bot(4, Thumb.LATE)); yieldAll(wait("tutorial", 8f)); yieldAll(until(200f) { tutor?.done != false }); yieldAll(wait("tutorial_end", 5f)); useBot(null)
             // practice from the guide, a first meeting, and the last moment again
             menu(); yieldAll(wait("title_third", 1f)); press("Guide"); yieldAll(wait("guide_try", 2f)); press("try ARMORED"); if (tutor?.entry != 1) log("WRONG PRACTICE"); useBot(Bot(5, Thumb.AVERAGE)); yieldAll(wait("practice", 5f)); useBot(null); press("Leave"); press("DONE")

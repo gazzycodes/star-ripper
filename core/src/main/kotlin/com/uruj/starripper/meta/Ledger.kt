@@ -73,5 +73,5 @@ class Ledger(private val st: Store) {
     }
 
     /** Settings and what this phone learned about itself stay here. */
-    private fun lasts(k: String) = k !in setOf("music", "sound", "buzz", "shake", "fps", "saver", "sharp4", "look", "opened", "hard")
+    private fun lasts(k: String) = k !in setOf("music", "sound", "buzz", "shake", "fps", "saver", "sharp4", "look", "opened", "hard") && !k.startsWith("h_")
 }

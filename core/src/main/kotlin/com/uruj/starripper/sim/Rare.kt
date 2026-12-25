@@ -21,6 +21,9 @@ class Rare(private val s: Sim, seed: Long) {
     var now: Wonder? = null; private set
     var left = 0f; private set
     private var nextIn = 34f + 34f * rnd.nextFloat()
+    /** In the first flights the sky itself shows early what it can do. */
+    private var gift = s.setup.gentle && s.setup.depth == 0
+    init { if (gift) nextIn = 15f + 4f * rnd.nextFloat() }
     private var last: Wonder? = null
     private var pour = 0f; private var fall = 0f
     var golden: Star? = null; private set
@@ -34,8 +37,8 @@ class Rare(private val s: Sim, seed: Long) {
         val w = now
         if (w == null) {
             if (s.giant != null || s.safe > 0f) return
-            nextIn -= dt
-            if (nextIn <= 0f) begin(pick())
+            nextIn -= dt * (if (Twist.WONDERS in s.galaxy.twists) 3f else 1f)
+            if (nextIn <= 0f) { begin(if (gift) Wonder.STARFALL else pick()); gift = false }
             return
         }
         left -= dt

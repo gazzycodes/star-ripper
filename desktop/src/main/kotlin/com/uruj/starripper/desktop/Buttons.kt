@@ -42,7 +42,8 @@ object Buttons {
                 // a brand new player: the tutorial comes first, and every way through and out of it works
                 tap("PLAY"); run(0.5f); ok("a new player gets the tutorial", mode == Mode.PLAY && tutor != null); shot("tutorial")
                 tap("Skip tutorial"); ok("it can be skipped straight into a run", tutor == null && mode == Mode.PLAY && save.taught)
-                run(4f); back(); val kept = sim; val at0 = sim.time; tap("Tutorial"); ok("tutorial from a paused run", tutor != null && sim !== kept)
+                ok("the first flights are gentle", sim.setup.gentle); for (k in 0 until 3) { Gdx.input.inputProcessor.touchDown(200, 500, 0, 0); frame(1 / 60f); frame(1 / 60f); frame(1 / 60f); Gdx.input.inputProcessor.touchUp(200, 500, 0, 0); run(1.6f) }; ok("three quick taps break a star", sim.rippedTotal >= 1); shot("tapped")
+                run(1f); back(); val kept = sim; val at0 = sim.time; tap("Tutorial"); ok("tutorial from a paused run", tutor != null && sim !== kept)
                 for (i in 0 until com.uruj.starripper.sim.Tutor.lessons.size) { run(0.3f); tap("Skip lesson") }; run(2f); ok("all lessons skipped, the end shows", tutor?.done == true); shot("tutorial_end")
                 tap("BACK TO MY RUN"); ok("the run is back exactly as it was", sim === kept && sim.time == at0 && paused && tutor == null); tap("RESUME"); run(0.3f); ok("and goes on", sim.time > at0)
                 back(); tap("Tutorial"); run(0.5f); tap("pause"); shot("tutorial_paused"); tap("Skip this lesson"); ok("skip from the pause menu", tutor?.at == 1 && !paused); pause(); resume(); ok("leaving the app pauses the tutorial", paused)
@@ -98,6 +99,11 @@ object Buttons {
                     else { tap("Land here"); run(0.1f); ok("landed", sim.dead && sim.retired); g = 0; while (mode != Mode.RESULT && g++ < 600) frame(1 / 60f); run(3f); shot("landed"); tap("Main menu") }
                 }
                 ok("the finish is written down", ledger.finishes == 2 && ledger.hardOpen); run(0.5f); shot("title_after")
+                // records: every number on it comes from what was just played
+                tap("Records"); run(0.1f); ok("the records are open", pages.page == com.uruj.starripper.Pages.Page.RECORDS); shot("records"); ok("a giant's time was kept", records.quick(5) > 0 && records.beaten(5) > 0); ok("the last flights are there", records.flights.isNotEmpty()); run(1.5f); ok("the records rest", !Gdx.graphics.isContinuousRendering); tap("DONE"); ok("records closed", pages.page == com.uruj.starripper.Pages.Page.NONE)
+                // behind the map
+                tap("Journey map"); run(0.1f); tap("behind the map"); run(0.1f); ok("the gate can be picked", pages.chart.pick == 6); shot("map_behind"); tap("START HERE"); run(0.2f); ok("a start behind the map brings three gifts", sim.depth == 6 && sim.offer != null && sim.giftsAll == 3); val sky = sim.galaxy.name
+                for (k in 0..2) { run(0.7f); tap(sim.offer!![0].title) }; useBot(Bot(4, Thumb.SHARP)); run(6f); shot("behind"); useBot(null); if (mode == Mode.PLAY) { back(); tap("Restart") } else { run(4f); if (mode == Mode.REPLAY) back(); tap("AGAIN") }; ok("the next one is another sky", sim.depth == 6 && sim.galaxy.name != sky); back(); tap("Main menu")
                 tap("Journey map"); tap("Hard mode"); ok("hard mode is on", save.hard); shot("map_hard"); tap("galaxy 1"); tap("START HERE"); ok("a hard run", sim.setup.hard && sim.level >= 3); useBot(Bot(8, Thumb.KEEN)); g = 0
                 while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3f); shot("result_hard"); useBot(null); ok("hard has its own best", ledger.best(com.uruj.starripper.meta.Board.HARD) > 0 && ledger.best(com.uruj.starripper.meta.Board.HARD) == sim.score.toLong()); tap("Main menu"); save.hard = false
 

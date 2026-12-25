@@ -95,6 +95,24 @@ object Walk {
                     for (l in listOf("MAGMA", "VENOM", "ROSE FIRE", "SIGNAL", "FIRE AND ICE", "STARLIGHT", "SUPERNOVA", "TRUE NORTH")) { val k = com.uruj.starripper.meta.Look.values().first { it.title == l }; save.num("xp", com.uruj.starripper.meta.Progress.at(60)); save.mastered = -1L; save.look = k.ordinal; save.hints = false; begin(0); useBot(Bot(5, Thumb.SHARP)); run(7f); shot(l.replace(" ", "")) }
                     save.replay = false; for (k in 0..2) { begin(0); useBot(Bot(60L + k, Thumb.KEEN)); var g = 0; while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3.2f); shot("result$k") }
                 }
+                if ("skip" in parts) {          // someone who skips the lessons and only taps
+                    save.num("xp", 0); save.num("done0", 0); save.runs = 0; save.best = 0; save.reached = 0; save.stars = 0; save.giants = 0; save.perfect = 0; save.taught = false; save.timed = 0
+                    toMenu(); run(1f); shot("title_new"); tap("PLAY"); run(0.3f); tap("Skip tutorial"); useBot(Bot(3, Thumb.TAPPER))
+                    var k = 0; var was = 0; var t = 0f; while (mode == Mode.PLAY && t < 150f) { frame(1 / 60f); t += 1 / 60f; if (sim.clinging && k < 2) { run(0.25f); k++; shot("clinging$k") }; if (sim.rippedTotal != was && was < 4) { was = sim.rippedTotal; run(0.5f); shot("star$was") }; if (sim.rare.now != null && was < 90) { was = 99; run(2.5f); shot("starfall") } }
+                    var g = 0; while (mode != Mode.RESULT && g++ < 60 * 100) frame(1 / 60f); run(3.4f); shot("result_first"); toMenu(); run(1f); shot("title_second"); tap("Records"); shot("records_first"); tap("DONE")
+                    begin(0); useBot(null); g = 0; while (mode != Mode.RESULT && g++ < 60 * 100) frame(1 / 60f); run(3f); shot("result_nothing"); toMenu()
+                }
+                if ("records" in parts) {
+                    save.best = 135505; save.num("bestHard", 48200); save.num("bestTime", 227); save.num("bestChain", 31); save.num("r_stars", 96); save.num("r_giants", 4); save.num("r_perfect", 41); save.num("r_row", 6); save.num("r_mass", 212); save.num("r_danger", 14); save.num("r_hunters", 9); save.num("t_seconds", 15400); save.runs = 143; save.stars = 5210; save.giants = 122
+                    save.num("n_0", 81); save.num("q_0", 1000000 - 214); save.num("n_1", 34); save.num("q_1", 1000000 - 307); save.num("n_2", 7); save.num("q_2", 1000000 - 418); for ((i, v) in listOf(30045L, 12200, 54000, 81000, 23000, 7000, 135505, 64000, 48000, 92000, 15000, 71000, 110200).withIndex()) records.landed(v)
+                    toMenu(); run(1f); shot("title_records"); tap("Records"); shot("records"); tap("DONE")
+                }
+                if ("beyond" in parts) {          // skies behind the map, from different runs
+                    save.hints = false; save.replay = false; save.reached = 6; ledger.finish(false)
+                    for (k in 0 until 10) { flyFrom(6 + k % 4, 40L + k); for (q in 0..2) if (sim.offer != null) sim.choose(0); useBot(Bot(5L + k, Thumb.SHARP)); sim.powers += Power.SPARE; sim.powers += Power.SPARE; run(7f); shot("sky$k"); println("$k ${sim.galaxy.name}: ${sim.galaxy.danger} | ${sim.galaxy.fight} | ${sim.galaxy.twists} shape ${sim.galaxy.shape} stars ${sim.stars.size}") }
+                    for (k in 0..3) { flyFrom(6, 60L + k); for (q in 0..2) if (sim.offer != null) sim.choose(0); useBot(Bot(5L + k, Thumb.SHARP)); for (q in 0..5) sim.powers += Power.SPARE; sim.mass = 50f; run(1f); sim.ripped = 99; var g = 0; while (sim.tether?.kind != com.uruj.starripper.sim.Kind.GIANT && g++ < 1200) frame(1 / 60f); run(0.5f); shot("giant$k") }
+                    if (mode != Mode.TITLE) { toMenu() }; tap("Journey map"); run(0.2f); shot("map"); tap("behind the map"); run(0.2f); shot("map_behind")
+                }
                 if ("result" in parts) { begin(0); useBot(Bot(3, Thumb.KEEN)); var g = 0; while (mode != Mode.RESULT && g++ < 60 * 400) frame(1 / 60f); run(3.5f); shot("result"); beginDaily(); useBot(Bot(4, Thumb.SHARP)); g = 0; while (mode != Mode.RESULT && g++ < 60 * 400) { frame(1 / 60f); if (sim.time > 60f) useBot(Bot(4, Thumb.HOLDER)) }; run(3.5f); shot("result_daily") }
                 Gdx.app.exit()
             }

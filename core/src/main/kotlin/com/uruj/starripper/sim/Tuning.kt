@@ -50,6 +50,10 @@ object Tuning {
     const val FORESIGHT = 1.25f
     /** Whatever could hurt has been on the screen at least this long, or it slips aside. */
     const val NOTICE = 0.85f
+    /** Moons, twins and beams come at you from the side: the ring or the dots have been telling you about them for at least this long. */
+    const val TOLD = 0.62f
+    /** What comes from the side needs room to get away from: its ring closes this much before the touch. */
+    const val SIDE = 0.28f
     const val WARN = 1.0f                 // the ring appears
     /** The "let go" cue: a reaction from here lands in GREAT. A little less generous in every galaxy, never less than a person needs. */
     fun now(depth: Int) = (0.50f - 0.035f * depth).coerceAtLeast(0.36f)

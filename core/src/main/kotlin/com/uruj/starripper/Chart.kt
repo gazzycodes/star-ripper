@@ -3,7 +3,9 @@ package com.uruj.starripper
 import com.badlogic.gdx.utils.Align
 import com.uruj.starripper.gfx.Renderer
 import com.uruj.starripper.meta.Ledger
+import com.uruj.starripper.sim.Beyond
 import com.uruj.starripper.sim.Galaxies
+import com.uruj.starripper.sim.Galaxy
 import com.uruj.starripper.sim.Heat
 import com.uruj.starripper.sim.Setup
 import com.uruj.starripper.ui.Ui
@@ -56,7 +58,7 @@ class Chart(private val save: Save, private val ledger: Ledger) {
         // you
         val px = m + (if (here == 0) 0f else here - 1 + e) * step; val z = 17f * u
         ui.panel(px - z / 2, y - z / 2 - step * 0.52f, z, z, z, 1f, 0.97f, 0.9f, a, 1f, 0.6f, 0.3f, a, 0f, 16f * u)
-        val words = if (lap > 0) "Beyond the map, lap ${lap + 1}.  Galaxy ${at + 1} of a journey without end" else if (at >= far) "Galaxy ${here + 1} of $n.  The furthest you have ever been" else "Galaxy ${here + 1} of $n.  Your furthest: ${Galaxies.label(far)}"
+        val words = if (lap > 0) "Behind the map.  Galaxy ${at + 1} of a journey without end" else if (at >= far) "Galaxy ${here + 1} of $n.  The furthest you have ever been" else "Galaxy ${here + 1} of $n.  Your furthest: ${Galaxies.label(far)}"
         ui.center(words, ui.small, y - step * 0.52f - 34f * u, 0.93f, 0.90f, 1f, a, min(0.95f, (w - 60f * u) / (ui.width(words, ui.small) + 1f)))
     }
 
@@ -73,9 +75,12 @@ class Chart(private val save: Save, private val ledger: Ledger) {
 
     // ---------------------------------------------------------------- the page
 
+    /** What lies behind the gate, for its panel: new colours on every visit. */
+    private val veiled = Beyond.sky(0, System.nanoTime()).let { g -> Galaxy("BEHIND THE MAP", "Two dangers in one sky, and never the same twice", g.deep, g.gasA, g.gasB, g.hot, 0f, g.stars, g.giant, 1, 1, 0f, 0f, 0f) }
     /** Returns the galaxy to start in, -2 to close, or -1 for nothing. */
     fun page(ui: Ui, r: Renderer, real: Float, click: () -> Unit): Int {
         t += real
+        val behind = ledger.reached >= n
         val u = ui.u; val w = ui.w; val far = ledger.reached; val top = ui.top - 100f * u
         if (pick < 0) pick = min(far, n - 1)
         ui.center("THE JOURNEY", ui.huge, ui.top - 4f * u, 1f, 0.95f, 0.88f, 1f, 0.8f)
@@ -100,14 +105,18 @@ class Chart(private val save: Save, private val ledger: Ledger) {
         }
         gate(ui, w / 2, high, 118f * u, ledger.finishes > 0)
         ui.text("THE END OF THE MAP", ui.mid, w / 2 + 84f * u, high + 40f * u, w / 2 - 84f * u - m, Align.left, if (ledger.finishes > 0) 1f else 0.72f, if (ledger.finishes > 0) 0.88f else 0.68f, if (ledger.finishes > 0) 0.62f else 0.90f, 1f, 0.74f)
-        ui.text(if (ledger.finishes > 0) "Reached " + (if (ledger.finishes == 1) "once" else "${ledger.finishes} times") else "Opens hard mode", ui.small, w / 2 + 84f * u, high - 4f * u, w / 2 - 84f * u - m, Align.left, 0.62f, 0.90f, 0.78f, 1f, 0.88f)
-        ui.para("Behind it the galaxies come again, harder each time, without end", ui.small, m, high + 44f * u, w / 2 - 100f * u - m, 110f * u, 0.70f, 0.66f, 0.88f, 1f, 0.80f, Align.right)
+        ui.text(if (pick != n && behind) "Tap to start behind it" else if (ledger.finishes > 0) "Reached " + (if (ledger.finishes == 1) "once" else "${ledger.finishes} times") else "Opens hard mode", ui.small, w / 2 + 84f * u, high - 4f * u, w / 2 - 84f * u - m, Align.left, 0.62f, 0.90f, 0.78f, 1f, 0.88f)
+        ui.para("Behind it no two journeys are alike", ui.small, m, high + 44f * u, w / 2 - 100f * u - m, 110f * u, 0.70f, 0.66f, 0.88f, 1f, 0.80f, Align.right)
 
-        val g = Galaxies.all[pick]; val c = g.hot
+        if (behind && ui.hit("behind the map", w / 2 - 70f * u, high - 66f * u, w / 2 + 34f * u, 140f * u) && pick != n) { pick = n; click() }
+        if (pick == n) { val z = 178f * u; ui.panel(w / 2 - z / 2, high - z / 2, z, z, z, 0f, 0f, 0f, 0f, 1f, 0.70f, 0.36f, 1f, 4f * u, 16f * u) }
+
+        val g = if (pick == n) veiled else Galaxies.all[pick]; val c = g.hot
         ui.panel(m, foot, pw, ph, 44f * u, 0.04f + g.gasA.r * 0.18f, 0.03f + g.gasA.g * 0.18f, 0.09f + g.gasA.b * 0.18f, 1f, c.r * 0.7f + 0.3f, c.g * 0.7f + 0.3f, c.b * 0.7f + 0.3f, 1f, 3f * u, 16f * u, 0.3f)
         var y = foot + ph - 30f * u; val ix = m + 40f * u; val iw = pw - 80f * u
         ui.text(g.name, ui.big, ix, y, iw, Align.left, 1f, 0.95f, 0.88f); y -= 74f * u
-        ui.text(if (g.danger.isEmpty()) "Where every journey begins. Danger comes step by step." else g.danger, ui.small, ix, y, iw, Align.left, 0.95f, 0.93f, 1f, 1f, min(1f, iw / (ui.width(if (g.danger.isEmpty()) "Where every journey begins. Danger comes step by step." else g.danger, ui.small) + 1f))); y -= 48f * u
+        val about = if (g.danger.isEmpty()) "Where every journey begins. Danger comes step by step." else g.danger
+        ui.text(about, ui.small, ix, y, iw, Align.left, 0.95f, 0.93f, 1f, 1f, min(1f, iw / (ui.width(about, ui.small) + 1f))); y -= 48f * u
         val danger = Heat.start(pick, open && save.hard).toInt(); val gifts = Setup.gifts(pick)
         val what = if (pick == 0) "The whole journey. Danger starts at $danger" else "You skip " + (if (pick == 1) "1 giant" else "$pick giants") + ", so you pick " + (if (gifts == 1) "1 power" else "$gifts powers") + " first. Danger starts at $danger"
         ui.para(what, ui.small, ix, y, iw, 84f * u, 1f, 0.82f, 0.55f); y -= 96f * u

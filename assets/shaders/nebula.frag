@@ -7,7 +7,7 @@ uniform vec2 u_view;     // world size of the screen
 uniform float u_time;
 uniform vec3 u_deep, u_gasA, u_gasB, u_hot;
 uniform float u_pulse;
-uniform float u_shape;   // 0 torn veils, 1 long bands, 2 cells and rings, 3 northern lights, 4 whirlpools, 5 mother of pearl
+uniform float u_shape;   // 0 torn veils, 1 long bands, 2 cells and rings, 3 northern lights, 4 whirlpools, 5 mother of pearl, 6 stained glass, 7 silk
 // Smooth curves through the texture (B-spline, four taps): thin glowing walls would show its grid otherwise.
 vec4 soft(vec2 uv) {
     float n = float(textureSize(u_noise, 0).x);
@@ -69,10 +69,37 @@ vec3 pearl(vec2 w, float t) {
     c += mix(u_gasB, u_hot, 0.45) * line * (0.10 + 0.42 * veil * veil);
     return c;
 }
+// Huge panes of coloured glass with light caught in the seams.
+vec3 glass(vec2 w, float t) {
+    vec4 n = soft(w * 0.0050 + t * 0.3); vec2 p = w / 27.0 + (n.rb - 0.5) * 1.5; vec2 g = floor(p), f = p - g;
+    float a = 9.0, b = 9.0; vec2 id = vec2(0.0), at = vec2(0.0);
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+        vec2 c = vec2(i, j); vec2 h = textureLod(u_noise, (g + c) * vec2(0.137, 0.219) + 0.07, 0.0).rb; vec2 d = c + 0.5 + (h - 0.5) * 1.5 - f; float r = dot(d, d);
+        if (r < a) { b = a; a = r; id = g + c; at = d; } else if (r < b) b = r;
+    }
+    float seam = sqrt(b) - sqrt(a); vec4 h = textureLod(u_noise, id * vec2(0.311, 0.173) + 0.4, 0.0);
+    float lean = 0.5 + 0.5 * sin(dot(at, vec2(h.r - 0.5, h.b - 0.5)) * 9.0 + h.g * 9.0);
+    float dust = textureLod(u_noise, w * 0.021 + h.rb, 0.0).r, lit = smoothstep(0.34, 0.70, n.r * 0.6 + h.r * 0.4);
+    vec3 c = mix(u_gasA, u_gasB, smoothstep(0.40, 0.60, h.b)) * (0.22 + 0.95 * lean * lean * lit) * (0.65 + 0.7 * dust);
+    c += mix(u_gasA, u_hot, 0.55) * exp(-seam * 17.0) * (0.12 + 0.75 * lit * lit);
+    return c + u_hot * exp(-seam * 48.0) * 0.30 * lit;
+}
+// Sheets of silk in a slow wind: long folds, bright where they turn to the light.
+vec3 silk(vec2 w, float t) {
+    vec3 c = vec3(0.0);
+    for (int i = 0; i < 3; i++) {
+        float k = float(i); vec2 p = mat2(0.80, 0.60, -0.60, 0.80) * (w * (0.0105 + 0.0035 * k)) + k * 0.37;
+        vec4 a = soft(p * vec2(0.30, 0.62) + vec2(t * 0.6, -t * 0.4) + k * 0.21); float y = p.y * 5.2 + (a.r - 0.5) * 6.5 + (a.b - 0.5) * 2.0;
+        float fold = 0.5 + 0.5 * sin(y), shine = pow(fold, 9.0), sheet = smoothstep(0.30, 0.72, soft(p * 0.42 + 0.5 + k * 0.31).b);
+        c = mix(c, vec3(0.0), 0.35 * sheet * (1.0 - fold));
+        c += (mix(u_gasA, u_gasB, clamp(k * 0.5 + (a.g - 0.4) * 0.8, 0.0, 1.0)) * (0.10 + 0.72 * fold * fold) + mix(u_gasB, u_hot, 0.6) * shine * 0.34) * sheet * (0.95 - 0.18 * k);
+    }
+    return c;
+}
 void main() {
     if (u_shape > 2.5) {
         vec2 v = u_cam * 0.16 + (v_uv - 0.5) * u_view * 0.62; float tt = u_time * 0.0035;
-        vec3 c = u_deep + (u_shape < 3.5 ? curtains(v, tt) * 0.85 : u_shape < 4.5 ? whirl(v, tt) * 0.46 : pearl(v, tt) * 0.42) * (1.0 + u_pulse * 0.25);
+        vec3 c = u_deep + (u_shape < 3.5 ? curtains(v, tt) * 0.85 : u_shape < 4.5 ? whirl(v, tt) * 0.46 : u_shape < 5.5 ? pearl(v, tt) * 0.42 : u_shape < 6.5 ? glass(v, tt) * 0.47 : silk(v, tt) * 0.47) * (1.0 + u_pulse * 0.25);
         o = vec4(c, 1.0); return;
     }
     vec2 s = (v_uv - 0.5) * u_view;

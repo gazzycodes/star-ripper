@@ -20,7 +20,7 @@ enum class Step(val level: Int, val title: String, val line: String) {
 
 /** The numbers behind the levels. */
 object Heat {
-    const val SECONDS = 10f               // of flight for one level
+    const val SECONDS = 9.2f              // of flight for one level
     const val IN_FIGHT = 0.4f             // the climb is slower while a giant is awake
     const val RELIEF = 1.8f               // a beaten giant calms the sky by this much
     const val PER_GALAXY = 1.6f           // where a later start begins: about where you would be if you had flown there

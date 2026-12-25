@@ -211,7 +211,7 @@ class Progress(private val st: Store) {
     fun finished(t: Tally) = active.filter { t.counts(it) && have(it, t) >= it.need }
 
     /** Writes a run down. Safe to call again and again during one run: only what is new counts. */
-    fun bank(t: Tally, day: Long = 0): Gain {
+    fun bank(t: Tally, day: Long = 0, /** The very first flight: it always brings the first new tail. */ first: Boolean = false): Gain {
         val before = points; var p = before
         fun fresh(c: Count) = t[c] - t.banked[c.ordinal]
         p += fresh(Count.STARS) + fresh(Count.GIANTS) * 25 + fresh(Count.PERFECT) * 2 + fresh(Count.WILD) * 20
@@ -224,6 +224,7 @@ class Progress(private val st: Store) {
         }
         var seal = false
         if (t.daily && t[Count.DAILY] > 0 && st.num("sealDay") != day) { st.num("sealDay", day); st.num("seals", st.num("seals") + 1); p += 60; seal = true }
+        if (first && t[Count.STARS] > 0) p = max(p, at(2))
         for (k in t.n.indices) t.banked[k] = t.n[k]
         st.num("xp", p)
         refill()

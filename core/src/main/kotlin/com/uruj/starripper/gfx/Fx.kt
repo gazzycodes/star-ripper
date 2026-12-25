@@ -157,10 +157,16 @@ class Fx(val particles: Particles) {
         if (dead) presence *= exp(-real * 5f)
 
         if (!dead) feed(s, dt)
+        s.current?.let { a ->          // you can see the way the whole sky flows
+            gust += dt * 34f
+            while (gust > 1f) { gust -= 1f; val c = s.galaxy.stars[rnd.nextInt(s.galaxy.stars.size)]; val v = 17f + 12f * rnd.nextFloat()
+                particles.add(camX + (rnd.nextFloat() - 0.5f) * viewW * 1.5f - cos(a) * 8f, camY + (rnd.nextFloat() - 0.5f) * viewW * 2.8f - sin(a) * 8f, cos(a) * v, sin(a) * v, 0.8f + 0.7f * rnd.nextFloat(), 0.05f + 0.04f * rnd.nextFloat(), 0.5f + c.r * 0.6f, 0.5f + c.g * 0.6f, 0.5f + c.b * 0.6f, 0.75f, st = 0.13f, dr = 0f) }
+        }
         particles.update(dt, s.x, s.y, s.vx, s.vy, s.radius * (1f + hole * 0.4f), if (dead) 0f else 0.15f + hole * (0.7f + s.mass / 160f))
     }
 
-    private fun warmth(s: Sim) = if (s.training) 0f else ((s.heat - 1.6f) / 10f).coerceIn(0f, 1f)
+    private var gust = 0f
+    private fun warmth(s: Sim) = if (s.training) 0f else ((s.heat - 1.6f) / 10f).coerceIn(0f, 1f) * (if (s.depth >= 6) 0.22f else 1f)          // behind the map the skies keep their own colours
     fun holeRadius(s: Sim) = s.radius * 0.70f * hole * (1f + holeKick) * presence
     fun half() = viewW * 0.5f * (1f - punch)
 
@@ -369,7 +375,7 @@ class Fx(val particles: Particles) {
                 for (i in 0 until 300) { val a = rnd.nextFloat() * 6.2831855f; val v = 6f + 16f * rnd.nextFloat(); particles.add(e.x, e.y, cos(a) * v, sin(a) * v, 0.9f + rnd.nextFloat(), 0.05f + 0.06f * rnd.nextFloat(), 1.2f, 0.80f, 0.25f, 1.7f, mv = if (i % 2 == 0) Particles.FALL else Particles.DRIFT, dr = 1.6f) } }
             Ev.JUMP -> { sky = 0f; camX = s.x; camY = s.y; shock(s.x, s.y, 5f, 46f, 1.2f); bump(1.0f); slowMo(0.25f, 0.20f, 3f); flash = 0.45f; flashColor = Rgb(0.45f, 0.75f, 1f); fringe = 0.3f }
             Ev.FINISH -> { shock(s.x, s.y, 5f, 40f, 0.9f); flash = 0.5f; flashColor = Rgb(1f, 0.95f, 0.85f); bump(1.2f); fringe = 0.25f; pulse = 1.5f }
-            Ev.WAYS, Ev.AHEAD, Ev.CHAIN_LOST -> {}
+            Ev.WAYS, Ev.AHEAD, Ev.CHAIN_LOST, Ev.CLUNG -> {}
         }
     }
 }

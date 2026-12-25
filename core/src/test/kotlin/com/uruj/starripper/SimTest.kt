@@ -180,7 +180,54 @@ class SimTest {
     @Test fun aDayHasOneSkyAndTheNextDayAnother() {
         fun places(s: Sim) = s.stars.map { "%.3f %.3f".format(it.x, it.y) }.toSet()
         assertEquals(places(daily(20811)), places(daily(20811))); assertNotEquals(places(daily(20811)), places(daily(20812)))
-        assertEquals(Twist.values().size - 1, (0L until 14L).map { Galaxies.dailyTwist(it) }.toSet().size)
+        assertEquals(7, (0L until 14L).map { Galaxies.dailyTwist(it) }.toSet().size)
+    }
+    @Test fun theListOfDailySkiesGrowsOnAFixedDayAndChangesNoOlderDay() {
+        val old = listOf(Twist.DRIFT, Twist.COMETS, Twist.ARMOR, Twist.DARK, Twist.QUICK, Twist.HOLES, Twist.REGROW)
+        for (d in 20700L until 20814L) assertEquals(old[(d % 7).toInt()], Galaxies.dailyTwist(d))
+        assertEquals(10, (20814L until 20840L).map { Galaxies.dailyTwist(it) }.toSet().size)
+    }
+    @Test fun behindTheMapEveryRunFindsItsOwnSkiesAndTheSameRunAlwaysTheSame() {
+        val seen = HashSet<String>()
+        for (seed in 0L until 300L) for (d in 6..20) { val a = Galaxies.at(d, seed); val b = Galaxies.at(d, seed); assertEquals(a.name + a.twists + a.shape + a.gasA.r, b.name + b.twists + b.shape + b.gasA.r)
+            if (d == 6) seen += a.name + a.twists + a.danger + a.fight
+            val c = Galaxies.at(d + 1, seed); assertTrue(a.name != c.name && a.twists[0] != c.twists[0] && a.shape != c.shape && a.danger != c.danger)
+            assertEquals(2, listOf(a.twins, a.pulsars, a.comets, a.wells, a.ghosts).count { it > 0f }); assertEquals(2, listOf(a.giantMoon, a.giantBeams, a.giantHurls, a.giantBreathes, a.giantPlates).count { it }); assertFalse(a.giantMoon && a.giantPlates)
+            assertTrue(a.name, a.name.length in 6..14); assertTrue(a.danger.length < 60 && a.fight.length < 60 && a.layers in 5..10 && a.quota in 14..24)
+            for (q in a.stars + listOf(a.gasA, a.gasB, a.hot, a.deep)) assertTrue(q.r in 0f..2f && q.g in 0f..2f && q.b in 0f..2f && q.r + q.g + q.b > 0.005f) }
+        assertTrue("${seen.size}", seen.size > 290)
+    }
+    @Test fun everySkyBehindTheMapPlaysAndItsGiantCanBeBeaten() {
+        val won = java.util.concurrent.atomic.AtomicInteger()
+        (0 until 48).toList().parallelStream().forEach { i ->
+            val s = Sim(Setup(i * 131L, 6 + i % 9)); while (s.offer != null) s.choose(0); val b = Bot(i.toLong(), Thumb.SHARP); val g = s.giantsKilled
+            while (s.time < 160f && s.giantsKilled == g) { if (s.dead) return@forEach; if (s.has(Power.SPARE) < 2) s.powers += Power.SPARE; s.mass = maxOf(s.mass, 30f); s.step(b.press(s)); s.events.clear(); assertTrue(s.x.isFinite() && s.mass.isFinite() && s.stars.size < 260) }
+            if (s.giantsKilled > g) won.incrementAndGet()
+        }
+        assertTrue("$won", won.get() >= 40)
+    }
+    @Test fun someoneWhoOnlyTapsStillBreaksStarsAtFirst() {
+        val stars = (0 until 40).map { i -> val s = Sim(Setup(i * 17L, gentle = true)); val b = Bot(i.toLong(), Thumb.TAPPER); while (!s.dead && s.time < 300f) { s.step(b.press(s)); s.events.clear() }; s.rippedTotal }.sorted()
+        assertTrue("$stars", stars[4] >= 8)
+        // and whoever holds by themselves gets no help at all
+        for (i in 0 until 20) { val s = Sim(Setup(i * 17L, gentle = true)); val b = Bot(i.toLong(), Thumb.HOLDER); var n = 0; while (!s.dead && s.time < 60f) { s.step(b.press(s)); if (s.clinging) n++; s.events.clear() }; assertEquals(0, n) }
+    }
+    @Test fun recordsKeepTheBestAndNeverCountTwice() {
+        val b = Box(); val r = Records(b); val p = Progress(b); val t = Tally(false, emptySet()); val s = Sim(5); val bot = Bot(5, Thumb.SHARP); var k = 0
+        while (!s.dead && s.time < 90f) { s.step(bot.press(s)); for (e in s.events) t.on(e); s.events.clear(); t.look(s, Tuning.DT); if (++k % 1500 == 0) { r.write(t); p.bank(t) } }
+        t.look(s, 0f); r.write(t); p.bank(t); assertEquals(t[Count.SECONDS], r.seconds); assertEquals(t[Count.STARS], r.best(Records.Mark.STARS)); assertEquals(s.bestChain.toLong(), r.best(Records.Mark.CHAIN))
+        assertFalse(r.felled(0, 30f)); assertFalse(r.felled(0, 31f)); assertTrue(r.felled(0, 21.4f)); assertEquals(214L, r.quick(0)); assertEquals(3L, r.beaten(0)); r.felled(9, 50f); assertEquals(500L, r.quick(6))
+        for (i in 1L..20L) r.landed(i); assertEquals((9L..20L).toList(), r.flights)
+        // another phone with a quicker win: the quicker one stays
+        val c = Box(); Records(c).felled(0, 19f); val l = Ledger(b); assertTrue(l.merge("star-ripper 1\n" + "q_0=" + c.m["q_0"])); assertEquals(190L, r.quick(0))
+    }
+    @Test fun lettingGoBeforeTheRingClosesSavesYouFromTheMoon() {
+        var hits = 0; var saved = 0
+        for (i in 0 until 60) { val s = Sim(Setup(i * 31L + 5, 1)); while (s.offer != null) s.choose(0); s.mass = 45f; s.ripped = s.galaxy.quota; val b = Bot(i.toLong(), Thumb.AVERAGE); var let = -9f
+            while (!s.dead && s.time < 60f && s.giantsKilled == 0) { val th = s.threat; val d = s.danger; val on = s.tether; s.step(b.press(s))
+                if (on != null && on.kind == Kind.GIANT && s.tether == null && th?.host === on && d in 0.06f..0.45f && s.events.none { it.type == Ev.HIT }) { let = s.time; saved++ }
+                if (s.tether != null) let = -9f; if (s.events.any { it.type == Ev.HIT } && s.cause == Cause.MOON && s.time - let < 0.7f) hits++; s.events.clear() } }
+        assertTrue("$hits of $saved", saved > 10 && hits * 12 <= saved)
     }
     @Test fun everyDayCanBePlayed() {
         (0L until 60L).toList().parallelStream().forEach { d ->

@@ -64,7 +64,7 @@ object Meets {
         Meet(32, "THIN STARS", "Every star feeds you less from here on. Rip faster") { s, _ -> if (step(s, Step.THIN)) Focus(bar = true) else null },
         Meet(35, "THE STORM", "Every dive is quicker from here on. Trust the ring, not your habit") { s, _ -> if (step(s, Step.STORM)) Focus(sky = true) else null },
     )
-    private fun giant(s: Sim, on: (Float, Float, Float) -> Boolean, i: Int): Focus? { val g = s.giant ?: return null; val here = if (s.setup.first != null) 0 else s.depth % Galaxies.all.size; return if (here == i && g.shown > 0.4f && hypot(g.x - s.x, g.y - s.y) - g.r < 26f && on(g.x, g.y, g.r * 0.4f)) Focus(star = g) else null }
+    private fun giant(s: Sim, on: (Float, Float, Float) -> Boolean, i: Int): Focus? { val g = s.giant ?: return null; val here = if (s.setup.first != null) 0 else s.depth; return if (here == i && g.shown > 0.4f && hypot(g.x - s.x, g.y - s.y) - g.r < 26f && on(g.x, g.y, g.r * 0.4f)) Focus(star = g) else null }
 
     /** What the tutorial already taught. */
     val taught = listOf(1, 7, 13, 20).fold(0L) { a, i -> a or (1L shl i) }

@@ -23,9 +23,10 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 - **Crashes:** a crash halves you, or takes about a third once you are a black hole. The mark on the mass bar shows where the next one ends the run.
 - **Black hole:** at 46 mass. Small stars are eaten on touch.
 - **Giants:** one guards the way out of every galaxy, in 5 to 10 layers, and each fights in its own way. Break them all, choose one of three powers, then choose your way on: quiet, or wild with an extra twist, more points and two powers from its giant.
-- **Galaxies:** Emberveil, Twinfall (twin stars), Pulse Deep (pulsars that fire beams), Frostwake (comets), Hollow Sea (rogue holes) and Ghostlight (stars that fade). Beating the sixth giant finishes the journey and opens hard mode. Behind it the galaxies come back in new colours, each lap with one more twist, without end.
+- **Galaxies:** Emberveil, Twinfall (twin stars), Pulse Deep (pulsars that fire beams), Frostwake (comets), Hollow Sea (rogue holes) and Ghostlight (stars that fade). Beating the sixth giant finishes the journey and opens hard mode. Behind the map no two journeys are alike: every run finds skies of its own, with two dangers at once, a giant that fights in two ways, a law of their own and new colours.
 - **Journey map:** where you have been and what comes next. Start from any galaxy you reached, with a power or more for the giants you skip.
 - **Rare events:** a rain of sparks, a golden star with a power inside, an eclipse, a wormhole.
+- **Records:** the best of everything one flight can show, your last twelve flights, and your fastest win over each giant.
 - **What stays:** missions that never run out (swap one you don't like after each run), a rank that adds new powers to the gifts of giants, and tail looks. Everything is earned by playing and kept on the phone.
 - **Daily sky:** one map a day, the same for everyone, made from the date. No server, and missing a day costs nothing.
 - **Fair:** whatever can hurt you is on the screen before it does. Something you are about to fly into lights up red, and so do the dots when letting go now would fling you into something.

@@ -48,10 +48,10 @@ class Pack(private val s: Sim, seed: Long) {
         const val LUNGE = 37f
         const val JAWS = 0.95f            // wide open while it lunges
         const val LUNGE_TIME = 0.50f
-        const val LOCK = 0.46f            // the line stands still this long before it goes
+        const val LOCK = 0.58f            // the line stands still this long before it goes
         const val BLAST = 2.8f            // a star bursting this close to it, beyond its own size, breaks it
     }
-    fun aimTime(level: Int) = (1.06f - 0.045f * level).coerceAtLeast(0.55f)
+    fun aimTime(level: Int) = (1.10f - 0.045f * level).coerceAtLeast(0.70f)
 
     fun clear() { all.clear(); backIn = max(backIn, 5f) }
     /** They keep away from giants, and from nobody else. */
@@ -62,7 +62,7 @@ class Pack(private val s: Sim, seed: Long) {
     fun step(dt: Float) {
         val level = s.level
         idle += dt
-        val most = if (s.training) (if (s.drill.hunter) 1 else 0) else if (s.giant != null && level < Step.PACK.level) 0 else Heat.hunters(level)
+        val most = if (s.training) (if (s.drill.hunter) 1 else 0) else if (s.giant != null && level < Step.PACK.level) 0 else Heat.hunters(level) + (if (Twist.HUNTED in s.galaxy.twists) 1 else 0)
         if (all.count { it.mood != Hunter.Mood.LEAVE } < most) {
             backIn -= dt
             if (backIn <= 0f && s.safe <= 0f) {
@@ -107,7 +107,8 @@ class Pack(private val s: Sim, seed: Long) {
                         val w = (rx * (s.vy - o.vy) - ry * (s.vx - o.vx)) / rr * lead; val c = cos(w); val n = sin(w)
                         gaze(h, atan2(o.y + rx * n + ry * c - h.y, o.x + rx * c - ry * n - h.x), dt, 16f)
                     } else gaze(h, atan2(dy + s.vy * lead, dx + s.vx * lead), dt, 16f)
-                } else if (!h.locked) { h.locked = true; s.events += Event(Ev.HUNTER_LOCKS, h.x, h.y, 0f, null) }
+                    if (left - dt <= LOCK && s.tether == null && s.target == null && h.clock < 3f) h.long += dt          // nothing in reach to hold on to: it isn't sporting to jump now
+                } else if (!h.locked) { h.locked = true; h.look += way(h, z); s.events += Event(Ev.HUNTER_LOCKS, h.x, h.y, 0f, null) }
                 if (left <= 0f) { h.vx = cos(h.look) * LUNGE * z; h.vy = sin(h.look) * LUNGE * z; h.turn(Hunter.Mood.LUNGE); s.events += Event(Ev.HUNTER_LUNGES, h.x, h.y, 0f, null, h.vx, h.vy) }
             }
             Hunter.Mood.LUNGE -> {
@@ -125,7 +126,7 @@ class Pack(private val s: Sim, seed: Long) {
             Hunter.Mood.TIRED -> {
                 h.ready = max(0f, h.ready - dt * 4f)
                 val k = exp(-dt * 2.6f); h.vx *= k; h.vy *= k
-                if (h.clock > 1.35f) { h.cool = (1.7f / bold).coerceAtLeast(0.7f); h.turn(Hunter.Mood.STALK) }
+                if (h.clock > 1.35f) { h.cool = (1.35f / bold).coerceAtLeast(0.5f); h.turn(Hunter.Mood.STALK) }
             }
             Hunter.Mood.LEAVE -> {
                 h.ready = 0f
@@ -143,6 +144,22 @@ class Pack(private val s: Sim, seed: Long) {
             h.mood == Hunter.Mood.LUNGE && s.safe <= 0f -> { bites++; h.turn(Hunter.Mood.LEAVE); backIn = 6f; s.bitten(h) }
         }
         return h.life > 0
+    }
+
+    private val keep = FloatArray(66); private val swap = FloatArray(66); private val soon = FloatArray(66)
+    private fun meets(h: Hunter, a: Float, p: FloatArray, more: Float, z: Float): Boolean {
+        val r = h.r * JAWS + s.radius + more; val ux = cos(a) * LUNGE * z; val uy = sin(a) * LUNGE * z
+        for (i in 0 until p.size / 2) { val t = (i + 1) / 30f - LOCK; if (t < 0f || t > LUNGE_TIME) continue; if (hypot(h.x + ux * t - p[i * 2], h.y + uy * t - p[i * 2 + 1]) < r) return true }
+        return false
+    }
+    /** "Change what you do" has to be true: if the line would catch you either way, it turns until the other way is open. */
+    private fun way(h: Hunter, z: Float): Float {
+        s.foretell(swap, 0.44f); s.foretell(soon, 0.20f); s.foretell(keep)
+        fun shut(a: Float) = (if (meets(h, a, swap, 0.7f, z)) 1 else 0) + (if (meets(h, a, soon, 0.7f, z)) 1 else 0)
+        val now = shut(h.look); if (now == 0) return 0f
+        var best = 0f; var cost = now * 10f + (if (meets(h, h.look, keep, 0f, z)) 0f else 3f)
+        for (i in 1..14) for (g in -1..1 step 2) { val a = g * i * 0.05f; val c = shut(h.look + a) * 10f + (if (meets(h, h.look + a, keep, 0f, z)) 0f else 3f) + i * 0.1f; if (c < cost) { cost = c; best = a } }
+        return best
     }
 
     /** Nothing between it and you. It doesn't throw itself at a wall: you have to put the wall there. */

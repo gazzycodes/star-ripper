@@ -47,7 +47,7 @@ fun Galaxy.copy(twins: Float = this.twins, pulsars: Float = this.pulsars, wells:
     Galaxy(name, danger, deep, gasA, gasB, hot, shape, stars, giant, quota, layers, cinders, twins, pulsars, giantMoon, giantBeams, comets, wells, ghosts, giantHurls, giantBreathes, giantPlates, fight, key, twists)
 
 /** What makes a sky harder in a new way: on the wild way, on the daily sky, and on every later lap. */
-enum class Twist(val title: String, val line: String) {
+enum class Twist(val title: String, val line: String, /** Harder, so it can stand on the wild way. */ val wild: Boolean = true) {
     QUICK("FAST FALL", "Every dive is a third faster"),
     DRIFT("NOTHING STANDS STILL", "All stars drift"),
     ARMOR("HEAVY SKY", "Far more armored stars"),
@@ -56,6 +56,11 @@ enum class Twist(val title: String, val line: String) {
     THIN("THIN AIR", "You get hungry a third faster"),
     COMETS("COMET RAIN", "Comets here too"),
     HOLES("ROGUE HOLES", "Holes that pull, here too"),
+    CURRENT("THE CURRENT", "The whole sky flows one way, and takes you along"),
+    TITANS("TITANS", "Fewer stars, and all of them enormous"),
+    HUNTED("HUNTING GROUND", "One more hunter than anywhere else"),
+    SWARM("STAR SWARM", "Small stars, close together. Build a long chain", false),
+    WONDERS("SKY OF WONDERS", "Rare things happen three times as often", false),
 }
 
 object Galaxies {
@@ -115,16 +120,8 @@ object Galaxies {
         ),
     )
 
-    private val order = listOf(Twist.QUICK, Twist.DARK, Twist.DRIFT, Twist.REGROW, Twist.ARMOR, Twist.THIN, Twist.COMETS, Twist.HOLES)
-
-    /** Past the last galaxy the journey keeps going: the same skies in new colours, each lap with one more twist and a tougher giant. */
-    fun at(depth: Int): Galaxy {
-        val base = all[depth % all.size]
-        val lap = depth / all.size
-        if (lap == 0) return base
-        val more = (0 until lap.coerceAtMost(4)).map { order[(depth + it * 3) % order.size] }
-        return base.with(base.quota + lap, (base.layers + lap).coerceAtMost(10), more, (lap * 0.37f) % 1f)
-    }
+    /** Past the last galaxy the journey keeps going, and there no two journeys are alike: every run finds skies of its own. */
+    fun at(depth: Int, seed: Long = 0L): Galaxy = if (depth < all.size) all[depth] else Beyond.sky(depth - all.size, seed)
 
     /** The sky of one day: the rules of the first galaxy with one twist, in the colours of any of them. */
     fun daily(day: Long): Galaxy {
@@ -133,12 +130,14 @@ object Galaxies {
             one.quota, one.layers, one.cinders, 0f, 0f, key = ((day * 3) % 9 - 4).toInt(), twists = listOf(dailyTwist(day)))
     }
     private val kind = listOf(Twist.DRIFT, Twist.COMETS, Twist.ARMOR, Twist.DARK, Twist.QUICK, Twist.HOLES, Twist.REGROW)
-    fun dailyTwist(day: Long) = kind[(day % kind.size).toInt()]
+    /** From Dec 27, 2026 three more. A list that changes on a fixed day never changes a sky someone is in the middle of. */
+    private val kinds = kind + listOf(Twist.CURRENT, Twist.TITANS, Twist.HUNTED)
+    fun dailyTwist(day: Long) = if (day < 20814) kind[(day % kind.size).toInt()] else kinds[(day % kinds.size).toInt()]
 
     /** A calm place to learn in. */
     val training = all[0].with(quota = 9999, layers = 2)
 
-    fun label(depth: Int): String { val lap = depth / all.size; return at(depth).name + if (lap > 0) " " + (lap + 1) else "" }
+    fun label(depth: Int): String = if (depth < all.size) all[depth].name else "BEYOND ${depth - all.size + 1}"
 
     fun turnHue(c: Rgb, turn: Float): Rgb {
         // rotate around the grey axis

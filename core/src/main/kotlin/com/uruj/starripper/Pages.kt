@@ -5,7 +5,10 @@ import com.uruj.starripper.gfx.Gallery
 import com.uruj.starripper.gfx.Renderer
 import com.uruj.starripper.meta.Entry
 import com.uruj.starripper.meta.Guide
+import com.uruj.starripper.meta.Board
+import com.uruj.starripper.meta.Ledger
 import com.uruj.starripper.meta.Look
+import com.uruj.starripper.meta.Records
 import com.uruj.starripper.meta.Progress
 import com.uruj.starripper.sim.Galaxies
 import com.uruj.starripper.sim.Tutor
@@ -15,15 +18,15 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /** The sheets over the game: guide, missions, tails, the daily sky. They only show and pick, the game does the rest. */
-class Pages(private val save: Save, private val progress: Progress, val chart: Chart) {
-    enum class Page { NONE, GUIDE, MISSIONS, TAILS, DAILY, MAP }
+class Pages(private val save: Save, private val progress: Progress, val chart: Chart, private val records: Records, private val ledger: Ledger) {
+    enum class Page { NONE, GUIDE, MISSIONS, TAILS, DAILY, MAP, RECORDS }
 
     var page = Page.NONE; private set
     private var tab = 0; private var at = 0
     private var gallery: Gallery? = null; private var shown = ""
     /** Pictures move while someone is looking, then rest to save the battery. */
     private var alive = 0f
-    val moving get() = page != Page.NONE && page != Page.DAILY && page != Page.MISSIONS && alive < 20f
+    val moving get() = page != Page.NONE && page != Page.DAILY && page != Page.MISSIONS && page != Page.RECORDS && alive < 20f
 
     /** Where a tap on the map wants to go. */
     var start = 0; private set
@@ -49,7 +52,7 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
         ui.flush()
         val u = ui.u; val w = ui.w
         ui.panel(-10f, -10f, w + 20f, ui.h + 20f, 0f, 0.020f, 0.012f, 0.045f, 1f)
-        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui, click); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); Page.MAP -> when (val k = chart.page(ui, r, real, click)) { -2 -> { click(); "close" }; -1 -> ""; else -> { start = k; "start" } }; else -> "" }
+        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui, click); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); Page.RECORDS -> marks(ui); Page.MAP -> when (val k = chart.page(ui, r, real, click)) { -2 -> { click(); "close" }; -1 -> ""; else -> { start = k; "start" } }; else -> "" }
         if (page != Page.DAILY && page != Page.MAP && ui.primary("DONE", w / 2 - 230f * u, ui.bottom + 6f * u, 460f * u, 118f * u)) { click(); return "close" }
         return out
     }
@@ -142,6 +145,55 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
             }
             r++
         }
+        return ""
+    }
+
+    // ---------------------------------------------------------------- records
+
+    private fun clock(s: Long) = "${s / 60}:${"%02d".format(s % 60)}"
+    fun show(m: Records.Mark): String = records.best(m).let { v -> if (m == Records.Mark.TIME) clock(v) else if (m == Records.Mark.CHAIN) "x" + num(v) else num(v) }
+
+    private fun marks(ui: Ui): String {
+        val u = ui.u; val w = ui.w; var y = head(ui, "RECORDS"); val m = 40f * u; val bw = w - 2 * m; val gap = 16f * u; val half = (bw - gap) / 2
+        val foot = ui.bottom + 148f * u; val left = y - foot; val k = ((left - 240f * u) / (1240f * u)).coerceIn(0.72f, 1.40f)
+        fun title(t: String, note: String = "") { ui.text(t, ui.mid, m + 6f * u, y - 8f * u, bw, Align.left, 1f, 0.88f, 0.62f, 1f, 0.85f); if (note.isNotEmpty()) ui.text(note, ui.small, m, y - 10f * u, bw - 6f * u, Align.right, 0.75f, 0.72f, 0.92f, 1f, 0.82f); y -= 58f * u }
+        fun cell(i: Int, h: Float, t: String, v: String, on: Boolean, note: String = "") {
+            val x = m + (i % 2) * (half + gap)
+            ui.panel(x, y - h, half, h, 26f * u, 0.075f, 0.050f, 0.150f, 1f, 0.45f, 0.40f, 0.70f, 0.55f, 2f * u)
+            val vk = min(1f, (half * 0.44f) / (ui.width(v, ui.mid) + 1f)); val vw = ui.width(v, ui.mid) * vk; val room = half - vw - 62f * u
+            val c = if (note.isEmpty()) y - h / 2 + ui.small.capHeight / 2 else y - h / 2 + ui.small.capHeight + 5f * u
+            ui.text(t, ui.small, x + 24f * u, c, room, Align.left, 0.90f, 0.88f, 1f, if (on) 1f else 0.72f, min(0.94f, room / (ui.width(t, ui.small) + 1f)))
+            if (note.isNotEmpty()) ui.text(note, ui.small, x + 24f * u, y - h / 2 - 7f * u, room, Align.left, 0.62f, 0.90f, 0.78f, if (on) 1f else 0.6f, min(0.76f, room / (ui.width(note, ui.small) + 1f)))
+            ui.text(v, ui.mid, x, y - h / 2 + ui.mid.capHeight * vk / 2, half - 24f * u, Align.right, 1f, 0.85f, 0.55f, if (on) 1f else 0.5f, vk)
+        }
+        // the last flights as bars, the best of them bright
+        val all = records.flights; val bh = 300f * u * k; val best = ledger.best(Board.JOURNEY)
+        ui.panel(m, y - bh, bw, bh, 34f * u, 0.075f, 0.050f, 0.150f, 1f, 1f, 0.62f, 0.30f, 0.65f, 2f * u)
+        ui.text("Best " + num(best), ui.big, m + 30f * u, y - 26f * u, bw, Align.left, 1f, 0.93f, 0.80f, 1f, 0.86f)
+        val hard = ledger.best(Board.HARD); if (hard > 0) ui.text("Hard " + num(hard), ui.mid, m, y - 34f * u, bw - 30f * u, Align.right, 1f, 0.60f, 0.42f, 1f, 0.9f)
+        val base = y - bh + 26f * u; val high = bh - 160f * u; val top = max(1L, all.maxOrNull() ?: 1L); val n = Records.FLIGHTS; val step = (bw - 60f * u) / n; val bar = step * 0.66f
+        for (i in 0 until n) {
+            val x = m + 30f * u + i * step + (step - bar) / 2; val v = all.getOrNull(i)
+            if (v == null) ui.panel(x, base, bar, 6f * u, 3f * u, 0.45f, 0.40f, 0.70f, 0.45f)
+            else { val h = max(8f * u, high * (v.toFloat() / top)); val on = v == top; ui.panel(x, base, bar, h, 9f * u, if (on) 1f else 0.42f, if (on) 0.55f else 0.52f, if (on) 0.20f else 0.95f, if (on) 1f else 0.88f, 1f, 0.7f, 0.4f, if (on) 0.9f else 0f, 0f, if (on) 12f * u else 0f) }
+        }
+        val word = if (all.isEmpty()) "Your next flights show up here" else if (all.size == 1) "Your last flight: " + num(all[0]) else "Your last ${all.size} flights, up to " + num(top)
+        ui.text(word, ui.small, m + 30f * u, y - 90f * u, bw - 60f * u, Align.left, 0.80f, 0.77f, 0.95f, 1f, 0.86f)
+        y -= bh + 26f * u
+        title("IN ONE FLIGHT")
+        val ch = 84f * u * k; val list = Records.Mark.values()
+        for ((i, q) in list.withIndex()) { cell(i, ch, q.title, if (records.best(q) > 0) show(q) else "0", records.best(q) > 0); if (i % 2 == 1) y -= ch + 10f * u }
+        cell(list.size, ch, "Best of today", num(if (save.num("jday") == today) save.num("jbest") else 0L), true); y -= ch + 26f * u
+        title("FASTEST WINS OVER GIANTS", "Beat your own time")
+        val gh = 92f * u * k
+        for (i in 0 until records.giants) {
+            val t = records.quick(i); val known = i <= ledger.reached || t > 0; val c = records.beaten(i)
+            cell(i, gh, if (i == records.giants - 1) "BEHIND THE MAP" else if (known) Galaxies.all[i].name else "GALAXY ${i + 1}", if (t > 0) "${t / 10}.${t % 10} s" else "not yet", t > 0, if (c > 0) "beaten " + (if (c == 1L) "once" else num(c) + " times") else "")
+            if (i % 2 == 1) y -= gh + 10f * u
+        }
+        if (records.giants % 2 == 1) { cell(1, gh, "Journeys finished", num(ledger.finishes.toLong()), ledger.finishes > 0); y -= gh + 10f * u }
+        val h = records.seconds; val all1 = (if (save.runs == 1) "1 flight" else num(save.runs.toLong()) + " flights") + "   ·   " + num(save.stars.toLong()) + " stars   ·   " + (if (save.giants == 1) "1 giant" else num(save.giants.toLong()) + " giants") + "   ·   " + (if (h >= 3600) "${h / 3600} h ${h % 3600 / 60} min" else "${h / 60} min")
+        ui.center(all1, ui.small, y - 12f * u, 0.80f, 0.77f, 0.95f, 1f, min(0.92f, bw / (ui.width(all1, ui.small) + 1f)))
         return ""
     }
 
