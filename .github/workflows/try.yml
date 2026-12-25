@@ -38,7 +38,7 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash tools/try_signed.sh StarRipper-build8.apk StarRipper-build7.apk
+          script: bash tools/try_signed.sh StarRipper-build9.apk StarRipper-build8.apk
       - if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: bash tools/keep.sh results-api-${{ matrix.api }} shots
