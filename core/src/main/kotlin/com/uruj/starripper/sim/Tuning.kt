@@ -92,9 +92,9 @@ object Tuning {
 
     const val BEAM_KEEP = 0.80f           // mass left after a beam touches you
 
-    fun playerRadius(mass: Float) = 0.42f * Math.pow((mass / 10f).toDouble(), 0.45).toFloat()
+    fun playerRadius(mass: Float) = 0.42f * (mass / 10f).pow(0.45f)
     fun viewWidth(mass: Float): Float {
-        val l = (Math.log((mass / 10f).coerceAtLeast(1f).toDouble()) / Math.log(2.0)).toFloat()
+        val l = ln((mass / 10f).coerceAtLeast(1f)) * 1.442695f
         return 22f * (1f + 0.105f * l)
     }
     /** How many hits you live through from here. */

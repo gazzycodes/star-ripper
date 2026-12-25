@@ -337,7 +337,7 @@ class SimTest {
             assertTrue("${l.title}: $done of 8", done >= 6) }
     }
     @Test fun firstMeetingsAreOnePerThingAndCoverEveryDangerStep() {
-        val ids = Meets.all.map { it.id }; assertEquals(ids.size, ids.toSet().size); assertTrue(ids.all { it in 0..62 }); assertTrue(Meets.all.all { it.line.length <= 80 && it.title.length <= 26 })
+        val ids = Meets.all.map { it.id }; assertEquals(ids.size, ids.toSet().size); assertTrue(ids.all { it in 0..62 }); assertTrue(Meets.all.all { it.line.length <= 125 && it.title.length <= 26 })
         for (p in Step.values()) assertTrue("$p", Meets.of(p) in ids); for (w in Wonder.values()) assertTrue("$w", Meets.of(w) in ids)
         // someone from an older build is not told what they have long known, but still hears what is newer
         val old = Meets.known((1L shl 2) or (1L shl 9) or (1L shl 13), 2); for (k in listOf(1, 7, 20, 21, 2, 9)) assertTrue("$k", old shr k and 1L == 1L); for (k in listOf(13, 14, 30, 34, 23, 11)) assertEquals("$k", 0L, old shr k and 1L)
@@ -379,6 +379,40 @@ class SimTest {
         assertTrue("never came up in the test", same > 0)
         val a = com.uruj.starripper.audio.AudioEngine(object : com.uruj.starripper.PcmOut { override val rate = 48000; override fun write(stereo: ShortArray, samples: Int) {}; override fun pause() {}; override fun resume() {}; override fun close() {} })
         for (n in -3..40) a.bell(n, 1f, 0f)
+    }
+    /** Our own sine and friends have to be as good as the system's, or the sky would feel different. */
+    @Test fun ownMathsIsRight() {
+        val r = java.util.Random(3); var worst = 0.0
+        fun near(a: Float, b: Double) { val e = Math.abs(a - b) / Math.max(1e-3, Math.abs(b)); if (e > worst) worst = e }
+        for (i in 0 until 200_000) {
+            val x = (r.nextFloat() - 0.5f) * (if (i % 3 == 0) 6f else 4000f); val y = (r.nextFloat() - 0.5f) * 90f
+            near(OwnMaths.sin(x), Math.sin(x.toDouble())); near(OwnMaths.cos(x), Math.cos(x.toDouble())); near(OwnMaths.atan2(y, x), Math.atan2(y.toDouble(), x.toDouble()))
+            near(OwnMaths.exp(y), Math.exp(y.toDouble())); val b = r.nextFloat() * 40f + 1e-6f; near(OwnMaths.pow(b, y * 0.04f), Math.pow(b.toDouble(), (y * 0.04f).toDouble()))
+        }
+        assertTrue("$worst", worst < 2e-6)
+        assertEquals(1f, OwnMaths.pow(3f, 0f)); assertEquals(0f, OwnMaths.atan2(0f, 0f)); assertEquals(Math.PI.toFloat(), OwnMaths.atan2(0f, -1f)); assertEquals(1f, OwnMaths.exp(0f)); assertEquals(0f, OwnMaths.exp(-900f))
+    }
+    @Test fun aWrittenDownFlightFliesTheSameAgain() {
+        fun check(f: Flight) { val r = Flight.read("a head\n" + f.text() + "a tail\n").single(); var last: Sim? = null; assertEquals("${f.kind} ${f.extra}", -1, r.fly { s, _ -> last = s }); assertEquals(f.sim.score, last!!.score, 0.0); assertEquals(f.sim.dead, last!!.dead); assertEquals(f.step, r.steps); assertEquals(f.sim.rippedTotal, last!!.rippedTotal) }
+        for (i in 0 until 24) {
+            val daily = i % 4 == 3; val day = 20_800L + i; val s = Sim(if (daily) Setup(day * 7919L + 17, fixed = true, first = Galaxies.daily(day)) else Setup(i * 91L, i % 7, Power.values().toSet(), hard = i % 5 == 0, gentle = i % 6 == 0)); val f = Flight(s, if (daily) "daily" else "run", if (daily) day else 0L, "now")
+            val b = Bot(i.toLong(), Thumb.values()[i % 6]); while (!s.dead && s.time < 150f) { if (s.time.toInt() % 20 == 7) s.shelter(); s.step(b.press(s)); for (e in s.events) f.on(e); s.events.clear(); if (f.step % 5000 == 0) f.text() }; check(f)
+        }
+        for (entry in listOf(-1, 13, 1, 22)) { val t = if (entry < 0) Tutor(5) else Tutor(5, listOf(Tutor.practice.getValue(entry)), entry); val f = Flight(t.sim, if (entry < 0) "tutorial" else "practice", entry.toLong(), "now"); val b = Bot(4, Thumb.LATE); var n = 0
+            while (n++ < 120 * 60) { t.step(b.press(t.sim)); t.sim.events.clear(); if (entry < 0 && n % 1500 == 0) { f.skipped(); t.next() } }; check(f) }
+    }
+    /** Red, gold or pale blue: whatever you touch, the game says what came of it. */
+    @Test fun noTouchIsSilent() {
+        val signs = setOf(Ev.HIT, Ev.BEAM, Ev.COMET, Ev.BITE, Ev.SCORCH, Ev.SHELL, Ev.SAVED, Ev.DEATH, Ev.CLANG, Ev.GRAZE, Ev.SWALLOW, Ev.BURST, Ev.SPARK, Ev.HUNTER_HURT, Ev.HUNTER_DOWN, Ev.GIANT_LAYER, Ev.CRUMBLE, Ev.JUMP, Ev.WARP, Ev.LATCH, Ev.TIMED)
+        val bad = (0 until 40).toList().parallelStream().map { i ->
+            val s = Sim(Setup(i * 17L, i % 8, Power.values().toSet())); val b = Bot(i.toLong(), Thumb.values()[1 + i % 5]); var told = 0f; val since = HashMap<Any, Float>(); var out = ""
+            while (!s.dead && s.time < 200f) { s.step(b.press(s)); if (s.events.any { it.type in signs }) told = s.time; s.events.clear()
+                fun look(o: Any, on: Boolean) { if (!on) { since.remove(o); return }; val t = since.getOrPut(o) { s.time }; if (s.time - t > 0.3f && t - told > 0.3f) out = "$i at ${s.time}: $o" }
+                for (o in s.stars) if (!o.dead && o.shown > 0.5f) look(o, kotlin.math.hypot(o.x - s.x, o.y - s.y) < o.r + s.radius * 0.6f)
+                for (h in s.pack.all) if (h.mood != Hunter.Mood.LEAVE) look(h, kotlin.math.hypot(h.x - s.x, h.y - s.y) < h.r * 0.5f + s.radius * 0.5f) }
+            out
+        }.toList().filter { it.isNotEmpty() }
+        assertTrue("$bad", bad.isEmpty())
     }
     @Test fun hardIsHarder() {
         fun far(hard: Boolean): Int = (0 until 40).toList().parallelStream().mapToInt { i ->

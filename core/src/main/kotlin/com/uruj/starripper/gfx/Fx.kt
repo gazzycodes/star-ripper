@@ -65,6 +65,8 @@ class Fx(val particles: Particles) {
     var sense = 0f
     /** 1 all but stops it: something new is being explained. */
     var meet = 0f
+    /** 1 when the sky stands still because words are waiting to be read. */
+    var still = 0f
 
     // the tail: where you were, newest last
     companion object { const val TAIL = 300 }
@@ -80,7 +82,7 @@ class Fx(val particles: Particles) {
         camX = s.x; camY = s.y + 5f; camVX = 0f; camVY = 0f
         viewW = Tuning.viewWidth(s.mass)
         punch = 0f; shake = 0f; speed = 1f; freeze = 0f; slow = 1f; flash = 0f; fringe = 0f
-        hole = 0f; holeKick = 0f; dense = 0f; disk = 0f; presence = 1f; tailHead = 0; tailCount = 0; along = 0f; sky = 1f; ringTime = 9f; gradeK = 0f; sense = 0f; meet = 0f; dark = 0f
+        hole = 0f; holeKick = 0f; dense = 0f; disk = 0f; presence = 1f; tailHead = 0; tailCount = 0; along = 0f; sky = 1f; ringTime = 9f; gradeK = 0f; sense = 0f; meet = 0f; still = 0f; dark = 0f
         heat = warmth(s); eclipse = 0f
         for (i in 0 until 90) mote(s, false)
     }
@@ -112,7 +114,7 @@ class Fx(val particles: Particles) {
         time += dt
         if (freeze > 0f) freeze -= real else slow += (1f - slow) * (1f - exp(-real * slowBack))
         if (slow > 0.985f) slow = 1f
-        speed = slow * (1f - 0.55f * sense) * (1f - 0.955f * meet)
+        speed = slow * (1f - 0.55f * sense) * (1f - 0.955f * meet) * (1f - still)
         val d = if (s.tether == null) 9f else s.danger
         ringTime = if (d > 5f) 9f else if (ringTime > 5f) d else ringTime - dt + (d - (ringTime - dt)) * (1f - exp(-real * 22f))
         gradeK = max(0f, gradeK - real * 2.6f)
@@ -267,7 +269,7 @@ class Fx(val particles: Particles) {
                         1f, 0.30f, 0.12f, 0.35f + 0.5f * rnd.nextFloat(), dr = 2.2f)
                 }
             }
-            Ev.HIT -> {
+            Ev.HIT -> if (e.n == 0) {
                 explode(e.x, e.y, 1.6f, Rgb(1f, 0.55f, 0.35f), e.vx, e.vy, 1.3f, s.spin)
                 shock(e.x, e.y, 2.2f, 30f, 2.2f); bump(1.0f); slowMo(0.12f, 0.10f, 5f); fringe = 0.22f
                 flash = 0.16f; flashColor = Rgb(1f, 0.16f, 0.10f); danger = 0.5f
@@ -318,7 +320,7 @@ class Fx(val particles: Particles) {
             }
             Ev.BEAM -> {
                 explode(e.x, e.y, 1.0f, Rgb(0.6f, 0.8f, 1.3f), e.vx, e.vy, 0.8f, s.spin)
-                shock(e.x, e.y, 1.2f, 24f, 3f); bump(0.6f); slowMo(0.35f, 0.05f, 6f); fringe = max(fringe, 0.20f); danger = 0.35f
+                shock(e.x, e.y, 1.2f, 24f, 3f); bump(0.8f); slowMo(0.25f, 0.07f, 6f); fringe = max(fringe, 0.20f); danger = 0.5f; flash = max(flash, 0.14f); flashColor = Rgb(1f, 0.16f, 0.10f)
             }
             Ev.TWINS -> { shock(e.x, e.y, 2.0f, 32f, 2f); bump(0.5f); pulse = 1.2f }
             Ev.SAVED -> {
@@ -343,7 +345,7 @@ class Fx(val particles: Particles) {
             }
             Ev.COMET -> {
                 explode(e.x, e.y, 1.3f, Rgb(0.6f, 1.0f, 1.3f), e.vx, e.vy, 1.2f, s.spin)
-                shock(e.x, e.y, 1.6f, 26f, 2.6f); bump(0.8f); slowMo(0.25f, 0.07f, 5f); fringe = max(fringe, 0.20f); danger = 0.4f
+                shock(e.x, e.y, 1.6f, 26f, 2.6f); bump(0.8f); slowMo(0.25f, 0.07f, 5f); fringe = max(fringe, 0.20f); danger = 0.5f; flash = max(flash, 0.14f); flashColor = Rgb(1f, 0.16f, 0.10f)
             }
             Ev.NERVE -> { shock(e.x, e.y, 0.5f, 22f, 3.5f); bump(0.15f); fringe = max(fringe, 0.05f) }
             Ev.SHELL -> { explode(e.x, e.y, 1.6f, Rgb(0.7f, 0.95f, 1.2f), e.vx, e.vy, 1.4f, s.spin); shock(e.x, e.y, 2.2f, 30f, 2.2f); flash = 0.14f; flashColor = Rgb(0.7f, 0.9f, 1f) }
@@ -359,7 +361,15 @@ class Fx(val particles: Particles) {
             Ev.HUNTER_LOCKS -> { particles.add(e.x, e.y, 0f, 0f, 0.30f, 3.2f, 1f, 0.35f, 0.15f, 1.5f, Particles.RING, Particles.STILL, gr = -7f, sd = rnd.nextFloat()) }
             Ev.HUNTER_LUNGES -> { shock(e.x, e.y, 0.9f, 26f, 3f)
                 for (i in 0 until 70) { val k = rnd.nextFloat(); particles.add(e.x + gauss() * 0.6f, e.y + gauss() * 0.6f, -e.vx * 0.25f * k + gauss() * 4f, -e.vy * 0.25f * k + gauss() * 4f, 0.4f + 0.5f * rnd.nextFloat(), 0.06f + 0.05f * rnd.nextFloat(), 1f, 0.22f, 0.08f, 1.2f, dr = 2f) } }
-            Ev.HUNTER_HURT -> { explode(e.x, e.y, 1.1f, Rgb(1f, 0.40f, 0.20f), e.vx, e.vy, 1.1f, s.spin); shock(e.x, e.y, 1.4f, 28f, 2.6f); bump(0.35f); slowMo(0.40f, 0.04f, 7f) }
+            Ev.HUNTER_HURT -> { explode(e.x, e.y, 1.9f, Rgb(1f, 0.45f, 0.20f), e.vx, e.vy, 1.7f, s.spin); shock(e.x, e.y, 2.4f, 32f, 2.1f); bump(0.80f); slowMo(0.10f, 0.11f, 5f); fringe = max(fringe, 0.13f); flash = max(flash, 0.12f); flashColor = Rgb(1f, 0.75f, 0.5f)
+                particles.add(e.x, e.y, 0f, 0f, 0.42f, 1.2f, 1f, 0.80f, 0.45f, 1.9f, Particles.RING, Particles.STILL, gr = 24f, sd = rnd.nextFloat())
+                for (i in 0 until 90) { val a = rnd.nextFloat() * 6.2831855f; val v = 9f + 20f * rnd.nextFloat(); particles.add(e.x, e.y, cos(a) * v, sin(a) * v, 0.35f + 0.35f * rnd.nextFloat(), 0.06f + 0.06f * rnd.nextFloat(), 1f, 0.70f, 0.35f, 1.8f, dr = 2.6f) } }
+            Ev.CLANG -> { shock(e.x, e.y, 0.6f, 20f, 3.6f); bump(0.22f)          // cold sparks off its hide, back at you
+                particles.add(e.x, e.y, 0f, 0f, 0.30f, 0.7f, 0.65f, 0.72f, 1f, 1.5f, Particles.RING, Particles.STILL, gr = 11f, sd = rnd.nextFloat())
+                for (i in 0 until 46) { val k = gauss() * 0.9f; val v = 7f + 15f * rnd.nextFloat(); particles.add(e.x, e.y, (-e.vx * cos(k) + e.vy * sin(k)) * v, (-e.vy * cos(k) - e.vx * sin(k)) * v, 0.25f + 0.3f * rnd.nextFloat(), 0.05f + 0.04f * rnd.nextFloat(), 0.70f, 0.78f, 1f, 1.7f, dr = 3f) } }
+            Ev.SCORCH -> { explode(e.x, e.y, 1.5f, Rgb(1f, 0.45f, 0.18f), e.vx, e.vy, 1.2f, s.spin); bump(1.0f); slowMo(0.12f, 0.10f, 5f); fringe = 0.22f; flash = 0.16f; flashColor = Rgb(1f, 0.16f, 0.10f); danger = 0.5f }
+            Ev.GRAZE -> if (e.value > 1.5f) particles.add(e.star!!.x, e.star.y, 0f, 0f, 0.45f, e.star.r, 0.55f, 0.70f, 1f, 0.7f, Particles.RING, Particles.STILL, gr = 3f, sd = rnd.nextFloat())
+                else for (i in 0 until (if (e.value > 0.5f) 60 else 26)) { val side = if (rnd.nextBoolean()) 1f else -1f; val v = side * (6f + 12f * rnd.nextFloat()); val c = e.star!!.color; particles.add(e.x, e.y, -e.vy * v + e.vx * 3f + gauss() * 2f, e.vx * v + e.vy * 3f + gauss() * 2f, 0.3f + 0.35f * rnd.nextFloat(), 0.05f + 0.04f * rnd.nextFloat(), c.r * 0.5f + 0.5f, c.g * 0.5f + 0.5f, c.b * 0.5f + 0.5f, 1.5f, dr = 2.5f) }
             Ev.HUNTER_DOWN -> {
                 explode(e.x, e.y, 2.6f, Rgb(1f, 0.30f, 0.12f), e.vx, e.vy, 2.2f, s.spin); shock(e.x, e.y, 3.2f, 36f, 1.7f); bump(0.95f); slowMo(0.12f, 0.20f, 3f); fringe = max(fringe, 0.16f); flash = 0.20f; flashColor = Rgb(1f, 0.45f, 0.25f)
                 for (i in 0 until 220) { val a = rnd.nextFloat() * 6.2831855f; val d = 1f + 3f * rnd.nextFloat(); particles.add(e.x + cos(a) * d, e.y + sin(a) * d, -sin(a) * 10f, cos(a) * 10f, 1.2f, 0.05f + 0.07f * rnd.nextFloat(), 1f, 0.45f, 0.20f, 1.5f, mv = Particles.FALL, st = 0.03f) }

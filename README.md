@@ -18,7 +18,9 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 - **Fling:** let go and you leave along the dots.
 - **Chain:** each star ripped soon after the last raises the multiplier.
 - **Danger:** a level you always see. It climbs while you fly, and every step adds something to the sky: a hunter, drifting stars, armored pairs, stars that burn out, comets, a second hunter. Points climb with it.
-- **Hunters:** they circle you, show the line of their lunge, then go. Burst a star beside one, or put a star in its way.
+- **Hunters:** they circle you, show the line of their lunge, then go. Burst a star beside one, let it crash into a star, or fly into it in the moment after its lunge, when it lies open inside a blue ring.
+- **Three signs:** red numbers mean a touch cost you mass, gold words mean you hurt it, pale blue means nothing happened. Every touch in the game shows one of them.
+- **Burning stars:** red heat grows until it fills a toothed circle, and seconds count down on the star. Hold it and the clock stops: rip it, or get out of the circle.
 - **Hunger:** you lose mass all the time. A perfect release stops it for a few seconds.
 - **Crashes:** a crash halves you, or takes about a third once you are a black hole. The mark on the mass bar shows where the next one ends the run.
 - **Black hole:** at 46 mass. Small stars are eaten on touch.
@@ -30,8 +32,8 @@ Needs Android 8 or newer. The game asks for one permission, vibration, and never
 - **What stays:** missions that never run out (swap one you don't like after each run), a rank that adds new powers to the gifts of giants, and tail looks. Everything is earned by playing and kept on the phone.
 - **Daily sky:** one map a day, the same for everyone, made from the date. No server, and missing a day costs nothing.
 - **Fair:** whatever can hurt you is on the screen before it does. Something you are about to fly into lights up red, and so do the dots when letting go now would fling you into something.
-- **Learning:** a playable tutorial that starts by itself the first time. After that the sky all but stops the first time you ever meet something, and one line says what to do. The guide knows every star, danger, giant and power, and has a safe practice sky for each one.
-- **Your last moment:** after a crash that ends a run you see it again in slow motion, with whatever hit you marked. AGAIN works right through it.
+- **Learning:** a playable tutorial that starts by itself the first time. After that the sky stands still the first time you ever meet something, says in a line or two what to do, and waits for your tap. The guide knows every star, danger, giant and power, and has a safe practice sky for each one.
+- **Your last moment:** after a crash that ends a run you see it again in slow motion and without colour, with whatever hit you marked. PLAY AGAIN works right through it.
 
 ## Where things are
 
@@ -53,7 +55,15 @@ gradle :core:test                   # the rules, checked with bots
 gradle :android:assembleRelease     # needs the Android SDK
 ```
 
-`desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Walk`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone. `Buttons` presses every button through the real touch input and then throws random fingers at the game. `Cost` measures what a frame costs to draw. `Fair` goes back to just before every hit and tries 32 thumbs to see whether there was a way out. `Career` plays people's first hundred runs and counts how often something good happens. `Practice` times every practice sky.
+`desktop` also has `Balance` (bots play hundreds of runs and print how they went), and `Tour`, `Walk`, `Moments` and `Shots`, which save real frames so the picture can be judged without a phone. `Buttons` presses every button through the real touch input and then throws random fingers at the game. `Cost` measures what a frame costs to draw. `Fair` goes back to just before every hit and tries 32 thumbs to see whether there was a way out. `Career` plays people's first hundred runs and counts how often something good happens. `Practice` times every practice sky. `Contacts` counts every kind of touch and finds silent ones. `Look` takes pictures of what must be understood at a glance. `Soak` plays for hours, with sound, and flies every flight a second time.
+
+## Flight log, for testers only
+
+A test build writes down the last flights on the phone: where each one started, every touch and choice, and a diary with hits, frame rate and heat. The rules use their own sine, power and logarithm (`Exact.kt`), so a flight flown again anywhere ends at the same place to the last bit. Settings, Flight log marks odd moments and hands over one text file, by the player's own tap. Nothing is sent by itself, and the game has no internet permission.
+
+`Tape flights.txt` flies every flight in such a file again, checks it against the marks of the original, and lists what happened. `Tape flights.txt OUT 540 1200 FLIGHT` saves pictures around the marked moments. Use the commit of the build that wrote the file. Players' files never belong in this repository (`flights/` is ignored).
+
+**Before any store release, switch it off:** `flightLog=off` in `gradle.properties`, or `-PflightLog=off`. Such a build records nothing, has no button for it and deletes what a test build left. `StoreCheck` proves that on a computer, and `tools/emulator.sh` on Android 14.
 
 ## Smoothness
 

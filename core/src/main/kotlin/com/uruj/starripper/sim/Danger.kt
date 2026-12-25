@@ -39,7 +39,7 @@ object Heat {
     /** Seconds a star burns once you are near, and the share of stars that do. */
     fun fuse(level: Int) = (5.2f - 0.30f * (level - 5)).coerceAtLeast(2.8f)
     fun burning(level: Int) = if (level < Step.BURN.level) 0f else (0.40f + 0.05f * (level - 5)).coerceAtMost(0.75f)
-    const val FUSE_WARN = 2.0f
+    const val FUSE_WARN = 3.2f
     const val NOVA_REACH = 7.0f           // beyond the star's own size
     const val NOVA_KEEP = 0.68f
 

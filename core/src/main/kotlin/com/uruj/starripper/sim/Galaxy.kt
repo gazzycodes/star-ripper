@@ -142,7 +142,7 @@ object Galaxies {
     fun turnHue(c: Rgb, turn: Float): Rgb {
         // rotate around the grey axis
         val a = turn * 2.0 * Math.PI
-        val cs = Math.cos(a).toFloat(); val sn = Math.sin(a).toFloat() * 0.57735f; val k = (1f - cs) / 3f
+        val cs = cos(a.toFloat()); val sn = sin(a.toFloat()) * 0.57735f; val k = (1f - cs) / 3f
         val r = c.r * (cs + k) + c.g * (k - sn) + c.b * (k + sn)
         val g = c.r * (k + sn) + c.g * (cs + k) + c.b * (k - sn)
         val b = c.r * (k - sn) + c.g * (k + sn) + c.b * (cs + k)

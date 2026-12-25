@@ -14,10 +14,11 @@ class Particles : Disposable {
     companion object {
         const val MAX = 4200
         // how a particle looks
-        const val SPARK = 0f; const val CLOUD = 1f; const val RING = 2f; const val FLASH = 3f; const val AIM = 4f; const val HOOP = 5f
+        const val SPARK = 0f; const val CLOUD = 1f; const val RING = 2f; const val FLASH = 3f; const val AIM = 4f; const val HOOP = 5f; const val BOMB = 6f
         // how it moves
         const val DRIFT = 0; const val FALL = 1; const val STILL = 2
         private const val F = 11
+        private const val SIDES = 40
     }
 
     private val x = FloatArray(MAX); private val y = FloatArray(MAX)
@@ -32,10 +33,16 @@ class Particles : Disposable {
     private val data = FloatArray((MAX + 64) * F)
     private var n = 0
     private val over = FloatArray(260 * F); private var m = 0
+    private val solid = FloatArray(80 * F); private var q = 0
 
     private val mesh = Mesh(true, 4, 0, Gl.attr(2, "a_corner")).apply {
         setVertices(floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f))
         enableInstancedRendering(false, MAX + 64, Gl.attr(4, "i_a"), Gl.attr(4, "i_b"), Gl.attr(3, "i_c"))
+    }
+    /** Only the rim of a circle. A wide thin ring is almost all hole, and a square around it would paint that hole for nothing. */
+    private val band = Mesh(true, 2 * (SIDES + 1), 0, Gl.attr(2, "a_corner")).apply {
+        setVertices(FloatArray(4 * (SIDES + 1)) { i -> val a = (i / 4) * 6.2831855f / SIDES; val far = if (i % 4 < 2) 1.004f / kotlin.math.cos(3.1415927f / SIDES) else 0.25f; far * (if (i % 2 == 0) kotlin.math.cos(a) else kotlin.math.sin(a)) })
+        enableInstancedRendering(false, 260, Gl.attr(4, "i_a"), Gl.attr(4, "i_b"), Gl.attr(3, "i_c"))
     }
     private val shader = Gl.shader("particle", "particle")
 
@@ -108,21 +115,25 @@ class Particles : Disposable {
         over[m + 6] = thick / s; over[m + 7] = gl; over[m + 8] = cr; over[m + 9] = cg; over[m + 10] = cb
         m += F
     }
-    fun dot(px: Float, py: Float, sz: Float, cr: Float, cg: Float, cb: Float, gl: Float) {
-        if (m + F > over.size) return
-        over[m] = px; over[m + 1] = py; over[m + 2] = sz; over[m + 3] = 0f; over[m + 4] = sz; over[m + 5] = SPARK
-        over[m + 6] = 0f; over[m + 7] = gl; over[m + 8] = cr; over[m + 9] = cg; over[m + 10] = cb
-        m += F
+    /** The reach of a star that will blow up, and how much of it the heat has filled, 0 to 1. */
+    fun bomb(px: Float, py: Float, radius: Float, fill: Float, cr: Float, cg: Float, cb: Float, gl: Float) = full(px, py, radius, BOMB, fill, gl, cr, cg, cb)
+    fun dot(px: Float, py: Float, sz: Float, cr: Float, cg: Float, cb: Float, gl: Float) = full(px, py, sz, SPARK, 0f, gl, cr, cg, cb)
+    private fun full(px: Float, py: Float, sz: Float, lk: Float, sd: Float, gl: Float, cr: Float, cg: Float, cb: Float) {
+        if (q + F > solid.size) return
+        solid[q] = px; solid[q + 1] = py; solid[q + 2] = sz; solid[q + 3] = 0f; solid[q + 4] = sz; solid[q + 5] = lk
+        solid[q + 6] = sd; solid[q + 7] = gl; solid[q + 8] = cr; solid[q + 9] = cg; solid[q + 10] = cb
+        q += F
     }
 
     fun drawOver(noise: com.badlogic.gdx.graphics.Texture, time: Float, cx: Float, cy: Float, hw: Float, hh: Float) {
-        if (m == 0) return
-        send(over, m, noise, time, cx, cy, hw, hh)
+        if (q > 0) send(solid, q, noise, time, cx, cy, hw, hh)
+        if (m > 0) send(over, m, noise, time, cx, cy, hw, hh, hollow = true)
     }
     /** The same rings once more on the finished picture, where no glow can wash them out. */
     fun drawFinal(noise: com.badlogic.gdx.graphics.Texture, time: Float, cx: Float, cy: Float, hw: Float, hh: Float) {
-        if (m > 0) send(over, m, noise, time, cx, cy, hw, hh, 1f)
-        m = 0
+        if (q > 0) send(solid, q, noise, time, cx, cy, hw, hh, 1f)
+        if (m > 0) send(over, m, noise, time, cx, cy, hw, hh, 1f, hollow = true)
+        m = 0; q = 0
     }
 
     private fun put(a: Float, b: Float, ax: Float, ay: Float, w: Float, lk: Float, sd: Float, gl: Float, cr: Float, cg: Float, cb: Float) {
@@ -152,15 +163,16 @@ class Particles : Disposable {
         n = 0
     }
 
-    private fun send(d: FloatArray, len: Int, noise: com.badlogic.gdx.graphics.Texture, time: Float, cx: Float, cy: Float, hw: Float, hh: Float, final: Float = 0f) {
+    private fun send(d: FloatArray, len: Int, noise: com.badlogic.gdx.graphics.Texture, time: Float, cx: Float, cy: Float, hw: Float, hh: Float, final: Float = 0f, hollow: Boolean = false) {
+        val mesh = if (hollow) band else mesh
         mesh.setInstanceData(d, 0, len)
         shader.bind()
         noise.bind(0)
         shader.setUniformi("u_noise", 0); shader.setUniformf("u_time", time)
-        shader.setUniformf("u_over", final)
+        shader.setUniformf("u_over", final); shader.setUniformf("u_hollow", if (hollow) 1f else 0f)
         shader.setUniformf("u_cam", cx, cy); shader.setUniformf("u_half", hw, hh)
-        mesh.render(shader, GL20.GL_TRIANGLE_STRIP, 0, 4)
+        mesh.render(shader, GL20.GL_TRIANGLE_STRIP, 0, if (hollow) 2 * (SIDES + 1) else 4)
     }
 
-    override fun dispose() { mesh.dispose(); shader.dispose() }
+    override fun dispose() { mesh.dispose(); band.dispose(); shader.dispose() }
 }

@@ -252,6 +252,16 @@ def fx_wonder():    # something rare: a slow shimmer that opens
         s = i * .07; k = np.clip(t - s, 0, None); y = y + (t > s) * np.sin(2 * np.pi * hz(m) * t + 1.2 * np.sin(2 * np.pi * hz(m) * 2.003 * t) * np.exp(-k / .3)) * np.exp(-k / (.9 - .06 * i)) * (.8 - .08 * i)
     y += hp(noise(len(t)), 6000) * np.exp(-((t - .5) / .35) ** 2) * .10
     return mono(reverb(y, 2.6, .6, 9000))[:int(3.0 * SR)]
+def fx_clang():     # you flew into something that didn't care: a dull bell and grit, no music in it
+    t = T(.55); y = 0
+    for f, a, d in ((311, 1, .16), (523, .7, .12), (874, .6, .08), (1390, .5, .05), (2270, .35, .03)): y = y + a * np.sin(2 * np.pi * f * t + .8 * np.sin(2 * np.pi * f * 1.41 * t)) * np.exp(-t / d)
+    y += bp(noise(len(t)), 1200, 6500) * np.exp(-t / .012) * .9
+    return np.tanh(mono(reverb(y, .7, .18))[:len(t)] * 1.3)
+def fx_smack():     # you got it: a heavy thump, a crack, and something wet
+    t = T(.8); y = np.sin(2 * np.pi * (46 * t + 9 * (1 - np.exp(-t / .035)))) * np.exp(-t / .16) * 1.6
+    y += bp(noise(len(t)), 900, 7000) * np.exp(-t / .018) * 1.5 + bp(noise(len(t)), 200, 900) * np.exp(-((t - .05) / .05) ** 2) * .9
+    y += saw(190 * np.exp(-t / .22) + 60, len(t)) * np.exp(-t / .14) * .35
+    return np.tanh(mono(reverb(y, 1.0, .22))[:len(t)] * 1.7)
 def fx_tap():
     t = T(.09); return np.sin(2 * np.pi * 880 * t) * np.exp(-t / .016) * .7 + hp(noise(len(t)), 4000) * np.exp(-t / .004) * .3
 def fx_count():     # score ticking up on the results

@@ -8,26 +8,29 @@ import android.database.MatrixCursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
+import com.uruj.starripper.BuildConfig
 import java.io.File
 import java.io.FileNotFoundException
 
-/** Hands exactly one file, the last light painting, to the app you share it with. Read only, nothing else reachable. */
+/** Hands exactly two files, the last light painting and the flight log, to the app you share one with. Read only, nothing else reachable. */
 class PaintingProvider : ContentProvider() {
     companion object {
         const val NAME = "star-ripper.png"
-        fun file(c: Context) = File(c.filesDir, "shared/$NAME")
-        fun uri(c: Context): Uri = Uri.parse("content://${c.packageName}.files/$NAME?t=${file(c).lastModified()}")
+        const val LOG = "star-ripper-flights.txt"
+        fun file(c: Context, name: String = NAME) = File(c.filesDir, "shared/$name")
+        fun uri(c: Context, name: String = NAME): Uri = Uri.parse("content://${c.packageName}.files/$name?t=${file(c, name).lastModified()}")
+        private fun named(uri: Uri) = when (uri.path) { "/$NAME" -> NAME; "/$LOG" -> if (BuildConfig.FLIGHT_LOG) LOG else null; else -> null }
     }
     override fun onCreate() = true
-    override fun getType(uri: Uri) = "image/png"
+    override fun getType(uri: Uri) = if (named(uri) == LOG) "text/plain" else "image/png"
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
-        if (uri.path != "/$NAME" || mode != "r") throw FileNotFoundException(uri.toString())
-        return ParcelFileDescriptor.open(file(context!!), ParcelFileDescriptor.MODE_READ_ONLY)
+        val name = named(uri); if (name == null || mode != "r") throw FileNotFoundException(uri.toString())
+        return ParcelFileDescriptor.open(file(context!!, name), ParcelFileDescriptor.MODE_READ_ONLY)
     }
     override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, sort: String?): Cursor {
-        val cols = projection ?: arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)
+        val name = named(uri) ?: NAME; val cols = projection ?: arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)
         return MatrixCursor(cols).apply {
-            addRow(cols.map { when (it) { OpenableColumns.DISPLAY_NAME -> NAME; OpenableColumns.SIZE -> file(context!!).length(); else -> null } })
+            addRow(cols.map { when (it) { OpenableColumns.DISPLAY_NAME -> name; OpenableColumns.SIZE -> file(context!!, name).length(); else -> null } })
         }
     }
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null

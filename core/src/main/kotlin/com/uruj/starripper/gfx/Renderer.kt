@@ -15,6 +15,7 @@ import com.uruj.starripper.sim.Tuning
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.floor
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -32,6 +33,21 @@ class Renderer : Disposable {
     val bloom = Bloom(full)
     private val sNeb = Gl.shader("full", "nebula")
     private val sSky = Gl.shader("full", "sky")
+    private val sFar = Gl.shader("star", "star")
+    private val farV = FloatArray(MOST_FAR * 3)
+    private val far = Mesh(true, 4, 0, Gl.attr(2, "a_corner")).apply { setVertices(floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f)); enableInstancedRendering(false, MOST_FAR, Gl.attr(3, "i_cell")) }
+    private companion object { const val MOST_FAR = 6000; val PAR = floatArrayOf(0.16f, 0.26f, 0.42f); val CELL = floatArrayOf(1.55f, 2.9f, 6.1f); val SEED = floatArrayOf(3.1f, 11.7f, 29.3f) }
+    /** Every far star on the screen. Returns -1 when there are too many for that, which no zoom of the game reaches. */
+    private fun cells(cx: Float, cy: Float, vw: Float, vh: Float): Int {
+        var n = 0
+        for (l in 0..2) {
+            val x0 = floor((cx * PAR[l] - vw / 2) / CELL[l] + SEED[l]).toInt(); val x1 = floor((cx * PAR[l] + vw / 2) / CELL[l] + SEED[l]).toInt()
+            val y0 = floor((cy * PAR[l] - vh / 2) / CELL[l] + SEED[l]).toInt(); val y1 = floor((cy * PAR[l] + vh / 2) / CELL[l] + SEED[l]).toInt()
+            if (n / 3 + (x1 - x0 + 1) * (y1 - y0 + 1) > MOST_FAR) return -1
+            for (y in y0..y1) for (x in x0..x1) { farV[n] = x.toFloat(); farV[n + 1] = y.toFloat(); farV[n + 2] = l.toFloat(); n += 3 }
+        }
+        return n
+    }
     private val sSun = Gl.shader("sun", "sun")
     private val sHead = Gl.shader("sun", "head")
     private val sHunt = Gl.shader("sun", "hunter")
@@ -50,6 +66,8 @@ class Renderer : Disposable {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
     }
 
+    /** For the bench: the far stars the old way, to compare the two pictures. */
+    var slowSky = false
     /** For the bench: called after each pass with its name. */
     var mark: ((String) -> Unit)? = null
     private val wellNames = Array(3) { "u_well[$it]" }
@@ -109,7 +127,14 @@ class Renderer : Disposable {
         sSky.setUniformi("u_neb", 0); sSky.setUniformi("u_white", 1)
         sSky.setUniformf("u_cam", cx, cy); sSky.setUniformf("u_view", vw, vh); sSky.setUniformf("u_time", t); sSky.setUniformf("u_eclipse", fx.eclipse); sSky.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark))
         sSky.setUniformf("u_px", vw / (outW * 0.8f), vh / (outH * 0.8f))
-        full.draw(sSky); mark?.invoke("sky")
+        val stars = if (fx.eclipse > 0.002f || slowSky) -1 else cells(cx, cy, vw, vh); sSky.setUniformf("u_split", if (stars < 0) 0f else 1f)
+        full.draw(sSky)
+        if (stars > 0) {
+            Gl.additive(); far.setInstanceData(farV, 0, stars); sFar.bind(); white.bind(0)
+            sFar.setUniformi("u_white", 0); sFar.setUniformf("u_cam", cx, cy); sFar.setUniformf("u_view", vw, vh); sFar.setUniformf("u_time", t); sFar.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark)); sFar.setUniformf("u_pixel", vw / (outW * 0.8f))
+            far.render(sFar, GL20.GL_TRIANGLE_STRIP, 0, 4)
+        }
+        mark?.invoke("sky")
 
         // the painting so far, then the tail
         Gl.additive()
@@ -232,8 +257,12 @@ class Renderer : Disposable {
             val shiver = if (h.locked) 0.06f * sin(t * 90f) else 0f
             quad(beastV, n * 4 * stride, x + shiver, y - shiver, h.r * (1f + 0.10f * h.ready), 3.2f, 1.25f, 0.13f, 0.06f, h.seed, h.ready, h.hurt, when (h.mood) { Hunter.Mood.TIRED -> 1f; Hunter.Mood.LUNGE -> 2f; else -> 0f }, cos(h.look), sin(h.look))
             // one spark over its head for every hit it still takes
-            for (i in 0 until h.most) { val px = x + (i - (h.most - 1) * 0.5f) * h.r * 0.52f; val py = y + h.r * 2.05f; val on = i < h.life; particles.hoop(px, py, h.r * 0.13f, h.r * (if (on) 0.13f else 0.05f), 1f, if (on) 0.34f else 0.25f, if (on) 0.16f else 0.2f, if (on) 1f else 0.4f) }
-            if (h.mood == Hunter.Mood.TIRED) particles.hoop(x, y, h.r * 1.55f, 0.10f, 0.6f, 0.9f, 1f, 0.55f + 0.4f * sin(t * 16f), true)
+            for (i in 0 until h.most) { val px = x + (i - (h.most - 1) * 0.5f) * h.r * 0.52f; val py = y + h.r * 2.05f; val on = i < h.life; particles.hoop(px, py, h.r * 0.17f, h.r * (if (on) 0.17f else 0.05f), 1f, if (on) 0.34f else 0.25f, if (on) 0.16f else 0.2f, if (on) 1f else 0.4f) }
+            if (h.open) {          // open: a ring that closes shows for how long
+                val q = h.openLeft; val b = 0.75f + 0.25f * sin(t * 18f)
+                particles.hoop(x, y, h.r * 1.30f, 0.16f, 0.45f, 0.95f, 1f, 1.5f * b); particles.hoop(x, y, h.r * (1.30f + 1.9f * q), 0.11f, 0.45f, 0.90f, 1f, 0.9f)
+                for (j in 0 until 4) { val g = t * 1.4f + j * 1.5708f; val d = h.r * (1.75f + 0.25f * b); particles.hoop(x + cos(g) * d, y + sin(g) * d, h.r * 0.10f, h.r * 0.10f, 0.6f, 1f, 1f, 1.3f) }
+            }
             n++
         }
         if (n == 0) return
@@ -244,15 +273,15 @@ class Renderer : Disposable {
         beasts.render(sHunt, GL20.GL_TRIANGLES, 0, n * 6)
     }
 
-    /** Stars about to burn out, the golden one and the wormhole: rings that say how long is left. */
+    /** Stars about to burn out, the golden one and the wormhole: heat and rings that say how long is left. */
     private fun fuses(s: Sim, cx: Float, cy: Float, hw: Float, hh: Float, t: Float) {
         for (i in s.stars.indices) {
             val o = s.stars[i]
             if (o.dead || (!o.burning && !o.golden) || kotlin.math.abs(o.x - cx) > hw + o.nova || kotlin.math.abs(o.y - cy) > hh + o.nova) continue
             if (o.golden) { val b = 0.8f + 0.2f * sin(t * 7f); particles.hoop(o.x, o.y, o.r + 1.5f, 0.10f, 1f, 0.75f, 0.25f, 0.9f * b); particles.hoop(o.x, o.y, o.r + 1.5f + 2.4f * ((t * 0.8f) % 1f), 0.06f, 1f, 0.75f, 0.25f, 0.7f * (1f - (t * 0.8f) % 1f)); continue }
-            val q = (o.fuse / Heat.FUSE_WARN).coerceIn(0f, 1f); val f = if (q < 0.35f) 0.7f + 0.3f * sin(t * 45f) else 1f
-            particles.hoop(o.x, o.y, o.nova, 0.07f, 1f, 0.22f, 0.08f, 0.55f * f)                               // how far it reaches
-            particles.hoop(o.x, o.y, o.r + (o.nova - o.r) * q, 0.17f, 1f, 0.34f, 0.10f, 1.0f * f)              // how long it has
+            val q = (o.fuse / Heat.FUSE_WARN).coerceIn(0f, 1f); val stop = o === s.tether          // while you hold it the heat stands still, and turns gold
+            val f = if (stop) 0.75f + 0.25f * sin(t * 9f) else if (q < 0.35f) 0.75f + 0.25f * sin(t * 45f) else 1f
+            particles.bomb(o.x, o.y, o.nova, (o.r + (o.nova - o.r) * (1f - q)) / o.nova * 0.90f, 1f, if (stop) 0.72f else 0.16f, if (stop) 0.25f else 0.06f, (0.62f + 0.38f * (1f - q)) * f)
         }
         if (s.rare.open > 0.01f) { val k = s.rare.open; for (j in 0 until 3) { val q = (t * 0.7f + j / 3f) % 1f; particles.hoop(s.rare.hx, s.rare.hy, 2.6f + 5.5f * (1f - q), 0.09f, 0.35f, 0.75f, 1f, k * q * (1f - q) * 3.2f) } }
     }
@@ -602,6 +631,6 @@ class Renderer : Disposable {
 
     override fun dispose() {
         neb?.dispose(); scene?.dispose(); bent?.dispose()
-        listOf(full, noise, white, particles, ribbons, bloom, sNeb, sSky, sSun, sHead, sHunt, beasts, sLens, sFinal, sGalaxy, suns, heads).forEach { (it as Disposable).dispose() }
+        listOf(full, noise, white, particles, ribbons, bloom, sNeb, sSky, sFar, far, sSun, sHead, sHunt, beasts, sLens, sFinal, sGalaxy, suns, heads).forEach { (it as Disposable).dispose() }
     }
 }

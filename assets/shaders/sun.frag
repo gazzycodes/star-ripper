@@ -6,6 +6,7 @@ uniform float u_time;
 void main() {
     float seed = v_misc.x, damage = v_misc.y, tear = v_misc.z, kind = v_misc.w;
     vec2 p = v_uv;
+    if (dot(p, p) > 6.9) { o = vec4(0.0); return; }          // past the last glimmer of any of them
     if (kind > 4.5 && kind < 5.5) {          // a rogue hole: nothing in the middle, stolen fire around it
         float r = length(p), an = atan(p.y, p.x);
         float x = r - 1.0;

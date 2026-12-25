@@ -22,6 +22,16 @@ interface Platform {
     /** 0 asks for the fastest the screen can do. */
     fun wantFps(fps: Int)
     val versionName: String
+    /** The kind of phone and its system, for the flight log. No names, no numbers that point to anyone. */
+    val device: String get() = "computer"
+    /** The flight log is a tool for the time in which the game is being made. A build for the store has none: no recording, no buttons, no files. */
+    val flightLog: Boolean get() = true
+    /** How hot the phone says it is: 0 is cool, 3 and up slows it down. -1 when it doesn't say. */
+    val heat: Int get() = -1
+    /** Hands the flight log to the app the player picks. */
+    fun shareFlights(file: FileHandle) {}
+    /** Lets the player put the flight log in a folder. */
+    fun keepFlights(file: FileHandle) {}
     /** Sign-in, cloud, tables, a shop: nobody there yet. */
     val services: com.uruj.starripper.meta.Services get() = com.uruj.starripper.meta.Services.None
     /** How far opening the game has got. An empty string means it is open and drawing. */

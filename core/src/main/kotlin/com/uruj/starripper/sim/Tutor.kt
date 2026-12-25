@@ -4,7 +4,7 @@ package com.uruj.starripper.sim
  *  With one lesson from [practice] it is the practice sky of the guide. */
 class Tutor(seed: Long, private val course: List<Lesson> = lessons, /** The guide entry being practised, or -1 for the tutorial. */ val entry: Int = -1) {
     /** What counts as done in a lesson. */
-    enum class Aim { BURST, TIMED, GREAT, GIANT, FULL, HUNTER, TWINS, PULSAR, GHOST, NERVE, BURNING }
+    enum class Aim { BURST, TIMED, GREAT, GIANT, FULL, HUNTER, TWINS, PULSAR, GHOST, NERVE, BURNING, DODGE }
     class Lesson(val title: String, val line: String, val need: Int, val word: String, val drill: Drill, val aim: Aim = Aim.BURST, val layers: Int = 0, val mass: Float = Tuning.START_MASS,
                  /** Said after something hurt you. */ val hurt: String = "", /** Shows your mass. */ val bar: Boolean = false, /** The world slows while the ring closes. */ val slow: Boolean = false)
 
@@ -16,8 +16,9 @@ class Tutor(seed: Long, private val course: List<Lesson> = lessons, /** The guid
             Lesson("LATER IS BETTER", "The later you let go, the more you tear off. Wait for the ring to turn red, then let go for a GREAT or a PERFECT.", 2, "times", Drill(armored = 1f), Aim.GREAT, hurt = "Too late. Let go a little sooner.", slow = true),
             Lesson("BEAT A GIANT", "The same thing, only bigger. Dive in, let go on the ring, turn back and dive again until its layers are gone.", 1, "giant", Drill(), Aim.GIANT, 2, 30f, "Let go when the rings meet, then turn back to it.", slow = true),
             Lesson("STAY FED", "The bar below is your mass. It shrinks all the time, and at nothing the run is over. Eat until you are big again.", 1, "", Drill(hungry = true), Aim.FULL, mass = 8f, bar = true),
-            Lesson("KNOW WHAT HURTS", "Dark stars with red cracks are never food. A crash costs half your mass. Rip bright stars and stay off the dark ones.", 3, "stars", Drill(armored = 0.15f, cinders = 0.42f), hurt = "That one hurt. In a real run it costs half your mass.", bar = true),
-            Lesson("THE HUNTER", "It circles you, stops and shows its line. Burst a star beside it, or let it crash into one. When the line turns solid, change what you are doing.", 1, "hunter", Drill(hunter = true), Aim.HUNTER, mass = 24f, hurt = "It got you. Move when its line turns solid.", bar = true),
+            Lesson("KNOW WHAT HURTS", "Dark stars with red cracks are never food. A crash costs you mass: red number, red flash. Rip bright stars, stay off dark ones.", 3, "stars", Drill(armored = 0.15f, cinders = 0.42f), hurt = "That one hurt. In a real run it costs half your mass.", bar = true),
+            Lesson("THE HUNTER ATTACKS", "First a line, then it lunges along it. When the line turns solid, change what you are doing: grab a star, or let one go.", 2, "dodged", Drill(hunter = true), Aim.DODGE, mass = 24f, hurt = "It got you. Red always means that it cost you. Watch its line."),
+            Lesson("NOW HIT IT BACK", "After a lunge it lies open, with a blue ring: fly right into it. Or burst a star beside it. At any other time your touch does nothing.", 1, "hunter", Drill(hunter = true), Aim.HUNTER, mass = 24f, hurt = "It got you. Move when its line turns solid.", bar = true),
         )
 
         private fun sky(i: Int) = Galaxies.all[i].with(quota = 9999)
@@ -37,8 +38,8 @@ class Tutor(seed: Long, private val course: List<Lesson> = lessons, /** The guid
             10 to Lesson("COMET", "They fly straight along their dashes. Let some pass close to you, that pays.", 2, "close ones", Drill(comets = 3.4f), Aim.NERVE, hurt = "Look along the dashes. It never turns."),
             11 to Lesson("ROGUE HOLE", "It bends your path. Hold a star to stay safe, or swing wide around it.", 6, "stars", Drill(sky = sky(4).copy(wells = 0.50f)), hurt = "It pulled you in. Grab a star before you pass one."),
             12 to giant(5, "Dark plates circle it. The ring counts them in, so trust the ring.", "That was a plate, or too late. Trust the ring."),
-            13 to Lesson("THE HUNTER", "Burst a star beside it, or let it crash into one. When the line turns solid, change what you are doing.", 2, "hunters", Drill(hunter = true), Aim.HUNTER, mass = 24f, hurt = "It got you. Move the moment its line turns solid."),
-            14 to Lesson("BURNING STAR", "A red ring closes on it. Rip it before the end, or leave the big circle.", 4, "stars", Drill(burning = 1f), Aim.BURNING, hurt = "It blew up on you. Rip it sooner, or get out of the circle."),
+            13 to Lesson("THE HUNTER", "When its line turns solid, change what you are doing. After the lunge it lies open: fly right into it. A star that bursts beside it hurts it too.", 2, "hunters", Drill(hunter = true), Aim.HUNTER, mass = 24f, hurt = "It got you. Move the moment its line turns solid."),
+            14 to Lesson("BURNING STAR", "Red heat grows until it fills the circle, then it blows. Hold it and the clock stops: rip it, or leave the circle.", 4, "stars", Drill(burning = 1f), Aim.BURNING, hurt = "It blew up on you. Rip it sooner, or get out of the circle."),
             20 to giant(0, "Dive in, let go on the ring, turn back and dive again.", "Let go when the rings meet, then turn back to it."),
             21 to giant(1, "Dive just after its moon has passed you.", "Watch the moon as well as the ring."),
             22 to giant(2, "It fires from both ends. The dashed line comes first.", "Leave when its dashed line sweeps toward you."),
@@ -83,7 +84,8 @@ class Tutor(seed: Long, private val course: List<Lesson> = lessons, /** The guid
             Aim.TIMED -> { if (e.type == Ev.RELEASE && sim.time > 1f && s?.dense == true) hint = "Too early. Wait until the rings are close."; if (e.type == Ev.TIMED) { have++; hint = "" } }
             Aim.GREAT -> if (e.type == Ev.TIMED) { if (e.value >= 2f) { have++; hint = "" } else hint = "Good, but early. Hold a little longer." }
             Aim.GIANT -> if (e.type == Ev.BURST && s?.kind == Kind.GIANT) have++
-            Aim.HUNTER -> { if (e.type == Ev.HUNTER_DOWN) have++; if (e.type == Ev.DODGE) hint = "Well dodged. Now burst a star right beside it." }
+            Aim.HUNTER -> { if (e.type == Ev.HUNTER_DOWN) have++; if (e.type == Ev.DODGE) hint = "It missed! Now fly into it while the ring is blue."; if (e.type == Ev.CLANG) hint = "Not yet. It is only open right after a lunge." }
+            Aim.DODGE -> { if (e.type == Ev.DODGE) { have++; hint = "" }; if (e.type == Ev.CLANG) hint = "Pale blue means that this touch did nothing." }
             Aim.TWINS -> { if (e.type == Ev.TWINS) { have++; hint = "" } else if (e.type == Ev.BURST && s?.twin == null) hint = "One down. Now the other, quickly." }
             Aim.PULSAR -> if (e.type == Ev.BURST && s?.kind == Kind.PULSAR) { have++; hint = "" }
             Aim.GHOST -> { if (e.type == Ev.BURST && s?.ghost == true) { have++; hint = "" }; if (e.type == Ev.FADED) hint = "It faded. Grab one that has just lit up." }

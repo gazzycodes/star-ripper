@@ -11,7 +11,7 @@ import com.uruj.starripper.sim.Galaxies
 import kotlin.math.hypot
 
 /** What a first meeting points at. It is followed while the sky waits. */
-class Focus(val star: Star? = null, val hunter: Hunter? = null, private val px: Float = 0f, private val py: Float = 0f, private val pr: Float = 0f, /** Nothing in the sky: the words stand alone. */ val sky: Boolean = false, /** It is about your mass bar. */ val bar: Boolean = false) {
+class Focus(val star: Star? = null, val hunter: Hunter? = null, /** A second one of the same kind. */ val other: Hunter? = null, private val px: Float = 0f, private val py: Float = 0f, private val pr: Float = 0f, /** Nothing in the sky: the words stand alone. */ val sky: Boolean = false, /** It is about your mass bar. */ val bar: Boolean = false) {
     val x get() = star?.x ?: hunter?.x ?: px
     val y get() = star?.y ?: hunter?.y ?: py
     val r get() = star?.r ?: hunter?.r ?: pr
@@ -31,21 +31,24 @@ object Meets {
         for (i in s.stars.indices) { val o = s.stars[i]; if (o.dead || o.shown < 0.25f || !that(o) || !on(o.x, o.y, o.r)) continue; val d = hypot(o.x - s.x, o.y - s.y); if (d < near) { near = d; best = o } }
         return best?.let { Focus(star = it) }
     }
-    private fun hunter(s: Sim, on: (Float, Float, Float) -> Boolean) = s.pack.all.firstOrNull { it.mood != Hunter.Mood.LEAVE && it.mood != Hunter.Mood.LUNGE && !it.locked && on(it.x, it.y, it.r) }?.let { Focus(hunter = it) }
+    private fun hunter(s: Sim, on: (Float, Float, Float) -> Boolean) = s.pack.all.firstOrNull { (it.mood == Hunter.Mood.STALK || it.mood == Hunter.Mood.AIM) && !it.locked && on(it.x, it.y, it.r) }?.let { Focus(hunter = it) }
     private fun step(s: Sim, p: Step) = s.level >= p.level && !s.training
 
     /** In the order in which they matter when two could come at once. */
     val all: List<Meet> = listOf(
-        Meet(13, "THE HUNTER", "Burst a star beside it. When its line turns solid, change what you do") { s, on -> hunter(s, on) },
+        Meet(36, "NOW IT IS OPEN", "Fly right into it while the blue ring closes! The red lights over its head are the hits it can still take", false) { s, on -> s.pack.all.firstOrNull { it.mood == Hunter.Mood.TIRED && it.openLeft > 0.45f && it.life > 0 && on(it.x, it.y, it.r) }?.let { Focus(hunter = it) } },
+        Meet(13, "THE HUNTER", "It aims a line at you, then it lunges. When the line turns solid, change what you do, and it misses. Then it is your turn") { s, on -> hunter(s, on) },
+        Meet(37, "ITS HIDE HOLDS", "Bumping into it does nothing yet. Wait until it has lunged, or burst a star right beside it", false) { s, on -> s.pack.all.firstOrNull { it.bumped > 0f && it.mood == Hunter.Mood.STALK && on(it.x, it.y, it.r) }?.let { Focus(hunter = it) } },
+        Meet(38, "THREE SIGNS", "Red number: that touch cost you mass. Gold words: you hurt it. Pale blue: nothing happened, you are safe", false) { s, _ -> if (s.brushed) Focus(px = s.x, py = s.y, pr = s.radius * 1.4f) else null },
         Meet(9, "PULSAR", "Dashed line first, then a beam. Be out of that line when it fires") { s, on -> star(s, on) { it.kind == Kind.PULSAR } },
         Meet(10, "COMET", "It flies straight along its dashes, and never turns") { s, on -> star(s, on) { it.kind == Kind.COMET && it.delay <= 0f } },
-        Meet(11, "ROGUE HOLE", "It pulls you in. Swing wide, or hold a star to stay safe") { s, on -> star(s, on) { it.kind == Kind.WELL } },
-        Meet(14, "THIS STAR WILL BLOW UP", "Rip it before the red ring closes, or leave the big circle") { s, on -> star(s, on) { it.burning && it.fuse > 1.0f } },
+        Meet(11, "ROGUE HOLE", "It pulls you in, and touching it is a crash. Swing wide around it, or hold a star to stay safe") { s, on -> star(s, on) { it.kind == Kind.WELL } },
+        Meet(14, "THIS STAR WILL BLOW UP", "Red heat grows until it fills the circle, then it blows. Hold the star to stop the clock and rip it, or get out of the circle") { s, on -> star(s, on) { it.burning && it.fuse > 1.6f } },
         Meet(12, "PLATES", "They stand higher than its skin. The ring counts them in, so trust it") { s, on -> star(s, on) { it.plates } },
         Meet(8, "A DEAD MOON", "It follows the red line. Let go before it comes round to you") { s, on -> star(s, on) { it.host != null && it.host?.kind != Kind.GIANT } },
         Meet(7, "DEAD STAR", "Dark, with red cracks. Never food. Don't fly into it") { s, on -> star(s, on) { it.kind == Kind.CINDER && it.host == null } },
         Meet(1, "ARMORED STAR", "Don't hold to the end. Let go when the closing ring meets yours") { s, on -> star(s, on) { it.dense } },
-        Meet(20, "THE GIANT", "Dive in, let go on the ring, turn back and dive again") { s, on -> giant(s, on, 0) },
+        Meet(20, "THE GIANT", "Dive in, let go on the ring, turn back and dive again. Brushing past it costs nothing, only holding on too long does") { s, on -> giant(s, on, 0) },
         Meet(21, "THIS GIANT HAS A MOON", "Dive just after the moon has passed") { s, on -> giant(s, on, 1) },
         Meet(22, "THIS GIANT FIRES", "The dashed line comes first. Don't be in it") { s, on -> giant(s, on, 2) },
         Meet(23, "THIS GIANT HURLS COMETS", "Watch the dashes that start at its skin") { s, on -> giant(s, on, 3) },
@@ -54,7 +57,7 @@ object Meets {
         Meet(4, "GHOST STAR", "You can only grab it while it glows", false) { s, on -> star(s, on) { it.ghost && it.lit } },
         Meet(30, "STARS DRIFT NOW", "Aim where a star is going, not where it is") { s, on -> if (step(s, Step.DRIFT)) star(s, on) { it.drifts && it.kind == Kind.SUN && !it.shard && !it.golden } else null },
         Meet(31, "HEAVY PAIR", "Two armored stars side by side. Let go of one, mind the other") { s, on -> if (step(s, Step.PAIRS)) star(s, on) { a -> a.dense && s.stars.any { it !== a && it.dense && !it.dead && hypot(it.x - a.x, it.y - a.y) < a.r + it.r + 6f } } else null },
-        Meet(34, "TWO HUNTERS", "While you watch one, the other aims. Look for the second line") { s, on -> if (s.pack.all.count { it.mood != Hunter.Mood.LEAVE } >= 2) hunter(s, on) else null },
+        Meet(34, "TWO HUNTERS", "While you watch one, the other aims. Look for the second line") { s, on -> val two = s.pack.all.filter { (it.mood == Hunter.Mood.STALK || it.mood == Hunter.Mood.AIM) && on(it.x, it.y, it.r) }; if (two.size >= 2) Focus(hunter = two[0], other = two[1]) else null },
         Meet(33, "THE HUNTER HAS GROWN", "It takes three hits now, and waits less between lunges") { s, on -> if (step(s, Step.BOLD)) hunter(s, on) else null },
         Meet(5, "YOU ARE A BLACK HOLE", "Small stars are food now: just fly past them. Crashes cost you less", false) { s, _ -> if (s.blackHole) Focus(px = s.x, py = s.y, pr = s.radius * 1.4f) else null },
         Meet(16, "A GOLDEN STAR", "Rip it before it gets away: it holds a power", false) { s, on -> s.rare.golden?.takeIf { !it.dead && on(it.x, it.y, it.r) }?.let { Focus(star = it) } },
@@ -67,7 +70,7 @@ object Meets {
     private fun giant(s: Sim, on: (Float, Float, Float) -> Boolean, i: Int): Focus? { val g = s.giant ?: return null; val here = if (s.setup.first != null) 0 else s.depth; return if (here == i && g.shown > 0.4f && hypot(g.x - s.x, g.y - s.y) - g.r < 26f && on(g.x, g.y, g.r * 0.4f)) Focus(star = g) else null }
 
     /** What the tutorial already taught. */
-    val taught = listOf(1, 7, 13, 20).fold(0L) { a, i -> a or (1L shl i) }
+    val taught = listOf(1, 7, 13, 20, 36).fold(0L) { a, i -> a or (1L shl i) }
     /** The meeting that announces what a danger level or a wonder brings, so nothing is said twice. */
     fun of(p: Step) = when (p) { Step.HUNTER -> 13; Step.DRIFT -> 30; Step.PAIRS -> 31; Step.BURN -> 14; Step.THIN -> 32; Step.BOLD -> 33; Step.RAIN -> 10; Step.PACK -> 34; Step.STORM -> 35 }
     fun of(w: Wonder) = 15 + w.ordinal

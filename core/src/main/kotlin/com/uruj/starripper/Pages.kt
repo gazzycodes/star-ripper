@@ -9,6 +9,7 @@ import com.uruj.starripper.meta.Board
 import com.uruj.starripper.meta.Ledger
 import com.uruj.starripper.meta.Look
 import com.uruj.starripper.meta.Records
+import com.uruj.starripper.meta.Shelf
 import com.uruj.starripper.meta.Progress
 import com.uruj.starripper.sim.Galaxies
 import com.uruj.starripper.sim.Tutor
@@ -18,15 +19,15 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /** The sheets over the game: guide, missions, tails, the daily sky. They only show and pick, the game does the rest. */
-class Pages(private val save: Save, private val progress: Progress, val chart: Chart, private val records: Records, private val ledger: Ledger) {
-    enum class Page { NONE, GUIDE, MISSIONS, TAILS, DAILY, MAP, RECORDS }
+class Pages(private val save: Save, private val progress: Progress, val chart: Chart, private val records: Records, private val ledger: Ledger, private val shelf: com.uruj.starripper.meta.Shelf) {
+    enum class Page { NONE, GUIDE, MISSIONS, TAILS, DAILY, MAP, RECORDS, FLIGHTS }
 
     var page = Page.NONE; private set
     private var tab = 0; private var at = 0
     private var gallery: Gallery? = null; private var shown = ""
     /** Pictures move while someone is looking, then rest to save the battery. */
     private var alive = 0f
-    val moving get() = page != Page.NONE && page != Page.DAILY && page != Page.MISSIONS && page != Page.RECORDS && alive < 20f
+    val moving get() = page != Page.NONE && page != Page.DAILY && page != Page.MISSIONS && page != Page.RECORDS && page != Page.FLIGHTS && alive < 20f
 
     /** Where a tap on the map wants to go. */
     var start = 0; private set
@@ -52,7 +53,7 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
         ui.flush()
         val u = ui.u; val w = ui.w
         ui.panel(-10f, -10f, w + 20f, ui.h + 20f, 0f, 0.020f, 0.012f, 0.045f, 1f)
-        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui, click); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); Page.RECORDS -> marks(ui); Page.MAP -> when (val k = chart.page(ui, r, real, click)) { -2 -> { click(); "close" }; -1 -> ""; else -> { start = k; "start" } }; else -> "" }
+        val out = when (page) { Page.GUIDE -> guide(ui, r, real, click); Page.MISSIONS -> missions(ui, click); Page.TAILS -> tails(ui, r, real, click); Page.DAILY -> daily(ui, wall); Page.RECORDS -> marks(ui); Page.FLIGHTS -> flights(ui, click); Page.MAP -> when (val k = chart.page(ui, r, real, click)) { -2 -> { click(); "close" }; -1 -> ""; else -> { start = k; "start" } }; else -> "" }
         if (page != Page.DAILY && page != Page.MAP && ui.primary("DONE", w / 2 - 230f * u, ui.bottom + 6f * u, 460f * u, 118f * u)) { click(); return "close" }
         return out
     }
@@ -177,7 +178,7 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
             if (v == null) ui.panel(x, base, bar, 6f * u, 3f * u, 0.45f, 0.40f, 0.70f, 0.45f)
             else { val h = max(8f * u, high * (v.toFloat() / top)); val on = v == top; ui.panel(x, base, bar, h, 9f * u, if (on) 1f else 0.42f, if (on) 0.55f else 0.52f, if (on) 0.20f else 0.95f, if (on) 1f else 0.88f, 1f, 0.7f, 0.4f, if (on) 0.9f else 0f, 0f, if (on) 12f * u else 0f) }
         }
-        val word = if (all.isEmpty()) "Your next flights show up here" else if (all.size == 1) "Your last flight: " + num(all[0]) else "Your last ${all.size} flights, up to " + num(top)
+        val word = if (all.isEmpty()) "Flights you finish show up here" else if (all.size == 1) "Your last flight: " + num(all[0]) else "Your last ${all.size} flights, up to " + num(top)
         ui.text(word, ui.small, m + 30f * u, y - 90f * u, bw - 60f * u, Align.left, 0.80f, 0.77f, 0.95f, 1f, 0.86f)
         y -= bh + 26f * u
         title("IN ONE FLIGHT")
@@ -195,6 +196,36 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
         val h = records.seconds; val all1 = (if (save.runs == 1) "1 flight" else num(save.runs.toLong()) + " flights") + "   ·   " + num(save.stars.toLong()) + " stars   ·   " + (if (save.giants == 1) "1 giant" else num(save.giants.toLong()) + " giants") + "   ·   " + (if (h >= 3600) "${h / 3600} h ${h % 3600 / 60} min" else "${h / 60} min")
         ui.center(all1, ui.small, y - 12f * u, 0.80f, 0.77f, 0.95f, 1f, min(0.92f, bw / (ui.width(all1, ui.small) + 1f)))
         return ""
+    }
+
+    // ---------------------------------------------------------------- flight log
+
+    /** The last flights, a mark for the odd ones, and the two ways to take them off this phone. */
+    private fun flights(ui: Ui, click: () -> Unit): String {
+        val u = ui.u; val w = ui.w; var y = head(ui, "FLIGHT LOG"); val m = 40f * u; val bw = w - 2 * m
+        val t = "Something felt odd or unfair? The game remembers your last flights, touch by touch, so the maker can fly them again and see it. Mark the odd ones, then send them."
+        ui.para(t, ui.small, m + 10f * u, y - 6f * u, bw - 20f * u, 170f * u, 0.92f, 0.90f, 1f, 1f, 1f, Align.center); y -= 190f * u
+        val foot = ui.bottom + 148f * u + 330f * u; val rh = min(150f * u, (y - foot) / Shelf.SHOWN); val rows = shelf.rows
+        if (rows.isEmpty()) ui.center("Your next flight will be the first one here", ui.mid, y - 120f * u, 0.80f, 0.77f, 0.95f)
+        for (r in rows) {
+            val h = rh - 14f * u; y -= rh
+            ui.panel(m, y, bw, h, 30f * u, 0.075f, 0.050f, 0.150f, 1f, if (r.marked) 0.45f else 0.45f, if (r.marked) 1f else 0.40f, 0.70f, if (r.marked) 0.9f else 0.55f, 2f * u)
+            val name = when (r.kind) { "daily" -> "Daily sky"; "tutorial" -> "Tutorial"; "practice" -> "Practice"; else -> num(r.score) + " points" }
+            ui.text(name, ui.mid, m + 30f * u, y + h / 2 + ui.mid.capHeight + 4f * u, bw, Align.left, 1f, 0.90f, 0.74f, 1f, 0.92f)
+            ui.text("${r.seconds / 60}:${"%02d".format(r.seconds % 60)}   ·   ${r.began.dropLast(3)}", ui.small, m + 30f * u, y + h / 2 - 12f * u, bw, Align.left, 0.75f, 0.72f, 0.92f, 1f, 0.82f)
+            val pw = 250f * u; val ph = min(86f * u, h - 16f * u)
+            ui.panel(m + bw - pw - 22f * u, y + (h - ph) / 2, pw, ph, ph, if (r.marked) 0.12f else 0.16f, if (r.marked) 0.30f else 0.12f, if (r.marked) 0.22f else 0.30f, 1f, if (r.marked) 0.45f else 0.62f, if (r.marked) 1f else 0.58f, if (r.marked) 0.70f else 0.92f, 0.95f, 3f * u)
+            ui.text(if (r.marked) "Marked" else "Mark it", ui.small, m + bw - pw - 22f * u, y + h / 2 + ui.small.capHeight / 2, pw, Align.center, if (r.marked) 0.70f else 0.95f, if (r.marked) 1f else 0.93f, if (r.marked) 0.84f else 1f)
+            if (ui.hit("mark flight ${r.id}", m, y, bw, h, 0f)) { shelf.mark(r.id, !r.marked); click() }
+        }
+        val by = ui.bottom + 148f * u; val half = (bw - 20f * u) / 2; var out = ""
+        ui.center("Nothing leaves this phone by itself. The file holds touches, scores,", ui.small, by + 262f * u, 0.70f, 1f, 0.82f, 1f, min(0.9f, bw / (ui.width("Nothing leaves this phone by itself. The file holds touches, scores,", ui.small) + 1f)))
+        ui.center("speed and your phone's model. Nothing else about you.", ui.small, by + 218f * u, 0.70f, 1f, 0.82f, 1f, min(0.9f, bw / (ui.width("Nothing leaves this phone by itself. The file holds touches, scores,", ui.small) + 1f)))
+        if (rows.isNotEmpty()) {
+            if (ui.secondary("Send flights", m, by + 20f * u, half, 130f * u)) { click(); out = "send" }
+            if (ui.secondary("Save to phone", m + half + 20f * u, by + 20f * u, half, 130f * u)) { click(); out = "keep" }
+        }
+        return out
     }
 
     // ---------------------------------------------------------------- tails

@@ -27,11 +27,12 @@ jobs:
         with: { gradle-version: "8.14.3" }
       - name: Test and build
         run: gradle --no-daemon :core:test :android:assembleRelease :android:assembleDebug
+      - name: And once the way a store build is made, without the flight log
+        run: |
+          mkdir -p out; cp android/build/outputs/apk/release/*.apk out/StarRipper-unsigned.apk; cp android/build/outputs/apk/debug/*.apk out/StarRipper-debug.apk
+          gradle --no-daemon -PflightLog=off :android:assembleDebug; cp android/build/outputs/apk/debug/*.apk out/StarRipper-store-debug.apk
       - name: Collect
         run: |
-          mkdir out
-          cp android/build/outputs/apk/release/*.apk out/StarRipper-unsigned.apk
-          cp android/build/outputs/apk/debug/*.apk out/StarRipper-debug.apk
           ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: out/, retention-days: 14 }
@@ -47,7 +48,7 @@ jobs:
       matrix: { api: [29, 31, 34, 35] }
     name: Every galaxy on Android API ${{ matrix.api }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

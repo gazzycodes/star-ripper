@@ -54,7 +54,7 @@ object Buttons {
                 tap("Guide"); for (t in listOf("STARS", "DANGERS", "GIANTS", "POWERS")) { tap(t); run(0.1f) }; while (button("next") != null) { tap("next"); run(0.1f) }; shot("guide_last"); if (button("previous") != null) tap("previous"); rebuildGraphics(); run(0.2f); shot("guide_rebuilt"); back(); ok("back closes the guide", pages.page == com.uruj.starripper.Pages.Page.NONE && mode == Mode.TITLE)
                 tap("Missions"); ok("a sheet that stands still is drawn before the game rests", Gdx.graphics.isContinuousRendering); run(1.5f); ok("then it rests", !Gdx.graphics.isContinuousRendering); tap("DONE"); ok("and wakes for a finger", Gdx.graphics.isContinuousRendering); tap("Tails"); run(0.2f); tap("AURORA"); ok("a locked tail stays locked", save.look == 0); save.num("xp", 200); tap("EMBER"); ok("an earned tail can be worn", save.look == 1); tap("STAR FED"); ok("and taken off", save.look == 0); tap("DONE")
                 tap("Daily sky"); run(0.1f); ok("the daily sheet", pages.page == com.uruj.starripper.Pages.Page.DAILY); tap("Back"); ok("closes", pages.page == com.uruj.starripper.Pages.Page.NONE && mode == Mode.TITLE); tap("Daily sky"); tap("FLY"); run(0.5f); ok("the daily run starts", mode == Mode.PLAY && sim.setup.fixed); shot("daily")
-                val b0 = save.best; useBot(Bot(1, Thumb.HOLDER)); var z = 0; while (mode != Mode.RESULT && z++ < 60 * 200) frame(1 / 60f); run(3f); shot("daily_result"); ok("a daily score is its own", save.best == b0 && save.dayBest > 0); useBot(null); tap("AGAIN"); ok("again flies the same sky", sim.setup.fixed); back(); tap("Main menu"); run(0.2f)
+                val b0 = save.best; useBot(Bot(1, Thumb.HOLDER)); var z = 0; while (mode != Mode.RESULT && z++ < 60 * 200) frame(1 / 60f); run(3f); shot("daily_result"); ok("a daily score is its own", save.best == b0 && save.dayBest > 0); useBot(null); tap("PLAY AGAIN"); ok("again flies the same sky", sim.setup.fixed); back(); tap("Main menu"); run(0.2f)
 
                 tap("PLAY"); run(0.5f); ok("play starts a run", mode == Mode.PLAY); shot("first")
                 tap("pause"); ok("pause", paused); shot("paused")
@@ -82,7 +82,7 @@ object Buttons {
                 useBot(Bot(4, Thumb.LATE)); var g = 0
                 while (mode != Mode.RESULT && g++ < 60 * 500) frame(1 / 60f)
                 run(3.2f); shot("result"); tap("Share painting"); ok("painting written", Gdx.files.local("shared/star-ripper.png").exists())
-                useBot(null); ok("the run was written down", save.stars > 0 && progress.points > 0 && save.best > 0); tap("AGAIN"); ok("again", mode == Mode.PLAY)
+                useBot(null); ok("the run was written down", save.stars > 0 && progress.points > 0 && save.best > 0); tap("PLAY AGAIN"); ok("again", mode == Mode.PLAY)
                 back(); tap("Main menu"); ok("main menu", mode == Mode.TITLE)
                 save.reached = 4; run(0.2f)
                 // the map: only places you have reached can be picked, and each says what a start there means
@@ -103,23 +103,35 @@ object Buttons {
                 tap("Records"); run(0.1f); ok("the records are open", pages.page == com.uruj.starripper.Pages.Page.RECORDS); shot("records"); ok("a giant's time was kept", records.quick(5) > 0 && records.beaten(5) > 0); ok("the last flights are there", records.flights.isNotEmpty()); run(1.5f); ok("the records rest", !Gdx.graphics.isContinuousRendering); tap("DONE"); ok("records closed", pages.page == com.uruj.starripper.Pages.Page.NONE)
                 // behind the map
                 tap("Journey map"); run(0.1f); tap("behind the map"); run(0.1f); ok("the gate can be picked", pages.chart.pick == 6); shot("map_behind"); tap("START HERE"); run(0.2f); ok("a start behind the map brings three gifts", sim.depth == 6 && sim.offer != null && sim.giftsAll == 3); val sky = sim.galaxy.name
-                for (k in 0..2) { run(0.7f); tap(sim.offer!![0].title) }; useBot(Bot(4, Thumb.SHARP)); run(6f); shot("behind"); useBot(null); if (mode == Mode.PLAY) { back(); tap("Restart") } else { run(4f); if (mode == Mode.REPLAY) back(); tap("AGAIN") }; ok("the next one is another sky", sim.depth == 6 && sim.galaxy.name != sky); back(); tap("Main menu")
+                for (k in 0..2) { run(0.7f); tap(sim.offer!![0].title) }; useBot(Bot(4, Thumb.SHARP)); run(6f); shot("behind"); useBot(null); if (mode == Mode.PLAY) { back(); tap("Restart") } else { run(4f); if (mode == Mode.REPLAY) back(); tap("PLAY AGAIN") }; ok("the next one is another sky", sim.depth == 6 && sim.galaxy.name != sky); back(); tap("Main menu")
                 tap("Journey map"); tap("Hard mode"); ok("hard mode is on", save.hard); shot("map_hard"); tap("galaxy 1"); tap("START HERE"); ok("a hard run", sim.setup.hard && sim.level >= 3); useBot(Bot(8, Thumb.KEEN)); g = 0
                 while (mode != Mode.RESULT && g++ < 60 * 300) frame(1 / 60f); run(3f); shot("result_hard"); useBot(null); ok("hard has its own best", ledger.best(com.uruj.starripper.meta.Board.HARD) > 0 && ledger.best(com.uruj.starripper.meta.Board.HARD) == sim.score.toLong()); tap("Main menu"); save.hard = false
 
                 // the last moment again: every button on it, and the run is written down whatever comes next
                 fun fall(seed: Long) { begin(0); useBot(Bot(seed, Thumb.LATE)); var q = 0; while (mode != Mode.REPLAY && mode != Mode.RESULT && q++ < 60 * 300) frame(1 / 60f); useBot(null) }
-                fall(31); ok("a crash is shown again", mode == Mode.REPLAY); run(0.5f); shot("replay"); var runs = save.runs; val pts = progress.points; tap("AGAIN"); ok("AGAIN works right there", mode == Mode.PLAY && sim.time < 0.2f && save.runs == runs && pts > 0)
-                fall(32); run(0.5f); tap("Skip"); ok("it can be skipped", mode == Mode.RESULT); tap("Main menu"); fall(33); run(0.4f); back(); ok("back skips it too", mode == Mode.RESULT); tap("Main menu")
+                fall(31); ok("a crash is shown again", mode == Mode.REPLAY); run(0.7f); shot("replay"); var runs = save.runs; val pts = progress.points; tap("PLAY AGAIN"); ok("AGAIN works right there", mode == Mode.PLAY && sim.time < 0.2f && save.runs == runs && pts > 0)
+                fall(32); run(0.7f); tap("Skip"); ok("it can be skipped", mode == Mode.RESULT); tap("Main menu"); fall(33); run(0.4f); back(); ok("back skips it too", mode == Mode.RESULT); tap("Main menu")
                 fall(34); run(4f); ok("it ends by itself", mode == Mode.RESULT); tap("Main menu"); fall(35); run(0.3f); pause(); resume(); rebuildGraphics(); run(0.2f); ok("leaving the app during it does no harm", mode == Mode.RESULT); tap("Main menu")
-                fall(36); run(0.4f); tap("Practice this"); ok("straight into practice", tutor != null && tutor!!.entry >= 0); run(1f); tap("Leave"); ok("and out to the menu", mode == Mode.TITLE && tutor == null)
+                fall(36); run(0.7f); tap("Practice this"); ok("straight into practice", tutor != null && tutor!!.entry >= 0); run(1f); tap("Leave"); ok("and out to the menu", mode == Mode.TITLE && tutor == null)
                 save.replay = false; fall(37); ok("switched off, it stays away", mode == Mode.RESULT); save.replay = true; tap("Main menu")
                 begin(0); useBot(Bot(38, Thumb.HOLDER)); g = 0; runs = save.runs; while (mode == Mode.PLAY && g++ < 60 * 300) frame(1 / 60f); useBot(null); ok("a run counts the moment it ends", save.runs == runs + 1); run(5f); tap("Main menu")
                 // practice from the guide, and from a paused run that waits
                 tap("Guide"); run(0.1f); tap("try ARMORED"); ok("practice from the guide", tutor?.entry == 1); useBot(Bot(5, Thumb.AVERAGE)); g = 0; while (tutor?.done == false && g++ < 60 * 100) frame(1 / 60f); useBot(null); run(1.5f); ok("mastered", save.mastered shr 1 and 1L == 1L); tap("Practice again"); ok("once more", tutor?.done == false); tap("Leave"); ok("back in the guide", pages.page == com.uruj.starripper.Pages.Page.GUIDE); tap("DONE")
                 begin(0); useBot(Bot(9, Thumb.SHARP)); run(6f); useBot(null); back(); val wait = sim; val then = sim.time; tap("Guide"); tap("DANGERS"); tap("try THE HUNTER"); ok("practice from a paused run", tutor?.entry == 13 && sim !== wait); run(1f); tap("Leave"); ok("the run waited", sim === wait && sim.time == then && paused); tap("Main menu")
                 // a first meeting: the sky all but stops, and it costs nothing
-                save.met = 0L; save.vet = false; begin(0); useBot(Bot(12, Thumb.SHARP)); g = 0; while (save.met == 0L && g++ < 60 * 200) frame(1 / 60f); useBot(null); val t1 = sim.time; val m1 = sim.mass; run(2f); shot("meeting"); ok("a first meeting comes, two seconds take %.2f s of sky and %.1f mass".format(sim.time - t1, m1 - sim.mass), save.met != 0L && sim.time - t1 < 0.45f && m1 - sim.mass < 1f); if (mode == Mode.PLAY) { back(); tap("Main menu") } else { run(6f); tap("Main menu") }
+                save.met = 0L; save.vet = false; begin(0); useBot(Bot(12, Thumb.SHARP)); g = 0; while (save.met == 0L && g++ < 60 * 200) frame(1 / 60f); useBot(null); val wasHeld = sim.tether != null; run(1.5f); val t1 = sim.time; val m1 = sim.mass; run(6f); shot("meeting"); ok("a first meeting comes and waits, with the sky standing still", save.met != 0L && holding && sim.time == t1 && sim.mass == m1)
+                val inp = Gdx.input.inputProcessor; fun put() { inp.touchDown(w / 2, h / 2, 0, 0); frame(1 / 60f) }; fun lift() { inp.touchUp(w / 2, h / 2, 0, 0); frame(1 / 60f) }
+                put(); lift(); put(); ok("one calm tap goes on", !holding); lift(); run(0.3f); ok("gently: a third of a second later the sky has hardly moved (%.2f s)".format(sim.time - t1), sim.time - t1 < 0.2f); ok("and a thumb that was down is still down", !wasHeld || sim.tether != null); run(1f); ok("then it runs on", sim.time > t1 + 0.3f || mode != Mode.PLAY)
+                // someone who taps along all the time must not wipe the words away before the eye has them
+                save.met = 0L; begin(0); useBot(Bot(12, Thumb.SHARP)); g = 0; while (!holding && g++ < 60 * 200) frame(1 / 60f); useBot(null); run(0.1f); var taps = 0; while (holding && taps < 40) { inp.touchDown(w / 2, h - 40, 0, 0); run(0.1f); inp.touchUp(w / 2, h - 40, 0, 0); run(0.1f); taps++ }; ok("nervous taps leave the words up for 6 seconds, then count ($taps taps)", taps in 25..34)
+                save.met = 0L; begin(0); useBot(Bot(12, Thumb.SHARP)); g = 0; while (!holding && g++ < 60 * 200) frame(1 / 60f); useBot(null); run(0.8f); tap("go on"); ok("the button itself always goes on", !holding)
+                run(1.2f); if (mode == Mode.PLAY && !sim.dead) { save.met = 0L; g = 0; useBot(Bot(4, Thumb.SHARP)); while (!holding && mode == Mode.PLAY && g++ < 60 * 200) frame(1 / 60f); useBot(null); if (holding) { back(); ok("pause works while words wait", paused); val t = sim.time; tap("RESUME"); run(2f); ok("and the words still wait", holding && sim.time - t < 0.1f) } }
+                save.met = -1L; begin(0); run(0.5f)
+                // the flight log: mark a moment, see it, send it
+                useBot(Bot(3, Thumb.SHARP)); run(8f); useBot(null); back(); tap("Mark an odd"); shot("paused_marked"); ok("the moment is marked", flight!!.marked); tap("Main menu"); run(0.3f); shelf.sync(); tap("settings"); tap("Flight log"); run(0.2f); shot("flight_log")
+                ok("the log shows it", shelf.rows.firstOrNull()?.marked == true); val row = shelf.rows.first().id; tap("mark flight $row"); shelf.sync(); frame(1 / 60f); ok("the mark comes off", !shelf.rows.first().marked); tap("mark flight $row"); shelf.sync(); ok("and on", shelf.rows.first().marked)
+                tap("Send flights"); val sent = com.uruj.starripper.meta.Flight.read(Gdx.files.local("shared/star-ripper-flights.txt").readString()); ok("the file holds ${sent.size} flights, all fly the same again", sent.size in 6..24 && sent.all { it.fly() == -1 }); tap("Save to phone"); tap("DONE"); ok("back to the menu", mode == Mode.TITLE)
+                begin(0); useBot(Bot(3, Thumb.HOLDER)); g = 0; while (mode != Mode.RESULT && g++ < 60 * 200) frame(1 / 60f); useBot(null); run(4f); tap("Something odd"); run(0.7f); shot("result_marked"); ok("marked after the flight", flight!!.marked && mode == Mode.RESULT); tap("Marked."); ok("a second tap sends it", mode == Mode.RESULT); tap("Main menu")
 
                 // a very long run: ten minutes, then its painting
                 tap("PLAY"); useBot(Bot(11, Thumb.SHARP))
@@ -129,6 +141,7 @@ object Buttons {
                 run(3.2f); shot("long_run"); ok("a run of ${long.toInt()} s to galaxy ${deep + 1}, ${sim.path.size} path points", long >= 590f && mode == Mode.RESULT); tap("Main menu"); run(0.2f)
 
                 // a cat on the keyboard
+                var live = 0; var again = 0; var stolen = 0; var was: com.uruj.starripper.sim.Sim? = null; var left = false
                 val r = java.util.Random(5); var t = 0f; val end = a[3].toFloat(); val held = arrayOfNulls<Pair<Int, Int>>(3); val seen = java.util.TreeMap<String, Int>()
                 Gdx.input.inputProcessor.keyDown(com.badlogic.gdx.Input.Keys.UNKNOWN)
                 while (t < end) {
@@ -143,6 +156,7 @@ object Buttons {
                     }
                     if (r.nextFloat() < 0.002f && mode != Mode.TITLE) back()
                     if (r.nextFloat() < 0.002f) { pause(); resume() }
+                    if (mode == Mode.PLAY && !sim.dead) { live++; if (button("PLAY AGAIN") != null) again++ }; if (mode == Mode.PLAY && was != null && was !== sim && !was!!.dead && !left) stolen++; was = if (mode == Mode.PLAY && tutor == null) sim else null; left = paused || tutor != null || pages.page != com.uruj.starripper.Pages.Page.NONE
                     if (r.nextFloat() < 0.001f) rebuildGraphics()
                     if (r.nextFloat() < 0.0004f && mode == Mode.PLAY && tutor == null) sim.routes = listOf(com.uruj.starripper.sim.Route(false, null), com.uruj.starripper.sim.Route(true, com.uruj.starripper.sim.Twist.values()[r.nextInt(8)]))
                     if (r.nextFloat() < 0.0006f && mode == Mode.PLAY && tutor == null) sim.offer = listOf(Power.CORE, Power.CALM, Power.BLAST)
@@ -153,6 +167,7 @@ object Buttons {
                     frame(1 / 60f)
                 }
                 ok("${end.toInt()} s of random fingers, screens seen $seen", true)
+                ok("$live frames of live flight under those fingers: PLAY AGAIN on the screen $again times, a living run replaced $stolen times", live > 1000 && again == 0 && stolen == 0)
                 println(if (bad == 0) "ALL GOOD" else "$bad WRONG")
                 Gdx.app.exit()
             }

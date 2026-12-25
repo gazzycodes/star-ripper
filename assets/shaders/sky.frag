@@ -9,6 +9,7 @@ uniform float u_time;
 uniform float u_dim;
 uniform float u_eclipse;  // a black sun over everything
 uniform vec2 u_px;       // world size of one pixel
+uniform float u_split;    // 1: the far stars come in a pass of their own
 vec3 layer(vec2 s, float par, float cell, float size, float seed) {
     vec2 w = (u_cam * par + s) / cell + seed;
     vec2 id = floor(w), f = fract(w);
@@ -37,9 +38,11 @@ void main() {
     vec2 s = (v_uv - 0.5) * u_view;
     vec3 c = clouds(v_uv);
     float px = u_px.x;
-    c += layer(s, 0.16, 1.55, px * 0.85, 3.1) * 0.8;
-    c += layer(s, 0.26, 2.9, px * 1.15, 11.7) * 1.1;
-    c += layer(s, 0.42, 6.1, px * 1.7, 29.3) * 1.7;
+    if (u_split < 0.5) {
+        c += layer(s, 0.16, 1.55, px * 0.85, 3.1) * 0.8;
+        c += layer(s, 0.26, 2.9, px * 1.15, 11.7) * 1.1;
+        c += layer(s, 0.42, 6.1, px * 1.7, 29.3) * 1.7;
+    }
     c *= u_dim;
     if (u_eclipse > 0.002) {
         vec2 q = (v_uv - vec2(0.5, 0.60)) * vec2(1.0, u_view.y / u_view.x) * 2.0;

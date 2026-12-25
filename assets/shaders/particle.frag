@@ -29,6 +29,19 @@ void main() {
         vec2 q = abs(v_uv);
         float gl = (exp(-q.y * 60.0) * exp(-q.x * 3.4) + exp(-q.x * 60.0) * exp(-q.y * 3.4)) * w;
         o = vec4((mix(v_c, vec3(1.0), 0.45) * g + v_c * gl * 1.3) * v_b.w, 0.0);
+    } else if (kind > 5.5) {                // a star that will blow up: red heat that grows from the star until it fills the toothed circle. Nothing closes here, so it never looks like the ring that says let go
+        float r = sqrt(r2);
+        float a = atan(v_uv.y, v_uv.x) * 0.15915;
+        float fill = v_b.z;
+        float n = texture(u_noise, vec2(a * 4.0 + u_time * 0.05, r * 0.5 - u_time * 0.25)).g;
+        float front = fill - 0.05 * n;
+        float inside = 1.0 - smoothstep(front - 0.02, front, r);
+        float edge = exp(-pow((r - front + 0.02) * 22.0, 2.0));
+        float teeth = step(abs(fract(a * 30.0) - 0.5), 0.27) * smoothstep(0.900, 0.910, r) * (1.0 - smoothstep(0.985, 0.995, r));
+        float line = smoothstep(0.885, 0.890, r) * (1.0 - smoothstep(0.900, 0.905, r));
+        float body = inside * (0.10 + 0.34 * n * smoothstep(0.1, 1.0, r / max(front, 0.05)));
+        o = vec4(v_c * (body + edge * 0.8 + max(teeth, line)) * v_b.w, 0.0);
+        if (u_over > 0.5) { float k = clamp(body * 0.9 + edge * 0.75 + max(teeth, line) * 0.95, 0.0, 1.0) * min(v_b.w, 1.0); o = vec4(min(v_c, vec3(1.0)) * k, k); }
     } else if (kind > 4.5) {                // a clean ring with a soft halo: the timing rings and the shells of a giant
         float d = abs(sqrt(r2) - 0.90);
         float ring = 1.0 - smoothstep(0.35, 1.0, d / v_b.z);

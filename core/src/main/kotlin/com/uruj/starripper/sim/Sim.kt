@@ -3,13 +3,8 @@ package com.uruj.starripper.sim
 import java.util.Random
 import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.atan2
-import kotlin.math.cos
-import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.pow
-import kotlin.math.sin
 import kotlin.math.sqrt
 
 enum class Kind { SUN, CINDER, GIANT, PULSAR, COMET, WELL }
@@ -104,7 +99,7 @@ class Star(var x: Float, var y: Float, val r0: Float, val kind: Kind, val color:
     fun birth(): Float { val t = (age / 0.9f).coerceIn(0f, 1f); return 0.15f + 0.85f * t * t * (3f - 2f * t) }
 }
 
-enum class Ev { AHEAD, LATCH, RELEASE, BURST, SWALLOW, CRUMBLE, HIT, TIMED, WARN, EVOLVE, DEVOLVE, DEATH, GIANT_WAKES, GIANT_LAYER, WARP, OFFER, POWER, BEAM, TWINS, SAVED, CHAIN_LOST, COMET, NERVE, SHELL, REGROW, HURL, FADED, WAYS, ROUTE, ECHO, DANGER, HUNTER, HUNTER_AIMS, HUNTER_LOCKS, HUNTER_LUNGES, HUNTER_HURT, HUNTER_DOWN, BITE, DODGE, NOVA, WONDER, WONDER_ENDS, SPARK, GOLD, JUMP, FINISH, CLUNG }
+enum class Ev { AHEAD, LATCH, RELEASE, BURST, SWALLOW, CRUMBLE, HIT, TIMED, WARN, EVOLVE, DEVOLVE, DEATH, GIANT_WAKES, GIANT_LAYER, WARP, OFFER, POWER, BEAM, TWINS, SAVED, CHAIN_LOST, COMET, NERVE, SHELL, REGROW, HURL, FADED, WAYS, ROUTE, ECHO, DANGER, HUNTER, HUNTER_AIMS, HUNTER_LOCKS, HUNTER_LUNGES, HUNTER_HURT, HUNTER_DOWN, BITE, DODGE, NOVA, WONDER, WONDER_ENDS, SPARK, GOLD, JUMP, FINISH, CLUNG, CLANG, GRAZE, SCORCH }
 
 class Event(val type: Ev, val x: Float, val y: Float, val value: Float, val star: Star?, val vx: Float = 0f, val vy: Float = 0f, val n: Int = 0)
 
@@ -544,8 +539,11 @@ class Sim(val setup: Setup) {
     /** Hears every input just before it counts: 0 and 1 for a step, 16 and up for a choice. */
     var tap: ((Int) -> Unit)? = null
 
-    /** Nothing can hurt you for a moment: a first meeting must never cost you anything. */
-    fun shelter() { if (dead || waiting) return; tap?.invoke(50); safe = max(safe, 0.45f) }
+    /** Nothing can hurt you for a moment, no star is about to blow and no hunter about to jump: a first meeting must never cost you anything. */
+    fun shelter() { if (dead || waiting) return; tap?.invoke(50); safe = max(safe, 0.45f)
+        for (o in stars) if (o.fuse < 2.4f && !o.golden) o.fuse = 2.4f
+        for (h in pack.all) if (h.mood == Hunter.Mood.AIM) { h.turn(Hunter.Mood.STALK); h.cool = 0.9f }
+    }
 
     fun step(thumb: Boolean) {
         if (dead || waiting) return
@@ -1021,13 +1019,14 @@ class Sim(val setup: Setup) {
         var bestRip = 0f
         for (i in stars.indices) {
             val s = stars[i]
-            if (s.dead || !s.lit) continue
+            if (s.dead) continue
             val dx = x - s.x; val dy = y - s.y
             val d = hypot(dx, dy)
+            if (!s.lit) { if (d < s.r * 0.8f && time - grazedAt > 0.5f) { grazedAt = time; events += Event(Ev.GRAZE, x, y, 2f, s, dx / max(d, 0.01f), dy / max(d, 0.01f)) }; continue }          // a ghost that has faded: you fly right through
             var g = d - s.r - radius
             var plate = false
             if (s.plates && g < Tuning.PLATE) { val up = s.height(atan2(dy, dx), 0f); if (up > 0.3f) plate = true; g -= up }
-            if (s.shard) { if (g < 0f) spark(s) else { val far = 6.5f * Tuning.viewWidth(mass) / 22f; if (g < far) { val k = 1f - kotlin.math.exp(-dt * 9f * (1f - g / far)); s.vx += (vx + dx / d * 16f - s.vx) * k; s.vy += (vy + dy / d * 16f - s.vy) * k } }; continue }
+            if (s.shard) { if (g < 0f) spark(s) else { val far = 6.5f * Tuning.viewWidth(mass) / 22f; if (g < far) { val k = 1f - exp(-dt * 9f * (1f - g / far)); s.vx += (vx + dx / d * 16f - s.vx) * k; s.vy += (vy + dy / d * 16f - s.vy) * k } }; continue }
             if (g < gap) gap = g
             if (s.kind == Kind.COMET || s.kind == Kind.WELL) { if (menace(s, d, g, dx, dy)) return; continue }
             if (g > 9f) continue
@@ -1060,7 +1059,8 @@ class Sim(val setup: Setup) {
                 } else {
                     // a giant that rolls over the star you hold: the star goes, or you would be stuck between them
                     if (s.kind == Kind.GIANT && tether != null && tether !== s) { pressed += dt; if (pressed > 0.35f) { pressed = 0f; swept = tether } }
-                    // still safe from the last hit: slide around the surface
+                    // still safe from the last hit, or a giant you don't hold: slide around the surface, and say that it cost nothing
+                    graze(s, dx / d, dy / d)
                     x -= dx / d * g; y -= dy / d * g
                     val vr = ((vx - s.vx) * dx + (vy - s.vy) * dy) / d
                     if (vr < 0f) { vx -= dx / d * vr * 1.6f; vy -= dy / d * vr * 1.6f }
@@ -1071,6 +1071,15 @@ class Sim(val setup: Setup) {
         grow()
     }
 
+    private var grazedAt = -9f
+    /** You just touched something, and it cost you nothing. */
+    val brushed get() = grazedAt > 0f && time - grazedAt < 1.6f
+    /** A touch that takes nothing. It still has to be seen, or nobody knows why it was free. */
+    private fun graze(s: Star, nx: Float, ny: Float) {
+        val new = time - grazedAt > 0.5f; grazedAt = time
+        if (new) events += Event(Ev.GRAZE, x - nx * radius, y - ny * radius, if (s.kind == Kind.GIANT && safe <= 0f) 1f else 0f, s, nx, ny)
+    }
+
     /** Comets and rogue holes: nothing to rip, everything to avoid, and a bonus for cutting it close. Returns true when the run ended. */
     private fun menace(s: Star, d: Float, g: Float, dx: Float, dy: Float): Boolean {
         if (g < 2.4f) s.brushed = min(s.brushed, g)
@@ -1078,6 +1087,7 @@ class Sim(val setup: Setup) {
             if (safe <= 0f && s.brushed > 0f) { gain(120.0 * mult); events += Event(Ev.NERVE, x, y, 120f * mult, s, vx, vy); if (chain > 0) chainLeft = max(chainLeft, 1.6f) }
             s.brushed = 99f
         }
+        if (g < 0f && safe > 0f) graze(s, dx / d, dy / d)
         if (g >= 0f || safe > 0f) return false
         s.brushed = -1f
         if (s.kind == Kind.COMET) {
@@ -1182,7 +1192,8 @@ class Sim(val setup: Setup) {
         events += Event(Ev.NOVA, s.x, s.y, s.nova, s)
         if (s.golden) return
         pack.blast(s.x, s.y, s.nova)
-        if (safe > 0f || hypot(s.x - x, s.y - y) - radius > s.nova) return
+        val off = hypot(s.x - x, s.y - y); if (off - radius > s.nova) return
+        if (safe > 0f) { graze(s, (x - s.x) / max(off, 0.01f), (y - s.y) / max(off, 0.01f)); return }
         by = s; byHunter = null
         val lost = mass * (1f - Heat.NOVA_KEEP) * harm * (if (has(Power.COLD) > 0) 0.5f else 1f) * (1f - 0.3f * min(1, has(Power.CORE)))
         wound(lost, Cause.NOVA, x - s.x, y - s.y)
@@ -1192,7 +1203,7 @@ class Sim(val setup: Setup) {
     fun bitten(h: Hunter) {
         val lost = mass * (1f - Heat.BITE_KEEP) * harm * (1f - 0.3f * min(1, has(Power.CORE)))
         by = null; byHunter = h
-        events += Event(Ev.BITE, x, y, if (training) 0f else lost, null, h.vx, h.vy)
+        if (!(has(Power.SHELL) > 0 && shellIn <= 0f)) events += Event(Ev.BITE, x, y, if (training) 0f else lost, null, h.vx, h.vy)
         wound(lost, Cause.HUNTER, h.vx, h.vy)
     }
 
@@ -1202,7 +1213,7 @@ class Sim(val setup: Setup) {
         if (has(Power.SHELL) > 0 && shellIn <= 0f) { shellIn = 25f; safe = 1f; events += Event(Ev.SHELL, x, y, 0f, null); return }
         if (training) { safe = 1f; return }
         val before = mass
-        mass -= lost; safe = 1.0f; hitsTaken++; if (why == Cause.HUNTER) chain = 0
+        mass -= lost; safe = 1.0f; hitsTaken++; if (why == Cause.HUNTER) chain = 0 else events += Event(Ev.SCORCH, x, y, lost, by, nx, ny)
         val d = hypot(nx, ny).coerceAtLeast(0.01f); if (tether == null) { vx += nx / d * 7f; vy += ny / d * 7f }
         if (mass < Tuning.HIT_KILL_MASS) {
             if (has(Power.SPARE) > 0) { powers.remove(Power.SPARE); mass = max(before, 30f); events += Event(Ev.SAVED, x, y, 0f, null) } else die()
@@ -1212,9 +1223,9 @@ class Sim(val setup: Setup) {
     /** Its jaws closed on nothing. */
     fun dodged(h: Hunter) { gain(150.0 * mult); if (chain > 0) chainLeft = max(chainLeft, 1.8f); events += Event(Ev.DODGE, x, y, (150.0 * mult * worthNow).toFloat(), null, vx, vy) }
 
-    fun hunterDown(h: Hunter, crashed: Boolean) {
+    fun hunterDown(h: Hunter, how: Int) {
         gain(150.0 * mult * h.most); feed(5f + 0.05f * mass); if (chain > 0) chainLeft = chainTime()
-        events += Event(Ev.HUNTER_DOWN, h.x, h.y, if (crashed) 1f else 0f, null, h.vx, h.vy)
+        events += Event(Ev.HUNTER_DOWN, h.x, h.y, how.toFloat(), null, h.vx, h.vy)
     }
 
     /** Through the wormhole: a new place, five stars closer to the giant, and nothing on your heels. */
@@ -1319,7 +1330,7 @@ class Sim(val setup: Setup) {
     // ------------------------------------------------------------------ getting hurt
 
     private fun beamsTouch() {
-        if (beamCool > 0f || safe > 0f) return
+        if (beamCool > 0f) return
         for (i in stars.indices) {
             val s = stars[i]
             if (!s.beamFire || s.dead) continue
@@ -1327,6 +1338,7 @@ class Sim(val setup: Setup) {
             val bx = cos(s.beamAngle); val by = sin(s.beamAngle)
             val along = abs(dx * bx + dy * by); val across = abs(-dx * by + dy * bx)
             if (along < s.r || along > s.r + Tuning.BEAM_LENGTH * (if (s.kind == Kind.GIANT) 1.15f else 1f) || across > Tuning.BEAM_HALF + radius * 0.55f) continue
+            if (safe > 0f) { val q = hypot(dx, dy).coerceAtLeast(0.01f); graze(s, dx / q, dy / q); return }
             if (s.told < Tuning.TOLD * 0.8f || time - s.toldAt > 0.5f) { beamCool = 0.6f; if (!training) { gain(120.0 * mult); events += Event(Ev.NERVE, x, y, 120f * mult, s, vx, vy) }; continue }          // nobody warned you in time: it only singes you
             beamCool = 1.0f
             val keep = 1f - (1f - Tuning.BEAM_KEEP) * (1f - 0.4f * min(1, has(Power.CORE)))
@@ -1374,7 +1386,7 @@ class Sim(val setup: Setup) {
         val sp = hypot(vx, vy).coerceAtLeast(0.01f)
         val want = sp.coerceIn(17f, 26f)
         vx *= want / sp; vy *= want / sp
-        events += Event(Ev.HIT, x, y, before - mass, s, vx, vy)
+        events += Event(Ev.HIT, x, y, before - mass, s, vx, vy, if (shielded) 1 else 0)
     }
 
     private fun hunger(dt: Float) {

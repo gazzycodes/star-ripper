@@ -17,7 +17,7 @@ object Guide {
         Entry(5, "BLACK HOLE", "This is you, from mass 46. Small stars become food you only have to touch, and crashes cost you less.", 0),
     )
     val dangers = listOf(
-        Entry(13, "THE HUNTER", "It circles you, aims, then lunges along its line. Burst a star beside it, or let it crash into one.", 0),
+        Entry(13, "THE HUNTER", "Fly into it while its blue ring shows, burst a star beside it, or let it crash into one. Else your touch does nothing.", 0),
         Entry(14, "BURNING STAR", "From danger 5. When a red ring closes on a star, rip it or leave the big circle: it explodes.", 0),
         Entry(6, "HUNGER", "You shrink all the time, faster with every danger level. At nothing the run is over. A PERFECT stops it for a moment.", 0),
         Entry(7, "DEAD STAR", "Dark, with red cracks. Never food. It holds you for one swing, then falls apart. Touching it is a crash.", 0),
@@ -28,7 +28,7 @@ object Guide {
         Entry(12, "PLATES", "Dark armor that circles the last giant and stands higher than its skin. Let go before one comes round.", 5),
     )
     val giants = Galaxies.all.mapIndexed { i, g -> Entry(20 + i, "GIANT OF " + g.name, (listOf(
-        "${g.layers} layers. Dive in, let go when the rings meet, turn back and dive again. Each layer you break feeds you.",
+        "${g.layers} layers. Dive in, let go when the rings meet, turn back and dive again. Brushing past costs nothing.",
         "${g.layers} layers and a dead moon that circles it. Dive just after the moon has passed.",
         "${g.layers} layers, and it fires a beam from both ends. The dashed line comes first.",
         "${g.layers} layers. It hurls comets. The dashes show their path a full second ahead.",

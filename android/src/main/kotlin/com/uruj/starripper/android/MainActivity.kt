@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -19,6 +20,7 @@ import android.util.Log
 import android.view.Surface
 import android.view.SurfaceView
 import android.view.WindowManager
+import android.widget.Toast
 import com.badlogic.gdx.backends.android.AndroidApplication
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration
 import com.badlogic.gdx.files.FileHandle
@@ -32,6 +34,7 @@ import com.uruj.starripper.sim.Power
 import com.uruj.starripper.sim.Thumb
 
 class MainActivity : AndroidApplication(), Platform {
+    private companion object { const val KEEP = 41 }
     private var vibrator: Vibrator? = null
     private var view: SurfaceView? = null
     @Volatile private var hz = 60f
@@ -164,6 +167,35 @@ class MainActivity : AndroidApplication(), Platform {
             clipData = ClipData.newRawUri(null, uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         startActivity(Intent.createChooser(send, "Share your painting"))
+    }
+
+    override val flightLog get() = BuildConfig.FLIGHT_LOG
+    override val device: String get() = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}), ${Build.SUPPORTED_ABIS.firstOrNull()}"
+    private val power by lazy { getSystemService(POWER_SERVICE) as PowerManager }
+    override val heat: Int get() = try { if (Build.VERSION.SDK_INT >= 29) power.currentThermalStatus else -1 } catch (_: Exception) { -1 }
+
+    override fun shareFlights(file: FileHandle) = runOnUiThread {
+        val uri = PaintingProvider.uri(this, PaintingProvider.LOG)
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_SUBJECT, "Star Ripper flights")
+            clipData = ClipData.newRawUri(null, uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(send, "Send your flights"))
+    }
+    /** Android's own file window asks where to put it, so the game needs no permission for your files. */
+    override fun keepFlights(file: FileHandle) = runOnUiThread {
+        val ask = Intent(Intent.ACTION_CREATE_DOCUMENT).apply { addCategory(Intent.CATEGORY_OPENABLE); type = "text/plain"; putExtra(Intent.EXTRA_TITLE, PaintingProvider.LOG) }
+        try { startActivityForResult(ask, KEEP) } catch (e: Exception) { Toast.makeText(this, "This phone has no window for saving files. Use Send flights.", Toast.LENGTH_LONG).show() }
+    }
+    override fun onActivityResult(code: Int, result: Int, data: Intent?) {
+        super.onActivityResult(code, result, data)
+        val to = data?.data
+        if (code != KEEP || result != RESULT_OK || to == null) return
+        Thread {
+            val good = try { contentResolver.openOutputStream(to, "wt")!!.use { o -> PaintingProvider.file(this, PaintingProvider.LOG).inputStream().use { it.copyTo(o) } }; true } catch (e: Exception) { Log.w("StarRipper", "flights: $e"); false }
+            Log.i("StarRipper", "SR flights saved=$good")
+            runOnUiThread { Toast.makeText(this, if (good) "Saved" else "Could not save it there", Toast.LENGTH_SHORT).show() }
+        }.start()
     }
 
     override fun openAudio(): PcmOut? = try {

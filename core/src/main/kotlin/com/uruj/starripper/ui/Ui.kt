@@ -56,6 +56,10 @@ class Ui : Disposable {
     fun begin() { n = 0; used = 0; lastHits = ArrayList(hits); hits.clear() }
 
     /** True if a finger landing here belongs to a button and not to the game. */
+    /** The button under a finger, if there is one. */
+    fun nameAt(x: Float, y: Float): String? = hits.lastOrNull { x in it.x..(it.x + it.w) && y in it.y..(it.y + it.h) }?.name
+    /** Hears the name of every button that was pressed. */
+    var heard: ((String) -> Unit)? = null
     fun covers(x: Float, y: Float) = hits.any { x in it.x..(it.x + it.w) && y in it.y..(it.y + it.h) }
     /** Middle of the button whose name starts with [word], if it is on screen. For tests. */
     fun find(word: String): Pair<Float, Float>? = hits.lastOrNull { it.name.startsWith(word) }?.let { it.x + it.w / 2 to it.y + it.h / 2 }
@@ -145,7 +149,9 @@ class Ui : Disposable {
         val a = x - pad; val b = y - pad; val c = bw + pad * 2; val d = bh + pad * 2
         hits += Hit(a, b, c, d, name)
         fun inside(px: Float, py: Float) = px in a..(a + c) && py in b..(b + d)
-        return tapX >= 0 && inside(tapX, tapY) && inside(pressX, pressY)
+        val yes = tapX >= 0 && inside(tapX, tapY) && inside(pressX, pressY)
+        if (yes) heard?.invoke(name)
+        return yes
     }
     fun pressed(x: Float, y: Float, bw: Float, bh: Float) = downX >= 0 && downX in x..(x + bw) && downY in y..(y + bh)
 
@@ -198,6 +204,12 @@ class Ui : Disposable {
             1 -> for (i in -1..1) { bar(0f, i * 0.155f, 0.46f, 0.045f); bar(if (i == 0) 0.10f else -0.09f, i * 0.155f, 0.125f, 0.125f) }   // sliders
         }
         return hit(when (icon) { 0 -> "pause"; 1 -> "settings"; 2 -> "previous"; else -> "next" }, x, y, d, d)
+    }
+    /** A small button on top of a picture. */
+    fun pill(t: String, x: Float, y: Float, bw: Float, bh: Float, on: Boolean): Boolean {
+        panel(x, y, bw, bh, bh, 0.05f, 0.03f, 0.10f, 0.86f, if (on) 0.45f else 1f, if (on) 1f else 0.72f, if (on) 0.70f else 0.45f, 0.95f, 2.5f * u)
+        text(t, small, x, y + bh / 2 + small.capHeight * 0.86f / 2, bw, Align.center, if (on) 0.70f else 1f, if (on) 1f else 0.90f, if (on) 0.84f else 0.78f, 1f, 0.86f)
+        return hit(t, x, y, bw, bh, 8f * u)
     }
     fun toggle(t: String, note: String, on: Boolean, x: Float, y: Float, bw: Float, bh: Float): Boolean {
         val p = pressed(x, y, bw, bh)

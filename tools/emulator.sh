@@ -23,8 +23,12 @@ for i in $(seq 1 900); do
   sleep 0.6
 done
 cp scenes.txt shots/
-go --ez autoplay true; sleep 14; shot p1_playing
+adb shell run-as $P rm -rf files/flights          # the scenes reach into their runs, so those can't be flown again
+go --ez autoplay true; sleep 14; shot p1_playing; sleep 80
 adb shell input keyevent HOME; sleep 3; adb shell am start -n $P/com.uruj.starripper.android.StartActivity; sleep 3; shot p2_back_again
+# the flight log: what this Android wrote down is flown again on a computer afterwards, and has to end the same
+mkdir -p shots/flights; for f in $(adb shell run-as $P ls files/flights | tr -d '\r' | grep txt); do adb exec-out run-as $P cat files/flights/$f > shots/flights/$f; done; ls -la shots/flights; cat shots/flights/*.txt > shots/flights.txt
+grep -q "^END" shots/flights.txt || { echo "NO FLIGHT WRITTEN DOWN"; NOLOG=1; }
 adb shell dumpsys meminfo $P | grep -E "TOTAL|Graphics|Native Heap|Java Heap" | head -8 > shots/memory.txt
 adb shell "ps -T -p \$(pidof $P) | grep -cE 'GLThread|starripper-audio'" > shots/threads.txt
 adb logcat -d > shots/logcat.txt; adb logcat -d -b crash > shots/crash.txt
@@ -35,3 +39,16 @@ for g in 1 2 3 4 5 6 7; do grep -q "ways_$g" scenes.txt || { echo "GALAXY $g NOT
 for g in finale hunter rare_starfall rare_golden rare_eclipse rare_wormhole danger_9 map map_hard start_later hard map_behind behind_1 behind_2 behind_3 records practice meeting replay; do grep -q "scene $g\$" scenes.txt || { echo "$g NOT SEEN"; exit 1; }; done
 grep -E "NO BUTTON|WRONG START|NO FINISH|WRONG PRACTICE|NO MEETING|NO REPLAY" scenes.txt && exit 1
 grep -q "all done" scenes.txt || { echo "NOT EVERY SCENE CAME"; exit 1; }
+[ -z "${NOLOG:-}" ] || exit 1
+# the same game the way a store build is made: no flight log, no button to it, no file
+if [ -f out/StarRipper-store-debug.apk ]; then
+  adb install -r out/StarRipper-store-debug.apk; adb logcat -c; go --ez autoplay true; sleep 60; adb shell input keyevent HOME; sleep 3
+  adb shell am start -n $P/com.uruj.starripper.android.StartActivity; sleep 4; shot store_paused
+  adb logcat -d -s StarRipper:I > shots/store.txt
+  grep -q "SR run started" shots/store.txt || { echo "STORE BUILD DID NOT PLAY"; exit 1; }
+  grep -iE "Flight_log|Something_odd|Mark_an_odd|flights" shots/store.txt && { echo "STORE BUILD STILL HAS THE FLIGHT LOG"; exit 1; }
+  adb shell run-as $P ls files | tr -d '\r' | grep -q flights && { echo "STORE BUILD WRITES FLIGHTS"; exit 1; }
+  adb logcat -d -b crash | grep -q $P && { echo "STORE BUILD CRASHED"; exit 1; }
+  echo "STORE BUILD CLEAN" | tee shots/store_clean.txt
+fi
+exit 0

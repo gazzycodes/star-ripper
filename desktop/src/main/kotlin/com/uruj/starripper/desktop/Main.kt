@@ -7,7 +7,7 @@ import com.uruj.starripper.PcmOut
 import com.uruj.starripper.Platform
 import com.uruj.starripper.StarRipper
 
-class DesktopPlatform(private val sound: Boolean) : Platform {
+class DesktopPlatform(private val sound: Boolean, override val flightLog: Boolean = true) : Platform {
     override fun openAudio(): PcmOut? {
         if (!sound) return object : PcmOut {      // no speaker, but every sound is still made, so a test finds what breaks in it
             override val rate = 48000

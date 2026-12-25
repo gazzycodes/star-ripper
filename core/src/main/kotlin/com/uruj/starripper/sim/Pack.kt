@@ -1,12 +1,8 @@
 package com.uruj.starripper.sim
 
 import java.util.Random
-import kotlin.math.atan2
-import kotlin.math.cos
-import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.sin
 
 /** One hunter. It circles you, stops to aim, lunges along the line it showed you, and is helpless for a moment after. */
 class Hunter(var x: Float, var y: Float, var r: Float, val most: Int, val seed: Float) {
@@ -16,6 +12,14 @@ class Hunter(var x: Float, var y: Float, var r: Float, val most: Int, val seed: 
     var mood = Mood.STALK
     /** Seconds in this mood. */
     var clock = 0f
+    /** Until it can be bumped again. */
+    var bumped = 0f
+    /** Helpless, and whoever flies into it hurts it. */
+    val open get() = mood == Mood.TIRED && clock > 0.12f && hurt <= 0f && life > 0
+    /** 1 when it has just opened, 0 when it closes. */
+    val openLeft get() = if (mood == Mood.TIRED) (1f - clock / rest).coerceIn(0f, 1f) else 0f
+    /** How long it lies helpless this time. */
+    var rest = 1f
     var cool = 1.6f
     /** Where it looks, and while aiming where it will go. */
     var look = 0f
@@ -49,6 +53,11 @@ class Pack(private val s: Sim, seed: Long) {
         const val JAWS = 0.95f            // wide open while it lunges
         const val LUNGE_TIME = 0.50f
         const val LOCK = 0.58f            // the line stands still this long before it goes
+        const val TIRED = 1.35f           // helpless for this long after a lunge
+        /** What hurt it. */
+        const val BURST = 0; const val CRASH = 1; const val RAM = 2
+        /** How hard you draw in a hunter that lies open. */
+        const val PULL = 26f
         const val BLAST = 2.8f            // a star bursting this close to it, beyond its own size, breaks it
     }
     fun aimTime(level: Int) = (1.10f - 0.045f * level).coerceAtLeast(0.70f)
@@ -78,7 +87,7 @@ class Pack(private val s: Sim, seed: Long) {
 
     /** False when it is gone. */
     private fun move(h: Hunter, dt: Float, level: Int): Boolean {
-        h.clock += dt; h.age += dt; h.cool -= dt; h.hurt = max(0f, h.hurt - dt * 2.5f)
+        h.clock += dt; h.age += dt; h.cool -= dt; h.hurt = max(0f, h.hurt - dt * 2.5f); h.bumped = max(0f, h.bumped - dt)
         val z = scale(); h.r += (SIZE * z - h.r) * min(1f, dt)
         val dx = s.x - h.x; val dy = s.y - h.y; val d = hypot(dx, dy).coerceAtLeast(0.01f)
         val bold = (1f + 0.035f * (level - 3) + ((idle - 2.5f) / 5f).coerceIn(0f, 0.6f)).coerceAtLeast(0.9f)
@@ -117,16 +126,17 @@ class Pack(private val s: Sim, seed: Long) {
                     val o = s.stars[j]
                     if (o.dead || !o.lit || o.kind == Kind.COMET || o.kind == Kind.WELL || o.shard || hypot(o.x - h.x, o.y - h.y) > o.r + h.r * 0.42f) continue
                     val a = atan2(h.y - o.y, h.x - o.x); h.vx = cos(a) * 9f; h.vy = sin(a) * 9f
-                    wound(h, 2.1f, true); break
+                    wound(h, 2.1f, CRASH); break
                 }
                 if (h.mood == Hunter.Mood.LUNGE && h.clock > LUNGE_TIME) {
-                    if (h.near < 2.2f * z && s.safe <= 0f) s.dodged(h)
-                    h.vx *= 0.35f; h.vy *= 0.35f; h.turn(Hunter.Mood.TIRED) }
+                    if ((h.near < 2.2f * z || s.training) && s.safe <= 0f) s.dodged(h)
+                    h.vx *= 0.35f; h.vy *= 0.35f; h.turn(Hunter.Mood.TIRED); h.rest = if (s.training) TIRED * 1.7f else TIRED }
             }
             Hunter.Mood.TIRED -> {
                 h.ready = max(0f, h.ready - dt * 4f)
                 val k = exp(-dt * 2.6f); h.vx *= k; h.vy *= k
-                if (h.clock > 1.35f) { h.cool = (1.35f / bold).coerceAtLeast(0.5f); h.turn(Hunter.Mood.STALK) }
+                if (h.open && d < REACH * z) { val p = PULL * z * dt; h.vx += dx / d * p; h.vy += dy / d * p }          // helpless things fall towards you
+                if (h.clock > h.rest) { h.cool = (1.35f / bold).coerceAtLeast(0.5f); h.turn(Hunter.Mood.STALK) }
             }
             Hunter.Mood.LEAVE -> {
                 h.ready = 0f
@@ -140,8 +150,14 @@ class Pack(private val s: Sim, seed: Long) {
         val gap = hypot(s.x - h.x, s.y - h.y) - h.r * (if (h.mood == Hunter.Mood.LUNGE) JAWS else 0.65f) - s.radius
         if (h.mood == Hunter.Mood.LUNGE) h.near = min(h.near, gap)
         if (gap < 0f) when {
-            h.mood == Hunter.Mood.TIRED && h.clock > 0.12f && h.hurt <= 0f -> wound(h, 1.0f, false)          // helpless: now you are the hunter
+            h.open -> wound(h, 1.0f, RAM)          // helpless: now you are the hunter
             h.mood == Hunter.Mood.LUNGE && s.safe <= 0f -> { bites++; h.turn(Hunter.Mood.LEAVE); backIn = 6f; s.bitten(h) }
+            h.mood != Hunter.Mood.TIRED && !(h.mood == Hunter.Mood.LEAVE && s.safe > 0f) && h.bumped <= 0f -> {          // its hide holds: it is knocked aside, and that is all
+                h.bumped = 0.6f; val q = hypot(h.x - s.x, h.y - s.y).coerceAtLeast(0.01f); val ux = (h.x - s.x) / q; val uy = (h.y - s.y) / q
+                if (h.mood == Hunter.Mood.AIM && !h.locked) { h.turn(Hunter.Mood.STALK); h.cool = 1f }          // knocked off its aim: it has to start again
+                if (h.mood != Hunter.Mood.LUNGE) { h.vx += ux * 15f; h.vy += uy * 15f }
+                s.events += Event(Ev.CLANG, h.x - ux * h.r * 0.7f, h.y - uy * h.r * 0.7f, if (h.mood == Hunter.Mood.LUNGE) 1f else 0f, null, ux, uy)
+            }
         }
         return h.life > 0
     }
@@ -176,18 +192,18 @@ class Pack(private val s: Sim, seed: Long) {
 
     private fun gaze(h: Hunter, to: Float, dt: Float, k: Float) { h.look = Sim.wrap(h.look + Sim.wrap(to - h.look) * (1f - exp(-dt * k))) }
 
-    private fun wound(h: Hunter, stun: Float, crashed: Boolean) {
-        h.life--; h.hurt = 1f; h.turn(Hunter.Mood.TIRED); h.clock = 1.35f - stun
-        if (h.life > 0) { s.events += Event(Ev.HUNTER_HURT, h.x, h.y, if (crashed) 1f else 0f, null, h.vx, h.vy); return }
+    private fun wound(h: Hunter, stun: Float, how: Int) {
+        h.life--; h.hurt = 1f; h.turn(Hunter.Mood.TIRED); h.rest = max(TIRED, stun); h.clock = h.rest - stun
+        if (h.life > 0) { s.events += Event(Ev.HUNTER_HURT, h.x, h.y, how.toFloat(), null, h.vx, h.vy, h.life); return }
         broken++; backIn = (17f - 0.7f * s.level).coerceAtLeast(6f)
-        s.hunterDown(h, crashed)
+        s.hunterDown(h, how)
     }
 
     /** A star burst or burned out here. */
     fun blast(x: Float, y: Float, reach: Float) {
         idle = 0f
         for (h in all) if (h.life > 0 && h.mood != Hunter.Mood.LEAVE && hypot(h.x - x, h.y - y) < reach * scale() + h.r) {
-            val a = atan2(h.y - y, h.x - x); h.vx = cos(a) * 16f; h.vy = sin(a) * 16f; wound(h, 1.35f, false)
+            val a = atan2(h.y - y, h.x - x); h.vx = cos(a) * 16f; h.vy = sin(a) * 16f; wound(h, TIRED, BURST)
         }
     }
 }

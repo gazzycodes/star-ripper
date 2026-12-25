@@ -15,6 +15,7 @@ android {
         targetSdk = 35      // 36 stops sending the Back key; move once the game listens the new way
         versionCode = build
         versionName = "0.1.$build"
+        buildConfigField("boolean", "FLIGHT_LOG", (property("flightLog") == "on").toString())
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
     buildFeatures { buildConfig = true }
