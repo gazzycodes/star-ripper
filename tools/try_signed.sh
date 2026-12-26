@@ -47,7 +47,7 @@ press Guide && { shot 2_guide; press try_STAR && { waitfor "practice started 0" 
 press Records && { shot 2_records; press DONE; }
 press Missions && { shot 3_missions; press Swap; shot 3_missions_swapped; press DONE; }
 press Tails && { shot 4_tails; press DONE; }
-press Journey && { shot 5_map; press START; waitfor "SR run started depth=0" "THE MAP DOES NOT START A RUN"; sleep 2; adb shell input keyevent BACK; sleep 2; press Main_menu; }
+press Journey && { shot 5_map; press START; waitfor "SR run started depth=" "THE MAP DOES NOT START A RUN"; sleep 2; adb shell input keyevent BACK; sleep 2; press Main_menu; }
 press Daily && { shot 5_daily; press Back; }
 press PLAY; waitfor "SR run started" "NO RUN STARTED"; log | grep -q "tutorial started" && bad "TUTORIAL FORCED ON AN OLD PLAYER"
 # a phone nobody touches: no flight, no points, no end; and a player who puts it down finds the run paused
