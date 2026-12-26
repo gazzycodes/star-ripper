@@ -1,0 +1,13 @@
+--------- beginning of main
+12-26 05:21:09.105 13120 13120 I StarRipper: SR step window
+12-26 05:21:09.560 13120 13143 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-26 05:21:14.348 13120 13143 I StarRipper: SR step sound and title
+12-26 05:21:14.370 13120 13143 I StarRipper: SR started 540x1200 scale=0.94 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=274508 points=1130 missions=14 runs=13 reached=7 met=1 asked=m11,m9,m13
+12-26 05:21:14.738 13120 13143 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-26 05:21:14.739 13120 13143 I StarRipper: SR step first frame
+12-26 05:22:24.382 13120 13143 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,109
+12-26 05:22:24.385 13120 13143 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-26 05:22:24.608 13120 13143 I StarRipper: SR buttons pause=44,107
+12-26 05:22:27.377 13120 13143 I StarRipper: SR open and drawing
+12-26 05:22:51.492 13120 13143 I StarRipper: SR written points=1135 best=274508 missions=14
+12-26 05:22:55.012 13120 13143 I StarRipper: SR buttons RESUME=270,492;Tutorial=185,579;Guide=355,579;Missions=185,648;Settings=355,648;Restart=185,717;Main_menu=355,717
