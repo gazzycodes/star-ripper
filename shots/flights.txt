@@ -1,0 +1,285 @@
+STAR RIPPER FLIGHTS 1
+build 0.1.11
+phone Google Android SDK built for x86_64, Android 10 (29), x86_64
+screen 540x1200 at 60 Hz
+player best 5178, runs 2, rank 2, reached 0, learned false, met 1000000080
+settings music=true sound=true buzz=true shake=true saver=false explain=true replay=true
+
+FLIGHT 5
+began 2026-12-26 05:53:03
+kind tutorial -1
+seed 711024639420
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 80
+over no
+marked false
+TOUCHES
+o28
+POSTS
+0 0 0 41600000
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.7 80 5.0 PACE 8 fps, slowest 124 ms, sharp 100%, screen 60 Hz, heat 0, 112 sparks, cpu 7.1 ms
+0.7 80 5.5 PAUSED
+0.7 80 5.5 BUTTON Back to my run
+END
+
+FLIGHT 4
+began 2026-12-26 05:50:59
+kind run 0
+seed 586481949650
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle true
+score 1897
+steps 2377
+over no
+marked false
+TOUCHES
+o1b h27 o10y o3r h10 ov h1b on h10 o2f h14 og hl om hw oo h1b oo hs ov h1b oo h1c o16 h5 c50 h8 o7 c50 ol hf oo
+POSTS
+0 0 0 41600000
+6o 41d7c46f 41970d89 4176c44a
+dc 422bce01 41c66e78 419731f8
+k0 41b8a7d2 41c710b5 41b62302
+qo 4249d52f 41f4c9f4 419f9a02
+xc 42813fb2 416575e5 41934115
+140 42baf281 4090e1d5 418ef517
+1ao 42be430e c0a9eaa9 4176f2c6
+1hc 42dfa7c3 4052359d 419b3201
+1o0 42db2c57 41b66bff 41b6fcd6
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.4 47 5.0 PACE 8 fps, slowest 138 ms, sharp 100%, screen 60 Hz, heat 0, 144 sparks, cpu 5.9 ms
+0.4 47 10.0 PACE 8 fps, slowest 121 ms, sharp 100%, screen 60 Hz, heat 0, 133 sparks, cpu 5.1 ms
+0.4 47 14.8 PICTURE sharp 88%
+0.4 47 15.0 PACE 9 fps, slowest 119 ms, sharp 88%, screen 60 Hz, heat 0, 138 sparks, cpu 4.5 ms
+0.4 47 20.1 PACE 9 fps, slowest 113 ms, sharp 88%, screen 60 Hz, heat 0, 135 sparks, cpu 4.3 ms
+0.4 47 25.1 PACE 9 fps, slowest 131 ms, sharp 88%, screen 60 Hz, heat 0, 136 sparks, cpu 4.4 ms
+0.4 47 28.6 PICTURE sharp 76%
+0.4 47 30.1 PACE 11 fps, slowest 112 ms, sharp 76%, screen 60 Hz, heat 0, 131 sparks, cpu 4.2 ms
+0.4 47 33.3 FIRST TOUCH after 33.3 s
+2.2 268 35.1 PACE 8 fps, slowest 144 ms, sharp 76%, screen 60 Hz, heat 0, 140 sparks, cpu 7.3 ms
+3.5 414 36.3 HIT n2 SUN by STAR mass 18.4
+5.6 668 38.5 HIT n2 SUN by STAR mass 21.8
+6.2 743 39.3 BURST 1.9 n1 SUN mass 24.0
+6.9 829 40.1 PACE 5 fps, slowest 188 ms, sharp 76%, screen 60 Hz, heat 0, 334 sparks, cpu 7.6 ms
+7.7 924 40.9 HIT 4.7 SUN by STAR mass 19.0
+8.0 965 41.4 GRAZE SUN mass 20.4
+9.0 1081 42.4 HIT 4.4 SUN by STAR mass 17.5
+9.0 1084 42.5 PICTURE sharp 100%
+10.1 1214 43.8 GRAZE SUN mass 19.1
+11.4 1369 45.1 PACE 5 fps, slowest 211 ms, sharp 100%, screen 60 Hz, heat 0, 138 sparks, cpu 7.0 ms
+12.1 1456 45.9 PAUSED
+12.1 1456 45.9 NOBODY THERE
+12.1 1456 45.9 BUTTON RESUME
+12.1 1456 45.9 RESUMED
+13.1 1568 47.0 HIT 3.5 SUN by STAR mass 13.9
+14.3 1721 48.5 BURST 1.4 n1 SUN mass 16.8
+14.4 1722 48.6 CLUNG 1.0 mass 16.8
+15.2 1824 49.5 DANGER 2.0 mass 16.3
+15.7 1884 50.0 HUNTER mass 18.6
+15.8 1899 50.2 PACE 3 fps, slowest 305 ms, sharp 100%, screen 60 Hz, heat 0, 379 sparks, cpu 9.3 ms
+15.9 1908 50.2 BURST 2.4 n2 SUN mass 19.5
+15.9 1909 50.2 CLUNG 2.0 mass 19.5
+17.3 2076 51.7 HUNTER_AIMS mass 23.8
+17.3 2080 51.7 BURST 2.5 n3 SUN mass 23.9
+17.3 2081 51.7 CLUNG 3.0 mass 23.9
+17.7 2128 52.2 HUNTER_LOCKS mass 23.3
+18.3 2198 52.8 HUNTER_LUNGES mass 22.7
+19.1 2288 53.6 BURST 2.2 n4 SUN mass 26.6
+19.1 2289 53.6 CLUNG 4.0 mass 26.6
+19.2 2302 53.7 words: NOW IT IS OPEN
+19.3 2310 54.6 PAUSED
+19.3 2310 54.6 BUTTON Tutorial
+19.3 2310 54.6 LEFT for lessons
+19.3 2310 54.6 NOW PLAY
+19.3 2310 54.6 BUTTON RESUME
+19.3 2310 54.6 RESUMED
+19.3 2317 56.6 TOUCH while words wait
+19.3 2317 56.6 read for 6.9 s
+19.8 2377 57.4 PAUSED
+19.8 2377 57.4 APP LEFT
+END
+
+FLIGHT 3
+began 2026-12-26 05:49:25
+kind practice 0
+seed 492730734950
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 274
+over no
+marked false
+TOUCHES
+o28 c50 ol h1j o3a
+POSTS
+0 0 0 41600000
+6o 3a8c1494 41fd4438 41600000
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.7 80 4.1 TOUCH while words wait
+0.7 80 4.1 read for 3.6 s
+1.2 140 5.0 PACE 10 fps, slowest 108 ms, sharp 100%, screen 60 Hz, heat 0, 130 sparks, cpu 4.5 ms
+2.3 274 6.1 BUTTON Leave
+END
+
+FLIGHT 2
+began 2026-12-26 05:44:20
+kind run 0
+seed 187966824950
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle true
+score 5178
+steps 4577
+over CINDER
+marked false
+TOUCHES
+o1b h2f o3q h27 o33 h28 o32 h28 o33 h1z o1z h10 o1b h1j o1g h1j o2l h19 o2z h1j o2c h1b o27 h27 o5j h14 o3i h27 o3u h1o o3u hs o1t c50 o9 c50 ol h8 o3m
+h1v o5q h16 o3c h20 o6w h1x o5z h1b o6m h1r o4n h1q o2x
+POSTS
+0 0 0 41600000
+6o 41d7ebb1 413b0bc4 417e8ac5
+dc 416b8328 41c33dca 41934c93
+k0 c1c9d4ac 41ddf6f2 41ac08f0
+qo c181ca3f 424b71e0 41e1a8d1
+xc c091993b 4217c68d 41f8c815
+140 c1c0fb3f 41f3ff2f 420ee8cc
+1ao c202f2e5 417035e7 4220fb7d
+1hc c1b149af c1be968b 422d4dc7
+1o0 c1633044 c2437d24 4221b99d
+1uo c140903a c149a2fa 42112397
+21c c0c13402 c2259fb6 423c8035
+280 c0dc2304 c28a561d 423b49ee
+2eo c14dcbc9 c2def5ba 4259f5fd
+2lc c1d25c75 c2b0ff9f 425d85a5
+2s0 bfbc686c c262a76f 422ed743
+2yo 420858ad c2597a24 423586c3
+35c 428ee242 c25b9e71 41d398f6
+3c0 42ba92b0 c2062b08 41b21efd
+3io 428f6186 c0e1d64b 4173838d
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.4 47 3.4 FIRST TOUCH after 3.4 s
+2.0 245 5.0 PACE 7 fps, slowest 150 ms, sharp 100%, screen 60 Hz, heat 0, 183 sparks, cpu 8.0 ms
+7.1 846 10.0 PACE 5 fps, slowest 238 ms, sharp 100%, screen 60 Hz, heat 0, 200 sparks, cpu 7.9 ms
+8.2 980 11.1 BURST 2.7 n1 SUN mass 29.3
+8.2 981 11.1 CLUNG 1.0 mass 29.3
+9.3 1115 12.3 BURST 2.1 n2 SUN mass 32.3
+9.3 1116 12.3 CLUNG 2.0 mass 32.3
+10.8 1301 14.0 BURST 2.5 n3 SUN mass 36.1
+10.9 1302 14.0 CLUNG 3.0 mass 36.1
+11.8 1412 15.0 PACE 4 fps, slowest 267 ms, sharp 100%, screen 60 Hz, heat 0, 387 sparks, cpu 13.7 ms
+12.0 1440 15.2 BURST 1.4 n4 SUN mass 35.7
+13.2 1585 16.6 BURST 2.6 n5 SUN mass 40.5
+13.2 1586 16.6 CLUNG 4.0 mass 40.5
+13.9 1665 17.3 PICTURE sharp 88%
+15.5 1861 18.9 WONDER mass 43.8
+16.6 1989 20.1 PACE 7 fps, slowest 154 ms, sharp 88%, screen 60 Hz, heat 0, 133 sparks, cpu 15.3 ms
+16.8 2010 20.2 HIT 8.7 SUN by STAR mass 35.0
+17.2 2061 20.9 DANGER 2.0 mass 37.5
+17.3 2073 21.0 SPARK SUN mass 38.6
+17.7 2124 21.4 GRAZE SUN mass 39.8
+18.0 2155 21.6 HUNTER mass 40.5
+18.4 2205 22.1 SPARK SUN mass 40.7
+19.0 2281 22.7 SPARK SUN mass 41.9
+19.2 2308 23.0 SPARK SUN mass 42.8
+19.7 2363 23.4 HIT 8.9 SUN by STAR mass 35.5
+20.7 2481 24.6 BURST 1.4 n1 SUN mass 38.8
+20.7 2482 24.7 CLUNG 5.0 mass 38.8
+20.9 2508 24.9 HUNTER_AIMS mass 38.7
+21.0 2516 25.1 PACE 4 fps, slowest 222 ms, sharp 88%, screen 60 Hz, heat 0, 532 sparks, cpu 10.8 ms
+21.1 2532 25.1 SPARK SUN mass 39.7
+21.2 2544 25.3 SPARK SUN mass 41.2
+21.2 2545 25.3 SPARK SUN mass 42.2
+21.3 2560 25.4 HUNTER_LOCKS mass 42.3
+21.4 2565 25.5 SPARK SUN mass 43.3
+21.5 2580 25.5 SPARK SUN mass 44.0
+21.5 2583 25.6 SPARK SUN mass 45.0
+21.6 2596 25.7 SPARK SUN mass 45.9
+21.8 2614 25.9 SPARK SUN mass 46.6
+21.8 2614 25.9 EVOLVE 46.6 mass 46.6
+21.9 2630 26.4 HUNTER_LUNGES mass 46.3
+21.9 2631 26.4 SPARK SUN mass 47.3
+22.0 2637 26.5 HUNTER_HURT 1.0 n1 mass 47.2
+22.1 2651 26.9 SPARK SUN mass 48.0
+22.1 2653 26.9 SPARK SUN mass 49.0
+22.4 2688 27.2 words: DEAD STAR
+22.5 2695 27.6 TOUCH while words wait
+22.5 2697 29.8 TOUCH while words wait
+22.5 2697 29.8 read for 2.7 s
+22.5 2699 30.1 PACE 4 fps, slowest 214 ms, sharp 88%, screen 60 Hz, heat 0, 928 sparks, cpu 13.3 ms
+22.5 2701 30.2 SPARK SUN mass 49.4
+22.9 2752 30.7 SPARK SUN mass 50.5
+23.2 2779 30.9 SPARK SUN mass 51.0
+23.2 2789 31.0 SPARK SUN mass 51.9
+23.3 2792 31.0 SPARK SUN mass 53.0
+23.6 2830 31.3 HIT 8.6 SUN by STAR mass 45.0
+24.0 2874 31.9 SPARK SUN mass 46.8
+24.0 2877 31.9 PICTURE sharp 76%
+24.2 2899 32.1 SPARK SUN mass 47.9
+24.8 2975 32.8 SPARK SUN mass 51.1
+24.8 2975 32.8 SPARK SUN mass 51.1
+24.8 2979 32.8 SPARK SUN mass 52.1
+24.9 2986 32.9 SPARK SUN mass 53.0
+25.2 3028 33.3 SPARK SUN mass 53.3
+25.5 3062 33.5 WONDER_ENDS mass 54.6
+26.0 3125 34.1 HIT 11.7 SUN by STAR mass 43.3
+26.2 3140 34.4 DANGER 3.0 mass 44.1
+26.8 3217 35.0 HUNTER_DOWN mass 55.6
+26.8 3217 35.0 BURST 2.7 n1 SUN mass 55.6
+26.8 3217 35.1 PACE 4 fps, slowest 228 ms, sharp 76%, screen 60 Hz, heat 0, 1575 sparks, cpu 12.5 ms
+26.8 3218 35.1 CLUNG 6.0 mass 55.6
+29.8 3577 38.4 HIT 12.5 SUN by STAR mass 43.0
+31.3 3751 40.1 PACE 6 fps, slowest 178 ms, sharp 76%, screen 60 Hz, heat 0, 242 sparks, cpu 7.5 ms
+32.4 3889 41.3 HIT 20.0 CINDER by CINDER mass 24.4
+32.4 3889 41.3 DEVOLVE 24.4 mass 24.4
+34.7 4168 43.8 HIT 7.5 SUN by STAR mass 19.0
+34.7 4168 43.8 WIND 3.0 mass 19.0
+35.2 4220 44.5 DANGER 4.0 mass 19.6
+35.8 4290 45.1 PACE 5 fps, slowest 199 ms, sharp 76%, screen 60 Hz, heat 0, 371 sparks, cpu 10.7 ms
+36.4 4366 45.7 HIT 6.6 SUN armored by STAR mass 15.6
+36.9 4425 46.5 PICTURE sharp 100%
+38.1 4577 47.8 DEATH by CINDER mass 6.1
+38.1 4577 47.8 NOW DYING
+38.1 4577 49.0 NOW REPLAY
+38.1 4577 49.0 RESULT 5178, 5 fps   slowest 198 ms   sharp 100%   screen 60 Hz
+END
+
+FLIGHT 1
+began 2026-12-26 05:43:53
+kind tutorial -1
+seed 160458331780
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 80
+over no
+marked false
+TOUCHES
+o28
+POSTS
+0 0 0 41600000
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.7 80 5.0 PACE 8 fps, slowest 131 ms, sharp 100%, screen 60 Hz, heat 0, 113 sparks, cpu 6.6 ms
+0.7 80 7.3 PAUSED
+0.7 80 7.3 BUTTON Leave tutorial
+END
