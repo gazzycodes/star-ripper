@@ -48,7 +48,9 @@ class Star(var x: Float, var y: Float, val r0: Float, val kind: Kind, val color:
 
     /** Ghosts fade in and out. While they are faint they can't be grabbed, ripped or hit. */
     var ghost = false; var ghostClock = 0f
-    val lit get() = !ghost || ghostClock < Tuning.GHOST_LIT
+    val lit get() = eaten <= 0f && (!ghost || ghostClock < Tuning.GHOST_LIT)
+    /** Seconds since a giant or a wormhole began to pull it in, 0 for every other star. It can't touch you any more. */
+    var eaten = 0f; var hole = false
     /** 1 solid, 0 gone, for drawing. */
     val glow get() = if (!ghost) 1f else when {
         ghostClock < 0.4f -> ghostClock / 0.4f
@@ -275,12 +277,20 @@ class Sim(val setup: Setup) {
 
     private fun starScale() = (mass / 10f).coerceAtLeast(1f).pow(0.24f)
 
+    /** Where the camera looks, more or less, and whether a place is on the screen, with [more] units to spare. */
+    private val eyeX get() = tether.let { if (it != null) x + (it.x - x) * 0.55f else x + vx * 0.30f }
+    private val eyeY get() = tether.let { if (it != null) y + (it.y - y) * 0.55f else y + vy * 0.30f }
+    private fun inSight(px: Float, py: Float, more: Float): Boolean {
+        val hw = Tuning.viewWidth(mass) * 0.5f * Tuning.SIGHT * (giant?.let { if (it.dead) 1f else 1f + 0.38f * (1f - ((hypot(it.x - x, it.y - y) - it.r) / 26f).coerceIn(0f, 1f)) } ?: 1f)
+        return abs(px - eyeX) < hw + more && abs(py - eyeY) < hw * 2.25f + more
+    }
+
     /** Keeps space filled in every direction. [keepOut] is the empty circle around you. */
     private fun populate(keepOut: Float) {
         if (training && drill.empty) return
         val scale = starScale()
         val view = Tuning.viewWidth(mass)
-        val reach = view * 1.75f
+        val reach = view * 2.1f
         val space = 11.6f * scale * (if (Twist.TITANS in galaxy.twists) 1.30f else if (Twist.SWARM in galaxy.twists) 0.74f else 1f)
         val it = stars.iterator()
         while (it.hasNext()) {
@@ -292,7 +302,9 @@ class Sim(val setup: Setup) {
         for (i in 0 until 22) {
             val a = rnd.nextFloat() * 6.2831855f
             val d = keepOut + sqrt(rnd.nextFloat()) * (reach - keepOut)
-            spawn(rnd, x + cos(a) * d, y + sin(a) * d, scale, space, late)
+            val sx = x + cos(a) * d; val sy = y + sin(a) * d
+            if (time > 0f && keepOut > 9f && inSight(sx, sy, 4f * scale)) continue          // no star comes out of nothing before your eyes
+            spawn(rnd, sx, sy, scale, space, late)
         }
     }
 
@@ -307,7 +319,7 @@ class Sim(val setup: Setup) {
             val r = Random((setup.seed * 31 + depth) * 1000003L + gx * 7919L + gy * 104729L); r.nextInt()
             val sx = (gx + 0.15f + 0.7f * r.nextFloat()) * cell; val sy = (gy + 0.15f + 0.7f * r.nextFloat()) * cell
             val d = hypot(sx - x, sy - y)
-            if (d < keepOut || d > reach) continue
+            if (d < keepOut || d > reach || time > 0f && keepOut > 9f && inSight(sx, sy, 4f * scale)) continue
             if (r.nextFloat() < 0.90f) { val was = stars.size; spawn(r, sx, sy, scale, space * 0.8f, late); if (stars.size > was) visited[key] = time }
         }
     }
@@ -423,6 +435,7 @@ class Sim(val setup: Setup) {
             if (s.kind == Kind.GIANT) { chase(s, dt); fight(s, dt) }
             if (s.fuse < 90f && s !== tether && (s.fuse > Heat.FUSE_WARN || s.shown > 0f) && hypot(s.x - x, s.y - y) < 19f) { s.fuse -= dt; if (s.fuse <= 0f && !s.dead) burnt += s }
             if (s.ghost) { s.ghostClock += dt; if (s.ghostClock > Tuning.GHOST_ROUND) s.ghostClock -= Tuning.GHOST_ROUND }
+            if (s.eaten > 0f) { pulled(s, dt); continue }
             if (s.delay > 0f) { s.delay -= dt; giant?.let { g -> if (!g.dead) { val a = atan2(s.vy, s.vx); s.x = g.x + cos(a) * (g.r + s.r * 0.4f); s.y = g.y + sin(a) * (g.r + s.r * 0.4f) } }; continue }
             if (h != null) {
                 if (h.dead) free(s) else { s.phase += s.turn * dt; s.cx = h.x; s.cy = h.y; place(s) }
@@ -490,6 +503,18 @@ class Sim(val setup: Setup) {
     }
     private val hurled = ArrayList<Star>()
 
+    /** Something big takes this star. What you can see goes to it in plain view, and nothing you can see is ever just gone. */
+    internal fun take(o: Star, hole: Boolean = false) {
+        o.twin?.let { free(it) }; o.twin = null; o.orbit = 0f
+        if (inSight(o.x, o.y, o.r)) { o.eaten = 0.001f; o.hole = hole; o.fuse = 99f } else o.dead = true
+    }
+    private fun pulled(s: Star, dt: Float) {
+        s.eaten += dt; val g = giant; val tx = if (s.hole) rare.hx else g?.x ?: s.x; val ty = if (s.hole) rare.hy else g?.y ?: s.y
+        val dx = tx - s.x; val dy = ty - s.y; val d = hypot(dx, dy).coerceAtLeast(0.01f); val v = 6f + 75f * s.eaten
+        s.vx = dx / d * v; s.vy = dy / d * v; s.x += s.vx * dt; s.y += s.vy * dt; s.r = s.r0 * (1f - 0.45f * min(1f, s.eaten))
+        if (d - (if (s.hole) 1f else g?.r ?: 0f) < s.r * 0.4f || s.eaten > 1.2f || (!s.hole && (g == null || g.dead))) { s.dead = true; events += Event(Ev.CRUMBLE, s.x, s.y, s.r0, s, -s.vx, -s.vy, 1) }
+    }
+
     /** A woken giant comes after you, so the fight finds you wherever you fling yourself. */
     private fun chase(s: Star, dt: Float) {
         val dx = x - s.x; val dy = y - s.y; val d = hypot(dx, dy).coerceAtLeast(0.01f)
@@ -500,9 +525,8 @@ class Sim(val setup: Setup) {
         // it burns up what it passes, which keeps the way round it clear
         if (tick % 6 == 0) for (i in stars.indices) {
             val o = stars[i]
-            if (o === s || o === tether || o.host != null || o.dead || hypot(o.x - s.x, o.y - s.y) - s.r - o.r > 8.0f) continue
-            o.dead = true; o.twin?.let { free(it) }
-            events += Event(Ev.CRUMBLE, o.x, o.y, o.r0, o)
+            if (o === s || o === tether || o.host != null || o.dead || o.eaten > 0f || hypot(o.x - s.x, o.y - s.y) - s.r - o.r > 8.0f) continue
+            take(o)
         }
     }
 
@@ -527,7 +551,7 @@ class Sim(val setup: Setup) {
         g.breathes = galaxy.giantBreathes; g.plates = galaxy.giantPlates; g.plateAngle = rnd.nextFloat() * 6.28f
         g.plateTurn = 0.75f * (if (rnd.nextBoolean()) 1f else -1f); hurlIn = 3f
         if (galaxy.giantBeams) { g.beams = true; g.beamPeriod = 3.7f; g.turn = 0.30f; g.beamAngle = rnd.nextFloat() * 3.14f }
-        for (o in stars) if (o !== tether && hypot(o.x - gx, o.y - gy) < g.r0 + o.r0 + (if (galaxy.giantMoon) 14f else 7f)) { o.dead = true; o.twin?.let { free(it) } }
+        for (o in stars) if (o !== tether && hypot(o.x - gx, o.y - gy) < g.r0 + o.r0 + (if (galaxy.giantMoon) 14f else 7f)) take(o)
         stars.removeAll { it.dead }
         stars += g
         giant = g; woke = time
@@ -927,18 +951,30 @@ class Sim(val setup: Setup) {
 
     private fun tell(o: Star?) { if (o == null) return; if (time - o.toldAt > 0.25f) o.told = 0f; if (o.toldAt < time) { o.told += min(Tuning.DT, time - o.toldAt); o.toldAt = time } }
 
+    /** Something you had no time to see, or no warning of. It must never cost you anything. */
+    private fun sudden(o: Star) = !training && o.kind != Kind.GIANT && !o.beams && o !== tether && (o === spared && time < sparedFor || o.shown < Tuning.UNSEEN || (o.host != null || o.twin != null) && o.told < Tuning.UNTOLD)
+
+    /**
+     * Keeps out of your way what you would have no time to see. Only while it is out of sight: a star on your screen never jumps.
+     * What is on the screen already stays where it is. In free flight your own path bends a little, and if that is not enough, the crash is free.
+     */
     private fun slip(dt: Float) {
         tell(if (tether != null) threat else foe); if (badFling) tell(flingFoe)
         val t = tether; val o = (if (t != null) threat else foe) ?: return; val left = if (t != null) danger + (if (o !== t) Tuning.SIDE else 0f) else fear
-        if (o === t || training || left > 8f || o.kind == Kind.COMET || o.beams || !(o === spared && time < sparedFor && t == null) && o.shown + left > Tuning.NOTICE && ((o.host == null && o.twin == null) || o.told + left > Tuning.TOLD)) return
-        val sp = hypot(vx, vy).coerceAtLeast(0.01f); val body = o.host ?: o
-        if (o.host != null) {          // a moon hurries on, or hangs back, whichever takes it off your way
-            val a = atan2(y + vy * left - body.y - body.vy * left, x + vx * left - body.x - body.vx * left); val off = wrap(o.phase + o.turn * left - a)
-            o.phase += (o.r + radius + 0.9f) / o.orbit / max(0.18f, left) * 1.15f * (if (off >= 0f) 1f else -1f) * dt; return
+        if (o === t || training || left > 8f || o.kind == Kind.COMET || o.kind == Kind.GIANT || o.beams || o.dead) return
+        val saved = o === spared && time < sparedFor && t == null
+        if (!saved && o.shown + left > Tuning.NOTICE && ((o.host == null && o.twin == null) || o.told + left > Tuning.TOLD)) return
+        val sp = hypot(vx, vy).coerceAtLeast(0.01f); val side = ((o.x - x) * -vy + (o.y - y) * vx) / sp; val way = if (side >= 0f) 1f else -1f
+        if (o.host == null && o.twin == null && !inSight(o.x, o.y, o.r + 1f)) {
+            val by = o.r + radius + 1.2f
+            for (k in 0..3) { val m = (if (k % 2 == 0) way else -way) * by * (if (k < 2) 1f else 1.8f) + (if (k % 2 == 0) 0f else side); val nx = o.x - vy / sp * m; val ny = o.y + vx / sp * m
+                if (inSight(nx, ny, o.r + 1f)) continue
+                var room = true; for (q in stars) if (q !== o && !q.dead && hypot(q.x - nx, q.y - ny) < q.r0 + q.orbit * 2f + o.r0 + 2f) { room = false; break }
+                if (room) { o.x = nx; o.y = ny; if (t != null) { threat = null; danger = 9f } else { foe = null; fear = 9f }; return } }
         }
-        val side = (o.x - x) * -vy / sp + (o.y - y) * vx / sp; val way = if (side >= 0f) 1f else -1f
-        val v = (o.r + radius + 0.9f) / max(0.18f, left) * 1.15f * way * dt; val mx = -vy / sp * v; val my = vx / sp * v
-        body.x += mx; body.y += my; if (body.orbit > 0f) { body.cx += mx; body.cy += my; body.twin?.let { it.cx += mx; it.cy += my } }
+        if (t != null || o.host != null) return
+        val turn = (2f * (o.r + radius + 0.5f - abs(side)) / max(0.04f, left * left) / sp).coerceIn(0f, Tuning.BEND) * -way * dt
+        val c = cos(turn); val q = sin(turn); val ux = vx * c - vy * q; vy = vx * q + vy * c; vx = ux
     }
 
     /** Keeps [danger], the red rings and the warnings up to date. */
@@ -1030,6 +1066,7 @@ class Sim(val setup: Setup) {
             if (s.dead) continue
             val dx = x - s.x; val dy = y - s.y
             val d = hypot(dx, dy)
+            if (s.eaten > 0f) continue
             if (!s.lit) { if (d < s.r * 0.8f && time - grazedAt > 0.5f) { grazedAt = time; events += Event(Ev.GRAZE, x, y, 2f, s, dx / max(d, 0.01f), dy / max(d, 0.01f)) }; continue }          // a ghost that has faded: you fly right through
             var g = d - s.r - radius
             var plate = false
@@ -1400,13 +1437,13 @@ class Sim(val setup: Setup) {
         if (s === tether && s.kind == Kind.GIANT) eat(s, min(s.h, 0.22f / s.layers), true)
         val before = mass
         // until your first star a crash costs you nothing but the bounce: nobody loses before they have learned to hold
-        val free = beginner; val shielded = has(Power.SHELL) > 0 && shellIn <= 0f && !free
-        mass = if (shielded) mass else if (free || training) max(mass, Tuning.START_MASS) else Tuning.afterHit(mass, if (setup.gentle && hitsTaken < 3) max(hitKeep, 0.80f) else if (cause == Cause.STAR) 0.5f + 0.5f * hitKeep else hitKeep, blackHole)          // brushing a star in flight costs half of a real crash
+        val quick = !beginner && !plate && sudden(s); val free = beginner || quick; val shielded = has(Power.SHELL) > 0 && shellIn <= 0f && !free
+        mass = if (shielded || quick) mass else if (free || training) max(mass, Tuning.START_MASS) else Tuning.afterHit(mass, if (setup.gentle && hitsTaken < 3) max(hitKeep, 0.80f) else if (cause == Cause.STAR) 0.5f + 0.5f * hitKeep else hitKeep, blackHole)          // brushing a star in flight costs half of a real crash
         if (shielded) { shellIn = 25f; events += Event(Ev.SHELL, x, y, 0f, s) }
         tether = null; danger = 9f; threat = null
         spent = true
-        if (free) { chain = 0; freeHits++ } else if (!shielded) { chain = 0; hitsTaken++ }
-        if (mass < Tuning.HIT_KILL_MASS) {
+        if (quick) {} else if (free) { chain = 0; freeHits++ } else if (!shielded) { chain = 0; hitsTaken++ }
+        if (mass < Tuning.HIT_KILL_MASS && !quick) {
             if (has(Power.SPARE) > 0) { powers.remove(Power.SPARE); mass = max(before, 30f); events += Event(Ev.SAVED, x, y, 0f, s) }
             else { die(); return }
         }
@@ -1419,7 +1456,7 @@ class Sim(val setup: Setup) {
         val sp = hypot(vx, vy).coerceAtLeast(0.01f)
         val want = sp.coerceIn(17f, 26f)
         vx *= want / sp; vy *= want / sp
-        events += Event(Ev.HIT, x, y, before - mass, s, vx, vy, if (shielded) 1 else if (free) 2 else 0)          // 0 it hurt, 1 the shell took it, 2 it was free
+        events += Event(Ev.HIT, x, y, before - mass, s, vx, vy, if (shielded) 1 else if (quick) 3 else if (free) 2 else 0)          // 0 it hurt, 1 the shell took it, 2 crashes are still free, 3 you had no time to see it
         fallen()
     }
 

@@ -42,7 +42,7 @@ object Fair {
     }
 
     private val hurts = setOf(Ev.HIT, Ev.BITE, Ev.COMET, Ev.BEAM, Ev.DEATH)
-    internal fun hurt(e: Event, s: Sim) = e.type in hurts || (e.type == Ev.NOVA && s.cause == Cause.NOVA && s.safe > 0.99f)
+    internal fun hurt(e: Event, s: Sim) = e.type in hurts && !(e.type == Ev.HIT && e.n >= 2) || (e.type == Ev.NOVA && s.cause == Cause.NOVA && s.safe > 0.99f)
 
     /** Share of the ways out that work, tried on a grid: press or lift after a while, and maybe change your mind later. */
     internal fun ways(from: Sim, was: Boolean, secs: Float, look: Float): Pair<Int, Int> {

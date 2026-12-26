@@ -296,7 +296,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         oldBest = if (dailySky) (if (save.day == day) save.dayBest else 0L) else ledger.best(board); beaten = false; todayBest = if (!dailySky && save.num("jday") == day) save.num("jbest") else 0L; if (todayBest >= oldBest || todayBest < oldBest * 0.15) todayBest = 0L; topped = false; chase = null; chaseIn = 0f; toasts.clear(); toastTime = 9f
         fx.look = look()
         fx.reset(sim)
-        floaters.clear(); bannerTime = 9f
+        floaters.clear(); bannerTime = 9f; quickTold = 0
         go(Mode.PLAY); paused = false; settings = false; asleep = true; idle = 0f; dozed = false
         maiden = save.runs == 0 && !dailySky; marks = records.now(); record = null; fastest = -1
         lesson = if (save.runs < 2 && !save.learned && save.best < 9000) 0 else 99; lessonTime = 0f
@@ -548,7 +548,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     fun setPaused(p: Boolean) {
         if (mode != Mode.PLAY && p) return
         lively = 0f; since = 0
-        paused = p; settings = false; fingers.clear(); idle = 0f; if (!p) dozed = false
+        paused = p; settings = false; fingers.clear(); ui.forgetTouch(); idle = 0f; if (!p) dozed = false
         if (!p) { awake(); guard.settle(); if (!holding && mode == Mode.PLAY && !sim.waiting && !sim.dead) { held = sim.held; ease(if (sim.tether != null) 0.9f else 0.35f) } }
         flight?.note(if (p) "PAUSED" else "RESUMED"); oddMarked = false
         if (p) { hush(0.25f); shelve() }
@@ -767,7 +767,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
                 if (lesson == 2) { lesson = 3; lessonTime = 0f }
             }
             Ev.SWALLOW -> { a?.play("skim", 0.4f, -10f, p); if (e.star?.kind == Kind.COMET) { a?.play("bell", 0.5f, 0f, p); floaters += Floater("COMET EATEN", e.x, e.y, true, 1f, 0.80f, 0.45f) } }
-            Ev.CRUMBLE -> { a?.play("crumble", 0.6f, 0f, p); buzz(20, 0.4f) }
+            Ev.CRUMBLE -> if (e.n == 1) { a?.play("rip", 0.55f, -5f, p); buzz(30, 0.5f); if (e.star?.hole == false && eatenTold != sim.giant) { eatenTold = sim.giant; floaters += Floater("EATEN BY THE GIANT", e.x, e.y, false, 1f, 0.72f, 0.40f) } } else { a?.play("crumble", 0.6f, 0f, p); buzz(20, 0.4f) }
             Ev.WARN -> when (e.value.toInt()) {
                 1 -> { a?.play("tick", 0.40f, 0f, p); buzz(10, 0.30f) }
                 2 -> { a?.play("tick", 0.62f, 5f, p); buzz(14, 0.55f) }
@@ -785,6 +785,9 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
             Ev.HIT -> if (e.n == 2) {
                 a?.play("latch", 0.6f, -7f, p); buzz(40, 0.5f); floaters += Floater("NO HARM", e.x, e.y, true, 0.72f, 0.88f, 1f)
                 say("BOUNCED OFF", "Crashes are free until your first star breaks", 1.8f)
+            } else if (e.n == 3) {          // it came too fast to see: it costs nothing, and says so
+                a?.play("latch", 0.6f, -7f, p); buzz(40, 0.5f); floaters += Floater("NO HARM", e.x, e.y, true, 0.72f, 0.88f, 1f)
+                if (quickTold++ < 2) say("TOO FAST TO SEE", "That one came out of nowhere, so it cost nothing", 1.8f)
             } else if (e.n == 0) {          // with 1 the shell took it, and says so itself
                 a?.play("hit", 0.95f, 0f, p); buzz(140, 1f); hitGlow = 2.4f; lost(e)
                 val (t, n) = why(sim.cause); say(t, n, 2.0f)
@@ -1329,6 +1332,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     }
 
     private var alight = false
+    private var eatenTold: com.uruj.starripper.sim.Star? = null; private var quickTold = 0
     private var lastPlay = ""; private var busySum = 0.0; private var busyN = 0
     private fun pace() = "${guard.fps.toInt()} fps   slowest ${guard.worst.toInt()} ms   sharp ${(guard.scale * 100).toInt()}%   screen ${phone.refresh.toInt()} Hz" + (if (guard.capped) "   held at 60" else "")
     private fun readout() {

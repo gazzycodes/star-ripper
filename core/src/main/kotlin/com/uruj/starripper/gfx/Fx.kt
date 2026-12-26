@@ -195,6 +195,11 @@ class Fx(val particles: Particles) {
                 0.35f + rnd.nextFloat() * 0.8f, 0.05f + 0.07f * rnd.nextFloat() * (1f + s.radius), c[0], c[1], c[2], 1.1f, dr = 2.4f)
         }
 
+        // a star on its way into a giant leaves its light behind it
+        for (i in s.stars.indices) { val o = s.stars[i]; if (o.eaten <= 0f || o.dead) continue
+            for (k in 0 until 5) { val a = rnd.nextFloat() * 6.2831855f; val d = o.r * rnd.nextFloat().let { sqrt(it) }
+                particles.add(o.x + cos(a) * d, o.y + sin(a) * d, o.vx * (0.15f + 0.45f * rnd.nextFloat()), o.vy * (0.15f + 0.45f * rnd.nextFloat()), 0.45f + 0.5f * rnd.nextFloat(), 0.07f + 0.12f * rnd.nextFloat(), o.color.r, o.color.g, o.color.b, 0.9f, dr = 1.8f) } }
+
         // matter torn off the star, falling toward you
         for (i in s.stars.indices) {
             val t = s.stars[i]
@@ -262,14 +267,20 @@ class Fx(val particles: Particles) {
                 if (big) { flash = 0.45f; flashColor = st.color.mix(Rgb(1f, 1f, 1f), 0.6f) }
             }
             Ev.SWALLOW -> { fringe = max(fringe, 0.08f); bump(0.25f) }
-            Ev.CRUMBLE -> {
+            Ev.CRUMBLE -> if (e.n == 1) {          // it fell into a giant or a wormhole: its own colour, thrown back from where it went in
+                val c = e.star!!.color; val v = hypot(e.vx, e.vy).coerceAtLeast(0.01f)
+                for (i in 0 until 90) { val a = kotlin.math.atan2(e.vy, e.vx) + gauss() * 0.75f; val sp = 5f + 16f * rnd.nextFloat()
+                    particles.add(e.x + gauss() * e.value * 0.4f, e.y + gauss() * e.value * 0.4f, cos(a) * sp, sin(a) * sp, 0.5f + 0.8f * rnd.nextFloat(), 0.06f + 0.10f * rnd.nextFloat(), c.r, c.g, c.b, 0.9f, dr = 2.4f) }
+                particles.add(e.x, e.y, 0f, 0f, 0.6f, e.value * 1.2f, c.r, c.g, c.b, 1.3f, Particles.RING, Particles.STILL, gr = 9f)
+                shock(e.x - e.vx / v, e.y - e.vy / v, 0.8f, 24f, 2.6f); bump(0.22f)
+            } else {
                 for (i in 0 until 70) {
                     val a = rnd.nextFloat() * 6.2831855f; val sp = 2f + 9f * rnd.nextFloat()
                     particles.add(e.x + cos(a) * e.value * 0.7f, e.y + sin(a) * e.value * 0.7f, cos(a) * sp, sin(a) * sp, 0.6f + rnd.nextFloat(), 0.06f + 0.08f * rnd.nextFloat(),
                         1f, 0.30f, 0.12f, 0.35f + 0.5f * rnd.nextFloat(), dr = 2.2f)
                 }
             }
-            Ev.HIT -> if (e.n == 2) {          // free: a bounce in pale blue, the colour of everything that costs nothing
+            Ev.HIT -> if (e.n >= 2) {          // free: a bounce in pale blue, the colour of everything that costs nothing
                 shock(e.x, e.y, 1.1f, 26f, 2.6f); bump(0.45f); slowMo(0.40f, 0.05f, 6f); particles.add(e.x, e.y, 0f, 0f, 0.45f, 3.2f, 0.72f, 0.88f, 1f, 1.2f, Particles.RING, Particles.STILL, gr = 7f)
             } else if (e.n == 0) {
                 explode(e.x, e.y, 1.6f, Rgb(1f, 0.55f, 0.35f), e.vx, e.vy, 1.3f, s.spin)

@@ -40,7 +40,7 @@ class Tally(val daily: Boolean = false, /** The missions this run was asked for.
             }
             Ev.TWINS -> add(Count.TWINS)
             Ev.TIMED -> { if (e.value >= 3f) { add(Count.PERFECT); row++; top(Count.ROW, row.toLong()) } else row = 0; if (e.value >= 2f) add(Count.GREAT) }
-            Ev.HIT -> row = 0
+            Ev.HIT -> if (e.n < 2) row = 0
             Ev.NERVE -> add(Count.CLOSE)
             Ev.HUNTER_DOWN -> add(Count.HUNTERS)
             Ev.SERPENT_DOWN -> add(Count.SERPENTS)

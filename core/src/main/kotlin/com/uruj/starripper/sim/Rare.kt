@@ -69,7 +69,7 @@ class Rare(private val s: Sim, seed: Long) {
                 val a = go + (rnd.nextFloat() - 0.5f) * 0.9f; val d = 19f * z; val t = a + (if (rnd.nextBoolean()) 1.5f else -1.5f)
                 golden = Star(s.x + cos(a) * d, s.y + sin(a) * d, 1.7f * z, Kind.SUN, Rgb(1.9f, 1.15f, 0.22f), rnd.nextFloat()).also { it.golden = true; it.drifts = true; it.vx = cos(t) * 4.6f; it.vy = sin(t) * 4.6f; it.fuse = w.secs - 0.5f; s.stars += it }
             }
-            Wonder.WORMHOLE -> { val a = go + (rnd.nextFloat() - 0.5f) * 1.2f; hx = s.x + cos(a) * 17f * z; hy = s.y + sin(a) * 17f * z; open = 0f; for (o in s.stars) if (o !== s.tether && hypot(o.x - hx, o.y - hy) < o.r + 5f) o.dead = true }
+            Wonder.WORMHOLE -> { val a = go + (rnd.nextFloat() - 0.5f) * 1.2f; hx = s.x + cos(a) * 17f * z; hy = s.y + sin(a) * 17f * z; open = 0f; for (o in s.stars) if (o !== s.tether && !o.dead && o.kind != Kind.GIANT && o.host == null && hypot(o.x - hx, o.y - hy) < o.r + 5f) s.take(o, true) }
             Wonder.ECLIPSE -> {}
         }
         s.events += Event(Ev.WONDER, s.x, s.y, w.ordinal.toFloat(), null)

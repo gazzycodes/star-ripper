@@ -53,6 +53,12 @@ object Tuning {
     const val FORESIGHT = 1.25f
     /** Whatever could hurt has been on the screen at least this long, or it slips aside. */
     const val NOTICE = 0.85f
+    /** How much more than the plain view the camera may show when it is far out. */
+    const val UNSEEN = 0.62f              // a crash is free with what was on the screen for less than this
+    const val UNTOLD = 0.42f              // and with a moon or a twin that nothing warned you of for this long
+    const val SIGHT = 1.12f
+    /** How far your own path may bend to miss what you had no time to see, in radians a second. */
+    const val BEND = 0.8f
     /** Moons, twins and beams come at you from the side: the ring or the dots have been telling you about them for at least this long. */
     const val TOLD = 0.62f
     /** What comes from the side needs room to get away from: its ring closes this much before the touch. */

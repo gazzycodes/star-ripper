@@ -140,6 +140,21 @@ class SimTest {
 
     @Test fun startingDeeperWorks() { val s = Sim(5, 2); assertEquals(2, s.depth); s.choose(0); repeat(2000) { s.step(it % 90 < 50) } }
 
+    /** A star on the screen never jumps aside and is never just gone. */
+    @Test fun nothingOnTheScreenJumpsOrVanishes() {
+        var jumps = 0; var gone = 0; var mins = 0f
+        for (seed in 0 until 12) { val s = Sim(seed * 13L + 3, 0); val b = Bot(seed.toLong(), Thumb.KEEN); val was = java.util.IdentityHashMap<Star, FloatArray>()
+            while (!s.dead && s.time < 120f && !s.waiting) {
+                s.step(b.press(s)); val named = s.events.mapNotNull { it.star }; val jump = s.events.any { it.type == Ev.WARP || it.type == Ev.JUMP || it.type == Ev.OFFER }; s.events.clear()
+                val now = java.util.IdentityHashMap<Star, FloatArray>(); val near = Tuning.viewWidth(s.mass) * 0.42f
+                for (o in s.stars) if (o.kind == Kind.SUN && o.orbit == 0f && o.host == null && o.r > 1f && o.delay <= 0f && !o.golden) { val old = was[o]; now[o] = floatArrayOf(o.x, o.y)
+                    if (old != null && hypot(o.x - s.x, o.y - s.y) < near && hypot(o.x - old[0] - o.vx / 120f, o.y - old[1] - o.vy / 120f) > 0.05f) jumps++ }
+                if (!jump && !s.dead) for ((o, at) in was) if (o !in now && o.orbit == 0f && !o.dead && o !in named && hypot(at[0] - s.x, at[1] - s.y) < near && s.stars.none { it === o }) gone++
+                was.clear(); was.putAll(now)
+            }; mins += s.time / 60f }
+        assertTrue("$jumps jumps and $gone gone in $mins minutes", jumps == 0 && gone == 0 && mins > 8f)
+    }
+
     // ---------------------------------------------------------------- the frame guard
 
     /** A phone whose frames take [ms] at full sharpness, on a screen of [hz]. */
@@ -150,7 +165,7 @@ class SimTest {
 
     @Test fun aFastPhoneStaysSharp() { val g = FrameGuard(0.8f, 0.8f); phone(g, 120f) { _, _ -> 5f }; assertTrue("${g.scale}", g.scale >= 0.8f && !g.capped) }
     @Test fun aStutterNowAndThenChangesNothing() { val g = FrameGuard(0.8f, 0.8f); var n = 0; phone(g, 240f) { _, _ -> if (++n % 300 < 3) 40f else 6f }; assertTrue("${g.scale}", g.scale >= 0.8f) }
-    @Test fun aSlowPhoneIsHelped() { val g = FrameGuard(0.8f, 0.8f); phone(g, 120f) { _, s -> 12.5f * s * s / 0.64f }; assertTrue("${g.scale}", g.scale < 0.8f) }
+    @Test fun aSlowPhoneIsHelped() { val g = FrameGuard(0.8f, 0.8f); phone(g, 120f) { _, s -> 10.2f * s * s / 0.64f }; assertTrue("${g.scale}", g.scale < 0.8f) }
     @Test fun aPhoneThatCoolsDownGetsItsSharpnessBack() {
         val g = FrameGuard(0.8f, 0.8f); phone(g, 60f) { _, s -> 13f * s * s / 0.64f }; val low = g.scale
         g.fresh(); phone(g, 240f) { _, _ -> 5f }; assertTrue("$low then ${g.scale}", low < 0.8f && g.scale >= 0.8f)
@@ -167,6 +182,16 @@ class SimTest {
     }
     @Test fun sharpnessIsNotGivenAwayForNothing() {          // here the picture is not what takes the time
         val g = FrameGuard(0.8f, 0.8f); real(g, 120f) { 12.8f }; assertTrue("${g.scale}", g.scale >= 0.8f)
+    }
+    /** His Moto in build 10: a calm start, then a crowded sky. The calm must not set a sharpness that the crowd can't keep. */
+    @Test fun aCrowdedSkyStaysSmooth() {
+        val g = FrameGuard(0.79f, 0.79f); val r = java.util.Random(3); var t = 0f; var k = 0; var bad = 0f; var most = 0f
+        while (t < 150f) { val busy = if (t % 50f < 25f) 0f else 1f; val ms = 1.1f * (4.4f + (5.6f + 5.4f * busy) * g.scale * g.scale) * (1f + 0.06f * r.nextGaussian().toFloat())
+            val x = ms.coerceAtLeast(8.33f) / 1000f; g.frame(x, 120f, true, k++ % 200 < 60); t += x; if (x > 0.0135f) bad += x; most = maxOf(most, g.scale) }
+        assertTrue("slow for $bad s, up to $most, now ${g.scale}", bad < 12f && g.scale >= 0.72f)
+    }
+    @Test fun aHotPhoneIsNeverSharpenedPastTheDesign() {
+        for (hz in listOf(60f, 120f)) { val g = FrameGuard(0.79f, 0.91f); g.fresh(); var k = 0; repeat(12000) { g.frame(1f / hz, hz, true, k++ % 200 < 60, hot = true) }; assertEquals(0.79f, g.scale, 0.001f) }
     }
     @Test fun theSharpnessDoesNotSwingUpAndDown() {
         val g = FrameGuard(0.8f, 0.8f); var turns = 0; var was = g.scale; real(g, 300f) { s -> if (g.scale != was) { turns++; was = g.scale }; 2.5f + 10.5f * s * s / 0.64f }; assertTrue("$turns changes, ${g.scale}", turns <= 14)
