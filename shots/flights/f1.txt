@@ -1,0 +1,84 @@
+FLIGHT 1
+began 2026-12-26 05:22:30
+kind run 0
+seed 745513243162
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE FOCUS LINKS ECHO
+hard false
+gentle false
+score 15896
+steps 3372
+over no
+marked false
+TOUCHES
+o1c h4d of h4e oj h4l os h51 of h4y oe h5f oi h36 o8 h3j oc h3q oe h1q ou h5b o1e h63 oa h23 ou h5q oe h41 o2f h2v ou h5 of h5j od h2e oc h2a oa h2q
+POSTS
+0 0 0 41600000
+6o 3f623485 419713e6 418efc4a
+dc 3fb4a37b 42211516 41a76617
+k0 41927ed1 4233e900 41cbd964
+qo 419e08ca 41eb035a 4209542a
+xc 420dbaf6 41d6a656 42159719
+140 424d9653 4205382c 421dabec
+1ao 423b90f8 41c5eac3 425c1ef5
+1hc 4204c998 41b1a3d2 42765edc
+1o0 42085140 42019aa7 42076aa3
+1uo 42856c00 424232cb 420e65f2
+21c 428cc375 41f19c24 422ac6fc
+280 426f7570 428c3576 42217656
+2eo 42690a03 429d8cb1 42534a37
+2lc 421caa6e 42a3ea8a 427f90be
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+1.7 205 1.7 BURST 2.1 n1 SUN mass 18.2
+3.2 378 3.3 BURST 2.2 n2 SUN mass 21.7
+4.7 562 4.9 BURST 2.0 n3 SUN mass 24.3
+4.7 569 5.0 PACE 4 fps, slowest 205 ms, sharp 100%, screen 60 Hz, heat 0, 644 sparks, cpu 191.9 ms
+6.4 771 6.7 BURST 2.5 n4 SUN mass 28.1
+8.0 964 8.4 BURST 3.2 n5 SUN mass 34.5
+9.5 1134 10.0 PACE 4 fps, slowest 217 ms, sharp 100%, screen 60 Hz, heat 0, 365 sparks, cpu 196.5 ms
+9.8 1173 10.3 BURST 2.5 n6 SUN mass 37.8
+10.7 1286 11.4 DANGER 2.0 mass 38.2
+10.9 1305 11.5 BURST 1.6 n7 SUN mass 39.1
+11.1 1329 11.8 WARN 1.0 SUN armored mass 38.7
+11.2 1346 11.9 HUNTER mass 38.5
+11.4 1365 12.1 WARN 2.0 SUN armored mass 38.5
+11.6 1390 12.3 WARN 3.0 SUN armored mass 38.6
+12.0 1441 12.7 TIMED 3.0 SUN armored mass 49.7
+12.0 1441 12.7 EVOLVE 49.7 mass 49.7
+13.1 1577 14.5 HUNTER_AIMS mass 54.4
+13.2 1586 14.6 BURST 2.4 n8 SUN mass 55.0
+13.5 1624 15.0 PACE 3 fps, slowest 287 ms, sharp 100%, screen 60 Hz, heat 0, 577 sparks, cpu 238.2 ms
+13.6 1629 15.0 HUNTER_LOCKS mass 55.0
+13.7 1643 15.2 CLANG mass 55.0
+14.2 1699 15.6 HUNTER_LUNGES mass 55.0
+14.7 1760 16.2 DODGE 1485.0 mass 53.8
+15.7 1883 17.3 BURST 3.7 n9 SUN mass 62.5
+16.1 1933 17.8 HIT 26.1 CINDER by CINDER mass 35.2
+17.9 2152 19.9 HUNTER_AIMS mass 34.0
+17.9 2152 19.9 CRUMBLE 1.7 CINDER mass 34.0
+18.1 2169 20.1 PACE 3 fps, slowest 270 ms, sharp 100%, screen 60 Hz, heat 0, 217 sparks, cpu 236.9 ms
+18.4 2204 20.3 HUNTER_LOCKS mass 33.1
+19.0 2274 20.9 HUNTER_LUNGES mass 32.0
+19.3 2312 21.2 PICTURE sharp 88%
+19.4 2330 21.4 HUNTER_HURT 1.0 n1 mass 31.3
+19.7 2365 21.9 DANGER 3.0 mass 32.8
+20.6 2473 22.8 BURST 4.1 n1 SUN mass 41.7
+21.9 2632 24.2 BURST 1.8 n2 SUN mass 42.8
+22.6 2714 25.1 PACE 4 fps, slowest 245 ms, sharp 88%, screen 60 Hz, heat 0, 353 sparks, cpu 191.0 ms
+22.9 2746 25.3 HUNTER_AIMS mass 40.7
+23.3 2793 25.7 HUNTER_LOCKS mass 39.8
+23.8 2853 26.2 WARN 3.0 SUN armored mass 40.9
+23.9 2862 26.3 HUNTER_LUNGES mass 40.7
+24.6 2957 27.1 WARN 1.0 SUN armored mass 39.5
+24.9 2993 27.4 WARN 2.0 SUN armored mass 39.3
+25.2 3018 27.6 WARN 3.0 SUN armored mass 39.5
+25.6 3072 28.0 TIMED 3.0 SUN armored mass 52.2
+26.4 3170 29.0 HUNTER_DOWN mass 62.6
+26.4 3170 29.0 BURST 2.3 n3 SUN mass 62.6
+27.2 3258 30.1 PACE 3 fps, slowest 302 ms, sharp 88%, screen 60 Hz, heat 0, 1094 sparks, cpu 210.3 ms
+27.2 3264 30.1 BURST 3.1 n4 SUN armored mass 64.3
+28.1 3372 31.1 PAUSED
+28.1 3372 31.1 APP LEFT
+END

@@ -1,0 +1,220 @@
+12-26 05:11:04.634  3228  3279 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 05:11:04.635  3228  3279 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 05:11:04.636  3228  3279 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 05:11:04.886  3228  3228 I StarRipper: SR step window
+12-26 05:11:05.759  3228  3290 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-26 05:11:07.029  3228  3290 I StarRipper: SR step sound and title
+12-26 05:11:07.181  3228  3290 I StarRipper: SR started 540x1200 scale=1.0 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=0 points=0 missions=0 runs=0 reached=0 met=0 asked=m0,m1,m2
+12-26 05:11:07.587  3228  3290 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-26 05:11:07.588  3228  3290 I StarRipper: SR step first frame
+12-26 05:11:11.051  3601  3643 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 05:11:11.052  3601  3643 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 05:11:11.059  3601  3643 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 05:12:08.878  4943  5016 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 05:12:09.139  4943  5016 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 05:12:09.146  4943  5016 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 05:12:10.067  5033  5051 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-26 05:12:21.434  3228  3290 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;PLAY=270,993;settings=492,45
+12-26 05:12:21.437  3228  3290 I StarRipper: SR scene title
+12-26 05:12:24.186  3228  3290 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-26 05:12:24.278  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:12:24.764  3228  3235 I tarripper.debu: JIT allocated 55KB for compiled code of void com.uruj.starripper.StarRipper.hud(float)
+12-26 05:12:24.764  3228  3235 I tarripper.debu: Compiler allocated 6273KB to compile void com.uruj.starripper.StarRipper.hud(float)
+12-26 05:12:26.977  3228  3290 I StarRipper: SR open and drawing
+12-26 05:12:31.424  5604  5630 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-26 05:12:44.048  3228  3290 I StarRipper: SR scene giant_1
+12-26 05:12:53.196  3228  3290 I StarRipper: SR buttons SLOW_BURN=270,499;IRON_CORE=289,660;LONG_REACH=349,821
+12-26 05:12:53.196  3228  3290 I StarRipper: SR scene gift_1
+12-26 05:12:57.495  3228  3290 I StarRipper: SR scene ways_1
+12-26 05:12:58.696  3228  3290 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-26 05:13:02.581  3228  3290 I StarRipper: SR scene galaxy_2
+12-26 05:13:02.846  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:13:08.448  3228  3290 I StarRipper: SR written points=129 best=59756 missions=3
+12-26 05:13:08.450  3228  3290 I StarRipper: SR run started depth=1 daily=false hard=false danger=2
+12-26 05:13:23.116  3228  3290 I StarRipper: SR scene giant_2
+12-26 05:13:31.032  3228  3290 I StarRipper: SR buttons SLOW_BURN=305,499;WIDE_MAW=350,660;IRON_CORE=350,821
+12-26 05:13:31.732  3228  3290 I StarRipper: SR scene gift_2
+12-26 05:13:36.209  3228  3290 I StarRipper: SR scene ways_2
+12-26 05:13:36.922  3228  3290 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-26 05:13:40.606  3228  3290 I StarRipper: SR scene galaxy_3
+12-26 05:13:40.941  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:13:46.654  3228  3290 I StarRipper: SR written points=253 best=68614 missions=5
+12-26 05:13:46.655  3228  3290 I StarRipper: SR run started depth=2 daily=false hard=false danger=4
+12-26 05:13:56.988  3228  3290 I StarRipper: SR scene giant_3
+12-26 05:14:08.267  3228  3290 I StarRipper: SR buttons DEEP_SENSE=274,499;CHAIN_BLAST=314,660;IRON_CORE=350,821
+12-26 05:14:08.267  3228  3290 I StarRipper: SR scene gift_3
+12-26 05:14:12.671  3228  3290 I StarRipper: SR scene ways_3
+12-26 05:14:13.061  3228  3290 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-26 05:14:17.152  3228  3290 I StarRipper: SR scene galaxy_4
+12-26 05:14:17.613  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:14:23.543  3228  3290 I StarRipper: SR written points=410 best=145582 missions=7
+12-26 05:14:23.550  3228  3290 I StarRipper: SR run started depth=3 daily=false hard=false danger=5
+12-26 05:14:32.854  3228  3290 I StarRipper: SR scene giant_4
+12-26 05:14:40.279  3228  3290 I StarRipper: SR buttons WIDE_MAW=297,499;SLOW_BURN=350,660;IRON_CORE=350,821
+12-26 05:14:40.990  3228  3290 I StarRipper: SR scene gift_4
+12-26 05:14:45.222  3228  3290 I StarRipper: SR scene ways_4
+12-26 05:14:45.643  3228  3290 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-26 05:14:49.677  3228  3290 I StarRipper: SR scene galaxy_5
+12-26 05:14:50.325  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:14:55.897  3228  3290 I StarRipper: SR written points=552 best=145582 missions=9
+12-26 05:14:55.899  3228  3290 I StarRipper: SR run started depth=4 daily=false hard=false danger=7
+12-26 05:15:04.545  3228  3290 I StarRipper: SR scene giant_5
+12-26 05:15:10.030  3228  3235 I tarripper.debu: Compiler allocated 5978KB to compile void com.uruj.starripper.StarRipper.hud(float)
+12-26 05:15:11.836  3228  3290 I StarRipper: SR buttons WIDE_MAW=276,499;IRON_CORE=318,660;SLOW_BURN=350,821
+12-26 05:15:11.836  3228  3290 I StarRipper: SR scene gift_5
+12-26 05:15:16.256  3228  3290 I StarRipper: SR scene ways_5
+12-26 05:15:16.982  3228  3290 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-26 05:15:20.662  3228  3290 I StarRipper: SR scene galaxy_6
+12-26 05:15:20.975  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:15:26.780  3228  3290 I StarRipper: SR written points=663 best=145582 missions=10
+12-26 05:15:26.782  3228  3290 I StarRipper: SR run started depth=5 daily=false hard=false danger=9
+12-26 05:15:40.424  3228  3290 I StarRipper: SR scene giant_6
+12-26 05:15:51.824  3228  3290 I StarRipper: SR buttons 
+12-26 05:15:51.824  3228  3290 I StarRipper: SR scene finale
+12-26 05:16:07.057  3228  3290 I StarRipper: SR scene after_finale
+12-26 05:16:07.525  3228  3290 I StarRipper: SR buttons LONG_CHAIN=297,499;SLOW_BURN=350,660;IRON_CORE=350,821
+12-26 05:16:08.436  3228  3290 I StarRipper: SR scene gift_6
+12-26 05:16:12.793  3228  3290 I StarRipper: SR scene ways_6
+12-26 05:16:13.536  3228  3290 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-26 05:16:17.024  3228  3290 I StarRipper: SR scene galaxy_7
+12-26 05:16:17.545  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:16:23.175  3228  3290 I StarRipper: SR written points=780 best=248395 missions=10
+12-26 05:16:23.185  3228  3290 I StarRipper: SR run started depth=6 daily=false hard=false danger=10
+12-26 05:16:35.211  3228  3290 I StarRipper: SR scene giant_7
+12-26 05:16:43.276  3228  3290 I StarRipper: SR buttons STEADY_HAND=297,499;LONG_CHAIN=350,660;SLOW_BURN=350,821
+12-26 05:16:43.857  3228  3290 I StarRipper: SR scene gift_7
+12-26 05:16:48.531  3228  3290 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-26 05:16:48.531  3228  3290 I StarRipper: SR scene ways_7
+12-26 05:16:52.761  3228  3290 I StarRipper: SR scene galaxy_8
+12-26 05:16:53.045  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:16:58.896  3228  3290 I StarRipper: SR written points=875 best=265369 missions=10
+12-26 05:16:58.898  3228  3290 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-26 05:17:00.054  3228  3290 I StarRipper: SR scene hunter
+12-26 05:17:03.708  3228  3290 I StarRipper: SR scene rare_starfall
+12-26 05:17:07.080  3228  3290 I StarRipper: SR scene rare_golden
+12-26 05:17:10.627  3228  3290 I StarRipper: SR scene rare_eclipse
+12-26 05:17:14.076  3228  3290 I StarRipper: SR scene rare_wormhole
+12-26 05:17:17.264  3228  3290 I StarRipper: SR scene danger_9
+12-26 05:17:23.962  3228  3290 I StarRipper: SR written points=914 best=265369 missions=11
+12-26 05:17:23.963  3228  3290 I StarRipper: SR scene title_again
+12-26 05:17:24.187  3228  3290 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-26 05:17:26.451  3228  3290 I StarRipper: SR buttons galaxy_1=292,801;galaxy_2=247,684;galaxy_3=292,567;galaxy_4=247,450;galaxy_5=292,333;galaxy_6=247,216;behind_the_map=378,98;Hard_mode=270,1000;START_HERE=270,1069;Back=270,1153
+12-26 05:17:26.452  3228  3290 I StarRipper: SR scene map
+12-26 05:17:29.445  3228  3290 I StarRipper: SR scene map_hard
+12-26 05:17:32.565  3228  3290 I StarRipper: SR run started depth=3 daily=false hard=true danger=7
+12-26 05:17:32.883  3228  3290 I StarRipper: SR scene start_later
+12-26 05:17:33.063  3228  3290 I StarRipper: SR buttons WIDE_MAW=275,499;CHAIN_BLAST=315,660;STEADY_HAND=350,821
+12-26 05:17:36.251  3228  3290 I StarRipper: SR scene hard
+12-26 05:17:36.541  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:17:42.670  3228  3290 I StarRipper: SR written points=954 best=265369 missions=12
+12-26 05:17:42.773  3228  3290 I StarRipper: SR scene title_gate
+12-26 05:17:42.998  3228  3290 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-26 05:17:44.383  3228  3290 I StarRipper: SR buttons galaxy_1=292,801;galaxy_2=247,684;galaxy_3=292,567;galaxy_4=247,450;galaxy_5=292,333;galaxy_6=247,216;behind_the_map=378,98;Hard_mode=270,1000;START_HERE=270,1069;Back=270,1153
+12-26 05:17:44.475  3228  3290 I StarRipper: SR scene map_behind
+12-26 05:17:47.295  3228  3290 I StarRipper: SR run started depth=6 daily=false hard=false danger=10
+12-26 05:17:47.615  3228  3290 I StarRipper: SR buttons STEADY_HAND=297,499;WIDE_MAW=350,660;LONG_REACH=350,821
+12-26 05:17:47.615  3228  3290 I StarRipper: SR scene gate
+12-26 05:17:49.069  3228  3290 I StarRipper: SR scene behind_1
+12-26 05:17:49.318  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:18:11.432  3228  3290 I StarRipper: SR scene behind_giant
+12-26 05:18:16.849  3228  3290 I StarRipper: SR written points=1055 best=265369 missions=12
+12-26 05:18:16.863  3228  3290 I StarRipper: SR scene title_gate
+12-26 05:18:17.039  3228  3290 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-26 05:18:18.477  3228  3290 I StarRipper: SR buttons galaxy_1=292,801;galaxy_2=247,684;galaxy_3=292,567;galaxy_4=247,450;galaxy_5=292,333;galaxy_6=247,216;behind_the_map=378,98;Hard_mode=270,1000;START_HERE=270,1069;Back=270,1153
+12-26 05:18:18.510  3228  3290 I StarRipper: SR run started depth=6 daily=false hard=false danger=10
+12-26 05:18:18.833  3228  3290 I StarRipper: SR buttons ECHO=297,499;SLOW_BURN=350,660;DEEP_SENSE=350,821
+12-26 05:18:18.833  3228  3290 I StarRipper: SR scene gate
+12-26 05:18:19.939  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:18:19.939  3228  3290 I StarRipper: SR scene behind_2
+12-26 05:18:26.406  3228  3290 I StarRipper: SR written points=1055 best=265369 missions=12
+12-26 05:18:26.598  3228  3290 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-26 05:18:26.598  3228  3290 I StarRipper: SR scene title_gate
+12-26 05:18:28.352  3228  3290 I StarRipper: SR buttons galaxy_1=292,801;galaxy_2=247,684;galaxy_3=292,567;galaxy_4=247,450;galaxy_5=292,333;galaxy_6=247,216;behind_the_map=378,98;Hard_mode=270,1000;START_HERE=270,1069;Back=270,1153
+12-26 05:18:28.398  3228  3290 I StarRipper: SR run started depth=6 daily=false hard=false danger=10
+12-26 05:18:28.666  3228  3290 I StarRipper: SR buttons SLOW_BURN=297,499;CHAIN_BLAST=350,660;SECOND_LIFE=350,821
+12-26 05:18:28.666  3228  3290 I StarRipper: SR scene gate
+12-26 05:18:29.813  3228  3290 I StarRipper: SR scene behind_3
+12-26 05:18:30.048  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:18:36.393  3228  3290 I StarRipper: SR written points=1056 best=265369 missions=12
+12-26 05:18:36.404  3228  3290 I StarRipper: SR run started depth=3 daily=false hard=false danger=5
+12-26 05:18:38.639  3228  3290 I StarRipper: SR scene serpent
+12-26 05:18:41.052  3228  3290 I StarRipper: SR written points=1060 best=265369 missions=12
+12-26 05:18:41.061  3228  3290 I StarRipper: SR scene title_week
+12-26 05:18:41.196  3228  3290 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-26 05:18:42.566  3228  3290 I StarRipper: SR buttons Swap=466,311;Swap=466,405;Swap=466,499;DONE=270,1150
+12-26 05:18:42.566  3228  3290 I StarRipper: SR scene missions
+12-26 05:18:44.609  3228  3290 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-26 05:18:44.715  3228  3290 I StarRipper: SR scene title_records
+12-26 05:18:46.447  3228  3290 I StarRipper: SR buttons DONE=270,1150
+12-26 05:18:46.447  3228  3290 I StarRipper: SR scene records
+12-26 05:18:49.332  3228  3290 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-26 05:18:49.533  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:18:49.757  3228  3290 I StarRipper: SR scene start
+12-26 05:18:53.921  3228  3290 I StarRipper: SR written points=1060 best=265369 missions=12
+12-26 05:18:53.924  3228  3290 I StarRipper: SR tutorial started
+12-26 05:18:54.014  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_tutorial=455,43
+12-26 05:18:54.014  3228  3290 I StarRipper: SR scene tutorial
+12-26 05:18:55.424  3228  3290 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_tutorial=455,43
+12-26 05:18:58.582  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_tutorial=455,43
+12-26 05:19:02.177  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-26 05:19:02.400  3228  3290 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-26 05:19:02.692  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-26 05:19:03.554  3228  3290 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-26 05:19:03.823  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-26 05:19:04.645  3228  3290 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-26 05:19:04.919  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-26 05:19:05.914  3228  3290 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-26 05:19:06.234  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-26 05:19:07.516  3228  3290 I StarRipper: SR buttons go_on=270,1089;pause=44,43;Skip_lesson=455,43
+12-26 05:19:07.809  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-26 05:19:10.517  3228  3290 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-26 05:19:10.806  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-26 05:19:15.164  3228  3290 I StarRipper: SR buttons go_on=270,1089;pause=44,43;Skip_lesson=455,43
+12-26 05:19:15.565  3228  3290 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-26 05:19:17.409  3228  3290 I StarRipper: SR buttons 
+12-26 05:19:17.413  3228  3290 I StarRipper: SR scene tutorial_end
+12-26 05:19:22.717  3228  3290 I StarRipper: SR scene title_third
+12-26 05:19:22.853  3228  3290 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-26 05:19:26.881  3228  3290 I StarRipper: SR buttons STARS=66,91;DANGERS=168,91;GIANTS=270,91;RARE=371,91;POWERS=473,91;try_STAR=468,149;try_ARMORED_STAR=468,289;try_TWIN_STARS=468,429;try_PULSAR=468,570;try_GHOST_STAR=468,710;try_BLACK_HOLE=468,851;DONE=270,1150
+12-26 05:19:26.951  3228  3290 I StarRipper: SR scene guide_try
+12-26 05:19:29.028  3228  3290 I StarRipper: SR practice started 1
+12-26 05:19:29.182  3228  3290 I StarRipper: SR buttons pause=44,43;Leave=455,43
+12-26 05:19:29.182  3228  3290 I StarRipper: SR scene practice
+12-26 05:19:30.557  3228  3290 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Leave=455,43
+12-26 05:19:33.824  3228  3290 I StarRipper: SR buttons pause=44,43;Leave=455,43
+12-26 05:19:34.664  3228  3290 I StarRipper: SR lessons left entry=1 finished=false
+12-26 05:19:36.111  3228  3290 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-26 05:19:36.176  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:19:38.755  3228  3290 I StarRipper: SR first meeting 13 THE HUNTER
+12-26 05:19:39.278  3228  3290 I StarRipper: SR scene meeting
+12-26 05:19:40.530  3228  3290 I StarRipper: SR buttons go_on=270,951;pause=44,43
+12-26 05:19:41.638  3228  3290 I StarRipper: SR written points=1128 best=265369 missions=12
+12-26 05:19:41.642  3228  3290 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-26 05:19:41.716  3228  3290 I StarRipper: SR buttons pause=44,43
+12-26 05:19:49.120  3228  3290 I StarRipper: SR written points=1185 best=265369 missions=13
+12-26 05:19:49.140  3228  3290 I StarRipper: SR buttons 
+12-26 05:19:49.654  3228  3290 I StarRipper: SR buttons PLAY_AGAIN=270,1075;Practice_this=154,1153;Skip=386,1153
+12-26 05:19:49.865  3228  3290 I StarRipper: SR scene replay
+12-26 05:19:52.204  3228  3290 I StarRipper: SR written points=1185 best=265369 missions=13
+12-26 05:19:52.205  3228  3290 I StarRipper: SR result score=16217 time=34.09171 ripped=17 cause=GIANT giants=0 perfects=0 powers=[] danger=3 hunters=1/0 finished=false
+12-26 05:20:58.577  3228  3290 I StarRipper: SR buttons PLAY_AGAIN=270,1075;Something_odd?_Mark_it=397,42;Share_painting=154,1153;Main_menu=386,1153
+12-26 05:20:58.577  3228  3290 I StarRipper: SR scene result
+12-26 05:21:06.629  3228  3290 I StarRipper: SR scene all done
+12-26 05:21:10.505 19478 19498 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 05:21:10.507 19478 19498 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 05:21:10.510 19478 19498 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 05:21:10.538 19478 19478 I StarRipper: SR step window
+12-26 05:21:10.779 19478 19500 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-26 05:21:11.157 19478 19500 I StarRipper: SR step sound and title
+12-26 05:21:11.177 19478 19500 I StarRipper: SR started 540x1200 scale=1.0 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=265369 points=1185 missions=13 runs=12 reached=7 met=1 asked=m11,m9,m45
+12-26 05:21:11.367 19478 19500 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-26 05:21:11.368 19478 19500 I StarRipper: SR step first frame
+12-26 05:22:30.671 19478 19500 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-26 05:22:30.959 19478 19500 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-26 05:22:31.972 19478 19500 I StarRipper: SR buttons pause=44,43
+12-26 05:22:33.938 19478 19500 I StarRipper: SR open and drawing
+12-26 05:22:33.953 19478 19484 I tarripper.debu: JIT allocated 55KB for compiled code of void com.uruj.starripper.StarRipper.hud(float)
+12-26 05:22:33.953 19478 19484 I tarripper.debu: Compiler allocated 6263KB to compile void com.uruj.starripper.StarRipper.hud(float)
+12-26 05:23:45.724 19478 19500 I StarRipper: SR guard scale=0.88 capped=false
+12-26 05:24:19.382 19478 19500 I StarRipper: SR written points=1202 best=265369 missions=13
+12-26 05:24:23.045 19478 19500 I StarRipper: SR buttons RESUME=270,492;Tutorial=185,579;Guide=355,579;Missions=185,648;Settings=355,648;Restart=185,717;Main_menu=355,717;Mark_an_odd_moment=270,786
