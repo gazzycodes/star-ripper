@@ -1,0 +1,497 @@
+STAR RIPPER FLIGHTS 1
+build 0.1.11
+phone Google sdk_gphone64_x86_64, Android 15 (35), x86_64
+screen 540x1200 at 60 Hz
+player best 17289, runs 2, rank 3, reached 0, learned false, met 10c01020a2
+settings music=true sound=true buzz=true shake=true saver=false explain=true replay=true
+
+FLIGHT 5
+began 2026-12-26 05:57:18
+kind tutorial -1
+seed 1045094629030
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 80
+over no
+marked false
+TOUCHES
+o28
+POSTS
+0 0 0 41600000
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.7 80 4.7 PAUSED
+0.7 80 4.7 BUTTON Back to my run
+END
+
+FLIGHT 4
+began 2026-12-26 05:55:36
+kind run 0
+seed 943013750027
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE FOCUS
+hard false
+gentle false
+score 1057
+steps 3121
+over no
+marked false
+TOUCHES
+o1b h2f o12m o70 h33 ov h3b o7 h24 o2f h2v oo h2v of h1w on h1s og h27 oo h27 on h1z ol h1r o2f o7 c50 ol hn
+POSTS
+0 0 0 41600000
+6o 41cfbe05 4104df2f 418999e1
+dc 42751866 c0dadedf 419c0f85
+k0 42909d2f c1c4e810 41a846d1
+qo 423fd729 c1f7dcc6 41c5d403
+xc 425c14c8 4099cfbe 41da918c
+140 426d9cc8 c1d79829 41f3941f
+1ao 428815b5 c1b75586 4202dc85
+1hc 42678480 c19b6b14 42007e35
+1o0 4213c9d4 c1051ed5 4201b1a7
+1uo 41da97cc c1a46765 420f193d
+21c 41b2e9f2 4155202c 42153c4e
+280 41d5179d 420e6f92 42299c27
+2eo c160fc0a 4260f005 422897c5
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.4 47 5.0 PACE 10 fps, slowest 101 ms, sharp 88%, screen 60 Hz, heat 0, 153 sparks, cpu 92.4 ms
+0.4 47 10.0 PACE 10 fps, slowest 100 ms, sharp 88%, screen 60 Hz, heat 0, 133 sparks, cpu 84.0 ms
+0.4 47 14.8 PICTURE sharp 76%
+0.4 47 15.0 PACE 10 fps, slowest 116 ms, sharp 76%, screen 60 Hz, heat 0, 135 sparks, cpu 84.3 ms
+0.4 47 20.1 PACE 11 fps, slowest 92 ms, sharp 76%, screen 60 Hz, heat 0, 144 sparks, cpu 74.2 ms
+0.4 47 25.1 PACE 11 fps, slowest 102 ms, sharp 76%, screen 60 Hz, heat 0, 129 sparks, cpu 74.4 ms
+0.4 47 28.6 PICTURE sharp 66%
+0.4 47 30.1 PACE 12 fps, slowest 87 ms, sharp 66%, screen 60 Hz, heat 0, 131 sparks, cpu 73.0 ms
+0.4 47 35.1 PACE 12 fps, slowest 84 ms, sharp 66%, screen 60 Hz, heat 0, 135 sparks, cpu 68.0 ms
+0.4 47 37.1 FIRST TOUCH after 37.1 s
+3.4 411 40.1 PACE 10 fps, slowest 105 ms, sharp 66%, screen 60 Hz, heat 0, 165 sparks, cpu 75.4 ms
+5.4 643 42.0 HIT n2 SUN by STAR mass 20.4
+7.5 897 44.3 HIT n2 SUN by STAR mass 21.9
+7.9 944 44.7 GRAZE SUN mass 23.8
+8.2 984 45.1 PACE 7 fps, slowest 134 ms, sharp 66%, screen 60 Hz, heat 0, 286 sparks, cpu 92.6 ms
+10.0 1203 46.9 HIT n2 SUN by STAR mass 27.6
+10.8 1294 47.8 GRAZE SUN mass 29.5
+12.7 1524 49.8 PAUSED
+12.7 1524 49.8 NOBODY THERE
+12.7 1524 49.8 BUTTON RESUME
+12.7 1524 49.8 RESUMED
+12.8 1533 49.8 HIT n2 SUN by STAR mass 30.4
+12.9 1542 50.2 PACE 3 fps, slowest 2038 ms, sharp 66%, screen 60 Hz, heat 0, 169 sparks, cpu 93.0 ms
+13.7 1645 51.0 GRAZE SUN mass 32.0
+17.0 2037 54.3 BURST 1.6 n1 SUN mass 33.7
+17.7 2128 55.2 PACE 7 fps, slowest 159 ms, sharp 66%, screen 60 Hz, heat 0, 321 sparks, cpu 93.2 ms
+20.3 2438 57.8 BURST 2.3 n2 SUN mass 37.9
+21.1 2535 58.6 PICTURE sharp 88%
+22.7 2718 60.2 PACE 6 fps, slowest 171 ms, sharp 88%, screen 60 Hz, heat 0, 267 sparks, cpu 113.5 ms
+24.1 2891 61.6 BURST 1.5 n3 SUN mass 42.8
+25.6 3070 63.2 PAUSED
+25.6 3070 63.2 BUTTON Tutorial
+25.6 3070 63.2 LEFT for lessons
+25.6 3070 63.2 NOW PLAY
+25.6 3070 63.2 BUTTON RESUME
+25.6 3070 63.2 RESUMED
+25.6 3077 63.5 PACE 0 fps, slowest 4406 ms, sharp 88%, screen 60 Hz, heat 0, 93 sparks, cpu 107.4 ms
+25.6 3077 64.9 TOUCH while words wait
+25.6 3077 64.9 read for 5.9 s
+26.0 3118 65.7 DANGER 2.0 mass 42.1
+26.0 3121 65.7 PAUSED
+26.0 3121 65.7 APP LEFT
+END
+
+FLIGHT 3
+began 2026-12-26 05:54:14
+kind practice 0
+seed 860380447939
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 259
+over no
+marked false
+TOUCHES
+o28 c50 ol h1j o2v
+POSTS
+0 0 0 41600000
+6o 4163f03e 41fe232b 41618955
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.7 80 3.0 TOUCH while words wait
+0.7 80 3.0 read for 2.5 s
+2.2 259 4.9 BUTTON Leave
+END
+
+FLIGHT 2
+began 2026-12-26 05:44:15
+kind run 0
+seed 262249423913
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle true
+score 17289
+steps 10921
+over CINDER
+marked false
+TOUCHES
+o1b h1r o13 h1l o1 hx oo h1c of h1c oa hx o8 h1c o7 h1c og hn od h13 o8 h13 o14 h1b ol h13 o1j h1b o1c h18 ov h1j o14 h1b o12 h1h o14 h13 ow h1k o1b h8
+c50 ha c50 h21 o13 h17 od h10 o13 h10 o13 h1b o14 hz o15 hl oz h1y o1b h18 ov h1s ov h1k o1b h1c o1b h1k o1b h16 o2 h9 od hx oe c50 o9 c50 o10 h1b o14
+hs ox h1c o13 h1c o13 hs op h19 op h1j oz hn op hs op h1b ow ho oi h1j ov hw o4 c50 o9 c50 o23 h27 o1b h1s o13 h1s o13 h1s oy hn ox h1j o14 h1r o1k h1r
+o13 h1k o14 hv o15 hw o14 h1c c50 ha c50 h2s o1c h27 ol h1v o1k h2f o1b h28 o1j h1z o1c h1j ov h1j oj h1u og c50 oa c50 ol hf o1b h27 o14 h1f o1c h1r
+o1b h1s o13 h28 o1z h24 o1i h27 o1k h1g o11 h25 o1k h2f o1j ho c50 ha c50 h12 ov h27 o1r h28 o1j h27 or h25 o1s h27 oy h2e o10 h1u o1g h1z oi h1g of
+c50 o9 c50 ol h8 o1y h2f ox h1j o1g h1z o1r h1z oz h2l o2f h2n o20 h2n o1r h8 c50 ha c50 h12 o1y h1d o1b h2n o1z h2j o1z h2v o27 h1q o1e h2m o1k h2f
+o1k h1c o19 h2f o1r h33 o1n
+POSTS
+0 0 0 41600000
+6o 3fa00e7d 4197c2ec 418f002c
+dc c13239a1 421161d2 41a90a76
+k0 c118fcc1 4234f723 41d7ce72
+qo c1db0997 42839e97 41e043ba
+xc bf739502 4275db03 4206b78b
+140 c1cfb3f3 4208d1c0 420ac5ab
+1ao c1ed343a 410e76fb 4201042c
+1hc c25fe816 c04d793d 420d7429
+1o0 c2a4d208 beabd45a 422c626a
+1uo c2c5c488 c20f0002 42240880
+21c c2fcdc9c c203a6a9 422e9f62
+280 c318c1b1 c25bef76 4257191d
+2eo c3061191 c29d067f 42617efd
+2lc c2edcf55 c2848411 42658764
+2s0 c312c201 c25244ed 4291a021
+2yo c335da68 c1f5584c 42954730
+35c c33e40a9 41405274 4289fde1
+3c0 c323ad6d 41e6ce62 428a877f
+3io c305358b 425d1b2f 42830afa
+3pc c3085703 42be8d7b 4282762a
+3w0 c2cd7fc1 42ce5fd3 4287c752
+42o c30dc286 42cd9f96 429ce684
+49c c30a15a7 43006ec1 42914967
+4g0 c317a979 43231425 429386fa
+4mo c33e80d7 4331ecf3 42921b1f
+4tc c3386e71 43403c17 429bc848
+500 c34a0d00 435ea4a1 42964345
+56o c33ab342 436bdb19 429465bf
+5dc c327d275 435daac0 4282063a
+5k0 c3370527 4346dece 42725644
+5qo c348f230 435ecad3 4262d6b7
+5xc c35102c6 4377fb5d 427e71e7
+640 c35c35bc 4387d39c 42934e40
+6ao c354045d 4385b755 428a43b8
+6hc c33d86d7 436fa58f 429bdb25
+6o0 c337dbde 43677321 42756da9
+6uo c34458ac 434145e9 4287ce63
+71c c358a4ea 431ecdf2 4288dfce
+780 c36fdb7a 433f80ba 428000cf
+7eo c35e4d1f 4352caa2 41dccd1d
+7lc c3517a84 436b10c7 42064f27
+7s0 c33f4f24 4378775d 4205e5c1
+7yo c32e6c97 437562a5 41ab1677
+85c c31e4a8b 437a3f94 418c7913
+8c0 c342b080 43810dd0 418092db
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.4 47 2.1 FIRST TOUCH after 2.1 s
+1.7 205 3.4 BURST 2.1 n1 SUN mass 18.2
+1.7 206 3.4 CLUNG 1.0 mass 18.2
+3.2 378 4.9 BURST 2.2 n2 SUN mass 21.7
+3.2 379 4.9 CLUNG 2.0 mass 21.7
+3.2 383 5.0 PACE 3 fps, slowest 335 ms, sharp 100%, screen 60 Hz, heat 0, 669 sparks, cpu 196.5 ms
+4.6 555 6.5 BURST 1.9 n3 SUN mass 24.1
+4.6 556 6.5 CLUNG 3.0 mass 24.1
+6.2 748 8.2 BURST 2.6 n4 SUN mass 28.4
+6.2 749 8.2 CLUNG 4.0 mass 28.4
+7.9 948 10.0 PACE 3 fps, slowest 309 ms, sharp 100%, screen 60 Hz, heat 0, 242 sparks, cpu 286.3 ms
+8.2 982 10.3 BURST 1.7 n5 SUN mass 29.0
+8.2 983 10.3 CLUNG 5.0 mass 28.9
+10.0 1203 12.2 BURST 2.6 n6 SUN mass 33.8
+10.0 1204 12.2 CLUNG 6.0 mass 33.8
+10.7 1286 13.0 DANGER 2.0 mass 34.3
+11.2 1346 13.5 HUNTER mass 33.5
+12.5 1494 14.7 words: THE HUNTER
+12.5 1500 15.0 PACE 4 fps, slowest 254 ms, sharp 100%, screen 60 Hz, heat 0, 207 sparks, cpu 248.8 ms
+12.5 1502 15.4 TOUCH while words wait
+12.5 1504 16.2 TOUCH while words wait
+12.5 1504 17.1 TOUCH while words wait
+12.5 1504 18.0 TOUCH while words wait
+12.5 1504 18.0 read for 3.4 s
+12.9 1553 19.1 BURST 1.4 n7 SUN mass 36.8
+13.5 1624 19.7 BURST 1.5 n8 SUN mass 38.6
+13.7 1644 20.1 PACE 3 fps, slowest 272 ms, sharp 100%, screen 60 Hz, heat 0, 673 sparks, cpu 225.4 ms
+13.9 1662 20.2 HIT 7.9 SUN by STAR mass 31.6
+14.7 1762 21.3 BURST 1.7 n1 SUN mass 35.4
+14.7 1763 21.3 CLUNG 7.0 mass 35.4
+15.1 1807 21.8 HUNTER_AIMS mass 35.4
+15.5 1859 22.2 HUNTER_LOCKS mass 35.4
+15.9 1911 22.6 WARN 1.0 SUN armored mass 35.4
+16.0 1925 22.8 WARN 2.0 SUN armored mass 35.4
+16.1 1929 22.8 HUNTER_LUNGES mass 35.4
+16.2 1945 23.2 TIMED 1.0 SUN armored mass 38.1
+16.6 1988 23.6 HUNTER_HURT 1.0 n1 mass 38.1
+17.8 2135 25.1 PACE 4 fps, slowest 218 ms, sharp 100%, screen 60 Hz, heat 0, 494 sparks, cpu 232.2 ms
+18.0 2161 25.3 BURST 2.6 n2 SUN mass 43.1
+18.0 2162 25.3 CLUNG 8.0 mass 43.1
+19.7 2365 27.1 DANGER 3.0 mass 41.7
+20.8 2500 28.2 WONDER mass 39.8
+22.0 2640 29.4 HUNTER_AIMS mass 43.7
+22.2 2666 29.6 HUNTER_DOWN mass 52.6
+22.2 2666 29.6 BURST 3.0 n1 SUN mass 52.6
+22.2 2666 29.6 EVOLVE 52.6 mass 52.6
+22.2 2667 29.6 CLUNG 9.0 mass 52.6
+22.3 2675 30.0 WARN 3.0 CINDER mass 52.4
+22.3 2677 30.1 PACE 2 fps, slowest 368 ms, sharp 100%, screen 60 Hz, heat 0, 1721 sparks, cpu 235.8 ms
+22.9 2742 30.9 words: DEAD STAR
+22.9 2747 31.0 TOUCH while words wait
+22.9 2751 31.7 TOUCH while words wait
+22.9 2751 32.3 TOUCH while words wait
+22.9 2751 32.9 TOUCH while words wait
+22.9 2751 33.5 TOUCH while words wait
+22.9 2751 34.2 TOUCH while words wait
+22.9 2751 34.8 TOUCH while words wait
+22.9 2751 35.1 PACE 3 fps, slowest 323 ms, sharp 100%, screen 60 Hz, heat 0, 1188 sparks, cpu 302.9 ms
+22.9 2751 35.4 TOUCH while words wait
+22.9 2751 36.0 TOUCH while words wait
+22.9 2751 36.6 TOUCH while words wait
+22.9 2751 37.2 TOUCH while words wait
+22.9 2751 37.2 read for 6.4 s
+23.4 2811 38.1 SPARK SUN mass 51.9
+23.5 2823 38.2 SPARK SUN mass 52.8
+23.8 2856 38.5 SPARK SUN mass 53.7
+24.0 2875 38.7 WARN 2.0 SUN armored mass 53.7
+24.1 2894 38.9 WARN 3.0 SUN armored mass 54.1
+24.2 2903 39.1 TIMED 1.0 SUN armored mass 57.4
+24.3 2915 39.2 SPARK SUN mass 58.8
+24.4 2932 39.3 SPARK SUN mass 60.1
+25.2 3022 40.1 PACE 3 fps, slowest 297 ms, sharp 100%, screen 60 Hz, heat 0, 160 sparks, cpu 271.6 ms
+25.9 3111 40.9 WARN 3.0 SUN armored mass 56.6
+26.4 3170 41.5 WARN 1.0 SUN mass 55.3
+26.7 3206 41.9 WARN 2.0 SUN mass 54.4
+27.7 3318 42.9 BURST 2.1 n2 SUN mass 57.2
+27.7 3319 42.9 CLUNG 10.0 mass 57.2
+27.7 3323 43.0 WARN 2.0 CINDER mass 57.1
+27.8 3332 43.2 WARN 3.0 CINDER mass 56.9
+27.9 3343 43.4 SPARK SUN mass 57.8
+28.1 3371 43.7 WARN 1.0 SUN mass 57.1
+28.2 3380 43.8 WARN 2.0 SUN mass 56.9
+28.3 3398 44.0 SPARK SUN mass 57.6
+28.3 3401 44.1 SPARK SUN mass 58.7
+28.4 3403 44.2 SPARK SUN mass 59.8
+28.5 3416 44.3 SPARK SUN mass 60.7
+28.6 3429 44.4 SPARK SUN mass 61.5
+28.7 3439 44.5 SPARK SUN mass 62.5
+28.7 3445 44.5 DANGER 4.0 mass 62.3
+28.7 3447 44.6 SPARK SUN mass 63.5
+28.8 3451 44.6 SPARK SUN mass 65.8
+28.8 3451 44.6 SPARK SUN mass 65.8
+28.8 3455 44.6 SPARK SUN mass 66.9
+29.0 3485 44.8 SPARK SUN mass 67.3
+29.1 3488 44.9 SPARK SUN mass 68.5
+29.1 3491 44.9 SPARK SUN mass 69.6
+29.2 3499 44.9 SPARK SUN mass 70.7
+29.2 3502 44.9 SPARK SUN mass 71.8
+29.2 3503 45.0 WARN 3.0 CINDER mass 71.8
+29.3 3515 45.1 PACE 2 fps, slowest 393 ms, sharp 100%, screen 60 Hz, heat 0, 211 sparks, cpu 248.8 ms
+29.4 3522 45.2 SPARK SUN mass 72.5
+29.6 3557 45.6 SPARK SUN mass 72.8
+29.8 3579 45.8 SPARK SUN mass 73.4
+30.3 3631 46.3 WARN 1.0 SUN armored mass 72.0
+30.3 3635 46.3 WARN 2.0 SUN armored mass 72.0
+30.5 3660 46.7 WARN 3.0 SUN armored mass 72.1
+30.5 3663 46.7 TIMED 1.0 SUN armored mass 75.3
+30.6 3666 46.7 words: ARMORED STAR
+30.6 3668 46.8 SPARK SUN mass 76.6
+30.6 3671 47.0 TOUCH while words wait
+30.6 3674 47.7 TOUCH while words wait
+30.6 3675 48.5 TOUCH while words wait
+30.6 3675 48.9 PICTURE sharp 88%
+30.6 3675 49.4 TOUCH while words wait
+30.6 3675 50.2 PACE 4 fps, slowest 213 ms, sharp 88%, screen 60 Hz, heat 0, 318 sparks, cpu 225.2 ms
+30.6 3675 50.4 TOUCH while words wait
+30.6 3675 50.4 read for 3.7 s
+30.7 3683 50.8 SPARK SUN mass 78.0
+30.8 3701 51.0 WONDER_ENDS mass 78.0
+34.8 4173 54.9 BURST 2.1 n1 SUN mass 71.8
+34.8 4174 54.9 CLUNG 11.0 mass 71.7
+34.8 4181 55.0 WARN 3.0 SUN armored mass 71.5
+34.9 4189 55.2 PACE 3 fps, slowest 312 ms, sharp 88%, screen 60 Hz, heat 0, 461 sparks, cpu 188.7 ms
+37.1 4456 57.6 HUNTER mass 65.4
+37.7 4525 58.1 DANGER 5.0 mass 66.5
+38.7 4648 59.1 HUNTER_AIMS mass 63.1
+38.7 4649 59.2 WARN 3.0 SUN armored mass 63.1
+39.0 4684 59.7 HUNTER_LOCKS mass 62.1
+39.3 4721 60.1 WARN 2.0 SUN armored mass 61.8
+39.4 4733 60.2 PACE 4 fps, slowest 246 ms, sharp 88%, screen 60 Hz, heat 0, 168 sparks, cpu 203.4 ms
+39.6 4746 60.4 WARN 3.0 SUN armored mass 62.1
+39.6 4753 60.5 TIMED 1.0 SUN armored mass 65.5
+39.6 4754 60.5 HUNTER_LUNGES mass 65.5
+40.3 4840 61.2 words: NOW IT IS OPEN
+40.4 4848 61.8 TOUCH while words wait
+40.4 4850 62.8 TOUCH while words wait
+40.4 4850 63.8 TOUCH while words wait
+40.4 4850 63.8 read for 2.6 s
+40.9 4909 64.9 WARN 1.0 SUN armored mass 64.0
+41.2 4942 65.2 PACE 4 fps, slowest 218 ms, sharp 88%, screen 60 Hz, heat 0, 157 sparks, cpu 203.6 ms
+41.2 4945 65.2 WARN 2.0 SUN armored mass 63.8
+41.3 4951 65.3 TIMED 1.0 SUN armored mass 67.4
+41.4 4966 65.3 PICTURE sharp 76%
+41.7 4999 65.7 WARN 2.0 SUN armored mass 67.4
+41.8 5018 65.8 WARN 3.0 SUN armored mass 67.6
+42.3 5078 66.3 TIMED 3.0 SUN armored mass 78.3
+42.6 5108 66.7 HUNTER_AIMS mass 78.5
+42.9 5144 67.1 HUNTER_LOCKS mass 78.5
+43.5 5214 67.7 HUNTER_LUNGES mass 78.5
+45.8 5491 70.0 WARN 2.0 SUN armored mass 73.6
+45.9 5508 70.1 WARN 3.0 SUN armored mass 73.0
+46.0 5522 70.2 PACE 5 fps, slowest 210 ms, sharp 76%, screen 60 Hz, heat 0, 141 sparks, cpu 155.7 ms
+46.6 5594 70.8 HUNTER_AIMS mass 70.6
+46.7 5605 70.9 DANGER 6.0 mass 70.6
+46.8 5611 71.0 WARN 1.0 SUN armored mass 70.6
+46.8 5619 71.0 WARN 2.0 SUN armored mass 70.6
+46.9 5630 71.1 HUNTER_LOCKS mass 70.6
+47.0 5644 71.2 WARN 3.0 SUN armored mass 70.6
+47.2 5665 71.4 TIMED 2.0 SUN armored mass 75.8
+47.5 5700 71.7 HUNTER_LUNGES mass 75.7
+47.9 5742 72.1 HUNTER_HURT 1.0 n1 mass 74.3
+48.8 5851 73.3 words: STARS DRIFT NOW
+48.8 5858 73.5 TOUCH while words wait
+48.8 5861 74.6 TOUCH while words wait
+48.8 5861 74.6 read for 1.5 s
+49.0 5882 75.2 PACE 5 fps, slowest 188 ms, sharp 76%, screen 60 Hz, heat 0, 349 sparks, cpu 171.1 ms
+49.3 5916 75.5 SERPENT mass 70.9
+50.6 6077 76.8 BURST 4.8 n1 SUN mass 82.4
+50.6 6077 76.8 GIANT_WAKES 11.9 GIANT mass 82.4
+50.7 6078 76.8 CLUNG 12.0 mass 82.4
+51.2 6145 77.5 CRUMBLE 4.5 SUN armored mass 80.5
+51.3 6151 77.6 CRUMBLE 1.9 CINDER mass 80.3
+51.3 6157 77.6 CRUMBLE 3.5 SUN mass 80.2
+53.7 6447 80.0 PICTURE sharp 64%
+53.9 6470 80.3 PACE 5 fps, slowest 187 ms, sharp 64%, screen 60 Hz, heat 0, 221 sparks, cpu 212.8 ms
+54.8 6581 81.1 BURST 2.1 n1 SUN mass 77.9
+55.0 6601 81.4 CRUMBLE 2.1 SUN mass 77.4
+55.4 6643 81.8 CRUMBLE 2.7 CINDER mass 76.2
+56.6 6793 83.0 WARN 3.0 SUN armored mass 73.6
+56.9 6831 83.4 HIT 12.3 SUN armored by STAR mass 64.4
+58.0 6957 84.6 WARN 1.0 GIANT mass 65.0
+58.6 7029 85.3 PACE 5 fps, slowest 199 ms, sharp 64%, screen 60 Hz, heat 0, 169 sparks, cpu 146.1 ms
+59.8 7179 86.5 words: THE GIANT
+59.9 7189 87.6 TOUCH while words wait
+59.9 7189 87.6 read for 1.3 s
+61.9 7424 90.3 PACE 5 fps, slowest 184 ms, sharp 64%, screen 60 Hz, heat 0, 153 sparks, cpu 148.7 ms
+62.8 7537 91.2 WARN 1.0 SUN armored mass 54.7
+62.9 7545 91.3 WARN 2.0 SUN armored mass 54.7
+63.1 7570 91.5 WARN 3.0 SUN armored mass 54.8
+63.3 7596 91.7 DANGER 7.0 mass 55.6
+63.5 7615 91.9 TIMED 3.0 SUN armored mass 63.6
+64.5 7735 93.1 CRUMBLE 3.8 SUN armored mass 64.8
+64.5 7741 93.1 CRUMBLE 4.0 SUN armored mass 64.8
+64.5 7741 93.1 CRUMBLE 3.4 SUN armored mass 64.8
+64.9 7783 93.5 WARN 1.0 SUN armored mass 64.8
+64.9 7785 93.5 WARN 2.0 SUN armored mass 64.8
+65.0 7795 93.5 CRUMBLE 2.4 SUN mass 64.9
+65.1 7810 93.7 WARN 3.0 SUN armored mass 65.1
+65.2 7825 93.8 CRUMBLE 3.4 SUN mass 65.3
+65.3 7837 93.9 PICTURE sharp 62%
+65.5 7861 94.1 CRUMBLE 2.3 SUN mass 65.9
+65.5 7862 94.1 TIMED 3.0 SUN armored mass 73.6
+66.4 7969 95.2 CRUMBLE 2.8 SUN mass 73.9
+66.5 7981 95.3 PACE 6 fps, slowest 180 ms, sharp 62%, screen 60 Hz, heat 0, 303 sparks, cpu 147.2 ms
+66.6 7991 95.4 HIT 12.2 SUN by STAR mass 64.0
+67.2 8059 96.2 CRUMBLE 3.5 SUN armored mass 68.6
+67.3 8072 96.3 BURST 3.6 n1 SUN mass 69.1
+67.8 8137 97.0 WARN 2.0 GIANT mass 69.1
+68.0 8154 97.1 WARN 3.0 GIANT mass 69.1
+68.4 8207 97.5 TIMED 3.0 GIANT mass 77.8
+68.4 8207 97.5 GIANT_LAYER 4.0 GIANT mass 77.8
+68.9 8273 98.3 WARN 1.0 GIANT mass 77.9
+69.1 8291 98.5 words: HEAVY PAIR
+69.1 8296 98.7 TOUCH while words wait
+69.2 8300 99.7 TOUCH while words wait
+69.2 8300 99.7 read for 1.3 s
+69.3 8321 100.3 PACE 5 fps, slowest 201 ms, sharp 62%, screen 60 Hz, heat 0, 777 sparks, cpu 170.6 ms
+70.9 8503 101.8 HIT 22.9 SUN armored by STAR mass 57.6
+71.4 8562 102.6 BURST 3.7 n1 SUN mass 61.0
+71.6 8590 102.9 GRAZE SUN armored mass 61.2
+72.2 8658 103.5 WARN 1.0 SUN armored mass 61.1
+72.5 8694 103.8 WARN 2.0 SUN armored mass 60.3
+73.0 8761 104.3 WARN 1.0 SUN armored mass 58.8
+73.0 8763 104.3 WARN 2.0 SUN armored mass 58.8
+73.2 8788 104.5 WARN 3.0 SUN armored mass 58.9
+73.4 8809 104.7 CRUMBLE 3.7 SUN armored mass 59.1
+73.6 8832 104.9 TIMED 3.0 SUN armored mass 67.9
+73.8 8859 105.3 PACE 5 fps, slowest 196 ms, sharp 62%, screen 60 Hz, heat 0, 614 sparks, cpu 153.8 ms
+74.0 8881 105.5 CRUMBLE 4.4 SUN armored mass 67.9
+74.7 8965 106.2 CRUMBLE 2.3 CINDER mass 68.8
+74.9 8983 106.3 CRUMBLE 4.1 SUN armored mass 69.1
+76.6 9187 108.0 CRUMBLE 3.9 SUN mass 67.2
+77.3 9279 108.8 WARN 1.0 SUN armored mass 65.2
+78.2 9379 109.6 words: YOU ARE A BLACK HOLE
+78.2 9387 110.4 PACE 7 fps, slowest 144 ms, sharp 62%, screen 60 Hz, heat 0, 146 sparks, cpu 121.8 ms
+78.2 9389 111.1 TOUCH while words wait
+78.2 9389 111.1 read for 1.5 s
+78.5 9421 112.0 CRUMBLE 4.2 SUN armored mass 63.5
+79.2 9499 112.7 WARN 3.0 CINDER mass 63.6
+79.2 9501 112.7 HIT 36.1 CINDER by CINDER mass 27.5
+79.2 9501 112.7 WIND 3.0 mass 27.5
+79.2 9501 112.7 DEVOLVE 27.5 mass 27.5
+80.7 9679 114.4 CRUMBLE 2.9 SUN armored mass 28.3
+81.6 9791 115.4 PACE 6 fps, slowest 160 ms, sharp 62%, screen 60 Hz, heat 0, 341 sparks, cpu 127.2 ms
+81.8 9817 115.6 BURST 2.3 n1 SUN mass 33.9
+81.8 9817 115.6 WIND_STAR 3.1 n2 SUN mass 33.9
+82.1 9853 116.0 CRUMBLE 2.1 SUN mass 33.4
+82.4 9883 116.2 CRUMBLE 4.2 SUN armored mass 32.9
+83.2 9989 117.1 WARN 1.0 SUN armored mass 31.8
+83.5 10025 117.4 TIMED 1.0 SUN armored mass 33.8
+83.8 10057 117.7 CRUMBLE 3.6 SUN armored mass 33.8
+84.2 10105 118.1 WARN 3.0 SUN mass 33.1
+84.6 10148 118.4 HIT 11.8 SUN by STAR mass 21.4
+84.8 10171 118.8 CRUMBLE 4.2 SUN armored mass 21.7
+85.1 10213 119.2 CRUMBLE 2.1 CINDER mass 21.7
+85.8 10295 119.9 DANGER 8.0 mass 21.7
+85.9 10309 120.0 CRUMBLE 3.4 SUN armored mass 21.5
+86.2 10349 120.4 PACE 5 fps, slowest 188 ms, sharp 62%, screen 60 Hz, heat 0, 249 sparks, cpu 127.7 ms
+86.8 10417 120.9 CRUMBLE 2.4 CINDER mass 20.5
+87.0 10441 121.1 WARN 3.0 SUN armored mass 21.0
+87.5 10503 121.6 HIT 8.2 SUN armored by STAR mass 13.4
+87.6 10507 121.6 GRAZE SUN armored mass 13.6
+88.0 10557 122.4 TIMED 2.0 SUN armored mass 17.5
+88.1 10573 122.5 CRUMBLE 3.2 SUN armored mass 17.6
+90.2 10829 124.7 WARN 1.0 SUN armored mass 15.8
+90.4 10849 124.9 CRUMBLE 1.0 COMET mass 15.6
+90.9 10909 125.3 CRUMBLE 2.0 CINDER mass 15.2
+90.9 10909 125.4 PACE 8 fps, slowest 122 ms, sharp 62%, screen 60 Hz, heat 0, 309 sparks, cpu 133.4 ms
+91.0 10921 125.5 DEATH by CINDER mass 3.6
+91.0 10921 125.5 NOW DYING
+91.0 10921 126.7 NOW REPLAY
+91.0 10921 126.7 RESULT 17289, 8 fps   slowest 126 ms   sharp 62%   screen 60 Hz
+END
+
+FLIGHT 1
+began 2026-12-26 05:43:55
+kind tutorial -1
+seed 241611698783
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 80
+over no
+marked false
+TOUCHES
+o28
+POSTS
+0 0 0 41600000
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.7 80 3.0 PAUSED
+0.7 80 3.0 BUTTON Leave tutorial
+END
