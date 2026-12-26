@@ -33,7 +33,8 @@ if [ -n "$OLD" ]; then          # what someone with the build before goes throug
   if ! log | grep -q "SR run started"; then sleep 5; adb shell input keyevent BACK; sleep 4; press Leave; sleep 4; press PLAY; for i in $(seq 1 80); do log | grep -q "SR run started" && break; sleep 1.5; done; fi
   over() { log | grep -q "SR result"; }
   for i in $(seq 1 12); do over && break; hold 1500; done
-  for i in $(seq 1 150); do over && break; sleep 4; [ $((i % 15)) = 0 ] && hold 2500; done      # hands off: hunger ends it
+  # keep holding until it ends: since build 10 a run that nobody touches pauses by itself
+  for i in $(seq 1 200); do over && break; log | grep "SR buttons" | tail -1 | grep -q RESUME && press RESUME; hold 1700; sleep 0.4; done
   sleep 4; shot 0_before_update; SCORE=$(log | grep "SR result" | tail -1 | sed 's/.*score=\([0-9]*\).*/\1/'); echo "score in the old build: $SCORE"
   [ -n "$SCORE" ] || bad "NO SCORE IN OLD BUILD"
   adb logcat -c
