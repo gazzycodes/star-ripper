@@ -1,0 +1,2 @@
+all: FROZEN after the lock: menu
+all: NOT REBUILT EVERY TIME
