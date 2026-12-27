@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs inside a CI emulator with the debug build: locks the screen on every screen of the game and opens it again, three times over:
 # plain (an ordinary lock), all (Android throws the graphics away), blink (for the first pictures after the return there are none at all).
-# The game must be where it was, with the same run, and its painting must come back.
+# Name one or more of them to do only those. The game must be where it was, with the same run, and its painting must come back.
 set -u
 P=com.uruj.starripper.debug; mkdir -p shots; BAD=0
 adb install -r out/StarRipper-debug.apk
@@ -48,7 +48,7 @@ round() {
   waitfor "SR now RESULT" "NO RESULT" 60 || return; sleep 12; steady; shot ${L}_result_before; lock result mode=RESULT || return; press PLAY; sleep 4; log | grep "SR now" | tail -1 | grep -q PLAY || bad "NO NEW RUN AFTER THE LOCK"
   shot ${L}_new_run
 }
-for L in plain all blink; do
+for L in ${*:-plain all blink}; do
   adb shell am force-stop $P; adb shell pm clear $P >/dev/null; sleep 6; adb logcat -c          # clearing its files can still kill a game that starts right after it
   for t in 1 2 3; do
     adb shell am start -n $P/com.uruj.starripper.android.StartActivity --es lose $L

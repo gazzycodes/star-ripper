@@ -78,8 +78,8 @@ jobs:
     needs: build
     strategy:
       fail-fast: false
-      matrix: { api: [29, 31, 34, 35] }
-    name: Screen locked everywhere on Android API ${{ matrix.api }}
+      matrix: { api: [29, 31, 34, 35], how: [plain all, blink] }
+    name: Screen locked everywhere on Android API ${{ matrix.api }} (${{ matrix.how }})
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -100,7 +100,7 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash tools/locks.sh
+          script: bash tools/locks.sh ${{ matrix.how }}
       - if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: bash tools/keep.sh results-lock-${{ matrix.api }} shots
+        run: bash tools/keep.sh "results-lock-${{ matrix.api }}-$(echo '${{ matrix.how }}' | tr ' ' '-')" shots
