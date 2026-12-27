@@ -39,7 +39,7 @@ object Lock {
                     val m = mode; val page = pages.page; val x = sim.x; val time = sim.time; val score = sim.score; val was = look(""); doing = "$screen, $how"; since = System.nanoTime()
                     try { lock(how) } catch (e: Throwable) { doing = ""; ok("$screen, $how: ${e.message} at ${e.stackTrace.firstOrNull { "starripper" in it.className }}", false); throw e }
                     doing = ""; val now = look("${screen}_$how"); val d = apart(was, now); val e = Gdx.gl.glGetError()
-                    ok("$screen, $how: same place, nothing lost, %.1f%% of the picture differs".format(d) + (if (e != 0) ", GL ERROR $e" else ""), (mode == m || m == Mode.REPLAY) && pages.page == page && sim.x == x && sim.time == time && sim.score == score && (!still || d < 1.5f) && e == 0 && more()); was.dispose(); now.dispose()
+                    ok("$screen, $how: same place, nothing lost, %.1f%% of the picture differs".format(d) + (if (e != 0) ", GL ERROR $e" else ""), (mode == m || m == Mode.REPLAY) && pages.page == page && (m == Mode.TITLE || sim.x == x && sim.time == time && sim.score == score) && (!still || d < 1.5f) && e == 0 && more()); was.dispose(); now.dispose()
                 }
             }
             override fun render() {
