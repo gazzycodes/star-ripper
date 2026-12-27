@@ -1,0 +1,1046 @@
+--------- beginning of main
+12-27 21:32:18.719  1212  7160 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_DATA_CLEARED [CONTEXT service_id=17 ]
+12-27 21:32:18.719  1395  1997 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package: flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-27 21:32:18.719  1395  1997 D MediaProvider: Deleted 0 Android/media items belonging to com.uruj.starripper.debug on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-27 21:32:18.720  1395  1997 D MediaGrants: Removed 0 media_grants for 0 user for [com.uruj.starripper.debug, com.uruj.starripper.debug]. Reason: Package orphaned
+12-27 21:32:18.726  1395  1997 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package: flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-27 21:32:18.730   557  1789 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-27 21:32:18.736  3964  4429 I Icing   : doRemovePackageData com.uruj.starripper.debug
+12-27 21:32:18.744   917   917 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for com.uruj.starripper.debug for u0
+--------- beginning of system
+12-27 21:32:18.747   557   871 D ShortcutService: Saving package item com.google.android.as to /data/system_ce/0/shortcut_service/launchers/com.google.android.as0.xml
+12-27 21:32:18.750   557   871 D ShortcutService: Saving package item com.google.android.apps.nexuslauncher to /data/system_ce/0/shortcut_service/launchers/com.google.android.apps.nexuslauncher0.xml
+12-27 21:32:18.753   557   871 D ShortcutService: Saving package item com.android.systemui to /data/system_ce/0/shortcut_service/launchers/com.android.systemui0.xml
+12-27 21:32:18.805   557  1789 W ActivityTaskManager: callingPackage for (uid=2000, pid=7169) has no WPC
+12-27 21:32:18.806   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-27 21:32:18.806   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-27 21:32:18.806   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-27 21:32:18.807   557  1789 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@c1c2503, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-27 21:32:18.807   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-27 21:32:18.807   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-27 21:32:18.810   557  1789 V SplashScreenExceptionList: SplashScreen checking exception for package com.uruj.starripper.debug (target sdk:35) -> false
+12-27 21:32:18.811   557  1778 D CompatChangeReporter: Compat change id reported: 309578419; UID 10209; state: ENABLED
+12-27 21:32:18.812   914   969 V WindowManagerShell: Transition requested (#64): android.os.BinderProxy@2444cf TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity } baseActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} topActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} origActivity=null realActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} numActivities=1 lastActiveTime=808545 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3828e5c} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 64 - 0, 0) topActivityInfo=ActivityInfo{d1ed565 com.uruj.starripper.android.StartActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=540 topActivityLetterboxHeight=1200 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 64 }
+12-27 21:32:18.813   557  1789 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-27 21:32:18.815   557   583 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@c1c2503, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-27 21:32:18.816  1161  1161 W SplitSelectStateCtor: Missing session instanceIds
+12-27 21:32:18.816  1161  1161 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-27 21:32:18.817   557  1710 I AppsFilter: interaction: PackageSetting{deca819 com.android.microdroid.empty_payload/10208} -> PackageSetting{7833342 com.uruj.starripper.debug/10209} BLOCKED
+12-27 21:32:18.817   914   969 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=264
+12-27 21:32:18.818   914  1008 D SplashScreenView: Build android.window.SplashScreenView{16dfec7 V.E...... ......ID 0,0-0,0}
+12-27 21:32:18.818   914  1008 D SplashScreenView: Icon: view: android.widget.ImageView{4604cf4 V.ED..... ......I. 0,0-0,0 #1020504 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@d2b4c1d size: 210
+12-27 21:32:18.818   914  1008 D SplashScreenView: Branding: view: android.view.View{80e6e92 G.ED..... ......I. 0,0-0,0 #1020503 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-27 21:32:18.820  1161  1161 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=10, baseIntent=Intent { flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity }
+12-27 21:32:18.820   557   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-27 21:32:18.820   557   860 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.uruj.starripper.debug isStopped false
+12-27 21:32:18.825   430   430 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 21:32:18.828   360   360 D Zygote  : Forked child process 7172
+12-27 21:32:18.828   557  1789 D CoreBackPreview: Window{f157624 u0 Splash Screen com.uruj.starripper.debug}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c15418e, mPriority=0, mIsAnimationCallback=false}
+12-27 21:32:18.838   557   593 I ActivityManager: Start proc 7172:com.uruj.starripper.debug/u0a209 for next-top-activity {com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity}
+12-27 21:32:18.840  7172  7172 I tarripper.debug: Late-enabling -Xcheck:jni
+12-27 21:32:18.863   914  2207 V WindowManagerShell: onTransitionReady(transaction=2392296785424)
+12-27 21:32:18.864   557   580 V WindowManager: Sent Transition (#64) createdAt=12-27 21:32:18.808 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity } baseActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} topActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} origActivity=null realActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} numActivities=1 lastActiveTime=808545 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{98bf466 Task{c2a78 #10 type=standard A=10209:com.uruj.starripper.debug}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 64 - 0, 0) topActivityInfo=ActivityInfo{1f253a7 com.uruj.starripper.android.StartActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=540 topActivityLetterboxHeight=1200 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 64 }
+12-27 21:32:18.864   557   580 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-27 21:32:18.864   557   580 V WindowManager:     info={id=64 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-27 21:32:18.864   557   580 V WindowManager:         {WCT{RemoteToken{98bf466 Task{c2a78 #10 type=standard A=10209:com.uruj.starripper.debug}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xc1b21a8 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1},
+12-27 21:32:18.864   557   580 V WindowManager:         {WCT{RemoteToken{6e18718 Task{5ac3bfb #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x275be7f sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1}
+12-27 21:32:18.864   557   580 V WindowManager:     ]}
+12-27 21:32:18.867   914   969 V WindowManagerShell: onTransitionReady (#64) android.os.BinderProxy@2444cf: {id=64 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@414eb6} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xb553dea sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@88e27b7} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x924d8db sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1}]}
+12-27 21:32:18.868   557  1710 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:32:18.868   914   969 V WindowManagerShell: Playing animation for (#64) android.os.BinderProxy@2444cf@0
+12-27 21:32:18.868   914   969 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@840f54f
+12-27 21:32:18.868   914   969 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@880b4dc
+12-27 21:32:18.868   914   969 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@41039e5
+12-27 21:32:18.868   914   969 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@8aa9cba
+12-27 21:32:18.869   914   969 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@e41976b
+12-27 21:32:18.869   914   969 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-27 21:32:18.869   914   969 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@5d242c8
+12-27 21:32:18.869   914   969 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@98f8f61
+12-27 21:32:18.869   914   969 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=64 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@414eb6} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xb553dea sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@88e27b7} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x924d8db sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1}]}
+12-27 21:32:18.869   914   969 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[OPEN,TO_FRONT] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@941603, appThread = android.app.IApplicationThread$Stub$Proxy@7147980, debugName = OverlaySwipeBack }}
+12-27 21:32:18.869   914   969 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9bcebb9, appThread = android.app.IApplicationThread$Stub$Proxy@f58ebfe, debugName = LauncherToDream }}
+12-27 21:32:18.869   914   969 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5380f5f, appThread = android.app.IApplicationThread$Stub$Proxy@7adac, debugName = QuickstepLaunchHome }}
+12-27 21:32:18.869   914   969 V WindowManagerShell:  Delegate animation for (#64) to null
+12-27 21:32:18.869   914   969 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@5d5ca86
+12-27 21:32:18.869   914   969 V WindowManagerShell: start default transition animation, info = {id=64 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@414eb6} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xb553dea sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@88e27b7} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x924d8db sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1}]}
+12-27 21:32:18.869   914   969 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@32adb24 animAttr=0x13 type=OPEN isEntrance=false
+12-27 21:32:18.869   914   969 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@9dc768d animAttr=0x12 type=OPEN isEntrance=true
+12-27 21:32:18.872   914   969 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@5d5ca86
+12-27 21:32:18.883  7172  7172 I tarripper.debug: Using CollectorTypeCMC GC.
+12-27 21:32:18.884  7172  7172 W tarripper.debug: Unexpected CPU variant for x86: x86_64.
+12-27 21:32:18.884  7172  7172 W tarripper.debug: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-27 21:32:18.887   439   447 I adbd    : jdwp connection from 7172
+12-27 21:32:18.893   914   969 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#64) android.os.BinderProxy@2444cf@0
+12-27 21:32:18.912  7172  7172 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-27 21:32:18.924   557   580 V WindowManager: Finish Transition (#64): created at 12-27 21:32:18.808 collect-started=0.047ms request-sent=4.429ms started=8.135ms ready=52.883ms sent=53.994ms finished=116.101ms
+12-27 21:32:18.934   557  1789 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:32:18.935   557  1789 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:32:18.935   914   969 V WindowManagerShell: Track 0 became idle
+12-27 21:32:18.936   914   969 V WindowManagerShell: All active transition animations finished
+12-27 21:32:18.936   914   969 W Looper  : Slow dispatch took 43ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@e0456af m=0
+12-27 21:32:18.939   557   581 V GameManagerService: setDefaultFrameRateOverride : 10209 , 60.0
+12-27 21:32:18.964  7172  7172 W ziparchive: Unable to open '/data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.dm': No such file or directory
+12-27 21:32:18.968  7172  7172 W ziparchive: Unable to open '/data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.dm': No such file or directory
+--------- beginning of kernel
+12-27 21:32:19.144     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7182 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:19.015   359   359 I netd    : tetherGetStats() -> {[]} <0.44ms>
+12-27 21:32:19.046  1161  1161 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-27 21:32:19.079  1161  1161 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-27 21:32:19.155  7172  7172 D nativeloader: Configuring clns-7 for other apk /data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/lib/x86_64:/data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.uruj.starripper.debug
+12-27 21:32:19.158  7172  7172 D CompatChangeReporter: Compat change id reported: 202956589; UID 10209; state: ENABLED
+12-27 21:32:19.165  7172  7172 V GraphicsEnvironment: Currently set values for:
+12-27 21:32:19.165  7172  7172 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-27 21:32:19.165  7172  7172 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-27 21:32:19.165  7172  7172 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-27 21:32:19.166  7172  7172 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 21:32:19.176   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-27 21:32:19.176   557  1789 D CompatChangeReporter: Compat change id reported: 324203798; UID 10209; state: ENABLED
+12-27 21:32:19.195   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-27 21:32:19.195   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-27 21:32:19.196   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-27 21:32:19.196   557  1789 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@c1c2503, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-27 21:32:19.196   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-27 21:32:19.196   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-27 21:32:19.200   557  1789 I ActivityTaskManager: START u0 {cmp=com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 10209 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-27 21:32:19.201   914   969 V WindowManagerShell: Transition requested (#65): android.os.BinderProxy@49c6abc TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity } baseActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} topActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity} origActivity=null realActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} numActivities=2 lastActiveTime=808932 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@886ea45} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{330f59a com.uruj.starripper.android.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=540 topActivityLetterboxHeight=1200 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 65 }
+12-27 21:32:19.205  7172  7172 D CompatChangeReporter: Compat change id reported: 279646685; UID 10209; state: ENABLED
+12-27 21:32:19.207  7172  7172 D CompatChangeReporter: Compat change id reported: 309578419; UID 10209; state: ENABLED
+12-27 21:32:19.208   430   430 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 21:32:19.215   557  1789 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-27 21:32:19.228   914  2639 V WindowManagerShell: onTransitionReady(transaction=2392296785441)
+12-27 21:32:19.229   557   580 V WindowManager: Sent Transition (#65) createdAt=12-27 21:32:19.196 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity } baseActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} topActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity} origActivity=null realActivity=ComponentInfo{com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity} numActivities=2 lastActiveTime=808932 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{98bf466 Task{c2a78 #10 type=standard A=10209:com.uruj.starripper.debug}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{5acd469 com.uruj.starripper.android.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=540 topActivityLetterboxHeight=1200 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 65 }
+12-27 21:32:19.230   557   580 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-27 21:32:19.231   557   580 V WindowManager:     info={id=65 t=OPEN f=0x0 trk=0 opt={t=CUSTOM enterResId=0 exitResId=0} r=[0@Point(0, 0)] c=[
+12-27 21:32:19.231   557   580 V WindowManager:         {null m=OPEN f=STARTING_WINDOW_TRANSFER|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{ebd5031 u0 com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity)/@0xb9ec333 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 540, 1200) d=-1->0 r=-1->0:-1 bc=ff303030 component=com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity},
+12-27 21:32:19.231   557   580 V WindowManager:         {null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{cf88fdb u0 com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity)/@0x9257aa2 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 bc=ff303030 component=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity}
+12-27 21:32:19.231   557   580 V WindowManager:     ]}
+12-27 21:32:19.236   557  1789 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:32:19.238   914   969 V WindowManagerShell: onTransitionReady (#65) android.os.BinderProxy@49c6abc: {id=65 t=OPEN f=0x0 trk=0 opt={t=CUSTOM enterResId=0 exitResId=0} r=[0@Point(0, 0)] c=[{null m=OPEN f=STARTING_WINDOW_TRANSFER|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{ebd5031 u0 com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity)/@0x5c9aecb sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 540, 1200) d=-1->0 r=-1->0:-1 bc=ff303030 component=com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{cf88fdb u0 com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity)/@0x62376a8 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 bc=ff303030 component=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity}]}
+12-27 21:32:19.239   914   969 V WindowManagerShell: Non-visible anim so abort: (#65) android.os.BinderProxy@49c6abc@0
+12-27 21:32:19.239   914   969 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#65) android.os.BinderProxy@49c6abc@0
+12-27 21:32:19.240   557   580 V WindowManager: Finish Transition (#65): created at 12-27 21:32:19.196 collect-started=0.067ms request-sent=3.357ms started=5.703ms ready=27.756ms sent=31.85ms finished=43.406ms
+12-27 21:32:19.240   914   969 V WindowManagerShell: Track 0 became idle
+12-27 21:32:19.240   914   969 V WindowManagerShell: All active transition animations finished
+12-27 21:32:19.241   557  1789 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:32:19.241   557  1789 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:32:19.246  7172  7172 I StarRipper: SR step window
+12-27 21:32:19.308  7172  7172 D nativeloader: Load /data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.apk!/lib/x86_64/libgdx.so using ns clns-7 from class loader (caller=/data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.apk): ok
+12-27 21:32:19.311  7172  7172 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-27 21:32:19.312  7172  7172 I EGL_emulation: Opening libGLESv2_emulation.so
+12-27 21:32:19.351  7172  7172 I AndroidInput: sensor listener setup
+12-27 21:32:19.353  7172  7172 W HWUI    : Unknown dataspace 0
+12-27 21:32:19.355   557  1789 W WindowManager: Failed looking up window session=Session{f1d9dc6 7172:u0a10209} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6311 com.android.server.wm.Session.updateRequestedVisibleTypes:755 android.view.IWindowSession$Stub.onTransact:1078 
+12-27 21:32:19.362   557  1780 D CoreBackPreview: Window{801cdd u0 com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@79edf23, mPriority=0, mIsAnimationCallback=false}
+12-27 21:32:19.372  7172  7190 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-27 21:32:19.373  7172  7190 I EGL_emulation: Opening libGLESv2_emulation.so
+12-27 21:32:19.385  7172  7190 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-27 21:32:19.413  7172  7194 W GL2JNIView: creating OpenGL ES 3.0 context
+12-27 21:32:19.414  7172  7194 W GL2JNIView: Returning a GLES 3 context
+12-27 21:32:19.420   430   503 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 21:32:19.420   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 21:32:19.421  7172  7194 I Gralloc4: mapper 4.x is not supported
+12-27 21:32:19.555     0     0 I servicemanager: Caller(pid=7172,uid=10209,sid=u:r:untrusted_app:s0:c209,c256,c512,c768) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: OGL renderer: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: OGL vendor: Google (Google Inc.)
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: OGL version: OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: OGL extensions: GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: framebuffer: (8, 8, 8, 0)
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: depthbuffer: (24)
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: stencilbuffer: (8)
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: samples: (0)
+12-27 21:32:19.461  7172  7194 I AndroidGraphics: coverage sampling: (false)
+12-27 21:32:19.477  7172  7194 I AndroidGraphics: Managed meshes/app: { }
+12-27 21:32:19.479  7172  7194 I AndroidGraphics: Managed textures/app: { }
+12-27 21:32:19.479  7172  7194 I AndroidGraphics: Managed cubemap/app: { }
+12-27 21:32:19.479  7172  7194 I AndroidGraphics: Managed shaders/app: { }
+12-27 21:32:19.479  7172  7194 I AndroidGraphics: Managed buffers/app: { }
+12-27 21:32:19.514  7172  7194 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-27 21:32:19.628   557   581 V GameManagerService: Game power mode ON (only games in foreground)
+12-27 21:32:19.631   557   580 W ziparchive: Unable to open '/data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.dm': No such file or directory
+12-27 21:32:19.632   557   580 I ActivityTaskManager: Displayed com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity for user 0: +826ms
+12-27 21:32:19.639  1161  1161 D BaseDepthController: setSurface:
+12-27 21:32:19.639  1161  1161 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-27 21:32:19.639  1161  1161 D BaseDepthController: 	mSurface: null
+12-27 21:32:19.639  1161  1161 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-27 21:32:19.639  1161  1161 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-27 21:32:19.639  1161  1161 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:4)
+12-27 21:32:19.639  1161  1161 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:1)
+12-27 21:32:19.639  1161  1161 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:34)
+12-27 21:32:19.639  1161  1161 D StatsLog: LAUNCHER_ONSTOP
+12-27 21:32:19.639   557  1714 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-27 21:32:19.640  1161  1161 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-27 21:32:19.646  1161  1979 D OneSearchSuggestProvider: Shut down the binder channel
+12-27 21:32:19.647  7172  7206 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.uruj.starripper.debug
+12-27 21:32:19.649  1161  2527 I IPCThreadState: oneway function results for code 2 on binder at 0x7232e9642870 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-27 21:32:19.661   557   583 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1080 x 2400, modeId 1, renderFrameRate 60.000004, defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1080, height=2400, fps=60.000004, vsync=60.000004, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 420, 420.0 x 420.0 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 128 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(492, 0 - 610, 128), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={M 507,64 a 33,33 0 1 0 66,0 33,33 0 1 0 -66,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride {uid=10209 frameRateHz=60.000004} , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=28, center=Point(28, 28)}, RoundedCorner{position=TopRight, radius=28, center=Point(1052, 28)}, RoundedCorner{position=BottomRight, radius=28, center=Point(1052, 2372)}, RoundedCorner{position=BottomLeft, radius=28, center=Point(28, 2372)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 21:32:19.666   557   684 I ImeTracker: com.uruj.starripper.debug:a185ebf4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-27 21:32:19.670   557   684 I ImeTracker: com.uruj.starripper.debug:a185ebf4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 21:32:19.672   914  1006 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@fb58d19
+12-27 21:32:19.672   557  1789 D CoreBackPreview: Window{f157624 u0 Splash Screen com.uruj.starripper.debug EXITING}: Setting back callback null
+12-27 21:32:19.673   557  1789 W InputManager-JNI: Input channel object 'f157624 Splash Screen com.uruj.starripper.debug (client)' was disposed without first being removed with the input manager!
+12-27 21:32:19.673  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157 
+12-27 21:32:19.674  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-27 21:32:19.674  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.uruj.starripper.debug, inputType=80091, inputTypeString=VisiblePassword, enableLearning=false, autoCorrection=false, autoComplete=true, imeOptions=10000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-27 21:32:19.674  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-27 21:32:19.679  1321  1321 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-27 21:32:19.679   557  1714 W PackageConfigPersister: App-specific configuration not found for packageName: com.uruj.starripper.debug and userId: 0
+12-27 21:32:19.681  1321  1321 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():183 Unregister key sequence lnk{labelResId=2132019800, callback=gnd@9208cc6, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-27 21:32:19.682  1321  1321 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():183 Unregister key sequence lnk{labelResId=0, callback=gnd@f1717dd, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-27 21:32:19.700   557   583 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1080 x 2400, modeId 1, renderFrameRate 60.000004, defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1080, height=2400, fps=60.000004, vsync=60.000004, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 420, 420.0 x 420.0 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 128 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(492, 0 - 610, 128), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={M 507,64 a 33,33 0 1 0 66,0 33,33 0 1 0 -66,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=28, center=Point(28, 28)}, RoundedCorner{position=TopRight, radius=28, center=Point(1052, 28)}, RoundedCorner{position=BottomRight, radius=28, center=Point(1052, 2372)}, RoundedCorner{position=BottomLeft, radius=28, center=Point(28, 2372)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 21:32:19.758   557   583 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1080 x 2400, modeId 1, renderFrameRate 60.000004, defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1080, height=2400, fps=60.000004, vsync=60.000004, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 420, 420.0 x 420.0 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 128 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(492, 0 - 610, 128), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={M 507,64 a 33,33 0 1 0 66,0 33,33 0 1 0 -66,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride {uid=10209 frameRateHz=60.000004} , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=28, center=Point(28, 28)}, RoundedCorner{position=TopRight, radius=28, center=Point(1052, 28)}, RoundedCorner{position=BottomRight, radius=28, center=Point(1052, 2372)}, RoundedCorner{position=BottomLeft, radius=28, center=Point(28, 2372)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 21:32:20.390  7172  7196 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#1) as ready
+12-27 21:32:20.391  7172  7196 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#2) as ready
+12-27 21:32:20.392  7172  7196 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity]#0) as ready
+12-27 21:32:21.202     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7210 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:21.764   557  2900 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-27 21:32:23.227     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7213 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:23.679   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 21:32:23.679   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 21:32:23.679   557   831 D InetDiagMessage: Destroyed live tcp sockets for uids={10145} in 0ms
+12-27 21:32:23.679   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 21:32:23.679   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 21:32:23.679   557   831 D InetDiagMessage: Destroyed live tcp sockets for uids={20145} in 1ms
+12-27 21:32:24.267  7172  7177 I tarripper.debug: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-27 21:32:24.444  7172  7216 D ProfileInstaller: Installing profile for com.uruj.starripper.debug
+12-27 21:32:24.736  7172  7194 I StarRipper: SR step sound and title
+12-27 21:32:24.744   426   651 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+12-27 21:32:24.744   426   651 D AudioFlinger: Client defaulted notificationFrames to 960 for frameCount 4360
+12-27 21:32:24.747   426   456 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-27 21:32:24.751  7172  7194 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-27 21:32:24.751  7172  7194 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-27 21:32:24.763  7172  7194 I StarRipper: SR started 540x1200 scale=1.0 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=0 points=0 missions=0 runs=0 reached=0 met=0 asked=m0,m1,m2
+12-27 21:32:24.775   557   583 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1080 x 2400, modeId 1, renderFrameRate 60.000004, defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1080, height=2400, fps=60.000004, vsync=60.000004, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 420, 420.0 x 420.0 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 128 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(492, 0 - 610, 128), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={M 507,64 a 33,33 0 1 0 66,0 33,33 0 1 0 -66,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=28, center=Point(28, 28)}, RoundedCorner{position=TopRight, radius=28, center=Point(1052, 28)}, RoundedCorner{position=BottomRight, radius=28, center=Point(1052, 2372)}, RoundedCorner{position=BottomLeft, radius=28, center=Point(28, 2372)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 21:32:24.787  7172  7194 D nativeloader: Load /data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.apk!/lib/x86_64/libgdx-freetype.so using ns clns-7 from class loader (caller=/data/app/~~HpwrFqRVXGiusoj1UlPG2A==/com.uruj.starripper.debug-7kjmE_x7y2U_OvkX61jRwA==/base.apk): ok
+12-27 21:32:24.814   557   583 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1080 x 2400, modeId 1, renderFrameRate 60.000004, defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1080, height=2400, fps=60.000004, vsync=60.000004, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 420, 420.0 x 420.0 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 128 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(492, 0 - 610, 128), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={M 507,64 a 33,33 0 1 0 66,0 33,33 0 1 0 -66,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride {uid=10209 frameRateHz=60.000004} , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=28, center=Point(28, 28)}, RoundedCorner{position=TopRight, radius=28, center=Point(1052, 28)}, RoundedCorner{position=BottomRight, radius=28, center=Point(1052, 2372)}, RoundedCorner{position=BottomLeft, radius=28, center=Point(28, 2372)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 21:32:25.089  7172  7194 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-27 21:32:25.089  7172  7194 I StarRipper: SR step first frame
+12-27 21:32:25.259     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7222 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:25.248   426   531 I AudioFlinger: prepareTracks_l BUFFER TIMEOUT: remove track(57) from active list due to underrun on thread 13
+12-27 21:32:25.249   426   531 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-27 21:32:25.513  7172  7219 W AudioTrack: restartIfDisabled(17): releaseBuffer() track 0x723359611d80 disabled due to previous underrun, restarting
+12-27 21:32:25.514   426   456 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-27 21:32:27.292     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7225 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:27.914   557   665 D ActivityManager: freezing 1093 com.android.settings
+12-27 21:32:28.677   557   665 D ActivityManager: freezing 2690 com.android.chrome
+12-27 21:32:28.678   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 21:32:28.679   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 21:32:28.679   557   831 D InetDiagMessage: Destroyed live tcp sockets for uids={10145} in 1ms
+12-27 21:32:28.705   557   665 D ActivityManager: freezing 2847 com.google.android.documentsui
+12-27 21:32:28.706   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 21:32:28.707   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 21:32:28.707   557   831 D InetDiagMessage: Destroyed live tcp sockets for uids={10096} in 1ms
+12-27 21:32:28.745   557   665 D ActivityManager: freezing 917 com.google.android.permissioncontroller
+12-27 21:32:28.746   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 21:32:28.750   557   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 21:32:28.751   557   831 D InetDiagMessage: Destroyed live tcp sockets for uids={10185} in 5ms
+12-27 21:32:29.118   174  7138 I keystore2: system/security/keystore2/watchdog/src/lib.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-27 21:32:29.323     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7228 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:29.656   557   665 D ActivityManager: freezing 1512 com.google.android.googlequicksearchbox:search
+12-27 21:32:31.354     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7231 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:31.373  1436  2008 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-27 21:32:32.217   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:32:32.217   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:32:32.217   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:32:32.217   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:32:32.217   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:32:32.223  3672  3728 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4e6698a3-bca3]>Handler" thread_id=66 ]
+12-27 21:32:32.225  1212  2446 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-27 21:32:32.225  1212  2446 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-27 21:32:32.226  3672  3716 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-27 21:32:32.229  3672  3728 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=66 ]
+12-27 21:32:33.388     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7234 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:35.427     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7237 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:35.743   557   665 D ActivityManager: freezing 3964 com.google.android.gms
+12-27 21:32:37.455     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7240 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:39.486     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7243 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:41.522     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7246 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:43.550     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7249 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:45.582     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7252 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:47.612     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7255 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:49.646     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7258 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:51.679     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7261 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:53.710     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7264 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:55.744     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7267 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:57.784     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7270 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:32:59.814     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7273 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:00.732     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-27 21:33:01.856     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7276 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:03.897     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7279 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:05.284   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:05.285   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:05.286   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:05.287   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:05.287   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:05.288   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:05.290   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:05.290   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:05.291  3672  3716 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-27 21:33:05.292  3672  3728 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4e6698a3-bca3]>Handler" thread_id=66 ]
+12-27 21:33:05.293  1212  2446 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-27 21:33:05.293  1212  2446 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-27 21:33:05.299  3672  3728 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=66 ]
+12-27 21:33:05.942     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7282 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:07.997     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7285 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:10.048     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7288 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:12.091     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7291 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:14.134     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7294 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:16.187     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7297 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:18.231     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7300 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:20.271     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7304 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:22.314     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7307 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:24.363     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7310 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:24.749   557   592 D ActivityManager: sync unfroze 1093 com.android.settings for 10
+12-27 21:33:26.407     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7313 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:28.452     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7316 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:29.275   914   914 I Choreographer: Skipped 1754 frames!  The application may be doing too much work on its main thread.
+12-27 21:33:29.280  1409  1552 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-27 21:33:29.282  1409  1552 I AiAiEcho: EchoTargets: 
+12-27 21:33:29.282  1409  1552 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 21:33:29.282  1409  1552 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:29.282  1409  1552 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:29.282  1409  1552 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-27 21:33:29.282  1409  1552 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-27 21:33:29.282  1409  1552 I AiAiEcho: EchoTargets: 
+12-27 21:33:29.282  1409  1552 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 21:33:29.282  1409  1552 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:29.282  1409  1552 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:29.282  1409  1552 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-27 21:33:29.282  1409  1552 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 21:33:29.282  1409  1552 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 21:33:29.288  1161  1161 D SsBaseTemplateCard: No text view can be set up
+12-27 21:33:29.290  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:29.290  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:29.291  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:29.291  1161  1161 I SsBaseTemplateCard: Secondary card pane is null
+12-27 21:33:30.503     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7319 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:31.376  1436  2014 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-27 21:33:32.548     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7322 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:34.597     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7325 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:35.295   914  1044 D EGL_emulation: app_time_stats: avg=95251.90ms min=95251.90ms max=95251.90ms count=1
+12-27 21:33:35.295   914   914 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 21:33:35.406   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:35.406   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:35.450   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(43)
+12-27 21:33:35.510   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:35.510   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:35.614   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:35.614   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:35.718   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:35.718   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:35.787   914  2639 I HWUI    : Davey! duration=6026ms; Flags=0, FrameTimelineVsyncId=15852, IntendedVsync=849758122126, Vsync=849758122126, InputEventId=0, HandleInputStart=849758392456, AnimationStart=849758393598, PerformTraversalsStart=849758393798, DrawStart=849760896593, FrameDeadline=849774788792, FrameInterval=849758389090, FrameStartTime=16666666, SyncQueued=849761041884, SyncStart=879005227477, IssueDrawCommandsStart=879005294452, SwapBuffers=885026420632, FrameCompleted=885028468658, DequeueBufferDuration=4959, QueueBufferDuration=529549, GpuCompleted=885028287689, SwapBuffersCompleted=885028468658, DisplayPresentTime=0, CommandSubmissionCompleted=885026420632, 
+12-27 21:33:35.822   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:35.822   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:36.021  7172  7194 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,109
+12-27 21:33:36.176   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(38)
+12-27 21:33:36.201  7172  7190 D EGL_emulation: app_time_stats: avg=38307.73ms min=5218.38ms max=71397.09ms count=2
+12-27 21:33:36.342   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:36.345   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:36.446   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:36.446   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:36.650     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7328 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:36.516   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(5)
+12-27 21:33:36.550   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:36.550   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:36.629   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(7)
+12-27 21:33:36.654   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:36.654   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:36.764   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:36.764   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:36.858   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(41)
+12-27 21:33:36.870   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:36.870   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:36.978   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:36.978   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.082   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.082   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.102   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(25)
+12-27 21:33:37.153   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(19)
+12-27 21:33:37.194   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.194   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.243   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(14)
+12-27 21:33:37.298   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.302   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.334   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(10)
+12-27 21:33:37.377  7172  7194 D EGL_emulation: app_time_stats: avg=125.61ms min=106.88ms max=219.09ms count=10
+12-27 21:33:37.410   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.410   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.470   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(14)
+12-27 21:33:37.516   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.516   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.643   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.643   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.763   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.764   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.787   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(11)
+12-27 21:33:37.866   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.867   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:37.975   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:37.976   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.109   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.109   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.173   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(32)
+12-27 21:33:38.221   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.221   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.263   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(13)
+12-27 21:33:38.322   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.322   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.384  7172  7194 I StarRipper: SR open and drawing
+12-27 21:33:38.396  7172  7194 D EGL_emulation: app_time_stats: avg=113.19ms min=105.93ms max=123.36ms count=9
+12-27 21:33:38.445   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.445   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.464   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(6)
+12-27 21:33:38.550   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.550   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.693     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7331 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:38.654   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.654   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.758   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.759   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.862   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.862   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.898   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(8)
+12-27 21:33:38.973   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:38.973   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:38.988   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(3)
+12-27 21:33:39.074   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.074   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:39.178   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.179   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:39.282   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.283   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:39.390   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.390   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:39.494   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.495   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:39.598   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.599   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:39.702   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.703   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:39.806   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.807   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:39.910   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:39.911   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.014   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.015   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.118   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.119   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.222   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.223   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.330   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.331   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.421  7172  7194 D EGL_emulation: app_time_stats: avg=337.40ms min=100.67ms max=1506.14ms count=6
+12-27 21:33:40.477   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.477   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.530   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(18)
+12-27 21:33:40.579   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.580   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.685   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.685   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.686   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(11)
+12-27 21:33:40.786   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.787   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:40.896   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:40.896   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(23)
+12-27 21:33:40.896   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.030   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.030   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.053   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(7)
+12-27 21:33:41.130   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.131   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.241   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.247   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.301   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(6)
+12-27 21:33:41.350   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.352   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.436   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:41.436   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:41.436   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:41.437   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:41.437   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:41.439   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:41.439   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:41.439   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:41.440  3672  3728 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4e6698a3-bca3]>Handler" thread_id=66 ]
+12-27 21:33:41.461  1212  2446 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-27 21:33:41.461  1212  2446 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-27 21:33:41.463  3672  3728 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=66 ]
+12-27 21:33:41.505   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.505  3672  3716 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-27 21:33:41.505   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.578   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(40)
+12-27 21:33:41.597  7172  7194 D EGL_emulation: app_time_stats: avg=195.93ms min=179.16ms max=219.07ms count=6
+12-27 21:33:41.606   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.606   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.669   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(6)
+12-27 21:33:41.710   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.711   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.818   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.818   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:41.925   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:41.926   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.026   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.027   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.056   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(18)
+12-27 21:33:42.130   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.130   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.234   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.235   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.338   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.338   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.439   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(24)
+12-27 21:33:42.443   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.443   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.556   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.556   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.602   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(11)
+12-27 21:33:42.749     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7334 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:42.658   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.658   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.660   557  1714 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+12-27 21:33:42.660   557  1714 I PowerGroup: Powering off display group due to sleep_button (groupId= 0, uid= 1000, millisSinceLastUserActivity=274806, lastUserActivityEvent=other)...
+12-27 21:33:42.660   557  1714 I PowerManagerService: Going to sleep due to sleep_button (uid 1000, screenOffTimeout=2147483647, activityTimeoutWM=-1, maxDimRatio=0.20000005, maxDimDur=7000)...
+12-27 21:33:42.662   914  1051 D KeyguardTransitionRepository: (Internal) Setting current transition info: TransitionInfo(ownerName=FromGoneTransitionInteractor(Sleep transition triggered), from=GONE, to=DOZING, animated)
+12-27 21:33:42.664  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157 
+12-27 21:33:42.665  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-27 21:33:42.668   914   914 D KeyguardViewMediator: KeyguardViewMediator queue processing message: NOTIFY_STARTED_GOING_TO_SLEEP
+12-27 21:33:42.671   914   914 I KeyguardTransitionRepository: STARTED transition: TransitionStep(from=GONE, to=DOZING, value=0.0, transitionState=STARTED, ownerName=FromGoneTransitionInteractor(Sleep transition triggered))
+12-27 21:33:42.698  7172  7194 D EGL_emulation: app_time_stats: avg=183.59ms min=174.22ms max=189.06ms count=6
+12-27 21:33:42.702   359   359 I netd    : tetherGetStats() -> {[]} <0.35ms>
+12-27 21:33:42.703   914   914 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-27 21:33:42.705   557   611 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-27 21:33:42.708   914   914 I KeyguardTransitionRepository: FINISHED transition: TransitionStep(from=GONE, to=DOZING, value=1.0, transitionState=FINISHED, ownerName=FromGoneTransitionInteractor(Sleep transition triggered))
+12-27 21:33:42.708   557   611 E EGL_emulation: tid 611: eglQueryContext(2161): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-27 21:33:42.723  1161  1607 D EGL_emulation: app_time_stats: avg=42226.69ms min=775.53ms max=83677.84ms count=2
+12-27 21:33:42.757   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(5)
+12-27 21:33:42.762   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.763   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:42.866   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:42.866   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.062   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.062   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.065   557   611 I DisplayPowerController2[0]: BrightnessEvent: disp=0, physDisp=local:4619827259835644672, displayState=ON, displayPolicy=OFF, brt=0.39763778, initBrt=0.39763778, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=0, thrmMax=1.0, powerFactor=1.0, wasShortTermModelActive=false, flags=, reason=manual, autoBrightness=false, strategy=InvalidBrightnessStrategy, autoBrightnessMode=default
+12-27 21:33:43.103   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(18)
+12-27 21:33:43.152   557   611 I DisplayPowerController2[0]: Blocking screen off
+12-27 21:33:43.152   397   397 I lights_service_exampl..: main::lights: Lights setting state for id=1 to color ff000000
+12-27 21:33:43.154   557   611 I DisplayPowerController2[0]: Unblocked screen off after 2 ms
+12-27 21:33:43.157   557   611 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP_SLEEPING
+12-27 21:33:43.160   426   531 D AudioFlinger: mixer(0x74262889c8e0) throttle end: throttle time(17)
+12-27 21:33:43.161   557   611 E Surface : freeAllBuffers: 1 buffers were freed while being dequeued!
+12-27 21:33:43.161   557   611 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-27 21:33:43.161   914   914 D CentralSurfaces: !shouldBeKeyguard mStatusBarStateController.isKeyguardRequested() false keyguardForDozing false wakeAndUnlocking false isWakingAndOccluded false
+12-27 21:33:43.161   914   914 D CentralSurfaces: hideKeyguardImpl false
+12-27 21:33:43.167   557   581 V GameManagerService: Game power mode OFF (no games in foreground)
+12-27 21:33:43.169   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.170   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.170   557   611 I DisplayBrightnessStrategySelector: Changing the DisplayBrightnessStrategy from InvalidBrightnessStrategy to ScreenOffBrightnessStrategy for display 0
+12-27 21:33:43.177   557   611 V DisplayPowerController2[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'manual'.
+12-27 21:33:43.178   557   611 I DisplayPowerController2[0]: BrightnessEvent: disp=0, physDisp=local:4619827259835644672, displayState=OFF, displayPolicy=OFF, brt=0.0, initBrt=0.39763778, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=0, thrmMax=1.0, powerFactor=1.0, wasShortTermModelActive=false, flags=, reason=screen_off, autoBrightness=false, strategy=ScreenOffBrightnessStrategy, autoBrightnessMode=default
+12-27 21:33:43.182   430   430 D SurfaceFlinger: Setting power mode 0 on display 4619827259835644672
+12-27 21:33:43.183   557   583 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-27 21:33:43.185   430   430 D SurfaceFlinger: Finished setting power mode 0 on display 4619827259835644672
+12-27 21:33:43.186   557   583 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: false
+12-27 21:33:43.186   557   679 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-27 21:33:43.186   557   679 I InputReader: Disabling virtio_input_multi_touch_1 (device 12) because the associated viewport is not active
+12-27 21:33:43.186   557   679 I InputReader: Device reconfigured: id=12, name='virtio_input_multi_touch_1', size 32768x32768, orientation Rotation0, mode DISABLED, display id 0
+12-27 21:33:43.186   557   679 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.187   557   679 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:43.188   557   581 W SurfaceControl: Invalid layer stack -1
+12-27 21:33:43.188   557   581 I DisplayDevice: [0] Layerstack set to -1 for local:4619827259835644672
+12-27 21:33:43.188   557   611 D BrightnessThermalClamper: Thermal status observer already started
+12-27 21:33:43.189   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:43.190   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:43.191  1212  1212 I NearbyDiscovery: FastPairDisplayObserver: STATE_ON -> STATE_OFF [CONTEXT service_id=265 ]
+12-27 21:33:43.199   914  1034 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_1
+12-27 21:33:43.199   557   611 D BrightnessThermalClamper: Thermal status observer already started
+12-27 21:33:43.199   557   611 I PowerGroup: Sleeping power group (groupId=0, uid=1000, reason=timeout)...
+12-27 21:33:43.199   557   611 I PowerManagerService: Sleeping (uid 1000)...
+12-27 21:33:43.201   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:43.203  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:179 Scan: in shim layer stopped
+12-27 21:33:43.203  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:361 SetScanParameters: in shim layer
+12-27 21:33:43.203  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:179 Scan: in shim layer started
+12-27 21:33:43.203  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:244 unregister_client: Client unregistered
+12-27 21:33:43.203  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:248 unregister_client: Cancelled address rotation alarm
+12-27 21:33:43.204  1060  1201 I bluetooth: system/gd/hci/le_scanning_manager.cc:636 stop_scan: Scanning already stopped, return!
+12-27 21:33:43.204  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:226 register_client: Scheduled address rotation for first client registered
+12-27 21:33:43.204  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:229 register_client: Client registered
+12-27 21:33:43.206   914   914 D KeyguardViewMediator: KeyguardViewMediator queue processing message: NOTIFY_FINISHED_GOING_TO_SLEEP
+12-27 21:33:43.209   914   914 D CentralSurfaces: !shouldBeKeyguard mStatusBarStateController.isKeyguardRequested() false keyguardForDozing false wakeAndUnlocking false isWakingAndOccluded false
+12-27 21:33:43.209   914   914 D CentralSurfaces: hideKeyguardImpl false
+12-27 21:33:43.210  1212  2650 I NearbyDiscovery: OffloadFastPairScanner: eventType=SCREEN_OFF_FROM_DISPLAY_OBSERVER, isInternalReq=false, isOffloadScanning=false, isOffloadScanningAllowed=false [CONTEXT service_id=265 ]
+12-27 21:33:43.211   914   914 D DisplayRepository: combining enabled=[0], connectedExternalDisplayIds=[], ignored=[]
+12-27 21:33:43.211  1212  2650 I NearbyDiscovery: FastPairScanner: isScreenOn=false, isLocationEnabled=true, disableLocationRequirement=true, isDiscoveryScanningEnabled=true, during24GhzWifiWarmingUpPeriod=false [CONTEXT service_id=265 ]
+12-27 21:33:43.211  1212  2650 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:33:43.215  1212  2650 I NearbyDiscovery: FastPairScanner: eventType=SCREEN_OFF_FROM_DISPLAY_OBSERVER, intReq=false, scanning=true, scanAllowed=false, bleEnabled=true, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-27 21:33:43.215  1212  2650 I NearbyDiscovery: FastPairScanner: Stopping scan, scan-mode=balanced [CONTEXT service_id=265 ]
+12-27 21:33:43.215  1212  2650 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:33:43.220  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:179 Scan: in shim layer stopped
+12-27 21:33:43.221  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:244 unregister_client: Client unregistered
+12-27 21:33:43.221  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:248 unregister_client: Cancelled address rotation alarm
+12-27 21:33:43.221   557   557 I PowerManagerService: onFlip(): Face up.
+12-27 21:33:43.222  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:215 ScanFilterParamSetup: in shim layer
+12-27 21:33:43.223  1321  7342 I DeviceStatusMonitor: DeviceStatusMonitor.handleBroadcast():123 onReceive() : Action = android.intent.action.SCREEN_OFF
+12-27 21:33:43.223  1161  1161 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-27 21:33:43.223  1161  1161 D StateManager: 	at com.android.launcher3.Launcher.onScreenOnChanged(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:20)
+12-27 21:33:43.223  1161  1161 D StateManager: 	at com.android.launcher3.a0.onScreenOnChanged(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:3)
+12-27 21:33:43.223  1161  1161 D StateManager: 	at com.android.launcher3.util.ScreenOnTracker.b(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:3)
+12-27 21:33:43.223  1321  7342 I DeviceStatusMonitor: DeviceStatusMonitor.updateCountryInfo():139 updateCountryInfo(), notifyAnyway = false
+12-27 21:33:43.223  1321  1321 I InputBundle: InputBundle.consumeEvent():880 Skip consuming an event as imeStatus is 0
+12-27 21:33:43.227  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:215 ScanFilterParamSetup: in shim layer
+12-27 21:33:43.229  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-27 21:33:43.229  1321  1321 W ModuleManager: ModuleManager.loadModule():473 Module gqr is not available
+12-27 21:33:43.231   914   914 I vol.VolumeDialogImpl: mDialog.dismiss() reason: screen_off from: com.android.systemui.volume.VolumeDialogImpl$7.onScreenOff:4
+12-27 21:33:43.233  1436  1990 I A       : Disconnecting from SysUi, flag disabled [IVR-C]
+12-27 21:33:43.234  1060  1431 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:173 Unregister: in shim layer, scanner_id:1
+12-27 21:33:43.234  1436  1990 I A       : Disconnecting from SysUi, eligibilityNotifier absent [IVR-C]
+12-27 21:33:43.234  1436  1990 I A       : Disconnecting from SysUi, VM not enabled [IVR-C]
+12-27 21:33:43.234  1436  1990 I A       : Disconnecting from SysUi, LSPR/AOL not enabled and screen is locked [IVR-C]
+12-27 21:33:43.234  1436  1990 I A       : No binding to unbind [IVR-C]
+12-27 21:33:43.234  1436  1990 I A       : Disconnected from SysUi [IVR-C]
+12-27 21:33:43.234  1436  1804 I A       : (REDACTED) stopListening(%s, %s)
+12-27 21:33:43.236  1436  1990 I A       : (REDACTED) stopListening(%s, %s)
+12-27 21:33:43.237   557   867 I MR2ServiceImpl: Updating composite discovery preference | preference: RouteDiscoveryRequest{ preferredFeatures={}, activeScan=false }, active routers: []
+12-27 21:33:43.237  1436  1990 I A       : Ignoring as mutex already locked
+12-27 21:33:43.240  1436  1990 I Ma-fcf  : (REDACTED) #FCF: Demo mode check status : %s
+12-27 21:33:43.244  1212  2650 I NearbyDiscovery: FastPairHandler: Received action android.intent.action.SCREEN_OFF [CONTEXT service_id=265 ]
+12-27 21:33:43.245  1212  2650 I NearbyDiscovery: OffloadFastPairScanner: eventType=SCREEN_OFF, isInternalReq=false, isOffloadScanning=false, isOffloadScanningAllowed=false [CONTEXT service_id=265 ]
+12-27 21:33:43.245  1212  2650 I NearbyDiscovery: FastPairScanner: isScreenOn=false, isLocationEnabled=true, disableLocationRequirement=true, isDiscoveryScanningEnabled=true, during24GhzWifiWarmingUpPeriod=false [CONTEXT service_id=265 ]
+12-27 21:33:43.245  1212  2650 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:33:43.245  1212  2650 I NearbyDiscovery: FastPairScanner: eventType=SCREEN_OFF, intReq=false, scanning=false, scanAllowed=false, bleEnabled=true, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-27 21:33:43.246  1212  2650 I NearbyDiscovery: FastPairController: onSystemStateChanged: skip due to flag disabled [CONTEXT service_id=265 ]
+12-27 21:33:43.248  1436  1804 I Ma-fcf  : (REDACTED) #FCF: Managed profile check status : %s
+12-27 21:33:43.248  1436  1804 I Ma-fcf-tngMaStatus: (REDACTED) #FCF evaluate: %s
+12-27 21:33:43.250  1436  1804 I Ma-fcf-tngMaStatus: (REDACTED) TngMaStatusChecker#evaluateInternal completed in %s millis
+12-27 21:33:43.250  1212  2004 I NearbySharing: Screen is locked [CONTEXT service_id=194 ]
+12-27 21:33:43.250  1212  2004 I NearbySharing: Stopping scanning because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:33:43.251  1212  2004 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-27 21:33:43.251  1212  2004 I NearbySharing: Stopping advertising because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:33:43.251  1212  2004 I NearbySharing: Stopping FastInitiation scanning because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:33:43.255  1212  2004 I NearbySharing: Fast Initiation Scanning has stopped [CONTEXT service_id=194 ]
+12-27 21:33:43.255  1212  2144 I ActivityScheduler: nextTriggerTime: 9223372036854775806, in 9223372036853882818ms, detectorType: 32, SLEEP alarmWindowMillis: 1152921504606846975
+12-27 21:33:43.256  1436  1990 I Ma-fcf-RobinAvailabilityChecker: User not OptedIn. Skipping Eligibility Checks.
+12-27 21:33:43.256  1436  1990 I Ma-fcf-headphone-integration: Headphone voice queries disabled: HEADPHONE_VOICE_QUERIES flag not enabled
+12-27 21:33:43.256  1436  1990 I Ma-fcf-headphone-integration: Headphone notification anouncement disabled: ENABLE_NOTIFICATION_ANNOUNCEMENT flag not enabled
+12-27 21:33:43.256  1436  1990 I Ma-fcf  : (REDACTED) #FCF: Assistant primary locale : %s
+12-27 21:33:43.256  1436  1990 I Ma-fcf  : (REDACTED) #FCF: Assistant Primary locale check status : %s
+12-27 21:33:43.256  1436  1990 I Ma-fcf  : (REDACTED) FCF System FeatureName to check: %s
+12-27 21:33:43.256  1436  1990 I Ma-fcf  : (REDACTED) FCF: Device model check status : %s
+12-27 21:33:43.256  1212  2004 I NearbySharing: Dismissing HUN as there's no device nearby. [CONTEXT service_id=194 ]
+12-27 21:33:43.257  1212  2144 I ActivityScheduler: nextTriggerTime: 793996, in -98994ms, detectorType: 39, FULL_TYPE alarmWindowMillis: 22500
+12-27 21:33:43.270   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.270   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.300   557   592 D ActivityManager: sync unfroze 1344 com.google.android.apps.wellbeing for 3
+12-27 21:33:43.314  1344  1344 W TimedProcessReaper: Memory state is: 300
+12-27 21:33:43.336  7172  7172 I AndroidInput: sensor listener tear down
+12-27 21:33:43.338  7172  7194 I StarRipper: SR before mode=TITLE page=NONE
+12-27 21:33:43.339  7172  7194 I AndroidGraphics: paused
+12-27 21:33:43.351  7172  7172 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-27 21:33:43.359   557   583 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1080 x 2400, modeId 1, renderFrameRate 60.000004, defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1080, height=2400, fps=60.000004, vsync=60.000004, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 420, 420.0 x 420.0 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 128 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(492, 0 - 610, 128), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={M 507,64 a 33,33 0 1 0 66,0 33,33 0 1 0 -66,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state OFF, committedState OFF, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=28, center=Point(28, 28)}, RoundedCorner{position=TopRight, radius=28, center=Point(1052, 28)}, RoundedCorner{position=BottomRight, radius=28, center=Point(1052, 2372)}, RoundedCorner{position=BottomLeft, radius=28, center=Point(28, 2372)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 21:33:43.374   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.374   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.475   426   531 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-27 21:33:43.478   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.478   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.582   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.582   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.686   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.686   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.790   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.790   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.894   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.894   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:43.998   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:43.998   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.102   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.102   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.157   557   580 V WindowManager: Sent Transition (#66) createdAt=12-27 21:33:44.157 via request=TransitionRequestInfo { type = SLEEP, triggerTask = null, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 66 }
+12-27 21:33:44.157   557   580 V WindowManager:     startWCT=null
+12-27 21:33:44.157   557   580 V WindowManager:     info={id=66 t=SLEEP f=0x0 trk=0 r=[] c=[]}
+12-27 21:33:44.157   914   969 V WindowManagerShell: Transition requested (#66): android.os.BinderProxy@57a9c9e TransitionRequestInfo { type = SLEEP, triggerTask = null, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 66 }
+12-27 21:33:44.158   914  2207 V WindowManagerShell: onTransitionReady(transaction=2392296785492)
+12-27 21:33:44.159   557  1778 W Transition: Transition already started id=66 state=2
+12-27 21:33:44.159   557  1780 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:33:44.159   914   969 V WindowManagerShell: onTransitionReady (#66) android.os.BinderProxy@57a9c9e: {id=66 t=SLEEP f=0x0 trk=0 r=[] c=[]}
+12-27 21:33:44.159   914   969 V WindowManagerShell: No transition roots in (#66) android.os.BinderProxy@57a9c9e@0 so abort
+12-27 21:33:44.159   914   969 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#66) android.os.BinderProxy@57a9c9e@0
+12-27 21:33:44.160   557   580 V WindowManager: Finish Transition (#66): created at 12-27 21:33:44.157 collect-started=0.051ms request-sent=0.099ms started=0.243ms ready=0.242ms sent=0.326ms finished=2.761ms
+12-27 21:33:44.160   914   969 V WindowManagerShell: Track 0 became idle
+12-27 21:33:44.160   914   969 V WindowManagerShell: All active transition animations finished
+12-27 21:33:44.206   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.206   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.310   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.310   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.414   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.414   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.518   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.518   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.622   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.622   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.726   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.726   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.767   557   665 D ActivityManager: freezing 1093 com.android.settings
+12-27 21:33:44.830   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.830   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:44.934   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:44.934   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.038   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.038   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.142   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.142   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.246   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.246   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.350   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.350   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.454   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.454   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.558   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.558   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.662   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.662   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.724   557  1778 I PowerGroup: Waking up power group from Asleep (groupId=0, uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:33:45.725   557  1778 I PowerManagerService: Waking up from Asleep (uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:33:45.726   557   611 I DisplayPowerController2[0]: Blocking screen on until initial contents have been drawn.
+12-27 21:33:45.727   557   611 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP
+12-27 21:33:45.728   914   914 D KeyguardViewMediator: KeyguardViewMediator queue processing message: NOTIFY_STARTED_WAKING_UP
+12-27 21:33:45.728   914   969 V WindowManagerShell: Transition requested (#67): android.os.BinderProxy@121037f TransitionRequestInfo { type = WAKE, triggerTask = null, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 67 }
+12-27 21:33:45.730   914   914 D CentralSurfaces: mShouldDelayWakeUpAnimation CLEARED
+12-27 21:33:45.731   914   914 D CentralSurfaces: !shouldBeKeyguard mStatusBarStateController.isKeyguardRequested() false keyguardForDozing false wakeAndUnlocking false isWakingAndOccluded false
+12-27 21:33:45.731   914   914 D CentralSurfaces: hideKeyguardImpl false
+12-27 21:33:45.733   557   611 I DisplayBrightnessStrategySelector: Changing the DisplayBrightnessStrategy from ScreenOffBrightnessStrategy to InvalidBrightnessStrategy for display 0
+12-27 21:33:45.733  7172  7172 I AndroidInput: sensor listener setup
+12-27 21:33:45.733   557   611 V DisplayPowerController2[0]: Brightness [0.39763778] reason changing to: 'manual', previous reason: 'screen_off'.
+12-27 21:33:45.733   557   611 I DisplayPowerController2[0]: BrightnessEvent: disp=0, physDisp=local:4619827259835644672, displayState=ON, displayPolicy=BRIGHT, brt=0.39763778, initBrt=0.0, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=0, thrmMax=1.0, powerFactor=1.0, wasShortTermModelActive=false, flags=, reason=manual, autoBrightness=false, strategy=InvalidBrightnessStrategy, autoBrightnessMode=default
+12-27 21:33:45.736   557   581 V GameManagerService: Game power mode ON (first game in foreground)
+12-27 21:33:45.736   557   581 V GameManagerService: setDefaultFrameRateOverride : 10209 , 60.0
+12-27 21:33:45.737  1409  1552 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-27 21:33:45.737  1409  1552 I AiAiEcho: EchoTargets: 
+12-27 21:33:45.737  1409  1552 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 21:33:45.737  1409  1552 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:45.737  1409  1552 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:45.737  1409  1552 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-27 21:33:45.737  1409  1552 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-27 21:33:45.737  1409  1552 I AiAiEcho: EchoTargets: 
+12-27 21:33:45.737  1409  1552 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 21:33:45.737  1409  1552 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:45.737  1409  1552 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:45.737  1409  1552 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-27 21:33:45.737  1409  1552 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 21:33:45.737  1409  1552 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 21:33:45.738   557   611 I DisplayPowerController2[0]: Unblocked screen on after 12 ms
+12-27 21:33:45.740  1321  7354 I DeviceStatusMonitor: DeviceStatusMonitor.handleBroadcast():123 onReceive() : Action = android.intent.action.SCREEN_ON
+12-27 21:33:45.741  1161  1161 D SsBaseTemplateCard: No text view can be set up
+12-27 21:33:45.741   359   359 I netd    : tetherGetStats() -> {[]} <0.75ms>
+12-27 21:33:45.741  1321  7354 I DeviceStatusMonitor: DeviceStatusMonitor.updateCountryInfo():139 updateCountryInfo(), notifyAnyway = false
+12-27 21:33:45.742   557   583 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-27 21:33:45.743   557   583 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-27 21:33:45.743   557   611 D BrightnessThermalClamper: Thermal status observer already started
+12-27 21:33:45.743   557   679 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-27 21:33:45.743   557   679 I InputReader: Device reconfigured: id=12, name='virtio_input_multi_touch_1', size 1080x2400, orientation Rotation0, mode DIRECT, display id 0
+12-27 21:33:45.743   557   679 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.743   557   679 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.744   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.744   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.744   557   584 I DisplayDevice: [0] Layerstack set to 0 for local:4619827259835644672
+12-27 21:33:45.744   430   430 D SurfaceFlinger: Setting power mode 2 on display 4619827259835644672
+12-27 21:33:45.745   557   679 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.745   557   679 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.745   557   679 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.745   557   679 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.745   557   679 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.745   557   679 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.745   557   679 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.745   557   679 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:33:45.746   430   430 D SurfaceFlinger: Finished setting power mode 2 on display 4619827259835644672
+12-27 21:33:45.747  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:45.747  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:45.747  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:45.747  1161  1161 I SsBaseTemplateCard: Secondary card pane is null
+12-27 21:33:45.747   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.747   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.748   557   611 D BrightnessThermalClamper: Thermal status observer already started
+12-27 21:33:45.749  1212  1212 I NearbyDiscovery: FastPairDisplayObserver: STATE_OFF -> STATE_ON [CONTEXT service_id=265 ]
+12-27 21:33:45.749   557   867 I MR2ServiceImpl: Updating composite discovery preference | preference: RouteDiscoveryRequest{ preferredFeatures={}, activeScan=false }, active routers: []
+12-27 21:33:45.749  1436  1804 I A       : Disconnecting from SysUi, flag disabled [IVR-C]
+12-27 21:33:45.750   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.750   397   397 I lights_service_exampl..: main::lights: Lights setting state for id=1 to color ff666666
+12-27 21:33:45.750   557   583 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.750  1212  2650 I NearbyDiscovery: OffloadFastPairScanner: eventType=SCREEN_ON_FROM_DISPLAY_OBSERVER, isInternalReq=false, isOffloadScanning=false, isOffloadScanningAllowed=false [CONTEXT service_id=265 ]
+12-27 21:33:45.751  1436  1804 I A       : Disconnecting from SysUi, eligibilityNotifier absent [IVR-C]
+12-27 21:33:45.751  1436  1804 I A       : Disconnecting from SysUi, VM not enabled [IVR-C]
+12-27 21:33:45.752  1212  2650 I NearbyDiscovery: FastPairScanner: isScreenOn=true, isLocationEnabled=true, disableLocationRequirement=true, isDiscoveryScanningEnabled=true, during24GhzWifiWarmingUpPeriod=false [CONTEXT service_id=265 ]
+12-27 21:33:45.752  1436  1804 I A       : No binding to unbind [IVR-C]
+12-27 21:33:45.753  1436  1804 I A       : Disconnected from SysUi [IVR-C]
+12-27 21:33:45.752  1212  2650 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:33:45.757  1212  2650 I NearbyDiscovery: FastPairScanner: eventType=SCREEN_ON_FROM_DISPLAY_OBSERVER, intReq=false, scanning=false, scanAllowed=true, bleEnabled=true, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-27 21:33:45.758   430   430 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 21:33:45.760   914   914 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 21:33:45.763   914  1044 D EGL_emulation: app_time_stats: avg=277846.22ms min=277846.22ms max=277846.22ms count=1
+12-27 21:33:45.763  1212  2650 W NearbyDiscovery: SPOT API unavailable. [CONTEXT service_id=265 ]
+12-27 21:33:45.763  1212  2650 I NearbyDiscovery: FastPairScanner: isScreenOn=true, isLocationEnabled=true, disableLocationRequirement=true, isDiscoveryScanningEnabled=true, during24GhzWifiWarmingUpPeriod=false [CONTEXT service_id=265 ]
+12-27 21:33:45.763  1212  2650 I NearbyDiscovery: FastPairScanner: Start scanning internally, scan-mode=low-latency [CONTEXT service_id=265 ]
+12-27 21:33:45.763  1212  2650 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:33:45.764  1060  1431 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:166 RegisterScanner: in shim layer
+12-27 21:33:45.766  1212  2446 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=1 mScannerId=0
+12-27 21:33:45.769  7172  7194 E libEGL  : call to OpenGL ES API with no current context (logged once per thread)
+12-27 21:33:45.770   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.770   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.780   914  1047 D KeyguardTransitionRepository: (Internal) Setting current transition info: TransitionInfo(ownerName=FromDozingTransitionInteractor, from=DOZING, to=GONE, animated)
+12-27 21:33:45.787   914   969 D ShellSplitScreen: onFinishedWakingUp
+12-27 21:33:45.791   914  1044 D EGL_emulation: app_time_stats: avg=277808.38ms min=277808.38ms max=277808.38ms count=1
+12-27 21:33:45.795  1161  1607 D EGL_emulation: app_time_stats: avg=3072.22ms min=3072.22ms max=3072.22ms count=1
+12-27 21:33:45.797   914  1034 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_1
+12-27 21:33:45.799  1212  2181 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-27 21:33:45.799  1212  2181 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-27 21:33:45.805   557  1122 D WifiNl80211Manager: Scan result ready event
+12-27 21:33:45.805   557  1122 D WifiNative: Scan result ready event
+12-27 21:33:45.809   557   824 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-27 21:33:45.815   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.815   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.815   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.815   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.815   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.816  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:279 ScanFilterEnable: in shim layer
+12-27 21:33:45.820  3672  3728 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4e6698a3-bca3]>Handler" thread_id=66 ]
+12-27 21:33:45.820   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.820   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.820   557   831 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 21:33:45.822  3672  3716 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-27 21:33:45.823  1212  2003 I NearbySharing: Screen is unlocked [CONTEXT service_id=194 ]
+12-27 21:33:45.824  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:254 ScanFilterAdd: in shim layer
+12-27 21:33:45.824  1212  2650 I NearbyDiscovery: FastPairScanner: Starting LOW_LATENCY_SCANNING scan for 6 seconds [CONTEXT service_id=265 ]
+12-27 21:33:45.824  1212  2650 I NearbyDiscovery: FastPairHandler: Received action android.intent.action.SCREEN_ON [CONTEXT service_id=265 ]
+12-27 21:33:45.824  1212  2650 I NearbyDiscovery: OffloadFastPairScanner: eventType=SCREEN_ON, isInternalReq=false, isOffloadScanning=false, isOffloadScanningAllowed=false [CONTEXT service_id=265 ]
+12-27 21:33:45.824  1212  2650 I NearbyDiscovery: FastPairScanner: isScreenOn=true, isLocationEnabled=true, disableLocationRequirement=true, isDiscoveryScanningEnabled=true, during24GhzWifiWarmingUpPeriod=false [CONTEXT service_id=265 ]
+12-27 21:33:45.824  1212  2650 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:33:45.824  1212  2650 I NearbyDiscovery: FastPairScanner: eventType=SCREEN_ON, intReq=false, scanning=true, scanAllowed=true, bleEnabled=true, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-27 21:33:45.824  1212  2650 I NearbyDiscovery: FastPairController: onSystemStateChanged: skip due to flag disabled [CONTEXT service_id=265 ]
+12-27 21:33:45.824  1212  2650 I NearbyDiscovery: FastPairHandler: Received action android.intent.action.USER_PRESENT [CONTEXT service_id=265 ]
+12-27 21:33:45.824  1212  2650 I NearbyDiscovery: FastPairController: onSystemStateChanged: skip due to flag disabled [CONTEXT service_id=265 ]
+12-27 21:33:45.827  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:215 ScanFilterParamSetup: in shim layer
+12-27 21:33:45.827  1060  1201 I bluetooth: system/gd/hci/le_scanning_manager.cc:1439 on_advertising_filter_complete: Got a Command complete LE_ADV_FILTER(0xfd57), status UNKNOWN_CONNECTION(0x02)
+12-27 21:33:45.827  1212  2003 I NearbySharing: Uwb feature is off. [CONTEXT service_id=194 ]
+12-27 21:33:45.827  1212  2003 I NearbySharing: Uwb feature is off. [CONTEXT service_id=194 ]
+12-27 21:33:45.828   914   914 I KeyguardTransitionRepository: STARTED transition: TransitionStep(from=DOZING, to=GONE, value=0.0, transitionState=STARTED, ownerName=FromDozingTransitionInteractor)
+12-27 21:33:45.829   914   914 D DisplayRepository: combining enabled=[0], connectedExternalDisplayIds=[], ignored=[]
+12-27 21:33:45.829   914   914 I KeyguardTransitionRepository: FINISHED transition: TransitionStep(from=DOZING, to=GONE, value=1.0, transitionState=FINISHED, ownerName=FromDozingTransitionInteractor)
+12-27 21:33:45.829   914   914 D DisplayRepository: combining enabled=[0], connectedExternalDisplayIds=[], ignored=[]
+12-27 21:33:45.837   914  1051 D ResourceTrimmer: Sending TRIM_MEMORY_UI_HIDDEN.
+12-27 21:33:45.837   557  1714 D FaceProvider/virtual: Starting watchdog for face
+12-27 21:33:45.837  1409  1552 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-27 21:33:45.837  1409  1552 I AiAiEcho: EchoTargets: 
+12-27 21:33:45.837  1409  1552 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 21:33:45.837  1409  1552 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:45.838  1409  1552 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:45.838  1409  1552 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-27 21:33:45.838  1409  1552 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-27 21:33:45.838  1409  1552 I AiAiEcho: EchoTargets: 
+12-27 21:33:45.838  1409  1552 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 21:33:45.838  1409  1552 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:45.838  1409  1552 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:45.838  1409  1552 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-27 21:33:45.838  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:254 ScanFilterAdd: in shim layer
+12-27 21:33:45.838  1409  1552 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 21:33:45.838   914   914 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 21:33:45.838  1409  1552 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 21:33:45.844  1060  1201 I bluetooth: system/gd/hci/le_scanning_manager.cc:1439 on_advertising_filter_complete: Got a Command complete LE_ADV_FILTER(0xfd57), status UNKNOWN_CONNECTION(0x02)
+12-27 21:33:45.844  1161  1161 D SsBaseTemplateCard: No text view can be set up
+12-27 21:33:45.844  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:45.844  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:45.844  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:45.844  1161  1161 I SsBaseTemplateCard: Secondary card pane is null
+12-27 21:33:45.845  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:215 ScanFilterParamSetup: in shim layer
+12-27 21:33:45.845  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:179 Scan: in shim layer started
+12-27 21:33:45.845  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:179 Scan: in shim layer stopped
+12-27 21:33:45.846  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:361 SetScanParameters: in shim layer
+12-27 21:33:45.846  1060  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:179 Scan: in shim layer started
+12-27 21:33:45.847  1060  1201 I bluetooth: system/gd/hci/le_scanning_manager.cc:636 stop_scan: Scanning already stopped, return!
+12-27 21:33:45.847  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:226 register_client: Scheduled address rotation for first client registered
+12-27 21:33:45.847  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:229 register_client: Client registered
+12-27 21:33:45.847  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:244 unregister_client: Client unregistered
+12-27 21:33:45.847  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:248 unregister_client: Cancelled address rotation alarm
+12-27 21:33:45.847  1060  1201 I bluetooth: system/gd/hci/le_scanning_manager.cc:636 stop_scan: Scanning already stopped, return!
+12-27 21:33:45.847  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:226 register_client: Scheduled address rotation for first client registered
+12-27 21:33:45.847  1060  1201 I bluetooth: system/gd/hci/le_address_manager.cc:229 register_client: Client registered
+12-27 21:33:45.848  3672  3728 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=66 ]
+12-27 21:33:45.855  1212  2003 I NearbySharing: Stopping scanning because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:33:45.856   914  1044 D EGL_emulation: app_time_stats: avg=5020.62ms min=1.24ms max=10040.01ms count=2
+12-27 21:33:45.858  1212  2003 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-27 21:33:45.861  1212  2003 I NearbySharing: Stopping advertising because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:33:45.861  1212  2003 I NearbySharing: Stopping FastInitiation scanning because visibility is hidden. [CONTEXT service_id=194 ]
+12-27 21:33:45.863   557  1714 D ActivityManager: sync unfroze 3964 com.google.android.gms for 6
+12-27 21:33:45.875  1212  2003 I NearbySharing: Fast Initiation Scanning has stopped [CONTEXT service_id=194 ]
+12-27 21:33:45.878   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.879   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:45.895  1212  2003 I NearbySharing: Dismissing HUN as there's no device nearby. [CONTEXT service_id=194 ]
+12-27 21:33:45.897  1212  2004 I Nearby  : Beginning attempt #1 for RestoreDeviceName... [CONTEXT service_id=49 ]
+12-27 21:33:45.903  1212  2004 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore default scan mode.
+12-27 21:33:45.906  1212  2004 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore device name
+12-27 21:33:45.908  1212  1212 I RCNIntentOperation: RCN is disabled on this network.
+12-27 21:33:45.911  3964  3964 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 21:33:45.911  3964  3964 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 21:33:45.920  3964  3964 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:33:45.920  3964  3964 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:33:45.982   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:45.983   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+--------- beginning of crash
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: FATAL EXCEPTION: GLThread 47
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: Process: com.uruj.starripper.debug, PID: 7172
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: java.lang.IllegalStateException: shader particle/particle: 
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.gfx.Gl.shader(Gl.kt:31)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.gfx.Particles.<init>(Particles.kt:47)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.gfx.Renderer.<init>(Renderer.kt:32)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.StarRipper.rebuildGraphics(StarRipper.kt:165)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.StarRipper.resume(StarRipper.kt:560)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.resume$lambda$0(MainActivity.kt:147)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.$r8$lambda$CXfF4Xt5_dQYfN_LbD11odXjMAw(Unknown Source:0)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.blind(MainActivity.kt:151)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.resume(MainActivity.kt:147)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at com.badlogic.gdx.backends.android.AndroidGraphics.onDrawFrame(AndroidGraphics.java:487)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1573)
+12-27 21:33:46.013  7172  7194 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+12-27 21:33:46.023   557  7372 I DropBoxManagerService: add tag=data_app_crash isTagEnabled=true flags=0x2
+12-27 21:33:46.028   557  1122 W ActivityTaskManager:   Force finishing activity com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity
+12-27 21:33:46.031  1161  1161 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=7, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity }
+12-27 21:33:46.032  7172  7194 I Process : Sending signal. PID: 7172 SIG: 9
+12-27 21:33:46.034   557   581 V GameManagerService: Game power mode OFF (first non-game in foreground)
+12-27 21:33:46.041   557  1121 I WindowManager: WIN DEATH: Window{801cdd u0 com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity}
+12-27 21:33:46.041   557  1787 I ImeTracker: com.uruj.starripper.debug:ac41b5d3: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-27 21:33:46.041   557  1787 I ImeTracker: com.uruj.starripper.debug:ac41b5d3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 21:33:46.041   557   644 I ActivityManager: Process com.uruj.starripper.debug (pid 7172) has died: fg  TOP 
+12-27 21:33:46.042   557  1121 W InputManager-JNI: Input channel object '801cdd com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity (client)' was disposed without first being removed with the input manager!
+12-27 21:33:46.042   426  7127 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-27 21:33:46.043   439   439 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-27 21:33:46.043   557   644 D CompatChangeReporter: Compat change id reported: 151861875; UID 10209; state: ENABLED
+12-27 21:33:46.044   557   594 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_7172
+12-27 21:33:46.044   360   360 I Zygote  : Process 7172 exited due to signal 9 (Killed)
+12-27 21:33:46.044   557   581 D DisplayManagerService: Drop pending events for gone uid 10209
+12-27 21:33:46.047   557   583 W ActivityManager: setHasOverlayUi called on unknown pid: 7172
+12-27 21:33:46.048   557   644 I AppWidgetServiceImpl: startListening() 0
+12-27 21:33:46.049  1161  1161 D StatsLog: LAUNCHER_ONRESUME
+12-27 21:33:46.050   914   969 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=264
+12-27 21:33:46.050  1161  1192 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-27 21:33:46.050   557  1469 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-27 21:33:46.051  1161  1979 D OneSearchSuggestProvider: 	... 8 more
+12-27 21:33:46.054  1161  1979 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=i1{delegate=f{logId=17, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=l2.Z@5b580e6
+12-27 21:33:46.061   557  1786 D ActivityManager: sync unfroze 1512 com.google.android.googlequicksearchbox:search for 6
+12-27 21:33:46.062  1161  1161 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+12-27 21:33:46.063   557  1786 W ProcessStats: Tracking association SourceState{502f9a1 com.google.android.apps.nexuslauncher/10179 BTop #7641} whose proc state 2 is better than process ProcessState{b078f56 com.google.android.googlequicksearchbox:search/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (21 skipped)
+12-27 21:33:46.067  1409  1552 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-27 21:33:46.067  1409  1552 I AiAiEcho: EchoTargets: 
+12-27 21:33:46.067  1409  1552 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 21:33:46.067  1409  1552 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:46.067  1409  1552 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-27 21:33:46.067  1409  1552 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-27 21:33:46.067  1409  1552 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 21:33:46.068  1161  1161 D BaseDepthController: setSurface:
+12-27 21:33:46.068  1161  1161 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-27 21:33:46.068  1161  1161 D BaseDepthController: 	mSurface: Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)/@0xc86a6f3
+12-27 21:33:46.073  1512  1512 I A       : (REDACTED) Created gRPC endpoint for service %s
+12-27 21:33:46.084  1161  1161 I TopTaskTracker: onTaskRemoved: taskId=10
+12-27 21:33:46.084  1161  1161 I TopTaskTracker: onTaskRemoved: taskId=10
+12-27 21:33:46.084  1161  1161 D SsBaseTemplateCard: No text view can be set up
+12-27 21:33:46.084  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:46.085  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:46.085  1161  1161 D SsBaseTemplateCard: Passed-in item info is null
+12-27 21:33:46.085  1161  1161 I SsBaseTemplateCard: Secondary card pane is null
+12-27 21:33:46.087   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:46.087   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:46.087   914  3219 V WindowManagerShell: onTransitionReady(transaction=2392296785511)
+12-27 21:33:46.088   557   580 V WindowManager: Sent Transition (#67) createdAt=12-27 21:33:45.727 via request=TransitionRequestInfo { type = WAKE, triggerTask = null, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 67 }
+12-27 21:33:46.089   557   580 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-27 21:33:46.089   557   580 V WindowManager:     info={id=67 t=WAKE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-27 21:33:46.089   557   580 V WindowManager:         {WCT{RemoteToken{6e18718 Task{5ac3bfb #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP p=WCT{RemoteToken{9c00571 DefaultTaskDisplayArea@141346048}} leash=Surface(name=Task=1)/@0x275be7f sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1},
+12-27 21:33:46.089   557   580 V WindowManager:         {WCT{RemoteToken{9c00571 DefaultTaskDisplayArea@141346048}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=DefaultTaskDisplayArea)/@0x691639e sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0},
+12-27 21:33:46.089   557   580 V WindowManager:         {null m=TO_FRONT f=IS_WALLPAPER|IS_OCCLUDED leash=Surface(name=WallpaperWindowToken{641775f token=android.os.Binder@286f3fe})/@0xfda3fdf sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0}
+12-27 21:33:46.089   557   580 V WindowManager:     ]}
+12-27 21:33:46.092   914   969 V WindowManagerShell: onTransitionReady (#67) android.os.BinderProxy@121037f: {id=67 t=WAKE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@bf34013} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5ca4250} leash=Surface(name=Task=1)/@0xa0de377 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@132cc49} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=DefaultTaskDisplayArea)/@0x8424be4 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0},{null m=TO_FRONT f=IS_WALLPAPER|IS_OCCLUDED leash=Surface(name=WallpaperWindowToken{641775f token=android.os.Binder@286f3fe})/@0xdb1f84d sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0}]}
+12-27 21:33:46.092   914   969 V WindowManagerShell: Playing animation for (#67) android.os.BinderProxy@121037f@0
+12-27 21:33:46.093   914   969 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@840f54f
+12-27 21:33:46.093   914   969 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@880b4dc
+12-27 21:33:46.093   914   969 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@41039e5
+12-27 21:33:46.093   914   969 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@8aa9cba
+12-27 21:33:46.093   914   969 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@e41976b
+12-27 21:33:46.093   914   969 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-27 21:33:46.093   914   969 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@5d242c8
+12-27 21:33:46.093   914   969 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@98f8f61
+12-27 21:33:46.093   914   969 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=67 t=WAKE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@bf34013} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5ca4250} leash=Surface(name=Task=1)/@0xa0de377 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@132cc49} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=DefaultTaskDisplayArea)/@0x8424be4 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0},{null m=TO_FRONT f=IS_WALLPAPER|IS_OCCLUDED leash=Surface(name=WallpaperWindowToken{641775f token=android.os.Binder@286f3fe})/@0xdb1f84d sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0}]}
+12-27 21:33:46.093   914   969 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[OPEN,TO_FRONT] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@941603, appThread = android.app.IApplicationThread$Stub$Proxy@7147980, debugName = OverlaySwipeBack }}
+12-27 21:33:46.093   914   969 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9bcebb9, appThread = android.app.IApplicationThread$Stub$Proxy@f58ebfe, debugName = LauncherToDream }}
+12-27 21:33:46.093   914   969 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5380f5f, appThread = android.app.IApplicationThread$Stub$Proxy@7adac, debugName = QuickstepLaunchHome }}
+12-27 21:33:46.093   914   969 V WindowManagerShell:  Delegate animation for (#67) to null
+12-27 21:33:46.093   914   969 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@5d5ca86
+12-27 21:33:46.093   914   969 V WindowManagerShell: start default transition animation, info = {id=67 t=WAKE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@bf34013} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5ca4250} leash=Surface(name=Task=1)/@0xa0de377 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@132cc49} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=DefaultTaskDisplayArea)/@0x8424be4 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0},{null m=TO_FRONT f=IS_WALLPAPER|IS_OCCLUDED leash=Surface(name=WallpaperWindowToken{641775f token=android.os.Binder@286f3fe})/@0xdb1f84d sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0}]}
+12-27 21:33:46.097   914   969 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#67) android.os.BinderProxy@121037f@0
+12-27 21:33:46.103   557  1121 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:33:46.103   557   580 V WindowManager: Finish Transition (#67): created at 12-27 21:33:45.727 collect-started=0.018ms request-sent=0.599ms started=6.88ms ready=356.696ms sent=359.389ms finished=375.764ms
+12-27 21:33:46.104   914   969 V WindowManagerShell: Track 0 became idle
+12-27 21:33:46.104   914   969 V WindowManagerShell: All active transition animations finished
+12-27 21:33:46.104   914   969 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@5d5ca86
+12-27 21:33:46.105   914   969 V WindowManagerShell: Track 0 became idle
+12-27 21:33:46.105   914   969 V WindowManagerShell: All active transition animations finished
+12-27 21:33:46.105   557   576 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:33:46.106   557   576 W UserManagerService: Requested status bar icon for non-badged user 0
+12-27 21:33:46.126   430   430 E BpTransactionCompletedListener: Failed to transact (-32)
+12-27 21:33:46.133   557   684 I ImeTracker: com.google.android.apps.nexuslauncher:5f330a55: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-27 21:33:46.134   557   684 I ImeTracker: com.google.android.apps.nexuslauncher:5f330a55: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 21:33:46.135  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-27 21:33:46.135  1321  1321 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-27 21:33:46.135  1321  1321 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-27 21:33:46.138   557   576 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-27 21:33:46.139  1321  1321 I HardKeyTracker: HardKeyTracker.registerKeySequence():139 Register key sequence lnk{labelResId=2132019800, callback=gnd@e25629b, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-27 21:33:46.139  1321  1321 I HardKeyTracker: HardKeyTracker.registerKeySequence():139 Register key sequence lnk{labelResId=0, callback=gnd@18bb376, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: query= size=15
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=denosh bennett making the band,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=denosh bennett making the band searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: d077dc61-7a20-4605-9a53-e090982bd4cb
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=2027 genesis gv80 coupe review,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=2027 genesis gv80 coupe review searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: c15a0232-6051-440d-b63a-5600f9dc8768
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=crystal palace arsenal fc,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=crystal palace arsenal fc searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f70637a0-b6ab-4777-a649-05b6a41a5618
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nyc teacher,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=nyc teacher searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 0aacb01d-0076-4752-9dc5-60b7745e88f5
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAD4APgMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAADBAUGBwECAP/EADMQAAIBAwMBBQYEBwAAAAAAAAECAwAEEQUSITEGEyJBUTJhcYGxwUJSkvAHFSRTcpGh/8QAGgEAAgMBAQAAAAAAAAAAAAAAAgMBBAYABf/EACARAAMAAgICAwEAAAAAAAAAAAABAgMREiEEMQVB8RP/2gAMAwEAAhEDEQA/ANHjoydKViZvRf1UwjNj2T8jVRDAtdA4oTy7IHlx7Ck4+FZpevrfaGRLi3SVkhZtrd7sQvnGOD0HPTGcc1zrQcY3ezTivBrhFUT+Heq6wupXOh61ucpB38LOwZlAYAgkdR4uOeMVfytEDScvTAOtDZaYYUJxUECkUC/lFNRxKADgcGvERplMbfnQqUc2cCbkZT0ORVNl0+20yB42ll7yAMgQM2195JBwAfzZqc1PX47ANHCney7mB4yBz7utQmra9pos7Oa7vo4rqYuSgY52gkfh6Dw45x/vNFWN0tojB5eOcvBse7L6Xarqcl9CCjwwdyFB6hiCc/pFWo1jOrdpil1C+g3EqSR8mZVxnr4cN16+fHA6+Vh7Ldv7u5vYLDWooj3zBEuIxtwT03DpgnjIxTJx0o2JzebieZzs0F6BIaKxoLmgY4BEaZWQJHvbhVyT8KTiavGoHOlzqHCbkK7iM4zx96GfZ1dIzD+bvLqc63DA5ckBunWi3g0+QGScRhwOsc3JqH1HSby1vYpbqJHiaUYZWBHPl60rIzK7DBHuNXuOjLZIpPv2wkzbyTHGB5AZ6D70HeY5Mo2JAcgjy9K+7wgcUzpml3Gp3Uhh2rHGo3u54HWi99InHDfSRt1ldpfWVvdx+xNGrj3ZHSvbVBdjkS10lbETmVoHbqMcHngemSanGqlklzWmabG25TYhC9B1a7jttMZpEZwSBtVdxPmePTANchbgV6vB3unTx5xuiYZ9PCaUnp7GtbKJ2jeOR7e372VDJJkKF5BAznoMc/WoO6gdPE6NMpPtIQDn3/sVNarmS7jPG/usAkZ+P0qEuLxTlbiAP/i5A/7n61ex5HklUzP/ACcqPKcT9forOgixmKVCf7gAqe7FoDBe3E27ukkUADzYgfaqy00DNshhZTn8TZH0qw9k4mmS42sVMkqRLzwCeM4+dTeX+c8kM+Nw88/FmkaAv9I023HeN4TxygHH1NSLNQo1WGKOKMYRAFUegAwK4zVTu3dOme2pSWj/2Q==,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=moses martin,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=Moses Martin searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 9290befb-8126-4d02-b983-f765fb90058a
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=overlooked google pixel tools,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=overlooked google pixel tools searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f03add2a-8d60-477c-88f4-ba1143e5fa76
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=moon jupiter and mars,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=moon jupiter and mars searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: b03b71cc-0b77-495c-ad8b-f72dd0559b61
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=paul skenes livvy dunne,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=paul skenes livvy dunne searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: bde945be-b32a-4c33-b3de-5047f3d33e9b
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=cuban military action,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=cuban military action searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: a3d54f1a-5e35-4735-8c6c-5fca8fef265a
+12-27 21:33:46.173  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=snow storm weather forecast,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=snow storm weather forecast searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: bfc006df-9610-49ea-b4af-2caf7caae6c9
+12-27 21:33:46.179  1161  1161 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAD4APgMBIgACEQEDEQH/xAAZAAADAQEBAAAAAAAAAAAAAAAEBQYHAwL/xAAyEAACAQMDAgQDBwUBAAAAAAABAgMABBEFEiETMQZBUWEicYEjMkKRobHBFBXR4fAH/8QAGQEAAwEBAQAAAAAAAAAAAAAAAQIEAwUA/8QAHxEAAgMAAQUBAAAAAAAAAAAAAAECAxESEyEiMUEE/9oADAMBAAIRAxEAPwDOUyDzRaZ4rkBRdlGJZ40bIUnnihI9E1nw1cJZeG9NUpJJM8WFjjXue/J8q467r0mlMYL5rO46ww1ptLFVPcMw+EcetJm1lkKwwPmQgJGF/AoHf96Xap4e/uRjeV36g9+BUrsWlqredim0DVtMtFNrpumvAH+0k2Nn6knyp4LyO6UKYlZGP3ZOQal9K0WGOzjhmJBj+4Qe3qPlQVhqq6LqF1bSszWgBkQdznHYfXijXZrFnDESnjBNPTxBcrpKBIF+FwowvUGd20eQ/wB0j2ZNHzAyyPI/LuxZj7nk1wKYOK3k8JktZ6C4NFQ5jgnmABKpx9eP5rmIyTxXW9VrfTZXHZdu/wCtLbLEGqOsaaVcorq/JkLHv8xVtbybgMpjIrPtNSd4Vmtk3O6gqA2PLPeqTw62qGVU1LhpFJX4t2Pao8+nTg16D9Uku40Yxq2F7kDuKkNUnLsk0gxltjH0zVDPa60dUUpIjWxXJDOwI/I4/Sgr22hk1MWEgyJcNn0OCP3FeSxpgsSlFompAQ1c2B74pjqNsLeUJncVGCfU0DJ34qtvUc7MYTaJvfJ7Cuer3RTSrqEAFpmAA+RplaQqk8cJI3Fdze1JdZgeWwju48iJJfjIXdtGeOPyrKUuUzeEeMBz4Hu4sdLpyfZEJtcc9qpJNSDagskUlpGsfw7ZZgvzqChuTpPiCO2juBJM4USkAAB8EkcenA+pqys5rO7uTPJN/R3H49p27qSUcZVTNNYPItWCdONGhuwww3QYNsP+Kk7u8uJ/FiwQ2o6UR3STFu429vzOKaa/q9vpej3DWMonckZkJyNx4HPrU7ohk1O6MRl+N1ywHBbjJ/mh67hnL4mFa+6zytJEMDdyfX3pKMZOaqdTtVNg+MB1A/79KlC4J962q8okV3jI8DUnj1VpG46ihVz2BHl9aZ6ZDeJqC9CZY7PoyXN2kqjCoB9w+eeCQff6VnMlxNJjfK5wMDJ7Cmln4m1Wzhkihmh6csQhlDW0TGRAMBWJXJGOO9N0cE6unG5vxc6gt1b2vSnaQPw5bcc+9afpukyXkCSyxnbgE8VnkDW15p19fpZR2lzY9ORHt3bazF1GCjZ9zkEeXFbjoVylzptvMibRJGrAemRmluXo2/M+7I3xppNydEQWkH2MLdSQDAwAO9Z3o1zdHVo57dGd1BB254Fa5/6ZeGy8JXYjHxTkQ59Ax5/TNZV4ZAli1Btpkura2a4hWV26W1OXyAQd2O3OPWjVHYsF8smi6s3ubmzNzcxSNG+EKqRuU5OTzwOCO9SxvLN7iaOO5RunIy7s4DAHGQfMGpq+1S8v1VbqdnjU5WMYCL8lHFCqaeuvisMbLOb0/9k=,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=jonbenét ramsey,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=JonBenét Ramsey searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: adc0513d-3765-4a5f-ae75-e9d6c9631d50
+12-27 21:33:46.179  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=samsung galaxy s27 ultra,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=samsung galaxy s27 ultra searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 3e88b976-43de-4e6b-8d53-1f6980093d27
+12-27 21:33:46.179  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=commanders vikings game,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=commanders vikings game searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 741cf225-ce7e-4a81-a065-c21c26ddab0a
+12-27 21:33:46.179  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=vanguard mega cap growth etf,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=vanguard mega cap growth etf searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 2f2a6965-1d0f-4770-8595-fee83541356d
+12-27 21:33:46.179  1161  1161 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=brad pitt movies cliff booth,input_query=android.app.search.Query@6b52dcd,group_id=web895783,response_id=d7315aa9-aca8-415f-99be-0cae17394568,support_query_builder=false,} searchAction=brad pitt movies cliff booth searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f60ed325-77e9-496a-afc2-e5e3bc71a20f
+12-27 21:33:46.234  1436  1436 I GsaVoiceInteractionSrv: (REDACTED) O received %s
+12-27 21:33:46.240   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:46.240   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:46.341   368  3460 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 29723072
+12-27 21:33:46.342   368  7217 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-27 21:33:46.342   368  7217 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-27 21:33:46.711   557  1121 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798406526198
+12-27 21:33:46.713   557  1121 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798406526198
+12-27 21:33:46.714  1212  2144 I ActivityScheduler: nextTriggerTime: 9223372036854775806, in 9223372036853879359ms, detectorType: 32, SLEEP alarmWindowMillis: 3074457345618258602
+12-27 21:33:46.715   557  1121 W AlarmManager: Window length 3074457345618258602ms too long; limiting to 1 day
+12-27 21:33:46.906     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7384 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:33:46.957     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7391 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
