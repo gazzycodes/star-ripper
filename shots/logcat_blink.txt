@@ -1,0 +1,1350 @@
+--------- beginning of main
+12-27 21:45:44.602  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:45:44.865  8175  8229 I StarRipper: SR buttons pause=44,43
+12-27 21:45:45.665  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:45:45.822  1568  1568 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-27 21:45:45.825 10209 10209 W Gralloc3: mapper 3.x is not supported
+12-27 21:45:45.829  9397  9438 I OpenGLRenderer: Davey! duration=916ms; Flags=0, IntendedVsync=1377411899941, Vsync=1377411899941, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1377412227970, AnimationStart=1377412386784, PerformTraversalsStart=1377412387608, DrawStart=1377414184074, SyncQueued=1377414292325, SyncStart=1377451275643, IssueDrawCommandsStart=1377452025809, SwapBuffers=1378352201390, FrameCompleted=1378364893622, DequeueBufferDuration=6467000, QueueBufferDuration=2189000, 
+12-27 21:45:45.833 10209 10209 D HostConnection: createUnique: call
+12-27 21:45:45.833 10209 10209 D HostConnection: HostConnection::get() New Host Connection established 0x7dfc8f4955a0, tid 10209
+12-27 21:45:45.886 10209 10209 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:45:45.887 10209 10209 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-27 21:45:45.887 10209 10209 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff393000 size 0x2000
+12-27 21:45:46.020 10209 10209 D eglCodecCommon: allocate: Ask for block of size 0x279000
+12-27 21:45:46.020 10209 10209 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff11b000 size 0x27a000
+12-27 21:45:46.655  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:45:47.206  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+--------- beginning of system
+12-27 21:45:47.346  1911  5724 I ActivityManager: Force stopping com.uruj.starripper.debug appid=10146 user=0: from pid 10225
+12-27 21:45:47.360  1911  5724 I ActivityManager: Killing 8175:com.uruj.starripper.debug/u0a146 (adj 0): stop com.uruj.starripper.debug
+12-27 21:45:47.361  1911  5724 W ActivityTaskManager: Force removing ActivityRecord{ef29a1 u0 com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity t7 f}: app died, no saved state
+12-27 21:45:47.367  1911  5724 W InputReader: Device has associated, but no associated display id.
+12-27 21:45:47.367  1911  5724 I chatty  : uid=1000(system) Binder:1911_1F identical 8 lines
+12-27 21:45:47.367  1911  5724 W InputReader: Device has associated, but no associated display id.
+12-27 21:45:47.381  2329  2329 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 21:45:47.394  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:45:47.414  1911  5724 I ActivityManager: Force stopping com.uruj.starripper.debug appid=10146 user=0: clear data
+12-27 21:45:47.418  1911  5724 I ConditionProviders: Disallowing condition provider com.uruj.starripper.debug
+12-27 21:45:47.419  1911  1938 I ActivityManager: Force stopping com.uruj.starripper.debug appid=10146 user=-1: clearApplicationUserData
+12-27 21:45:47.424  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:47.425  1712  1826 W EmuHWC2 : No layers, exit, buffer 0x0
+12-27 21:45:47.433  1737  1737 D AF::TrackHandle: OpPlayAudio: track:58 usage:14 not muted
+12-27 21:45:47.434  1737  1737 I chatty  : uid=1041(audioserver) /system/bin/audioserver identical 2 lines
+12-27 21:45:47.434  1737  1737 D AF::TrackHandle: OpPlayAudio: track:58 usage:14 not muted
+12-27 21:45:47.434  1737  1988 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-27 21:45:47.435  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:47.435  1911  1911 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-27 21:45:47.435  1911  1911 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-27 21:45:47.436  1710  1725 I chatty  : uid=1000(system) HwBinder:1710_1 identical 1 line
+12-27 21:45:47.437  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:47.438  2575  3187 D EGL_emulation: eglMakeCurrent: 0x73cc59de0a60: ver 3 0 (tinfo 0x73cc59df6620)
+12-27 21:45:47.441  1737  1988 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-27 21:45:47.443  1737  1988 I chatty  : uid=1041(audioserver) Binder:1737_3 identical 7 lines
+12-27 21:45:47.443  1737  1988 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-27 21:45:47.445  1712  1826 W EmuHWC2 : No layers, exit, buffer 0x0
+12-27 21:45:47.445  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:47.445  1737  1737 D AF::TrackHandle: OpPlayAudio: track:58 usage:14 not muted
+12-27 21:45:47.447  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:47.447  1737  1737 D AF::TrackHandle: OpPlayAudio: track:58 usage:14 not muted
+12-27 21:45:47.448  1737  1737 D AF::TrackHandle: OpPlayAudio: track:58 usage:14 not muted
+12-27 21:45:47.448  1737  1988 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-27 21:45:47.448  1737  1737 D AF::TrackHandle: OpPlayAudio: track:58 usage:14 not muted
+12-27 21:45:47.449  1737  1737 I chatty  : uid=1041(audioserver) /system/bin/audioserver identical 7 lines
+12-27 21:45:47.449  1737  1737 D AF::TrackHandle: OpPlayAudio: track:58 usage:14 not muted
+12-27 21:45:47.449  1737  1988 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-27 21:45:47.453  1777  1777 I keystore: clear_uid 10146
+12-27 21:45:47.455  2055  2055 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=com.uruj.starripper.debug]
+12-27 21:45:47.458  4668  4668 I CarrierServices: [2] RcsAutoStartReceiver.a: enableRcs changed from true to true
+12-27 21:45:47.458  3116  3498 D EGL_emulation: eglMakeCurrent: 0xe2944000: ver 3 0 (tinfo 0xbfa37e70)
+12-27 21:45:47.461  1737  1988 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-27 21:45:47.461  1737  1988 I chatty  : uid=1041(audioserver) Binder:1737_3 identical 1 line
+12-27 21:45:47.462  1737  1988 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-27 21:45:47.472  2329  2329 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 21:45:47.472  1911  5121 W InputMethodManagerService: Got RemoteException sending setActive(false) notification to pid 8175 uid 10146
+12-27 21:45:47.476  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:45:47.504  3357 10234 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.uruj.starripper.debug flg=0x1000010 cmp=com.android.providers.media/.MediaService (has extras) }
+12-27 21:45:47.507  3357 10234 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.uruj.starripper.debug flg=0x1000010 cmp=com.android.providers.media/.MediaService (has extras) }
+12-27 21:45:47.543  1665  1665 I Zygote  : Process 8175 exited due to signal 9 (Killed)
+12-27 21:45:47.559  1911  1940 I libprocessgroup: Successfully killed process cgroup uid 10146 pid 8175 in 174ms
+12-27 21:45:47.563  1737  1988 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-27 21:45:47.565  1911  1932 W ActivityManager: setHasOverlayUi called on unknown pid: 8175
+12-27 21:45:47.571  3116  3116 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-27 21:45:47.589  3116  3301 W SessionLifecycleManager: Handover failed. Creating new session controller.
+12-27 21:45:47.596  8198  8224 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-27 21:45:47.597  1911  1927 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity (has extras)} from uid 2000
+12-27 21:45:47.600  1911  1933 E system_server: Invalid ID 0x00000000.
+12-27 21:45:47.611  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:47.630  2055 10248 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_DATA_CLEARED [CONTEXT service_id=17 ]
+12-27 21:45:47.631  1665  1665 D Zygote  : Forked child process 10253
+12-27 21:45:47.631  1911  1939 I ActivityManager: Start proc 10253:com.uruj.starripper.debug/u0a146 for activity {com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity}
+12-27 21:45:47.653  2500  3925 I Icing   : doRemovePackageData com.uruj.starripper.debug
+12-27 21:45:47.680 10253 10253 I tarripper.debu: Late-enabling -Xcheck:jni
+12-27 21:45:47.727 10253 10253 E tarripper.debu: Unknown bits set in runtime_flags: 0x8000
+12-27 21:45:47.727 10253 10253 W tarripper.debu: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:45:47.732  1911  1926 W InputReader: Device has associated, but no associated display id.
+12-27 21:45:47.732  1911  1926 I chatty  : uid=1000(system) Binder:1911_1 identical 8 lines
+12-27 21:45:47.732  1911  1926 W InputReader: Device has associated, but no associated display id.
+12-27 21:45:47.813  2575  3187 D EGL_emulation: eglMakeCurrent: 0x73cc59de0a60: ver 3 0 (tinfo 0x73cc59df6620)
+12-27 21:45:47.839  3116 10267 W LocationOracle: No location history returned by ContextManager
+12-27 21:45:47.880  3116  3498 D EGL_emulation: eglMakeCurrent: 0xe2944000: ver 3 0 (tinfo 0xbfa37e70)
+12-27 21:45:47.884  3116  3301 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-27 21:45:47.892  1746  1804 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-27 21:45:47.892  1746  1804 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-27 21:45:47.894 10253 10290 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-27 21:45:47.922  3116  3301 I AudioController: Created new AudioSource
+12-27 21:45:47.927  3116  3301 I MicroDetectionWorker: onReady
+12-27 21:45:47.928  3116  3301 I MicroDetector: Keeping mic open: false
+12-27 21:45:47.928  3116 10268 I DeviceStateChecker: DeviceStateChecker cancelled
+12-27 21:45:47.933  3116 10252 I AudioController: internalShutdown
+12-27 21:45:47.935  3116 10252 I MultipleReaderAudioSrc: Using micInputStream
+12-27 21:45:47.935  3116 10252 E AudioSource: Stop listening is called on already closed AudioSource
+12-27 21:45:47.937  1911  2158 I ActivityTaskManager: START u0 {cmp=com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity (has extras)} from uid 10146
+12-27 21:45:47.939 10253 10290 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-27 21:45:47.973  3116  8195 I MicroDataManager: Created a new hotword model for:
+12-27 21:45:47.973  3116  8195 I MicroDataManager:  LOC: https://www.gstatic.com/android-search/hotword/x_google/3605cc4ae88f9e7148bcd037e6ddddb4/hotword.data SR: 16000 CC: 1
+12-27 21:45:47.975 10253 10290 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-27 21:45:47.980 10253 10290 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-27 21:45:47.984  3116 10252 I MicroRecognitionRunner: Stopping hotword detection.
+12-27 21:45:47.986  1911  1927 W InputReader: Device has associated, but no associated display id.
+12-27 21:45:47.987  1911  1927 I chatty  : uid=1000(system) Binder:1911_2 identical 8 lines
+12-27 21:45:47.987  1911  1927 W InputReader: Device has associated, but no associated display id.
+12-27 21:45:47.987 10253 10290 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-27 21:45:47.990 10253 10253 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@be2d41b
+12-27 21:45:47.992 10253 10253 W tarripper.debu: Accessing hidden method Landroid/content/ContextWrapper;->getDisplay()Landroid/view/Display; (greylist, linking, allowed)
+12-27 21:45:47.993  2055  3539 W GCoreFlp: No location to return for getLastLocation()
+12-27 21:45:47.885 10253 10253 W RenderThread: type=1400 audit(0.0:200): avc: denied { write } for name="property_service" dev="tmpfs" ino=7424 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.uruj.starripper.debug
+12-27 21:45:47.999 10253 10253 I StarRipper: SR step window
+12-27 21:45:48.010  2055  5940 W ctxmgr  : [AclManager] No 3 for (accnt=account#-517948760#, com.google.android.gms(10115):UserVelocityProducer, vrsn=202414023, 0, 3pPkg = null ,  3pMdlId = null ,  pid = 2055). Was: 3 for 1, account#-517948760# [CONTEXT service_id=47 ]
+12-27 21:45:48.026 10253 10253 D HostConnection: HostConnection::get() New Host Connection established 0x73cca4719000, tid 10253
+12-27 21:45:48.031 10253 10253 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:45:48.055 10253 10253 I AndroidInput: sensor listener setup
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: exception when setting module id
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: java.lang.IllegalStateException: Unable to get current module info in ModuleManager created with non-module Context
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at com.google.android.chimera.config.ModuleManager.getCurrentModule(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at aewd.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):4)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at aewg.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at aeso.a(Unknown Source:0)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at rpm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at rlv.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at rlt.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at rok.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at rok.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at rok.g(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at sdr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at scr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at sci.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at scl.handleMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):28)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at aekz.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at aekz.dispatchMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):14)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at android.os.Looper.loop(Looper.java:214)
+12-27 21:45:48.076  2055  2561 E ModuleIdSetter: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-27 21:45:48.086  2055  8358 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.093  2055  3539 W GCoreFlp: No location to return for getLastLocation()
+12-27 21:45:48.100 10253 10288 D HostConnection: HostConnection::get() New Host Connection established 0x73cca45e3880, tid 10288
+12-27 21:45:48.101 10253 10288 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:45:48.105 10253 10288 D EGL_emulation: eglCreateContext: 0x73cca45e3ce0: maj 3 min 0 rcv 3
+12-27 21:45:48.108 10253 10288 D EGL_emulation: eglMakeCurrent: 0x73cca45e3ce0: ver 3 0 (tinfo 0x73cca4552d00)
+12-27 21:45:48.124 10253 10293 D HostConnection: HostConnection::get() New Host Connection established 0x73cca6262280, tid 10293
+12-27 21:45:48.136  2055  2055 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-27 21:45:48.136  2055  2055 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-27 21:45:48.141  2055 10295 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-27 21:45:48.146 10253 10293 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:45:48.146 10253 10293 W GL2JNIView: creating OpenGL ES 3.0 context
+12-27 21:45:48.151 10253 10293 D EGL_emulation: eglCreateContext: 0x73cca6262320: maj 3 min 0 rcv 3
+12-27 21:45:48.151 10253 10293 W GL2JNIView: Returning a GLES 3 context
+12-27 21:45:48.151  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:48.153  1568  1568 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-27 21:45:48.153 10253 10288 W Gralloc3: mapper 3.x is not supported
+12-27 21:45:48.153  2055  3952 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.154 10253 10288 D HostConnection: createUnique: call
+12-27 21:45:48.154 10253 10288 D HostConnection: HostConnection::get() New Host Connection established 0x73cca471b3a0, tid 10288
+12-27 21:45:48.155 10253 10288 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:45:48.155 10253 10288 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-27 21:45:48.155 10253 10288 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ffff8000 size 0x2000
+12-27 21:45:48.157 10253 10288 D EGL_emulation: eglMakeCurrent: 0x73cca45e3ce0: ver 3 0 (tinfo 0x73cca4552d00)
+12-27 21:45:48.158  2055  3539 W GCoreFlp: No location to return for getLastLocation()
+12-27 21:45:48.165  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:48.222  1911  1922 I system_server: Background young concurrent copying GC freed 113199(4551KB) AllocSpace objects, 25(756KB) LOS objects, 29% free, 11MB/16MB, paused 18us total 152.686ms
+12-27 21:45:48.238 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:45:48.240  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:48.255  2055 10297 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.279  2055  2069 I .gms.persisten: Background young concurrent copying GC freed 75214(4113KB) AllocSpace objects, 2(104KB) LOS objects, 22% free, 13MB/16MB, paused 15us total 181.464ms
+12-27 21:45:48.284  2055  5940 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-27 21:45:48.288 10253 10293 I AndroidGraphics: OGL renderer: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-27 21:45:48.289 10253 10293 I AndroidGraphics: OGL vendor: Google (Google Inc.)
+12-27 21:45:48.289 10253 10293 I AndroidGraphics: OGL version: OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+12-27 21:45:48.289 10253 10293 I AndroidGraphics: OGL extensions: GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:45:48.289 10253 10293 I AndroidGraphics: framebuffer: (8, 8, 8, 0)
+12-27 21:45:48.289 10253 10293 I AndroidGraphics: depthbuffer: (24)
+12-27 21:45:48.289 10253 10293 I AndroidGraphics: stencilbuffer: (8)
+12-27 21:45:48.289 10253 10293 I AndroidGraphics: samples: (0)
+12-27 21:45:48.289 10253 10293 I AndroidGraphics: coverage sampling: (false)
+12-27 21:45:48.293 10253 10293 I AndroidGraphics: Managed meshes/app: { }
+12-27 21:45:48.293 10253 10293 I AndroidGraphics: Managed textures/app: { }
+12-27 21:45:48.293 10253 10293 I AndroidGraphics: Managed cubemap/app: { }
+12-27 21:45:48.294 10253 10293 I AndroidGraphics: Managed shaders/app: { }
+12-27 21:45:48.294 10253 10293 I AndroidGraphics: Managed buffers/app: { }
+12-27 21:45:48.296  2055  3952 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.297  2055  3539 W GCoreFlp: No location to return for getLastLocation()
+12-27 21:45:48.301  2055  7184 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.302  2055  8358 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.303  2055  3952 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.306  2055 10295 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-27 21:45:48.306  2055 10295 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-27 21:45:48.308  2055  2055 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-27 21:45:48.308  2055  2055 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-27 21:45:48.309  2055 10297 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-27 21:45:48.309  2055 10297 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-27 21:45:48.309  2055 10297 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-27 21:45:48.309  2055 10297 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-27 21:45:48.309  2055 10297 E cklt    : 	at java.lang.Thread.run(Thread.java:919)
+12-27 21:45:48.313  2055  2055 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-27 21:45:48.313  2055  2055 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-27 21:45:48.313  2055  2055 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-27 21:45:48.314  2055  2055 W Places  : BLE failure while scanning - code 5
+12-27 21:45:48.315  2055  3539 W GCoreFlp: No location to return for getLastLocation()
+12-27 21:45:48.322 10253 10293 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-27 21:45:48.323 10253 10293 W tarripper.debu: Accessing hidden field Ljava/nio/Buffer;->position:I (greylist, JNI, allowed)
+12-27 21:45:48.323 10253 10293 W tarripper.debu: Accessing hidden field Ljava/nio/Buffer;->limit:I (greylist, JNI, allowed)
+12-27 21:45:48.323 10253 10293 W tarripper.debu: Accessing hidden field Ljava/nio/Buffer;->_elementSizeShift:I (greylist, JNI, allowed)
+12-27 21:45:48.323 10253 10293 W tarripper.debu: Accessing hidden field Ljava/nio/Buffer;->address:J (greylist, JNI, allowed)
+12-27 21:45:48.324  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:48.332  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:45:48.339  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:48.340  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8192
+12-27 21:45:48.365  1710  1710 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-27 21:45:48.365  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8192
+12-27 21:45:48.402  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:45:48.447  3116 10252 I PBSessionCacheImpl: Deleted sessionId[86703556212] from persistence.
+12-27 21:45:48.453  3116  3301 W SearchServiceCore: Abort, client detached.
+12-27 21:45:48.538  2055  3952 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-27 21:45:48.538  2055  3952 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-27 21:45:48.538  2055  3952 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-27 21:45:48.566  2055  3952 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-27 21:45:48.566  2055  3952 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-27 21:45:48.566  2055  3952 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-27 21:45:48.624  2055 10295 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-27 21:45:48.624  2055 10295 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-27 21:45:48.624  2055 10295 W LogUtils: 	at java.lang.Thread.run(Thread.java:919)
+12-27 21:45:48.624  2055 10295 W LogUtils: 
+12-27 21:45:48.624  2055 10295 W LogUtils: [CONTEXT service_id=253 ]
+12-27 21:45:48.624  2055 10295 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-27 21:45:48.625  2055 10297 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.626  2055  7184 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:48.800 10253 10293 I StarRipper: SR step sound and title
+12-27 21:45:48.803  1737  1850 D AudioFlinger: Client defaulted notificationFrames to 661 for frameCount 2116
+12-27 21:45:48.803  1737  1850 D AF::TrackHandle: OpPlayAudio: track:59 usage:14 not muted
+12-27 21:45:48.803 10253 10293 I AudioTrack: createTrack_l(0): AUDIO_OUTPUT_FLAG_FAST successful; frameCount 2116 -> 2116
+12-27 21:45:48.808 10253 10293 I StarRipper: SR started 540x1200 scale=1.0 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=0 points=0 missions=0 runs=0 reached=0 met=0 asked=m0,m1,m2
+12-27 21:45:48.915  1911  5724 D WificondControl: Scan result ready event
+12-27 21:45:49.004 10253 10293 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-27 21:45:49.005 10253 10293 I StarRipper: SR step first frame
+12-27 21:45:49.024 10253 10293 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-27 21:45:49.029  1911  1937 I ActivityTaskManager: Displayed com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity: +1s431ms
+12-27 21:45:49.147  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:45:49.162  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:45:49.779  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:45:49.831 10253 10276 I tarripper.debu: Background young concurrent copying GC freed 45767(9417KB) AllocSpace objects, 59(11MB) LOS objects, 20% free, 23MB/29MB, paused 58us total 104.425ms
+12-27 21:45:51.620  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:45:51.815  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:45:52.160  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:45:52.235  1684  2838 I chatty  : uid=1041(audioserver) writer identical 5 lines
+12-27 21:45:52.250  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:45:52.640  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:45:52.881  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:45:52.903  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:45:52.903  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:45:53.552  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:45:53.585 10253 10321 D ProfileInstaller: Installing profile for com.uruj.starripper.debug
+12-27 21:45:54.202  2055 10296 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:54.232  2055 10295 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-27 21:45:54.235  2055  2055 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-27 21:45:54.236  2055  2055 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-27 21:45:54.238  2055 10295 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-27 21:45:54.239  2055  3539 W GCoreFlp: No location to return for getLastLocation()
+12-27 21:45:54.254  2055 10296 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:54.380  2055 10322 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:54.380  2055 10325 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-27 21:45:54.452  2055  2055 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-27 21:45:55.442  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:45:55.487  1684  2838 I chatty  : uid=1041(audioserver) writer identical 3 lines
+12-27 21:45:55.502  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:45:55.997  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(10)
+12-27 21:45:56.355  1752  1752 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-27 21:45:56.512  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(8)
+12-27 21:45:56.555  1757  1757 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-27 21:45:57.515  1911  1931 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-27 21:45:57.827  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:45:57.982  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:45:57.982  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:45:58.466  3116  3301 I WorkerManager: dispose()
+12-27 21:45:58.467  3116  3301 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-27 21:45:58.618  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:45:59.326  2055  2055 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-27 21:45:57.529  1911  1931 I chatty  : uid=1000(system) android.io identical 6 lines
+12-27 21:45:57.530  1911  1931 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-27 21:45:59.517  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-27 21:45:59.517  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:45:59.839  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:46:00.104  9397  9397 D KeyguardClockSwitch: Updating clock: 946
+12-27 21:46:00.599  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:46:02.249  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:46:03.040  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:46:05.110  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:46:06.478  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:46:07.223  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:07.238  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:08.137  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:46:08.365  1911  5121 D WificondControl: Scan result ready event
+12-27 21:46:08.618  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:46:08.618  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:46:10.566  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:46:11.094  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:46:11.691  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:46:13.009  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:46:14.135  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:46:15.496  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:46:16.640  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:46:17.763  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:46:19.081  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:46:20.367  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:21.312  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(9)
+12-27 21:46:21.524  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:46:23.246  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:46:23.774  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:46:25.734  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(15)
+12-27 21:46:26.813  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:46:27.097  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:28.666  1911  1927 I ActivityManager: Killing 4710:com.google.android.apps.messaging/u0a131 (adj 975): empty #17
+12-27 21:46:27.112  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:46:27.127  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:28.789  1666  1666 I Zygote  : Process 4710 exited due to signal 9 (Killed)
+12-27 21:46:28.821  1911  1940 I libprocessgroup: Successfully killed process cgroup uid 10131 pid 4710 in 86ms
+12-27 21:46:29.899  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:29.944  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:46:29.959  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:31.101  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:46:32.228  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:46:32.883  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:46:33.062  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:33.077  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:46:33.092  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:34.668  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:46:36.151  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:46:37.663  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:37.678  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:38.278  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:46:38.533  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:38.607  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:39.884  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:46:40.001  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(9)
+12-27 21:46:40.181  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:46:42.165  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:42.191 10253 10288 I OpenGLRenderer: Davey! duration=53163ms; Flags=0, IntendedVsync=1381561742319, Vsync=1381561742319, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1381562150938, AnimationStart=1381562311945, PerformTraversalsStart=1381562313739, DrawStart=1381563263902, SyncQueued=1381563392518, SyncStart=1381565165259, IssueDrawCommandsStart=1381565186070, SwapBuffers=1434685351677, FrameCompleted=1434726818183, DequeueBufferDuration=56000, QueueBufferDuration=40618000, 
+12-27 21:46:42.333  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:43.376  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(8)
+12-27 21:46:43.784  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:46:44.145  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:46:44.263  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:44.596 10253 10293 I StarRipper: SR open and drawing
+12-27 21:46:44.952  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:46:47.409  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:47.446  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:46:47.799  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:46:48.323  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:46:48.453  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:46:48.945  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:48.990  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:46:49.275  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:49.336  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:46:49.410  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:46:49.726  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:49.741  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:46:49.756  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:46:49.773 10406 10406 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 21:46:49.811  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 61798400 , only wrote 61797551
+12-27 21:46:49.811 10406 10406 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 21:46:49.811 10406 10406 I AndroidRuntime: Using default boot image
+12-27 21:46:49.811 10406 10406 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 21:46:49.811 10406 10406 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:46:49.811 10406 10406 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 21:46:49.821 10406 10406 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 21:46:49.872 10406 10406 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 21:46:49.875 10406 10406 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:46:49.876 10406 10406 I app_process: The ClassLoaderContext is a special shared library.
+12-27 21:46:49.883 10406 10406 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 21:46:49.785 10406 10406 W app_process: type=1400 audit(0.0:201): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:46:49.805 10406 10406 I chatty  : uid=2000(shell) app_process identical 1 line
+12-27 21:46:49.805 10406 10406 W app_process: type=1400 audit(0.0:203): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:46:49.895 10406 10406 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 21:46:49.896  1911  2466 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+12-27 21:46:49.896  1911  2466 I PowerManagerService: Going to sleep due to sleep_button (uid 1000)...
+12-27 21:46:49.896  1911  1911 W UsageStatsService: Event reported without a package name, eventType:16
+12-27 21:46:49.903  1911  1949 I PowerManagerService: Sleeping (uid 1000)...
+12-27 21:46:49.905  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:49.910 10406 10406 D AndroidRuntime: Shutting down VM
+12-27 21:46:49.959  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:46:49.972  1911  1949 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-27 21:46:49.972  1911  1949 E EGL_emulation: tid 1949: eglQueryContext(1903): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-27 21:46:49.973  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:49.991  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:46:49.996 10406 10416 W app_process: Thread attaching while runtime is shutting down: Binder:10406_1
+12-27 21:46:49.996 10406 10416 I AndroidRuntime: NOTE: attach of thread 'Binder:10406_1' failed
+12-27 21:46:50.380  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:46:50.533  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:46:50.620  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:46:50.705  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:50.862  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:46:51.018  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:46:51.053  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:51.224  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:46:51.453  1911  1949 I DisplayPowerController: Blocking screen off
+12-27 21:46:51.453  1911  1949 I DisplayPowerController: Unblocked screen off after 0 ms
+12-27 21:46:51.396  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:46:51.460  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1662976
+12-27 21:46:51.779  1911  1949 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP_SLEEPING
+12-27 21:46:51.808  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:46:51.816  1911  1949 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-27 21:46:51.818  1911  1949 V DisplayPowerController: Brightness [0] reason changing to: 'screen_off', previous reason: 'manual'.
+12-27 21:46:51.819  1911  1932 I DisplayManagerService: Display device changed state: "Built-in Screen", OFF
+12-27 21:46:51.819  1746  1746 D SurfaceFlinger: Setting power mode 0 on display 0
+12-27 21:46:51.822  1746  1746 D SurfaceFlinger: Finished setting power mode 0 on display 0
+12-27 21:46:51.825  1911  6552 D HostConnection: HostConnection::get() New Host Connection established 0x73cc48877d20, tid 6552
+12-27 21:46:51.826  1911  6552 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:46:51.827  1911  6552 D EGL_emulation: eglCreateContext: 0x73cc48877fa0: maj 3 min 0 rcv 3
+12-27 21:46:51.842  2479  2479 I DeviceStatusMonitor: onReceive() : Action = android.intent.action.SCREEN_OFF
+12-27 21:46:52.009 10253 10253 I AndroidInput: sensor listener tear down
+12-27 21:46:52.010 10253 10293 I StarRipper: SR before mode=TITLE page=NONE
+12-27 21:46:52.010 10253 10293 I AndroidGraphics: paused
+12-27 21:46:52.012  1911  6552 D EGL_emulation: eglMakeCurrent: 0x73cc48877fa0: ver 3 0 (tinfo 0x73cc571161c0)
+12-27 21:46:52.017 10253 10288 D EGL_emulation: eglMakeCurrent: 0x73cca45e3ce0: ver 3 0 (tinfo 0x73cca4552d00)
+12-27 21:46:53.055 10417 10417 W app_process: type=1400 audit(0.0:204): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:46:53.055 10417 10417 I chatty  : uid=2000(shell) app_process identical 1 line
+12-27 21:46:53.055 10417 10417 W app_process: type=1400 audit(0.0:206): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:46:53.071 10417 10417 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 21:46:53.073 10417 10417 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 21:46:53.073 10417 10417 I AndroidRuntime: Using default boot image
+12-27 21:46:53.073 10417 10417 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 21:46:53.073 10417 10417 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:46:53.073 10417 10417 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 21:46:53.074 10417 10417 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 21:46:53.109 10417 10417 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 21:46:53.112 10417 10417 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:46:53.115 10417 10417 I app_process: The ClassLoaderContext is a special shared library.
+12-27 21:46:53.122 10417 10417 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 21:46:53.124 10417 10417 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 21:46:53.125  1911  2146 I PowerManagerService: Waking up from Asleep (uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:46:53.125  1911  1911 W UsageStatsService: Event reported without a package name, eventType:15
+12-27 21:46:53.129  1911  1949 I DisplayPowerController: Blocking screen on until initial contents have been drawn.
+12-27 21:46:53.129  1911  1949 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP
+12-27 21:46:53.129  1911  1949 W InputReader: Device has associated, but no associated display id.
+12-27 21:46:53.129  1911  1949 I chatty  : uid=1000(system) PowerManagerSer identical 8 lines
+12-27 21:46:53.129  1911  1949 W InputReader: Device has associated, but no associated display id.
+12-27 21:46:53.131 10417 10417 D AndroidRuntime: Shutting down VM
+12-27 21:46:53.133  1911  1949 V DisplayPowerController: Brightness [102] reason changing to: 'manual', previous reason: 'screen_off'.
+12-27 21:46:53.135  1746  1746 D SurfaceFlinger: Setting power mode 2 on display 0
+12-27 21:46:53.135  1746  1746 D SurfaceFlinger: Finished setting power mode 2 on display 0
+12-27 21:46:53.137  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.auth.setup.devicesignals.LockScreenReceiver
+12-27 21:46:53.137  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.trustagent.UserPresentBroadcastReceiver
+12-27 21:46:53.137  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:46:53.137  2868  2868 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 }
+12-27 21:46:53.143  1911  1932 I DisplayManagerService: Display device changed state: "Built-in Screen", ON
+12-27 21:46:53.171 10253 10293 W GLSurfaceView: Warning, !readyToDraw() but waiting for draw finished! Early reporting draw finished.
+12-27 21:46:53.173  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:53.177 10253 10288 D EGL_emulation: eglMakeCurrent: 0x73cca45e3ce0: ver 3 0 (tinfo 0x73cca4552d00)
+12-27 21:46:53.221  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:53.223  2479  2479 I DeviceStatusMonitor: onReceive() : Action = android.intent.action.SCREEN_ON
+12-27 21:46:53.224  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:46:53.249  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8192
+12-27 21:46:53.274  9397  9397 D KeyguardClockSwitch: Updating clock: 946
+12-27 21:46:53.291  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8192
+12-27 21:46:53.292 10253 10253 I AndroidInput: sensor listener setup
+12-27 21:46:53.292  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8192
+12-27 21:46:53.292  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:53.299  9397  9397 D KeyguardClockSwitch: Updating clock: 946
+12-27 21:46:53.319  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:46:53.351  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:53.354 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:46:53.358 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:46:53.358 10253 10293 I AndroidGraphics: resumed
+12-27 21:46:53.359 10253 10293 E libEGL  : call to OpenGL ES API with no current context (logged once per thread)
+12-27 21:46:53.379  1911  1949 I DisplayPowerController: Unblocked screen on after 247 ms
+12-27 21:46:53.380  1911  1949 W PowerManagerService: Screen on took 256 ms
+12-27 21:46:53.413  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:46:53.630 10253 10293 I StarRipper: SR graphics not ready: java.lang.IllegalStateException: shader particle/particle: 
+12-27 21:46:53.630 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:46:53.634  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:53.796 10253 10293 I StarRipper: SR graphics not ready: java.lang.IllegalStateException: shader particle/particle: 
+12-27 21:46:53.796 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:46:53.799  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:46:53.922 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:46:54.044 10253 10276 I tarripper.debu: Background concurrent copying GC freed 323(188KB) AllocSpace objects, 32(10068KB) LOS objects, 16% free, 29MB/35MB, paused 56us total 114.078ms
+12-27 21:46:54.050 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:46:54.166 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:46:54.292 10253 10276 I tarripper.debu: Background concurrent copying GC freed 412(221KB) AllocSpace objects, 37(10128KB) LOS objects, 16% free, 29MB/35MB, paused 24us total 118.525ms
+12-27 21:46:54.311 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:46:54.312 10253 10293 I StarRipper: SR dark is over
+12-27 21:46:54.668 10253 10293 I StarRipper: SR graphics rebuilt
+12-27 21:46:54.672 10253 10293 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-27 21:46:54.672 10253 10293 I StarRipper: SR after mode=TITLE page=NONE
+12-27 21:46:56.415  1752  1752 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-27 21:46:56.595  1757  1757 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-27 21:46:57.155  1911  2158 D WificondControl: Scan result ready event
+12-27 21:47:00.002  9397  9397 D KeyguardClockSwitch: Updating clock: 947
+12-27 21:47:00.493  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:47:04.228  3116  3301 I WorkerManager: dispose()
+12-27 21:47:13.157  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:47:13.157  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:47:13.187  2500 10494 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-27 21:47:17.105  1911  3134 D WificondControl: Scan result ready event
+12-27 21:47:21.156  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:47:31.513  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:47:47.679  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:47:50.848  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:47:52.237  1568  1568 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-27 21:47:52.237 10488 10488 W Gralloc3: mapper 3.x is not supported
+12-27 21:47:52.259 10488 10488 D HostConnection: createUnique: call
+12-27 21:47:52.260 10488 10488 D HostConnection: HostConnection::get() New Host Connection established 0x7998fa8955a0, tid 10488
+12-27 21:47:52.306 10488 10488 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:47:52.307 10488 10488 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-27 21:47:52.307 10488 10488 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff393000 size 0x2000
+12-27 21:47:52.391 10488 10488 D eglCodecCommon: allocate: Ask for block of size 0x279000
+12-27 21:47:52.459 10488 10488 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff11b000 size 0x27a000
+12-27 21:47:53.108  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 64588975 , only wrote 64588954
+12-27 21:47:53.121 10505 10505 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 21:47:53.105 10505 10505 W app_process: type=1400 audit(0.0:207): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:47:53.123 10505 10505 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 21:47:53.123 10505 10505 I AndroidRuntime: Using default boot image
+12-27 21:47:53.105 10505 10505 W app_process: type=1400 audit(0.0:208): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:47:53.123 10505 10505 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 21:47:53.123 10505 10505 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:47:53.105 10505 10505 W app_process: type=1400 audit(0.0:209): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:47:53.123 10505 10505 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 21:47:53.125 10505 10505 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 21:47:53.208 10505 10505 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 21:47:53.212 10505 10505 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:47:53.212 10505 10505 I app_process: The ClassLoaderContext is a special shared library.
+12-27 21:47:53.220 10505 10505 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 21:47:53.223 10505 10505 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 21:47:53.272 10505 10505 D AndroidRuntime: Shutting down VM
+12-27 21:47:53.278 10505 10516 W app_process: Thread attaching while runtime is shutting down: Binder:10505_2
+12-27 21:47:53.278 10505 10516 I AndroidRuntime: NOTE: attach of thread 'Binder:10505_2' failed
+12-27 21:47:53.285  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:47:56.368 10253 10293 I StarRipper: SR buttons STARS=66,91;DANGERS=168,91;GIANTS=270,91;RARE=371,91;POWERS=473,91;try_STAR=468,149;try_ARMORED_STAR=468,289;try_TWIN_STARS=468,429;try_PULSAR=468,570;try_BLACK_HOLE=468,851;DONE=270,1150
+12-27 21:47:56.424 10520 10520 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 21:47:56.425 10520 10520 W app_process: type=1400 audit(0.0:210): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:47:56.425 10520 10520 I chatty  : uid=2000(shell) app_process identical 1 line
+12-27 21:47:56.425 10520 10520 W app_process: type=1400 audit(0.0:212): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:47:56.428 10520 10520 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 21:47:56.428 10520 10520 I AndroidRuntime: Using default boot image
+12-27 21:47:56.428 10520 10520 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 21:47:56.428 10520 10520 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:47:56.428 10520 10520 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 21:47:56.429 10520 10520 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 21:47:56.455  1752  1752 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-27 21:47:56.486 10520 10520 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 21:47:56.498 10520 10520 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:47:56.499 10520 10520 I app_process: The ClassLoaderContext is a special shared library.
+12-27 21:47:56.507 10520 10520 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 21:47:56.511 10520 10520 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 21:47:56.513  1911  3134 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+12-27 21:47:56.513  1911  3134 I PowerManagerService: Going to sleep due to sleep_button (uid 1000)...
+12-27 21:47:56.513  1911  1911 W UsageStatsService: Event reported without a package name, eventType:16
+12-27 21:47:56.518  1911  1949 I PowerManagerService: Sleeping (uid 1000)...
+12-27 21:47:56.518 10520 10520 D AndroidRuntime: Shutting down VM
+12-27 21:47:56.522  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:47:56.522  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:47:56.529  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:47:56.554  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:47:56.564  1911  1949 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-27 21:47:56.564  1911  1949 E EGL_emulation: tid 1949: eglQueryContext(1903): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-27 21:47:56.564  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:47:56.620  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:47:56.626  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:47:56.655  1757  1757 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-27 21:47:56.658  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:47:56.762  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:47:56.764  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:47:56.781  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:47:56.813  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:47:56.838  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:47:56.839  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:47:56.853  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:47:56.968  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:47:57.138  1911  1949 I DisplayPowerController: Blocking screen off
+12-27 21:47:57.138  1911  1949 I DisplayPowerController: Unblocked screen off after 0 ms
+12-27 21:47:57.139  1911  1949 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP_SLEEPING
+12-27 21:47:57.145 10253 10253 I AndroidInput: sensor listener tear down
+12-27 21:47:57.146 10253 10293 I StarRipper: SR before mode=TITLE page=GUIDE
+12-27 21:47:57.146 10253 10293 I AndroidGraphics: paused
+12-27 21:47:57.146  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1662976
+12-27 21:47:57.157 10253 10288 D EGL_emulation: eglMakeCurrent: 0x73cca45e3ce0: ver 3 0 (tinfo 0x73cca4552d00)
+12-27 21:47:57.172  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:47:57.177  1911  1949 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-27 21:47:57.180  1911  1949 V DisplayPowerController: Brightness [0] reason changing to: 'screen_off', previous reason: 'manual'.
+12-27 21:47:57.180  1911  1932 I DisplayManagerService: Display device changed state: "Built-in Screen", OFF
+12-27 21:47:57.181  1746  1746 D SurfaceFlinger: Setting power mode 0 on display 0
+12-27 21:47:57.182  1746  1746 D SurfaceFlinger: Finished setting power mode 0 on display 0
+12-27 21:47:57.193  2479  2479 I DeviceStatusMonitor: onReceive() : Action = android.intent.action.SCREEN_OFF
+12-27 21:47:57.225  1911  2146 D WificondControl: Scan result ready event
+12-27 21:47:59.619 10532 10532 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 21:47:59.605 10532 10532 W app_process: type=1400 audit(0.0:213): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:47:59.605 10532 10532 I chatty  : uid=2000(shell) app_process identical 1 line
+12-27 21:47:59.605 10532 10532 W app_process: type=1400 audit(0.0:215): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:47:59.620 10532 10532 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 21:47:59.620 10532 10532 I AndroidRuntime: Using default boot image
+12-27 21:47:59.620 10532 10532 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 21:47:59.620 10532 10532 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:47:59.620 10532 10532 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 21:47:59.621 10532 10532 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 21:47:59.655 10532 10532 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 21:47:59.658 10532 10532 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:47:59.660 10532 10532 I app_process: The ClassLoaderContext is a special shared library.
+12-27 21:47:59.667 10532 10532 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 21:47:59.668 10532 10532 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 21:47:59.669  1911  2158 I PowerManagerService: Waking up from Asleep (uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:47:59.670  1911  1911 W UsageStatsService: Event reported without a package name, eventType:15
+12-27 21:47:59.673  1911  1949 I DisplayPowerController: Blocking screen on until initial contents have been drawn.
+12-27 21:47:59.673  1911  1949 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP
+12-27 21:47:59.673  1911  1949 W InputReader: Device has associated, but no associated display id.
+12-27 21:47:59.675  1911  1949 V DisplayPowerController: Brightness [102] reason changing to: 'manual', previous reason: 'screen_off'.
+12-27 21:47:59.673  1911  1949 I chatty  : uid=1000(system) PowerManagerSer identical 8 lines
+12-27 21:47:59.673  1911  1949 W InputReader: Device has associated, but no associated display id.
+12-27 21:47:59.676  1746  1746 D SurfaceFlinger: Setting power mode 2 on display 0
+12-27 21:47:59.677 10532 10532 D AndroidRuntime: Shutting down VM
+12-27 21:47:59.677  1746  1746 D SurfaceFlinger: Finished setting power mode 2 on display 0
+12-27 21:47:59.677  1712  1826 W EmuHWC2 : No layers, exit, buffer 0x0
+12-27 21:47:59.682  1911  1932 I DisplayManagerService: Display device changed state: "Built-in Screen", ON
+12-27 21:47:59.682  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.auth.setup.devicesignals.LockScreenReceiver
+12-27 21:47:59.682  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.trustagent.UserPresentBroadcastReceiver
+12-27 21:47:59.682  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:47:59.683  2868  2868 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 }
+12-27 21:47:59.690 10253 10253 I AndroidInput: sensor listener setup
+12-27 21:47:59.710  9397  9397 D KeyguardClockSwitch: Updating clock: 947
+12-27 21:47:59.737  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:47:59.739  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:47:59.740  2479  2479 I DeviceStatusMonitor: onReceive() : Action = android.intent.action.SCREEN_ON
+12-27 21:47:59.752  9397  9397 D KeyguardClockSwitch: Updating clock: 947
+12-27 21:47:59.763  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:47:59.776  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:47:59.803 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:47:59.806 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:47:59.807 10253 10293 I AndroidGraphics: resumed
+12-27 21:47:59.839  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:47:59.918  2055  2069 I .gms.persisten: Background young concurrent copying GC freed 56645(3196KB) AllocSpace objects, 4(208KB) LOS objects, 22% free, 13MB/16MB, paused 1.810ms total 101.951ms
+12-27 21:47:59.996 10253 10293 I StarRipper: SR graphics not ready: java.lang.IllegalStateException: shader particle/particle: 
+12-27 21:47:59.996 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:48:00.000  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:48:00.002  9397  9397 D KeyguardClockSwitch: Updating clock: 948
+12-27 21:48:00.004  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:48:00.005 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:48:00.017  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:48:00.182 10253 10293 I StarRipper: SR graphics not ready: java.lang.IllegalStateException: shader particle/particle: 
+12-27 21:48:00.183 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:48:00.185  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:48:00.187 10253 10288 D EGL_emulation: eglMakeCurrent: 0x73cca45e3ce0: ver 3 0 (tinfo 0x73cca4552d00)
+12-27 21:48:00.192  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:48:00.211  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8192
+12-27 21:48:00.226  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8192
+12-27 21:48:00.245  1710  1710 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8192
+12-27 21:48:00.265  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:48:00.418 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:48:00.422  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:48:00.543 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:48:00.547  1911  1949 I DisplayPowerController: Unblocked screen on after 874 ms
+12-27 21:48:00.549  1911  1949 W PowerManagerService: Screen on took 880 ms
+12-27 21:48:00.699 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:48:00.832 10253 10276 I tarripper.debu: Background concurrent copying GC freed 429(214KB) AllocSpace objects, 47(10MB) LOS objects, 17% free, 28MB/34MB, paused 13us total 129.088ms
+12-27 21:48:00.866 10253 10293 D EGL_emulation: eglMakeCurrent: 0x73cca6262320: ver 3 0 (tinfo 0x73cca6218560)
+12-27 21:48:00.866 10253 10293 I StarRipper: SR dark is over
+12-27 21:48:01.194 10253 10293 I StarRipper: SR graphics rebuilt
+12-27 21:48:03.703 10253 10293 I StarRipper: SR buttons STARS=66,91;DANGERS=168,91;GIANTS=270,91;RARE=371,91;POWERS=473,91;try_STAR=468,149;try_ARMORED_STAR=468,289;try_TWIN_STARS=468,429;try_PULSAR=468,570;try_BLACK_HOLE=468,851;DONE=270,1150
+12-27 21:48:03.703 10253 10293 I StarRipper: SR after mode=TITLE page=GUIDE
+12-27 21:48:07.009  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:07.580  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:48:08.477  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:08.563  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 65270513 , only wrote 65270445
+12-27 21:48:08.909  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(12)
+12-27 21:48:09.188  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:48:09.236  1568  1568 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-27 21:48:09.237 10614 10614 W Gralloc3: mapper 3.x is not supported
+12-27 21:48:09.252 10614 10614 D HostConnection: createUnique: call
+12-27 21:48:09.253 10614 10614 D HostConnection: HostConnection::get() New Host Connection established 0x721c570455a0, tid 10614
+12-27 21:48:09.281 10614 10614 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:48:09.282 10614 10614 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-27 21:48:09.282 10614 10614 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff393000 size 0x2000
+12-27 21:48:09.336 10614 10614 D eglCodecCommon: allocate: Ask for block of size 0x279000
+12-27 21:48:09.337 10614 10614 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff11b000 size 0x27a000
+12-27 21:48:09.938  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:48:09.975 10625 10625 W app_process: type=1400 audit(0.0:216): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:09.975 10625 10625 W app_process: type=1400 audit(0.0:217): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:09.990 10625 10625 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 21:48:09.992 10625 10625 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 21:48:09.992 10625 10625 I AndroidRuntime: Using default boot image
+12-27 21:48:09.992 10625 10625 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 21:48:09.992 10625 10625 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:48:09.993 10625 10625 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 21:48:09.975 10625 10625 W app_process: type=1400 audit(0.0:218): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:10.001 10625 10625 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 21:48:10.063 10625 10625 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 21:48:10.067 10625 10625 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:48:10.068 10625 10625 I app_process: The ClassLoaderContext is a special shared library.
+12-27 21:48:10.076 10625 10625 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 21:48:10.096 10625 10625 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 21:48:10.107 10625 10625 D AndroidRuntime: Shutting down VM
+12-27 21:48:10.253  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:10.468  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:10.733  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:10.748  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:10.859  3116  3301 I WorkerManager: dispose()
+12-27 21:48:11.460  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:48:11.985  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:48:12.772  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(8)
+12-27 21:48:13.178  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:48:13.589  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:14.260  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:48:14.374  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:48:14.780  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:14.826  2500 10644 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-27 21:48:16.145  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:48:16.827  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:17.583  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:48:18.167  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:48:18.975  1911  1927 D WificondControl: Scan result ready event
+12-27 21:48:19.375  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:48:20.371  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:48:20.895  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:22.724  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:48:23.413  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:24.661  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:25.139  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:48:25.985  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:48:26.094  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(8)
+12-27 21:48:26.743  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:48:27.064  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:48:27.939  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:28.374  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(8)
+12-27 21:48:28.539  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:28.614  1684  2838 I chatty  : uid=1041(audioserver) writer identical 5 lines
+12-27 21:48:28.629  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:28.644  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:29.427  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:29.603  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:30.098  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:30.265  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:48:30.503  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:48:30.601  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:30.682  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:30.817  1684  2838 I chatty  : uid=1041(audioserver) writer identical 8 lines
+12-27 21:48:30.832  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:31.031  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:31.762  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:32.855  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:32.900  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:48:32.915  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:34.792  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(8)
+12-27 21:48:35.059  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:36.281  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:36.617  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:36.662  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:48:36.677  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:38.867  1911  1927 D WificondControl: Scan result ready event
+12-27 21:48:40.322  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:40.529  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:41.489  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:48:41.504  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:42.478  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:43.006  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:48:43.415  1911  1927 E memtrack: Couldn't load memtrack module
+12-27 21:48:43.415  1911  1927 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:48:43.777  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:44.331  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:44.562  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(8)
+12-27 21:48:44.659  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:48:44.856  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:45.410  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:45.523  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:48:45.731  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:48:47.976 10733 10733 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 21:48:48.015 10733 10733 W app_process: type=1400 audit(0.0:219): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:48.034 10733 10733 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 21:48:48.034 10733 10733 I AndroidRuntime: Using default boot image
+12-27 21:48:48.015 10733 10733 W app_process: type=1400 audit(0.0:220): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:48.034 10733 10733 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 21:48:48.034 10733 10733 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:48:48.015 10733 10733 W app_process: type=1400 audit(0.0:221): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:48.034 10733 10733 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 21:48:48.096 10733 10733 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 21:48:48.346 10733 10733 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 21:48:48.350 10733 10733 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:48:48.350 10733 10733 I app_process: The ClassLoaderContext is a special shared library.
+12-27 21:48:48.366 10733 10733 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 21:48:48.446 10733 10733 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 21:48:48.448  1911  1927 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+12-27 21:48:48.448  1911  1927 I PowerManagerService: Going to sleep due to sleep_button (uid 1000)...
+12-27 21:48:48.448  1911  1911 W UsageStatsService: Event reported without a package name, eventType:16
+12-27 21:48:48.448  1911  1949 I PowerManagerService: Sleeping (uid 1000)...
+12-27 21:48:48.454 10733 10733 D AndroidRuntime: Shutting down VM
+12-27 21:48:48.478  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:48:48.478  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:48:48.489  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:49.012  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:49.253  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:50.092  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:50.864  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:51.950  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:52.055  1684  2838 I chatty  : uid=1041(audioserver) writer identical 7 lines
+12-27 21:48:52.070  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:52.126 10746 10746 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 21:48:52.115 10746 10746 W app_process: type=1400 audit(0.0:222): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:52.128 10746 10746 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 21:48:52.128 10746 10746 I AndroidRuntime: Using default boot image
+12-27 21:48:52.115 10746 10746 W app_process: type=1400 audit(0.0:223): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:52.128 10746 10746 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 21:48:52.128 10746 10746 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:48:52.115 10746 10746 W app_process: type=1400 audit(0.0:224): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7330 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 21:48:52.128 10746 10746 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 21:48:52.129 10746 10746 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 21:48:52.312 10746 10746 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 21:48:52.315 10746 10746 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:48:52.316 10746 10746 I app_process: The ClassLoaderContext is a special shared library.
+12-27 21:48:52.328 10746 10746 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 21:48:52.330 10746 10746 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 21:48:52.331  1911  5724 I PowerManagerService: Waking up from Asleep (uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:48:52.331  1911  1911 W UsageStatsService: Event reported without a package name, eventType:15
+12-27 21:48:52.335 10746 10746 D AndroidRuntime: Shutting down VM
+12-27 21:48:52.338 10746 10756 W app_process: Thread attaching while runtime is shutting down: Binder:10746_1
+12-27 21:48:52.338 10746 10756 I AndroidRuntime: NOTE: attach of thread 'Binder:10746_1' failed
+12-27 21:48:52.371  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.auth.setup.devicesignals.LockScreenReceiver
+12-27 21:48:52.371  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.trustagent.UserPresentBroadcastReceiver
+12-27 21:48:52.371  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:48:52.372  2868  2868 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 }
+12-27 21:48:52.418  2479  2479 I DeviceStatusMonitor: onReceive() : Action = android.intent.action.SCREEN_OFF
+12-27 21:48:52.505  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:52.520  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:48:53.002  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:48:53.284  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:53.644  1737  1853 I chatty  : uid=1041(audioserver) AudioOut_D identical 1 line
+12-27 21:48:54.963  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:48:56.515  1752  1752 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-27 21:48:56.715  1757  1757 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-27 21:48:59.464  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:48:59.824  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:49:02.950  1911  3039 W system_server: Long monitor contention with owner android.ui (1929) at void com.android.server.wm.WindowManagerService.updateRotationUnchecked(boolean, boolean)(WindowManagerService.java:3733) waiters=0 in com.android.server.wm.WindowProcessController com.android.server.wm.ActivityTaskManagerService$LocalService.getTopApp() for 10.293s
+12-27 21:49:02.950  1911  1932 W system_server: Long monitor contention with owner android.ui (1929) at void com.android.server.wm.WindowManagerService.updateRotationUnchecked(boolean, boolean)(WindowManagerService.java:3733) waiters=1 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 10.280s
+12-27 21:49:02.951  1911  1929 W Looper  : Slow dispatch took 10295ms android.ui h=android.os.Handler c=com.android.server.wm.DisplayRotation$OrientationListener$UpdateRunnable@3a4da80 m=0
+12-27 21:49:02.951  1911  1926 W system_server: Long monitor contention with owner android.ui (1929) at void com.android.server.wm.WindowManagerService.updateRotationUnchecked(boolean, boolean)(WindowManagerService.java:3733) waiters=2 in void com.android.server.wm.WindowManagerService.dismissKeyguard(com.android.internal.policy.IKeyguardDismissCallback, java.lang.CharSequence) for 9.328s
+12-27 21:49:02.952  1911  5214 W system_server: Long monitor contention with owner Binder:1911_11 (3039) at void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int)(ActivityManagerService.java:15663) waiters=0 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiver(android.app.IApplicationThread, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 10.293s
+12-27 21:49:02.953  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:49:02.955  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:49:02.955  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:49:02.961  1911  1927 W system_server: Long monitor contention with owner Binder:1911_11 (3039) at void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int)(ActivityManagerService.java:15663) waiters=1 in int com.android.server.am.ActivityManagerService.bindIsolatedService(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, int, java.lang.String, java.lang.String, int) for 10.266s
+12-27 21:49:02.961  1911  2146 W system_server: Long monitor contention with owner Binder:1911_11 (3039) at void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int)(ActivityManagerService.java:15663) waiters=2 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, int) for 10.266s
+12-27 21:49:02.994  1911  5724 W system_server: Long monitor contention with owner Binder:1911_11 (3039) at void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int)(ActivityManagerService.java:15663) waiters=3 in boolean com.android.server.am.ActivityManagerService.unbindService(android.app.IServiceConnection) for 9.572s
+12-27 21:49:03.091  1911  1938 W system_server: Long monitor contention with owner Binder:1911_11 (3039) at void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int)(ActivityManagerService.java:15663) waiters=4 in void com.android.server.am.ActivityManagerService.idleUids() for 5.927s
+12-27 21:49:03.091  1911  1928 W system_server: Long monitor contention with owner Binder:1911_11 (3039) at void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int)(ActivityManagerService.java:15663) waiters=5 in void com.android.server.am.ActivityManagerService.monitor() for 5.346s
+12-27 21:49:03.092  1911  2158 W system_server: Long monitor contention with owner Binder:1911_11 (3039) at void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int)(ActivityManagerService.java:15663) waiters=6 in boolean com.android.server.am.ActivityManagerService.stopServiceToken(android.content.ComponentName, android.os.IBinder, int) for 3.530s
+12-27 21:49:03.097  1911  5214 W system_server: Long monitor contention with owner android.bg (1937) at void com.android.server.am.ActivityManagerService$5.handleMessage(android.os.Message)(ActivityManagerService.java:1913) waiters=6 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiver(android.app.IApplicationThread, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 145ms
+12-27 21:49:03.106  1911  1928 W Looper  : Slow dispatch took 5361ms android.fg h=android.os.Handler c=com.android.server.Watchdog$HandlerChecker@9af5a3d m=0
+12-27 21:49:03.106  1911  1928 W Looper  : Slow delivery took 5115ms android.fg h=com.android.server.location.GnssLocationProvider$ProviderHandler c=null m=18
+12-27 21:49:03.106  1911  1928 W Looper  : Drained
+12-27 21:49:03.416  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(8)
+12-27 21:49:03.551  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:49:03.746  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:49:04.194  9397  9438 I OpenGLRenderer: Davey! duration=1129ms; Flags=0, IntendedVsync=1575495265836, Vsync=1575495265836, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1575496788237, AnimationStart=1575502481859, PerformTraversalsStart=1575502483430, DrawStart=1575515455657, SyncQueued=1575515561965, SyncStart=1575620777211, IssueDrawCommandsStart=1575620870942, SwapBuffers=1576724146445, FrameCompleted=1576729826581, DequeueBufferDuration=31000, QueueBufferDuration=290000, 
+12-27 21:49:04.207  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:49:04.222 10253 10293 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-27 21:49:04.283  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:04.329  1911  1949 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-27 21:49:04.329  1911  1949 E EGL_emulation: tid 1949: eglQueryContext(1903): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-27 21:49:04.329  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:49:04.441  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:49:04.448  2479  2479 I DeviceStatusMonitor: onReceive() : Action = android.intent.action.SCREEN_ON
+12-27 21:49:04.449  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:49:04.501  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:49:04.502  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:49:04.504  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:49:04.520  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:49:04.530  9397  9397 D KeyguardClockSwitch: Updating clock: 949
+12-27 21:49:04.541  9397  9397 D KeyguardClockSwitch: Updating clock: 949
+12-27 21:49:04.632  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:49:04.654  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:49:04.663  1911  1949 D EGL_emulation: eglMakeCurrent: 0x73cc3efbb700: ver 3 0 (tinfo 0x73cc48e4fa60)
+12-27 21:49:04.667  1911  1949 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-27 21:49:04.700  1911  1949 W PowerManagerService: Screen on took 12370 ms
+12-27 21:49:04.784  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:49:04.790  9397  9438 D EGL_emulation: eglMakeCurrent: 0x73cc5a1c66e0: ver 3 0 (tinfo 0x73cc5828f220)
+12-27 21:49:05.366  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:05.469  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:49:05.484  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:05.497  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:49:05.640  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:49:06.026  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:49:06.131  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:06.164  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:07.556  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:07.710  2500 10796 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-27 21:49:08.546  1911  5214 D WificondControl: Scan result ready event
+12-27 21:49:08.973  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:49:09.492  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:49:09.597  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:49:10.076  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:49:10.347  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 67995122 , only wrote 67995087
+12-27 21:49:10.355  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 67995431 , only wrote 67995087
+12-27 21:49:12.949  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:12.978  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:13.147  3116  3301 I WorkerManager: dispose()
+12-27 21:49:13.922  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:49:14.507  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 68178197 , only wrote 68178184
+12-27 21:49:14.734  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:15.753  1684  2838 I chatty  : uid=1041(audioserver) writer identical 10 lines
+12-27 21:49:15.771  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:16.375  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:49:17.237  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:17.685  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:49:19.288  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:19.412  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 68394492 , only wrote 68394331
+12-27 21:49:20.573  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:20.738  1684  2838 I chatty  : uid=1041(audioserver) writer identical 3 lines
+12-27 21:49:20.753  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:20.828  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:49:22.009  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 68508866 , only wrote 68508684
+12-27 21:49:22.359  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:22.404  1684  2838 I chatty  : uid=1041(audioserver) writer identical 3 lines
+12-27 21:49:22.421  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:25.679  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(22)
+12-27 21:49:28.425  1911  3039 D WificondControl: Scan result ready event
+12-27 21:49:29.035  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:29.184  1684  2838 I chatty  : uid=1041(audioserver) writer identical 10 lines
+12-27 21:49:29.199  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:30.465  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:49:32.305  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:32.825  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:49:32.830  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:32.860  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:49:32.875  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:34.706  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:49:34.949  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:35.065  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:35.203  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 69090524 , only wrote 69090364
+12-27 21:49:35.289  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:49:35.536  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:35.581  1684  2838 I chatty  : uid=1041(audioserver) writer identical 3 lines
+12-27 21:49:35.596  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:36.096  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:49:36.613  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:36.736  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:36.879  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:36.939  1684  2838 I chatty  : uid=1041(audioserver) writer identical 4 lines
+12-27 21:49:36.954  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:37.201  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 69178470 , only wrote 69178277
+12-27 21:49:37.201  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 69178309 , only wrote 69178277
+12-27 21:49:37.861  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:37.936  1684  2838 I chatty  : uid=1041(audioserver) writer identical 4 lines
+12-27 21:49:39.993  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:40.647  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:49:40.671  2055  4597 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-27 21:49:40.692  2500  7264 I Checkin : [EventLogChimeraService] Opted in for usage reporting: false
+12-27 21:49:40.692  2500  7264 I Checkin : [EventLogChimeraService] Aggregate from 1798406687825 (log), 0 (data)
+12-27 21:49:40.717  1911  3039 I DropBoxManagerService: add tag=event_data isTagEnabled=true flags=0x2
+12-27 21:49:40.746  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-27 21:49:40.746  1911  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:49:40.823  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:49:40.869  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:40.902  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:49:41.670  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:49:42.108 10253 10271 I tarripper.debu: Compiler allocated 4365KB to compile void com.uruj.starripper.gfx.Fx.on(com.uruj.starripper.sim.Event, com.uruj.starripper.sim.Sim)
+12-27 21:49:42.290  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:42.305  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:42.523  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:49:43.914  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:43.974  1684  2838 I chatty  : uid=1041(audioserver) writer identical 4 lines
+12-27 21:49:43.989  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:44.414  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 69496353 , only wrote 69496218
+12-27 21:49:44.539  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:49:44.929  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:49:45.168  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:45.697  1684  2838 I chatty  : uid=1041(audioserver) writer identical 5 lines
+12-27 21:49:47.768  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:48.424  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 69673055 , only wrote 69672705
+12-27 21:49:48.482  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:49.061  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:49.077  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:49:49.091  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:49.940  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:49:49.970  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:49:50.375  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 69758741 , only wrote 69758635
+12-27 21:49:50.675  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:49:50.843  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:51.040  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:49:52.310  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:53.104  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:49:53.689  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:53.947  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:49:55.629  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:49:55.816  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:49:55.817  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:49:55.832  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:49:56.163  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:49:56.403  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:56.598  1684  2838 I chatty  : uid=1041(audioserver) writer identical 4 lines
+12-27 21:49:56.613  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:56.615  1752  1752 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-27 21:49:56.628  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:56.815  1757  1757 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-27 21:49:59.116  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 70144113 , only wrote 70143998
+12-27 21:49:59.488  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:49:59.503  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:59.548  1684  2838 I chatty  : uid=1041(audioserver) writer identical 3 lines
+12-27 21:49:59.578  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:49:59.599  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:00.016  9397  9397 D KeyguardClockSwitch: Updating clock: 950
+12-27 21:50:00.162  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:00.192  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:00.569  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(10)
+12-27 21:50:02.351  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:03.983  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(9)
+12-27 21:50:04.583  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:05.470  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:50:05.803  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 70438898 , only wrote 70438804
+12-27 21:50:06.603  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:07.287  1911  1928 W Looper  : Slow delivery took 200ms android.fg h=com.android.server.location.GnssLocationProvider$ProviderHandler c=null m=18
+12-27 21:50:07.287  1911  1928 W Looper  : Drained
+12-27 21:50:06.618  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:07.551  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:07.728  1737  1853 I chatty  : uid=1041(audioserver) AudioOut_D identical 1 line
+12-27 21:50:07.846  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:08.327  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:08.342  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:08.347  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:08.358  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:08.447  1684  2838 I chatty  : uid=1041(audioserver) writer identical 5 lines
+12-27 21:50:08.462  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:08.546  1911  3039 D WificondControl: Scan result ready event
+12-27 21:50:09.286  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:09.303  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:50:10.326  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:11.948  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 70709817 , only wrote 70709814
+12-27 21:50:11.949  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 70709828 , only wrote 70709814
+12-27 21:50:11.964  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 70710479 , only wrote 70710475
+12-27 21:50:12.194  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:12.355  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:50:12.714  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:13.516  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:13.872  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 70794621 , only wrote 70794422
+12-27 21:50:13.880  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:50:14.674  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:15.541  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:16.853  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(9)
+12-27 21:50:17.049  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:17.065  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 70935229 , only wrote 70935215
+12-27 21:50:17.118  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:17.146  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:18.834  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71013248 , only wrote 71013213
+12-27 21:50:19.258  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:19.512  1684  2838 I chatty  : uid=1041(audioserver) writer identical 9 lines
+12-27 21:50:19.527  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:19.710  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(10)
+12-27 21:50:20.479  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:20.880  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:21.444  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71128299 , only wrote 71128227
+12-27 21:50:21.473  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:23.026  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:23.041  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:50:23.057  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:23.079  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71200328 , only wrote 71200276
+12-27 21:50:24.206  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71249988 , only wrote 71249851
+12-27 21:50:25.201  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71293736 , only wrote 71293477
+12-27 21:50:25.291  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:25.779  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:50:27.943  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(9)
+12-27 21:50:28.074  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71420166 , only wrote 71419728
+12-27 21:50:28.075  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71419749 , only wrote 71419728
+12-27 21:50:28.075  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:28.091  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71420465 , only wrote 71420389
+12-27 21:50:28.137  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(22)
+12-27 21:50:28.215  1911  1928 W Looper  : Slow dispatch took 108ms android.fg h=com.android.server.location.GnssLocationProvider$ProviderHandler c=null m=18
+12-27 21:50:28.245  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:28.691  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:29.639  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:50:30.041  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:30.675  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:50:33.963  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(12)
+12-27 21:50:34.066  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:34.249  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:50:34.987  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71724486 , only wrote 71724449
+12-27 21:50:35.465  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:50:35.825  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:37.477  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71834261 , only wrote 71834175
+12-27 21:50:38.166  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:50:38.496  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:38.600  1684  2838 I chatty  : uid=1041(audioserver) writer identical 6 lines
+12-27 21:50:38.617  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:39.666  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:40.083  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:40.696  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:40.755  1684  2838 I chatty  : uid=1041(audioserver) writer identical 4 lines
+12-27 21:50:40.770  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:40.848  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:41.108  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 71994311 , only wrote 71994137
+12-27 21:50:41.132  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:50:41.286  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:42.565  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 72058375 , only wrote 72058254
+12-27 21:50:42.778  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:50:43.064  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:50:43.650  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:45.783  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:50:47.522  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:47.552  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:50:47.567  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:47.693  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:50:48.635  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:48.770  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:49.245  1911  3039 D WificondControl: Scan result ready event
+12-27 21:50:49.335  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:49.865  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 72380199 , only wrote 72380161
+12-27 21:50:50.169  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:50.487  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:50:50.524  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:51.075  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:50:51.776  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:50:51.850  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:51.987  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:50:52.345  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:52.360  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:50:52.390  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:52.616  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:50:53.040  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:50:53.188  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:54.472  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 72583317 , only wrote 72583088
+12-27 21:50:55.859  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:50:55.951  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:50:56.485  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:56.516  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:56.618  1752  1752 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-27 21:50:56.627  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:50:56.795  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:50:56.836  1757  1757 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-27 21:50:57.277  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:50:57.982  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 72737873 , only wrote 72737762
+12-27 21:50:57.989  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 72738079 , only wrote 72737762
+12-27 21:50:58.365  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 72754342 , only wrote 72754287
+12-27 21:50:58.909  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:51:00.126  9397  9397 D KeyguardClockSwitch: Updating clock: 951
+12-27 21:51:00.919  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:51:02.107  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:02.600  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:51:02.794  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:02.824  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:51:02.844  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:03.439  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:51:04.252  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:04.973  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:05.102  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:06.392  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:06.945  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:51:07.126  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:07.141  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:51:07.157  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:07.346  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 73150348 , only wrote 73150226
+12-27 21:51:09.370  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 73239475 , only wrote 73239461
+12-27 21:51:09.805  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 73258658 , only wrote 73258630
+12-27 21:51:09.810  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 73258841 , only wrote 73258630
+12-27 21:51:09.837  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:51:11.716  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:51:12.073  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:12.344  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:12.434  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:51:12.889  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:51:13.318  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 73413351 , only wrote 73412643
+12-27 21:51:13.620  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:51:16.018  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 73531692 , only wrote 73531623
+12-27 21:51:17.197  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:17.212  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:51:17.227  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:17.453  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:51:18.489  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:18.504  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:51:18.519  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:18.715  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:51:19.301  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 73676403 , only wrote 73676382
+12-27 21:51:19.595  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:51:21.020  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:21.578  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:51:22.513  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:51:22.547  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:51:23.773  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:24.095  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:51:24.306  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:51:25.949  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:51:26.361  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:51:27.080  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:51:27.951  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 74057845 , only wrote 74057779
+12-27 21:51:28.680  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:51:28.819  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:29.780  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 74138439 , only wrote 74138421
+12-27 21:51:29.829  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:51:30.535  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:30.595  1684  2838 I chatty  : uid=1041(audioserver) writer identical 4 lines
+12-27 21:51:30.610  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:30.719  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:51:31.632  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:33.679  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 74310369 , only wrote 74310281
+12-27 21:51:35.137  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 74374596 , only wrote 74374398
+12-27 21:51:35.707  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:35.857  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:51:35.872  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:36.613  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:51:37.252  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:51:37.778  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:37.808  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:51:37.823  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:37.824  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:51:37.838  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:37.868  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:51:37.885  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:38.093  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:51:38.284  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:40.257  1684  2838 I chatty  : uid=1041(audioserver) writer identical 4 lines
+12-27 21:51:40.272  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:41.131  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:41.585  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 74658731 , only wrote 74658628
+12-27 21:51:41.874  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:41.934  1684  2838 I chatty  : uid=1041(audioserver) writer identical 4 lines
+12-27 21:51:41.949  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:43.266  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:51:43.655  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:45.010  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:45.025  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:46.323  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:51:47.177  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 74905235 , only wrote 74905181
+12-27 21:51:47.264  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:47.354  1684  2838 I chatty  : uid=1041(audioserver) writer identical 1 line
+12-27 21:51:47.369  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:48.760  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:51:51.255  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:51.819  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:52.260  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:51:52.403  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:51:52.824  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:51:53.053  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75164323 , only wrote 75164293
+12-27 21:51:53.144  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:53.750  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:51:54.599  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75232452 , only wrote 75232376
+12-27 21:51:54.599  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75232385 , only wrote 75232376
+12-27 21:51:54.627  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(10)
+12-27 21:51:55.834  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:56.366  1684  2838 I chatty  : uid=1041(audioserver) writer identical 6 lines
+12-27 21:51:56.381  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:56.675  1752  1752 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-27 21:51:56.895  1757  1757 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-27 21:51:57.177  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75346081 , only wrote 75346068
+12-27 21:51:57.178  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75346085 , only wrote 75346068
+12-27 21:51:57.193  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75346747 , only wrote 75346729
+12-27 21:51:57.202  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:51:57.970  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(12)
+12-27 21:51:58.306  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:58.426  1684  2838 I chatty  : uid=1041(audioserver) writer identical 8 lines
+12-27 21:51:58.441  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:51:58.884  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(9)
+12-27 21:51:59.288  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:52:00.159  9397  9397 D KeyguardClockSwitch: Updating clock: 952
+12-27 21:52:00.697  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:00.840  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75507557 , only wrote 75507352
+12-27 21:52:00.907  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:52:01.646  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:52:01.726  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75546409 , only wrote 75546351
+12-27 21:52:01.783  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:52:01.859  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:01.874  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:02.039  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:52:02.537  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:52:03.101  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:52:03.199  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:52:03.307  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:52:03.409  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:52:04.417  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:52:07.457  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:52:08.379  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:52:08.379  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:52:08.384  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:52:08.384  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:52:08.392  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:52:08.392  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:52:08.394  1911  1937 E memtrack: Couldn't load memtrack module
+12-27 21:52:08.394  1911  1937 W android.os.Debug: failed to get memory consumption info: -1
+12-27 21:52:08.493  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:08.508  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:09.630  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:52:10.869  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 75949567 , only wrote 75949561
+12-27 21:52:11.005  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:12.222  1684  2838 I chatty  : uid=1041(audioserver) writer identical 2 lines
+12-27 21:52:12.237  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:12.436  1911  5724 D WificondControl: Scan result ready event
+12-27 21:52:13.591  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:13.715  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:52:13.909  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:52:14.665  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 76116965 , only wrote 76116794
+12-27 21:52:14.718  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:52:16.333  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 76190350 , only wrote 76190165
+12-27 21:52:17.404  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:52:18.173  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:19.092  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(2)
+12-27 21:52:19.748  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:52:19.977  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 76350878 , only wrote 76350788
+12-27 21:52:20.038  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 76353467 , only wrote 76353432
+12-27 21:52:20.594  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 76377948 , only wrote 76377889
+12-27 21:52:20.651  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:52:20.696  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:21.217  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(6)
+12-27 21:52:22.057  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:52:23.333  2055  3662 W .gms.persisten: Long monitor contention with owner Binder:2055_3 (2432) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:556) waiters=0 in android.os.Message android.os.MessageQueue.next() for 135ms
+12-27 21:52:25.612  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:25.717  1684  2838 I chatty  : uid=1041(audioserver) writer identical 6 lines
+12-27 21:52:25.732  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:26.603  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(7)
+12-27 21:52:26.605  1684  2838 W audio_hw_generic: Not supplying enough data to HAL, expected position 76642985 , only wrote 76642950
+12-27 21:52:27.323  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:27.773  1684  2838 I chatty  : uid=1041(audioserver) writer identical 7 lines
+12-27 21:52:27.998  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:29.890  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:52:30.460  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(3)
+12-27 21:52:30.624  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(5)
+12-27 21:52:31.595  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(4)
+12-27 21:52:31.763  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:33.285  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(1)
+12-27 21:52:33.916  1737  1853 D AudioFlinger: mixer(0x7c78472bf4c0) throttle end: throttle time(11)
+12-27 21:52:34.466  1710  1725 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+12-27 21:52:34.512  1684  2838 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+12-27 21:52:34.650  1568  1568 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-27 21:52:34.650 11704 11704 W Gralloc3: mapper 3.x is not supported
+12-27 21:52:34.661 11704 11704 D HostConnection: createUnique: call
+12-27 21:52:34.662 11704 11704 D HostConnection: HostConnection::get() New Host Connection established 0x7784accb95a0, tid 11704
+12-27 21:52:34.927 11704 11704 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:52:34.927 11704 11704 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-27 21:52:34.927 11704 11704 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff393000 size 0x2000
+12-27 21:52:34.936 11704 11704 D eglCodecCommon: allocate: Ask for block of size 0x279000
+12-27 21:52:34.939 11704 11704 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff11b000 size 0x27a000

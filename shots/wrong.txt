@@ -1,0 +1,7 @@
+all: NO BUTTON Tails
+all: NO BUTTON DONE
+all: NO BUTTON settings
+all: NO BUTTON DONE
+blink: NO BUTTON Tails
+blink: FROZEN after the lock: tails
+blink: NOT REBUILT EVERY TIME
