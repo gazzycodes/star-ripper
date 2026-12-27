@@ -141,15 +141,18 @@ class MainActivity : AndroidApplication(), Platform {
     private class Loser(val p: MainActivity, private val blink: Boolean) : StarRipper(p) {
         private var dark = 0; private var back = false; private var was = Mode.TITLE; private var rest = false; private var going = false
         private fun log(s: String) = Log.i("StarRipper", "SR $s")
-        private fun state() = "mode=$mode page=${pages.page} tutorial=${tutor != null} time=${sim.time} score=${sim.score} ripped=${sim.rippedTotal} mass=${sim.mass}"
+        private fun state() = if (mode == Mode.TITLE) "mode=$mode page=${pages.page}" else "mode=$mode page=${pages.page} tutorial=${tutor != null} time=${sim.time} score=${sim.score} ripped=${sim.rippedTotal} mass=${sim.mass}"
         override fun create() { super.create(); save.hints = false; save.learned = true; save.runs = 9; save.reached = 3; save.stars = 300; save.num("xp", 400) }
         override fun pause() { super.pause(); log("before ${state()}") }
-        override fun resume() { super.resume(); if (blink) dark = 6; back = true }
+        override fun resume() { if (blink) { dark = 6; blind { super.resume() } } else super.resume(); back = true }
+        private fun blind(what: () -> Unit) {
+            val d = EGL14.eglGetCurrentDisplay(); val c = EGL14.eglGetCurrentContext(); val a = EGL14.eglGetCurrentSurface(EGL14.EGL_DRAW); val b = EGL14.eglGetCurrentSurface(EGL14.EGL_READ)
+            EGL14.eglMakeCurrent(d, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT); p.pretend = 77L
+            try { what() } finally { EGL14.eglMakeCurrent(d, a, b, c); p.pretend = 0L }
+        }
         override fun render() {
             if (dark > 0) {
-                dark--; val d = EGL14.eglGetCurrentDisplay(); val c = EGL14.eglGetCurrentContext(); val a = EGL14.eglGetCurrentSurface(EGL14.EGL_DRAW); val b = EGL14.eglGetCurrentSurface(EGL14.EGL_READ)
-                EGL14.eglMakeCurrent(d, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT); p.pretend = 77L
-                try { super.render() } finally { EGL14.eglMakeCurrent(d, a, b, c); p.pretend = 0L; if (dark == 0) log("dark is over") }
+                dark--; blind { super.render() }; if (dark == 0) log("dark is over")
                 com.badlogic.gdx.Gdx.graphics.requestRendering(); return
             }
             super.render()
