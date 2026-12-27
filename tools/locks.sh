@@ -49,9 +49,11 @@ round() {
   shot ${L}_new_run
 }
 for L in plain all blink; do
-  adb shell am force-stop $P; adb shell pm clear $P >/dev/null; adb logcat -c
-  adb shell am start -n $P/com.uruj.starripper.android.StartActivity --es lose $L
-  for i in $(seq 1 60); do log | grep -q "SR open and drawing" && break; sleep 2; done; sleep 4
+  adb shell am force-stop $P; adb shell pm clear $P >/dev/null; sleep 6; adb logcat -c          # clearing its files can still kill a game that starts right after it
+  for t in 1 2 3; do
+    adb shell am start -n $P/com.uruj.starripper.android.StartActivity --es lose $L
+    for i in $(seq 1 75); do log | grep -q "SR open and drawing" && break 2; [ $((i % 10)) = 0 ] && ! adb shell pidof $P >/dev/null && break; sleep 2; done
+  done; sleep 4
   round; log | grep -E "rebuilt|not ready|dark is over" | sed "s/.*SR /$L: /" | cut -c1-120 | sort | uniq -c | tee -a shots/lost.txt; adb logcat -d > shots/logcat_$L.txt
   [ $L = plain ] || [ "$(log | grep -c 'graphics rebuilt')" -ge 9 ] || bad "NOT REBUILT EVERY TIME"
 done
