@@ -139,9 +139,9 @@ class MainActivity : AndroidApplication(), Platform {
      * have no graphics to draw with, though Android says that they are there. It also writes down where the game was before and after the screen went dark.
      */
     private class Loser(val p: MainActivity, private val blink: Boolean) : StarRipper(p) {
-        private var dark = 0; private var back = false; private var was = Mode.TITLE; private var rest = false; private var going = false
+        private var dark = 0; private var back = false; private var was = Mode.TITLE; private var rest = false; private var going = false; private var beat = 0f
         private fun log(s: String) = Log.i("StarRipper", "SR $s")
-        private fun state() = if (mode == Mode.TITLE) "mode=$mode page=${pages.page}" else "mode=$mode page=${pages.page} tutorial=${tutor != null} time=${sim.time} score=${sim.score} ripped=${sim.rippedTotal} mass=${sim.mass}"
+        private fun state() = if (mode == Mode.TITLE) "mode=$mode page=${pages.page} settings=$settings" else "mode=$mode page=${pages.page} tutorial=${tutor != null} time=${sim.time} score=${sim.score} ripped=${sim.rippedTotal} mass=${sim.mass}"
         override fun create() { super.create(); save.hints = false; save.learned = true; save.runs = 9; save.reached = 3; save.stars = 300; save.num("xp", 400) }
         override fun pause() { super.pause(); log("before ${state()}") }
         override fun resume() { if (blink) { dark = 6; blind { super.resume() } } else super.resume(); back = true }
@@ -157,6 +157,9 @@ class MainActivity : AndroidApplication(), Platform {
             }
             super.render()
             if (back) { back = false; log("after ${state()}") }
+            // an emulator can sit on one picture for a minute after new graphics: the script waits for these beats before it goes on
+            val d = com.badlogic.gdx.Gdx.graphics.deltaTime; if (d > 0.8f) beat = 0f else { beat += d; if (beat > 1f) { beat = 0.3f; log("beat") } }
+            com.badlogic.gdx.Gdx.graphics.requestRendering()
             if (mode != was) { was = mode; log("now $mode") }
             // a run plays by itself; once it was paused and goes on, a thumb that only holds ends it soon
             if (mode == Mode.PLAY && tutor == null) { if (paused) rest = true else if (sim.time < 0.01f && !going) { going = true; rest = false; useBot(Bot(5, Thumb.KEEN)) } else if (rest) { rest = false; useBot(Bot(3, Thumb.HOLDER)) } } else going = false

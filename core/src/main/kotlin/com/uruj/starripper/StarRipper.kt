@@ -76,7 +76,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private var bot: Bot? = null
     var mode = Mode.TITLE; private set
     var paused = false; private set
-    private var settings = false
+    var settings = false; private set
     private lateinit var guard: FrameGuard
     /** The tutorial, while it runs, and the run it interrupted. */
     var tutor: Tutor? = null; private set
