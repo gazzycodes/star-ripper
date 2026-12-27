@@ -8,6 +8,7 @@ import android.media.AudioManager
 import android.hardware.display.DisplayManager
 import android.media.AudioTrack
 import android.opengl.EGL14
+import android.opengl.GLSurfaceView
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -56,8 +57,10 @@ class MainActivity : AndroidApplication(), Platform {
             disableAudio = true              // the game brings its own mixer
             r = 8; g = 8; b = 8; a = 0; depth = 0; stencil = 0; numSamples = 0
         }
-        val game = if (BuildConfig.DEBUG && intent.getBooleanExtra("scenes", false)) Scenes(this) else if (BuildConfig.DEBUG && intent.getBooleanExtra("autoplay", false)) AutoPlay(this, intent.getIntExtra("depth", 0)) else StarRipper(this)
+        val lose = if (BuildConfig.DEBUG) intent.getStringExtra("lose") else null
+        val game = if (lose != null) Loser(this, lose == "blink") else if (BuildConfig.DEBUG && intent.getBooleanExtra("scenes", false)) Scenes(this) else if (BuildConfig.DEBUG && intent.getBooleanExtra("autoplay", false)) AutoPlay(this, intent.getIntExtra("depth", 0)) else StarRipper(this)
         view = initializeForView(game, config) as? SurfaceView
+        if (lose == "all") (view as? GLSurfaceView)?.preserveEGLContextOnPause = false
         setContentView(view)
         hz = currentHz()
         // Android changes the screen's pace by itself, for heat or battery. The game must know, or it takes a slower screen for a slow phone
@@ -131,6 +134,33 @@ class MainActivity : AndroidApplication(), Platform {
         override fun render() { super.render(); com.badlogic.gdx.Gdx.graphics.isContinuousRendering = true; if (script.hasNext()) script.next() }      // a still page draws nothing until a finger comes, and no finger comes here
     }
 
+    /**
+     * Debug builds only: what a real phone may do in the dark and an emulator never does by itself. With [blink] the first pictures after every return
+     * have no graphics to draw with, though Android says that they are there. It also writes down where the game was before and after the screen went dark.
+     */
+    private class Loser(val p: MainActivity, private val blink: Boolean) : StarRipper(p) {
+        private var dark = 0; private var back = false; private var was = Mode.TITLE; private var rest = false; private var going = false
+        private fun log(s: String) = Log.i("StarRipper", "SR $s")
+        private fun state() = "mode=$mode page=${pages.page} tutorial=${tutor != null} time=${sim.time} score=${sim.score} ripped=${sim.rippedTotal} mass=${sim.mass}"
+        override fun create() { super.create(); save.hints = false; save.learned = true; save.runs = 9; save.reached = 3; save.stars = 300; save.num("xp", 400) }
+        override fun pause() { super.pause(); log("before ${state()}") }
+        override fun resume() { super.resume(); if (blink) dark = 6; back = true }
+        override fun render() {
+            if (dark > 0) {
+                dark--; val d = EGL14.eglGetCurrentDisplay(); val c = EGL14.eglGetCurrentContext(); val a = EGL14.eglGetCurrentSurface(EGL14.EGL_DRAW); val b = EGL14.eglGetCurrentSurface(EGL14.EGL_READ)
+                EGL14.eglMakeCurrent(d, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT); p.pretend = 77L
+                try { super.render() } finally { EGL14.eglMakeCurrent(d, a, b, c); p.pretend = 0L; if (dark == 0) log("dark is over") }
+                com.badlogic.gdx.Gdx.graphics.requestRendering(); return
+            }
+            super.render()
+            if (back) { back = false; log("after ${state()}") }
+            if (mode != was) { was = mode; log("now $mode") }
+            // a run plays by itself; once it was paused and goes on, a thumb that only holds ends it soon
+            if (mode == Mode.PLAY && tutor == null) { if (paused) rest = true else if (sim.time < 0.01f && !going) { going = true; rest = false; useBot(Bot(5, Thumb.KEEN)) } else if (rest) { rest = false; useBot(Bot(3, Thumb.HOLDER)) } } else going = false
+        }
+    }
+    private var pretend = 0L
+
     private fun currentHz(): Float {
         val d = if (Build.VERSION.SDK_INT >= 30) display else @Suppress("DEPRECATION") windowManager.defaultDisplay
         return d?.refreshRate ?: 60f
@@ -153,7 +183,7 @@ class MainActivity : AndroidApplication(), Platform {
     override val refresh get() = hz
     override fun step(s: String) = if (s.isEmpty()) { Crash.opened(this); Log.i("StarRipper", "SR open and drawing"); Unit } else Crash.step(this, s)
     override val versionName: String get() = BuildConfig.VERSION_NAME
-    override fun graphicsId() = EGL14.eglGetCurrentContext().nativeHandle
+    override fun graphicsId() = if (pretend != 0L) pretend else EGL14.eglGetCurrentContext().nativeHandle
 
     override fun buzz(millis: Int, strength: Float) {
         val v = vibrator ?: return
