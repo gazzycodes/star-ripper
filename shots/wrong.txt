@@ -1,0 +1,4 @@
+all: FROZEN after the lock: menu
+all: NOT REBUILT EVERY TIME
+blink: GONE after the lock: menu
+blink: NOT REBUILT EVERY TIME

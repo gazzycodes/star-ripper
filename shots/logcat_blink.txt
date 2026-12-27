@@ -1,0 +1,481 @@
+--------- beginning of main
+12-27 21:29:23.553  6221  9328 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_DATA_CLEARED [CONTEXT service_id=17 ]
+--------- beginning of system
+12-27 21:29:23.588   509   842 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity (has extras)} from uid 2000
+12-27 21:29:23.589   509   842 W ActivityTaskManager: Can't find TaskDisplayArea to determine support for multi window. Task id=15 attached=false
+12-27 21:29:23.591   509   842 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10145; state: DISABLED
+12-27 21:29:23.591   509   842 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10145; state: DISABLED
+12-27 21:29:23.594   509   842 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10145; state: DISABLED
+12-27 21:29:23.594   509   842 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10145; state: DISABLED
+12-27 21:29:23.604   509   553 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10145; state: DISABLED
+12-27 21:29:23.605   509   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10145; state: ENABLED
+12-27 21:29:23.623   761   828 D PhoneStartingWindowTypeAlgorithm: preferredStartingWindowType newTask:true taskSwitch:true processRunning:false allowTaskSnapshot:true activityCreated:false useEmptySplashScreen:true legacySplashScreen:false topIsHome:false
+12-27 21:29:23.623   761   828 D StartingSurfaceDrawer: addSplashScreen com.uruj.starripper.debug theme=7f0a0000 task=15 suggestType=3
+12-27 21:29:23.623   325   325 D Zygote  : Forked child process 9337
+12-27 21:29:23.624   509   562 I ActivityManager: Start proc 9337:com.uruj.starripper.debug/u0a145 for pre-top-activity {com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity}
+12-27 21:29:23.624   761   830 D StartingSurfaceDrawer: window attributes color: 0 icon null duration 0 brandImage null
+12-27 21:29:23.625   761   830 D SplashScreenView: Build android.window.SplashScreenView{9532328 V.E...... ......ID 0,0-0,0}
+12-27 21:29:23.625   761   830 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-27 21:29:23.625   761   830 D SplashScreenView: Branding: view: android.view.View{60c5841 G.ED..... ......I. 0,0-0,0 #10204a6 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-27 21:29:23.625   761   830 D StartingSurfaceDrawer: fillViewWithIcon surfaceWindowView android.window.SplashScreenView{9532328 V.E...... ......ID 0,0-0,0}
+12-27 21:29:23.628  9337  9337 I tarripper.debu: Late-enabling -Xcheck:jni
+12-27 21:29:23.647  9337  9337 W tarripper.debu: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:29:23.680  9337  9337 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10145; state: ENABLED
+12-27 21:29:23.708   424   444 I adbd    : jdwp connection from 9337
+12-27 21:29:23.733   358   358 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8279000]
+--------- beginning of kernel
+12-27 21:29:24.013     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9349 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:23.759  1477  1477 I GsaVoiceInteractionSrv: Handling ACTION_STOP_HOTWORD
+12-27 21:29:23.760  1477  1477 E HwDetectorWithState: a: 3
+12-27 21:29:23.872   358   358 D goldfish-address-space: claimShared: Ask to claim region [0x3f999b000 0x3f9c14000]
+12-27 21:29:23.911  9337  9337 V GraphicsEnvironment: ANGLE Developer option for 'com.uruj.starripper.debug' set to: 'default'
+12-27 21:29:23.912  9337  9337 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 21:29:23.913  9337  9337 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 21:29:23.915  9337  9337 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 21:29:23.951   358   358 D goldfish-address-space: claimShared: Ask to claim region [0x3fb9c0000 0x3fbc39000]
+12-27 21:29:23.993   509   686 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-27 21:29:23.993   509   686 W RemoteSmartspaceService: could not bind to Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } using flags 67112961
+12-27 21:29:23.993   509   509 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@88d06b6
+12-27 21:29:23.998  9337  9359 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-27 21:29:23.999  9337  9359 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-27 21:29:24.000   509  2575 I ActivityTaskManager: START u0 {cmp=com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity (has extras)} from uid 10145
+12-27 21:29:24.001  9337  9359 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-27 21:29:24.074   509  2322 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (619415)
+12-27 21:29:24.086  9337  9337 I StarRipper: SR step window
+12-27 21:29:24.118  9337  9337 D HostConnection: createUnique: call
+12-27 21:29:24.120  9337  9337 D HostConnection: HostConnection::get() New Host Connection established 0x7d217abd5110, tid 9337
+12-27 21:29:24.124  9337  9337 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:29:24.125   177   177 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device VINTF manifest.
+12-27 21:29:24.135  9337  9337 I AndroidInput: sensor listener setup
+12-27 21:29:24.139   509  2206 W WindowManager: Failed looking up window session=Session{9a4aeaf 9337:u0a10145} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5599 com.android.server.wm.Session.insetsModified:629 android.view.IWindowSession$Stub.onTransact:1151 
+12-27 21:29:24.157  9337  9357 D HostConnection: createUnique: call
+12-27 21:29:24.157  9337  9357 D HostConnection: HostConnection::get() New Host Connection established 0x7d217abd96d0, tid 9357
+12-27 21:29:24.162  9337  9357 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:29:24.168  9337  9357 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-27 21:29:24.171  9337  9357 D EGL_emulation: eglCreateContext: 0x7d217abd8890: maj 3 min 0 rcv 3
+12-27 21:29:24.192  9337  9361 D HostConnection: createUnique: call
+12-27 21:29:24.193  9337  9361 D HostConnection: HostConnection::get() New Host Connection established 0x7d217abd9a90, tid 9361
+12-27 21:29:24.201  9337  9361 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:29:24.202  9337  9361 W GL2JNIView: creating OpenGL ES 3.0 context
+12-27 21:29:24.203  9337  9361 D EGL_emulation: eglCreateContext: 0x7d217abd84d0: maj 3 min 0 rcv 3
+12-27 21:29:24.203  9337  9361 W GL2JNIView: Returning a GLES 3 context
+12-27 21:29:24.205  9337  9357 D EGL_emulation: eglMakeCurrent: 0x7d217abd8890: ver 3 0 (tinfo 0x7d23943f6100) (first time)
+12-27 21:29:24.207   177   177 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 21:29:24.208  9337  9361 I Gralloc4: mapper 4.x is not supported
+12-27 21:29:24.209  9337  9361 D HostConnection: createUnique: call
+12-27 21:29:24.209  9337  9361 D HostConnection: HostConnection::get() New Host Connection established 0x7d217abd87d0, tid 9361
+12-27 21:29:24.210  9337  9361 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-27 21:29:24.211  9337  9361 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f7ffe000 size 0x2000
+12-27 21:29:24.222   177   177 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+12-27 21:29:24.222  9337  9361 W Gralloc4: allocator 4.x is not supported
+12-27 21:29:24.223   406   638 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 4619827259835644672: Unsupported (8)
+12-27 21:29:24.224   358   358 D goldfish-address-space: claimShared: Ask to claim region [0x3fb747000 0x3fb9c0000]
+12-27 21:29:24.224   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fad63000 0x3fafdc000]
+12-27 21:29:24.232  9337  9361 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:29:24.233  9337  9361 D EGL_emulation: eglMakeCurrent: 0x7d217abd84d0: ver 3 0 (tinfo 0x7d23943f6080) (first time)
+12-27 21:29:24.236  9337  9361 I AndroidGraphics: OGL renderer: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-27 21:29:24.237  9337  9361 I AndroidGraphics: OGL vendor: Google (Google Inc.)
+12-27 21:29:24.237  9337  9361 I AndroidGraphics: OGL version: OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+12-27 21:29:24.237  9337  9361 I AndroidGraphics: OGL extensions: GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:29:24.237  9337  9361 I AndroidGraphics: framebuffer: (8, 8, 8, 0)
+12-27 21:29:24.237  9337  9361 I AndroidGraphics: depthbuffer: (24)
+12-27 21:29:24.237  9337  9361 I AndroidGraphics: stencilbuffer: (8)
+12-27 21:29:24.237  9337  9361 I AndroidGraphics: samples: (0)
+12-27 21:29:24.237  9337  9361 I AndroidGraphics: coverage sampling: (false)
+12-27 21:29:24.241  9337  9361 I AndroidGraphics: Managed meshes/app: { }
+12-27 21:29:24.242  9337  9361 I AndroidGraphics: Managed textures/app: { }
+12-27 21:29:24.242  9337  9361 I AndroidGraphics: Managed cubemap/app: { }
+12-27 21:29:24.242  9337  9361 I AndroidGraphics: Managed shaders/app: { }
+12-27 21:29:24.242  9337  9361 I AndroidGraphics: Managed buffers/app: { }
+12-27 21:29:24.265  9337  9361 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-27 21:29:24.275   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fafdc000 0x3fb255000]
+12-27 21:29:24.587  9337  9361 I StarRipper: SR step sound and title
+12-27 21:29:24.592   403  8049 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+12-27 21:29:24.592   403  8049 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1956
+12-27 21:29:24.592   403  8049 D AF::TrackHandle: OpPlayAudio: track:58 usage:14 not muted
+12-27 21:29:24.593  9337  9361 D AudioTrack: createTrack_l(892546608): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 1956 -> 1956
+12-27 21:29:24.615  9337  9361 I StarRipper: SR started 540x1200 scale=1.0 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=0 points=0 missions=0 runs=0 reached=0 met=0 asked=m0,m1,m2
+12-27 21:29:24.626   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f9da9000 0x3fa022000]
+12-27 21:29:24.774  9337  9361 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-27 21:29:24.777  9337  9361 I StarRipper: SR step first frame
+12-27 21:29:26.084     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9377 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:28.109     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9381 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:30.143     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9384 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:30.020  9337  9387 D ProfileInstaller: Installing profile for com.uruj.starripper.debug
+12-27 21:29:32.168     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9388 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:33.147   189  9309 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-27 21:29:33.305   382   382 E android.hardware.power.stats@1.0-service-mock: Failed to getEnergyData
+12-27 21:29:34.208     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9391 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:34.005   761   886 I QuickAccessWalletTile: QAW service is unavailable, recreating the wallet client.
+12-27 21:29:36.252     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9394 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:38.295     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9397 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:40.331     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9400 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:42.371     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9403 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:43.821  1355  2198 W ProcessReaper: Memory state is: 200
+12-27 21:29:44.404     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9406 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:46.101   509   700 D ConnectivityService: releasing NetworkRequest [ REQUEST id=147, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10101 RequestorUid: 10101 RequestorPkg: com.google.android.googlequicksearchbox] ] (release request)
+12-27 21:29:46.103   324   341 I netd    : networkSetPermissionForNetwork(100, 1) <1.27ms>
+12-27 21:29:46.445     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9409 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:47.757  1477  9413 W ProcessReaper: Memory state is: 125
+12-27 21:29:48.484     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9414 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:49.437  1766  9167 W ProcessReaper: Memory state is: 300
+12-27 21:29:50.077  2274  2714 I PhenotypeProcessReaper: Memory state is: 400
+12-27 21:29:50.077  2274  2714 I PhenotypeProcessReaper: Killing process to refresh experiment configuration
+12-27 21:29:50.077  2274  2714 I Process : Sending signal. PID: 2274 SIG: 9
+12-27 21:29:50.101   509   815 I ActivityManager: Process com.google.android.gms.unstable (pid 2274) has died: cch+5 CEM 
+12-27 21:29:50.101   509   563 I libprocessgroup: Successfully killed process cgroup uid 10102 pid 2274 in 0ms
+12-27 21:29:50.101   325   325 I Zygote  : Process 2274 exited due to signal 9 (Killed)
+12-27 21:29:50.101   509  2575 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10102/2274, android.os.BinderProxy@d835976)
+12-27 21:29:50.101   509  2575 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10102/2274, android.os.BinderProxy@d733b77)
+12-27 21:29:50.102   509   700 D ConnectivityService: releasing NetworkRequest [ REQUEST id=61, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10102 RequestorUid: 10102 RequestorPkg: com.google.android.gms] ] (release request)
+12-27 21:29:50.520     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9417 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:52.560     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9420 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:54.605     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9423 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:56.641     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9426 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:58.680     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9429 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:00.725     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9432 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:02.756     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9435 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: Exception in upload method
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.q.d: Error code: 656394 | null
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.n.fZ(SourceFile:1)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.n.fZ(SourceFile:2)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.j.fZ(SourceFile:3)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.common.w.a.bv.run(SourceFile:6)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bt.b(SourceFile:1)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bw.run(SourceFile:1)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.ab.run(SourceFile:1)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.n.run(SourceFile:2)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.d.run(SourceFile:2)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:920)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.w.run(SourceFile:2)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.k.run(SourceFile:2)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.p(SourceFile:2)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.h.run(Unknown Source:4)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bt.b(SourceFile:1)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bw.run(SourceFile:1)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.r.run(SourceFile:1)
+12-27 21:30:04.041  1766  2050 E cr_CronetUrlRequestContext: 	... 5 more
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: Exception in upload method
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.q.d: Error code: 656394 | null
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.n.fZ(SourceFile:1)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.n.fZ(SourceFile:2)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.j.fZ(SourceFile:3)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.common.w.a.bv.run(SourceFile:6)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bt.b(SourceFile:1)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bw.run(SourceFile:1)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.ab.run(SourceFile:1)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.n.run(SourceFile:2)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.d.run(SourceFile:2)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:920)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.w.run(SourceFile:2)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.k.run(SourceFile:2)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.p(SourceFile:2)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.h.run(Unknown Source:4)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bt.b(SourceFile:1)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bw.run(SourceFile:1)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.r.run(SourceFile:1)
+12-27 21:30:04.101  1766  2049 E cr_CronetUrlRequestContext: 	... 5 more
+12-27 21:30:04.790     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9438 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:04.678   761   838 D EGL_emulation: app_time_stats: avg=62608.37ms min=62608.37ms max=62608.37ms count=1
+12-27 21:30:04.757   331  9372 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:30:04.757   331  9372 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:30:04.929   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(78)
+12-27 21:30:05.837   761   838 D EGL_emulation: app_time_stats: avg=1158.09ms min=1158.09ms max=1158.09ms count=1
+12-27 21:30:06.851     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9441 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:07.460   761  2597 I OpenGLRenderer: Davey! duration=1178ms; Flags=0, FrameTimelineVsyncId=5025, IntendedVsync=660361343043, Vsync=660361343043, InputEventId=0, HandleInputStart=660363473626, AnimationStart=660363474352, PerformTraversalsStart=660363474589, DrawStart=660366355090, FrameDeadline=660394676375, FrameInterval=660363471132, FrameStartTime=16666666, SyncQueued=660366447800, SyncStart=660422077703, IssueDrawCommandsStart=660423877583, SwapBuffers=661577464727, FrameCompleted=661595198365, DequeueBufferDuration=4346, QueueBufferDuration=413880, GpuCompleted=661595198365, SwapBuffersCompleted=661580428844, DisplayPresentTime=0, 
+12-27 21:30:07.858  9337  9361 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-27 21:30:07.860   761   828 D StartingSurfaceDrawer: Task start finish, remove starting surface for task 15
+12-27 21:30:07.860   761   828 V StartingSurfaceDrawer: Removing splash screen window for task: 15
+12-27 21:30:07.860   509   550 I ActivityTaskManager: Displayed com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity: +44s272ms
+12-27 21:30:07.861   509   554 D CompatibilityChangeReporter: Compat change id reported: 158002302; UID 10145; state: ENABLED
+12-27 21:30:07.871   509  2206 W InputManager-JNI: Input channel object '90718fb Splash Screen com.uruj.starripper.debug (client)' was disposed without first being removed with the input manager!
+12-27 21:30:07.903   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f999b000 0x3f9c14000]
+12-27 21:30:07.968   331  9372 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:30:07.968   331  9372 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:30:07.982  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3420 
+12-27 21:30:07.982  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():2002 
+12-27 21:30:07.983  1355  1355 I DeviceUnlockedTag: DeviceUnlockedTag.notifyDeviceLockStatusChanged():31 Notify device unlocked.
+12-27 21:30:08.023   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(22)
+12-27 21:30:08.027  9337  9357 D EGL_emulation: app_time_stats: avg=21874.60ms min=348.83ms max=43400.37ms count=2
+12-27 21:30:08.067   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8279000]
+12-27 21:30:08.092   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(24)
+12-27 21:30:08.510   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(6)
+12-27 21:30:08.882     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9444 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:08.733   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(11)
+12-27 21:30:08.869   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(24)
+12-27 21:30:08.909   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(17)
+12-27 21:30:09.041   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(5)
+12-27 21:30:09.124  9337  9361 D EGL_emulation: app_time_stats: avg=80.80ms min=71.00ms max=156.04ms count=15
+12-27 21:30:09.412  9337  9361 I StarRipper: SR open and drawing
+12-27 21:30:09.639   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(16)
+12-27 21:30:10.914     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9447 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:10.948  9337  9361 D EGL_emulation: app_time_stats: avg=182.39ms min=70.96ms max=1155.45ms count=10
+12-27 21:30:11.011   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(7)
+12-27 21:30:11.304   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(33)
+12-27 21:30:11.677   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(14)
+12-27 21:30:11.940   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(17)
+12-27 21:30:11.992  9337  9361 D EGL_emulation: app_time_stats: avg=130.48ms min=119.05ms max=140.87ms count=8
+12-27 21:30:12.184   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(1)
+12-27 21:30:12.302   331  9372 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:30:12.302   331  9372 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:30:12.339   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(17)
+12-27 21:30:12.962   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(24)
+12-27 21:30:12.974  6221  8121 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 728717]
+12-27 21:30:12.994  9337  9361 D EGL_emulation: app_time_stats: avg=125.29ms min=117.85ms max=133.72ms count=8
+12-27 21:30:13.069   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(16)
+12-27 21:30:13.438   331  9372 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:30:13.438   331  9372 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:30:13.490   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(32)
+12-27 21:30:13.622   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(23)
+12-27 21:30:13.691   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(1)
+12-27 21:30:14.006  9337  9361 D EGL_emulation: app_time_stats: avg=126.46ms min=120.00ms max=139.71ms count=8
+12-27 21:30:14.067   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(8)
+12-27 21:30:14.198   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(9)
+12-27 21:30:14.531   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(20)
+12-27 21:30:14.640   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(7)
+12-27 21:30:14.942     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9450 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:14.666   509  2206 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+12-27 21:30:14.666   509  2206 I PowerManagerService: Powering off display group due to sleep_button (groupId= 0, uid= 1000)...
+12-27 21:30:14.666   509  2206 I PowerManagerService: Going to sleep due to sleep_button (uid 1000)...
+12-27 21:30:14.671  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3420 
+12-27 21:30:14.674   509   576 I PowerManagerService: Sleeping display group (groupId=0, uid=1000)...
+12-27 21:30:14.674   509   576 I PowerManagerService: Sleeping (uid 1000)...
+12-27 21:30:14.675   406   638 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 4619827259835644672: Unsupported (8)
+12-27 21:30:14.676   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fb9c0000 0x3fbc39000]
+12-27 21:30:14.739   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fb255000 0x3fb4ce000]
+12-27 21:30:14.778   509   576 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-27 21:30:14.778   509   576 E EGL_emulation: tid 576: eglQueryContext(2160): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-27 21:30:15.298     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-27 21:30:15.009   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fb4ce000 0x3fb747000]
+12-27 21:30:15.010  9337  9361 D EGL_emulation: app_time_stats: avg=167.24ms min=140.52ms max=236.36ms count=6
+12-27 21:30:15.022   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fa463000 0x3fa6dc000]
+12-27 21:30:15.083   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(11)
+12-27 21:30:15.161   331  9372 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:30:15.161   331  9372 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:30:15.238   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(50)
+12-27 21:30:15.249   509   741 E DisplayDeviceConfig: requesting nits when no mapping exists.
+12-27 21:30:15.249   509   741 E DisplayDeviceConfig: requesting nits when no mapping exists.
+12-27 21:30:15.250   509   576 I DisplayPowerController[0]: Blocking screen off
+12-27 21:30:15.250   509   576 I DisplayPowerController[0]: Unblocked screen off after 0 ms
+12-27 21:30:15.251   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fbc39000 0x3fbdce000]
+12-27 21:30:15.265   509   561 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-27 21:30:15.266   509   561 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-27 21:30:15.276   509   576 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP_SLEEPING
+12-27 21:30:15.353   331  9372 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:30:15.353   331  9372 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:30:15.375   761   761 D StatusBar: updateQsExpansionEnabled - QS Expand enabled: true
+12-27 21:30:15.429   509   576 E Surface : freeAllBuffers: 1 buffers were freed while being dequeued!
+12-27 21:30:15.430   509   576 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-27 21:30:15.431   761   838 D EGL_emulation: app_time_stats: avg=9594.27ms min=9594.27ms max=9594.27ms count=1
+12-27 21:30:15.431   509   576 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'manual'.
+12-27 21:30:15.450   509   553 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-27 21:30:15.496   509   553 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: false
+12-27 21:30:15.497   406   406 D SurfaceFlinger: Setting power mode 0 on display 4619827259835644672
+12-27 21:30:15.508   406   406 D SurfaceFlinger: Finished setting power mode 0 on display 4619827259835644672
+12-27 21:30:15.509   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(53)
+12-27 21:30:15.519  6221  6221 I NearbyDirect: FastPairDisplayObserver: STATE_ON -> STATE_OFF [CONTEXT service_id=49 ]
+12-27 21:30:15.519  9337  9337 I AndroidInput: sensor listener tear down
+12-27 21:30:15.520   509   628 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:15.520   509   628 I InputReader: Disabling virtio_input_multi_touch_1 (device 3) because the associated viewport is not active
+12-27 21:30:15.523   761   761 D StatusBar: updateQsExpansionEnabled - QS Expand enabled: true
+12-27 21:30:15.525  9337  9361 I StarRipper: SR before mode=TITLE page=NONE
+12-27 21:30:15.525  9337  9361 I AndroidGraphics: paused
+12-27 21:30:15.560  1355  1355 I DeviceStatusMonitor: DeviceStatusMonitor$1.onReceive():57 onReceive() : Action = android.intent.action.SCREEN_OFF
+12-27 21:30:15.560  1355  1355 I InputBundle: InputBundle.consumeEvent():944 Skip consuming an event as imeStatus is 0
+12-27 21:30:15.561  1355  1355 I DeviceStatusMonitor: DeviceStatusMonitor.updateCountryInfo():117 updateCountryInfo(), notifyAnyway = false
+12-27 21:30:15.567  6221  6265 I NearbySharing: Screen is locked [CONTEXT service_id=194 ]
+12-27 21:30:15.567  6221  6265 I NearbySharing: Stopping scanning because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:30:15.567  6221  6265 I NearbySharing: Failed to stop scanning because we're not scanning. [CONTEXT service_id=194 ]
+12-27 21:30:15.567  6221  6265 I NearbySharing: Can't stop advertising FastInitiation. Not advertising. [CONTEXT service_id=194 ]
+12-27 21:30:15.567  6221  6265 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-27 21:30:15.567  6221  6265 I NearbySharing: Stopping advertising because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:30:15.567  6221  6265 I NearbySharing: Stopping FastInitiation scanning because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:30:15.567  6221  6265 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:30:15.571   746  1125 E bt_btm  : system/bt/main/bte_logmsg.cc:191 LogMsg: BTM_BleObserve Observe not active
+12-27 21:30:15.572   746  1125 I bt_stack: [INFO:gatt_api.cc(1042)] GATT_Deregister gatt_if=6
+12-27 21:30:15.572  6221  6265 I NearbySharing: Stopped scanning for FastInitiation [CONTEXT service_id=194 ]
+12-27 21:30:15.572  6221  6265 I NearbySharing: Cancelling in use notification [CONTEXT service_id=194 ]
+12-27 21:30:15.573  6221  6265 I NearbySharing: Fast Initiation Scanning has stopped [CONTEXT service_id=194 ]
+12-27 21:30:15.573  6221  6265 I NearbySharing: Dismissing HUN as there's no device nearby. [CONTEXT service_id=194 ]
+12-27 21:30:15.573  6221  6265 I NearbySharing: Cancelling in use notification [CONTEXT service_id=194 ]
+12-27 21:30:17.267   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-27 21:30:17.267   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:30:17.764   509  1063 I PowerManagerService: Powering on display group fromAsleep (groupId=0, uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:30:17.764   509  1063 I PowerManagerService: Waking up from Asleep (uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:30:17.770   761   761 D StatusBar: updateQsExpansionEnabled - QS Expand enabled: true
+12-27 21:30:17.772   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.android.chrome/org.chromium.chrome.browser.sharing.click_to_call.ClickToCallMessageHandler$PhoneUnlockedReceiver
+12-27 21:30:17.772   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.auth.setup.devicesignals.LockScreenReceiver
+12-27 21:30:17.772   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:30:17.773   509   576 I DisplayPowerController[0]: Blocking screen on until initial contents have been drawn.
+12-27 21:30:17.773   509   576 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP
+12-27 21:30:17.773  1477  1477 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 }
+12-27 21:30:17.777   509   576 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10145; state: DISABLED
+12-27 21:30:17.777   509   576 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10145; state: DISABLED
+12-27 21:30:17.779   509   576 V DisplayPowerController[0]: Brightness [0.39763778] reason changing to: 'manual', previous reason: 'screen_off'.
+12-27 21:30:17.779   406   406 D SurfaceFlinger: Setting power mode 2 on display 4619827259835644672
+12-27 21:30:17.780   406   406 D SurfaceFlinger: Finished setting power mode 2 on display 4619827259835644672
+12-27 21:30:17.782   509   855 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10101; state: DISABLED
+12-27 21:30:17.782  6221  6269 I NearbySharing: Screen is unlocked [CONTEXT service_id=194 ]
+12-27 21:30:17.782  6221  6269 I NearbySharing: Stopping scanning because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:30:17.782  6221  6269 I NearbySharing: Failed to stop scanning because we're not scanning. [CONTEXT service_id=194 ]
+12-27 21:30:17.785   509   553 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-27 21:30:17.785   509   553 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-27 21:30:17.786   509   576 I DisplayPowerController[0]: Unblocked screen on after 13 ms
+12-27 21:30:17.786   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.787   509   628 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:30:17.787   509   628 I InputReader: Device reconfigured: id=3, name='virtio_input_multi_touch_1', size 540x1200, orientation 0, mode 1, display id 0
+12-27 21:30:17.791  9337  9337 I AndroidInput: sensor listener setup
+12-27 21:30:17.794   509   741 E DisplayDeviceConfig: requesting nits when no mapping exists.
+12-27 21:30:17.796  6221  6221 I NearbyDirect: FastPairDisplayObserver: STATE_OFF -> STATE_ON [CONTEXT service_id=49 ]
+12-27 21:30:17.797  6221  6371 I Nearby  : [MBleClient] Start ble scanning from NearbyDirect:BluetoothAdapterWrapper, context tag = nearby_messages [CONTEXT service_id=49 ]
+12-27 21:30:17.797  6221  6371 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:30:17.799   509   741 E DisplayDeviceConfig: requesting nits when no mapping exists.
+12-27 21:30:17.799   509   561 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-27 21:30:17.801   509   561 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-27 21:30:17.801  6221  6269 I NearbySharing: Can't stop advertising FastInitiation. Not advertising. [CONTEXT service_id=194 ]
+12-27 21:30:17.801  6221  6269 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-27 21:30:17.802   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.806   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8279000]
+12-27 21:30:17.808  6221  6269 I NearbySharing: Stopping advertising because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:30:17.808   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f999b000 0x3f9c14000]
+12-27 21:30:17.810  9337  9361 E libEGL  : call to OpenGL ES API with no current context (logged once per thread)
+12-27 21:30:17.815   746  1125 E bt_btm  : system/bt/main/bte_logmsg.cc:191 LogMsg: BTM_BleObserve Observe not active
+12-27 21:30:17.817  1766  2049 I BistoSettingsListener: listener created
+12-27 21:30:17.817   746  1125 I bt_stack: [INFO:gatt_api.cc(1042)] GATT_Deregister gatt_if=5
+12-27 21:30:17.818   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.825  6276  6276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:30:17.825  6276  6276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:30:17.826  6221  6371 I Nearby  : [MBleClient] M hardware scan: 1 clients, scanMode= LOW_LATENCY, filters size = 5 [CONTEXT service_id=49 ]
+12-27 21:30:17.826  6221  6371 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:30:17.833   746  1125 I bluetooth: system/bt/stack/gatt/gatt_api.cc:1019 GATT_Register: Allocated name:GattClient uuid:4565f66d-8b4f-fb37-a383-c7fd602d3df9 gatt_if:5 eatt_support:0
+12-27 21:30:17.833  6221  6852 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=5 mScannerId=0
+12-27 21:30:17.835   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.841  6221  6265 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore default scan mode. [CONTEXT service_id=54 ]
+12-27 21:30:17.846   509  1063 D WifiNl80211Manager: Scan result ready event
+12-27 21:30:17.846   509  1063 D WifiNative: Scan result ready event
+12-27 21:30:17.849  6221  6265 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore device name [CONTEXT service_id=54 ]
+12-27 21:30:17.854  1355  1355 I DeviceStatusMonitor: DeviceStatusMonitor$1.onReceive():57 onReceive() : Action = android.intent.action.SCREEN_ON
+12-27 21:30:17.855  1355  1355 I DeviceStatusMonitor: DeviceStatusMonitor.updateCountryInfo():117 updateCountryInfo(), notifyAnyway = false
+12-27 21:30:17.861  6221  6221 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.cast.firstparty.START dat=chimera-action: cmp=com.google.android.gms/.chimera.CastPersistentBoundBrokerService }
+12-27 21:30:17.861  6221  6221 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.cast.firstparty.START dat=chimera-action: cmp=com.google.android.gms/.chimera.CastPersistentBoundBrokerService }
+12-27 21:30:17.868  6221  6373 I CastDatabase: Opening the database
+12-27 21:30:17.868   509   700 D ConnectivityService: NetReassign [no changes]
+12-27 21:30:17.874  6221  6269 I NearbySharing: Starting scanning for Fast Initiation. [CONTEXT service_id=194 ]
+12-27 21:30:17.874  6221  6269 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:30:17.875   746  1125 I bluetooth: system/bt/stack/gatt/gatt_api.cc:1019 GATT_Register: Allocated name:GattClient uuid:c8c2391d-902e-5801-60ee-9b2ef4e99c0a gatt_if:6 eatt_support:0
+12-27 21:30:17.875  6221  6816 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=6 mScannerId=0
+12-27 21:30:17.878  6221  6249 I DatabaseProcessor: Self-device filtering is enabled: Initializing Cast Auth client for self-device Id.
+12-27 21:30:17.881   746  1125 E bt_btm  : system/bt/main/bte_logmsg.cc:191 LogMsg: BTM_BleObserve Observe Already Active
+12-27 21:30:17.881   746  1125 W bt_btif : system/bt/main/bte_logmsg.cc:194 LogMsg:  bta_dm_ble_observe BTM_BleObserve  failed. status 6
+12-27 21:30:17.882  6221  6269 I NearbySharing: Started scanning for FastInitiation with mode: SCAN_MODE_OPPORTUNISTIC [CONTEXT service_id=194 ]
+12-27 21:30:17.883  6221  6269 I NearbySharing: Fast Initiation Scanning has started [CONTEXT service_id=194 ]
+12-27 21:30:17.884  6221  6269 I NearbySharing: Dismissing HUN as there's no device nearby. [CONTEXT service_id=194 ]
+12-27 21:30:17.884  6221  6269 I NearbySharing: Cancelling in use notification [CONTEXT service_id=194 ]
+12-27 21:30:17.884  6221  6269 I NearbySharing: Screen is unlocked [CONTEXT service_id=194 ]
+12-27 21:30:17.885  6221  6269 I NearbySharing: Stopping scanning because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:30:17.885  6221  6269 I NearbySharing: Failed to stop scanning because we're not scanning. [CONTEXT service_id=194 ]
+12-27 21:30:17.885  6221  6269 I NearbySharing: Can't stop advertising FastInitiation. Not advertising. [CONTEXT service_id=194 ]
+12-27 21:30:17.885  6221  6269 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-27 21:30:17.885  6221  6269 I NearbySharing: Stopping advertising because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:30:17.886  6221  6269 I NearbySharing: Failed to scan for fast initiation because we're already scanning with isHighPowerAllowed=false. [CONTEXT service_id=194 ]
+12-27 21:30:17.889   761   838 D EGL_emulation: app_time_stats: avg=2457.46ms min=2457.46ms max=2457.46ms count=1
+12-27 21:30:17.889  6221  6269 I NearbySharing: Dismissing HUN as there's no device nearby. [CONTEXT service_id=194 ]
+12-27 21:30:17.889  6221  6269 I NearbySharing: Cancelling in use notification [CONTEXT service_id=194 ]
+12-27 21:30:17.890   761   838 D EGL_emulation: app_time_stats: avg=121476.99ms min=83.79ms max=242870.19ms count=2
+12-27 21:30:17.898  6221  6816 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-27 21:30:17.901   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.918  6221  6373 I SQLiteCastDBHelper: Creating cast database
+12-27 21:30:17.918   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.930   761   770 I ndroid.systemu: Background young concurrent copying GC freed 215415(9075KB) AllocSpace objects, 29(644KB) LOS objects, 43% free, 12MB/22MB, paused 41us,11us total 127.388ms
+--------- beginning of crash
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: FATAL EXCEPTION: GLThread 47
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: Process: com.uruj.starripper.debug, PID: 9337
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: java.lang.IllegalStateException: shader particle/particle: 
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.gfx.Gl.shader(Gl.kt:31)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.gfx.Particles.<init>(Particles.kt:47)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.gfx.Renderer.<init>(Renderer.kt:32)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.StarRipper.rebuildGraphics(StarRipper.kt:165)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.StarRipper.resume(StarRipper.kt:560)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.resume$lambda$0(MainActivity.kt:147)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.$r8$lambda$CXfF4Xt5_dQYfN_LbD11odXjMAw(Unknown Source:0)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.blind(MainActivity.kt:151)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.resume(MainActivity.kt:147)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.badlogic.gdx.backends.android.AndroidGraphics.onDrawFrame(AndroidGraphics.java:487)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1573)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+12-27 21:30:17.935   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.942   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f999b000 0x3f9c14000]
+12-27 21:30:17.945   509  9484 I DropBoxManagerService: add tag=data_app_crash isTagEnabled=true flags=0x2
+12-27 21:30:17.947   509  2322 W ActivityTaskManager:   Force finishing activity com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity
+12-27 21:30:17.952   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.952  9337  9351 I OpenGLRenderer: Davey! duration=53790ms; Flags=1, FrameTimelineVsyncId=4995, IntendedVsync=619894677995, Vsync=619894677995, InputEventId=0, HandleInputStart=619894912018, AnimationStart=619894914338, PerformTraversalsStart=619894915469, DrawStart=619976426062, FrameDeadline=619928011327, FrameInterval=619894900489, FrameStartTime=16666666, SyncQueued=619977221181, SyncStart=619977410946, IssueDrawCommandsStart=619977896260, SwapBuffers=619978842288, FrameCompleted=673685423989, DequeueBufferDuration=2031371, QueueBufferDuration=748700, GpuCompleted=673685423989, SwapBuffersCompleted=620020144174, DisplayPresentTime=64, 
+12-27 21:30:17.952  9337  9361 I Process : Sending signal. PID: 9337 SIG: 9
+12-27 21:30:17.955   509   552 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-27 21:30:17.956   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-27 21:30:17.956   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:30:17.968   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.969   509   855 I ActivityManager: Process com.uruj.starripper.debug (pid 9337) has died: fg  TOP 
+12-27 21:30:17.969   509   815 I WindowManager: WIN DEATH: Window{42f2d9a u0 com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity}
+12-27 21:30:17.969   509   563 I libprocessgroup: Successfully killed process cgroup uid 10145 pid 9337 in 0ms
+12-27 21:30:17.970   509   815 W InputManager-JNI: Input channel object '42f2d9a com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity (client)' was disposed without first being removed with the input manager!
+12-27 21:30:17.975   325   325 I Zygote  : Process 9337 exited due to signal 9 (Killed)
+12-27 21:30:17.976   509   855 W ActivityTaskManager: Can't find TaskDisplayArea to determine support for multi window. Task id=15 attached=false
+12-27 21:30:17.976   509   855 W ActivityTaskManager: Can't find TaskDisplayArea to determine support for multi window. Task id=15 attached=false
+12-27 21:30:17.976   509   553 W ActivityManager: setHasOverlayUi called on unknown pid: 9337
+12-27 21:30:17.985   406   406 E BpTransactionCompletedListener: Failed to transact (-32)
+12-27 21:30:17.985   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:17.988   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8279000]
+12-27 21:30:17.989   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f999b000 0x3f9c14000]
+12-27 21:30:17.990   509   855 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-27 21:30:17.990   509   855 W RemoteSmartspaceService: could not bind to Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } using flags 67112961
+12-27 21:30:17.990   509   509 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@44aa2a0
+12-27 21:30:17.993   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f9da9000 0x3fa022000]
+12-27 21:30:18.002   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:30:18.002  1766  2203 I OpenGLRenderer: Davey! duration=630325ms; Flags=1, FrameTimelineVsyncId=1363, IntendedVsync=43411367721, Vsync=43478034385, InputEventId=0, HandleInputStart=43487182227, AnimationStart=43487182608, PerformTraversalsStart=43487182848, DrawStart=43493714567, FrameDeadline=43478034385, FrameInterval=43487180491, FrameStartTime=16666666, SyncQueued=43493964188, SyncStart=43494119651, IssueDrawCommandsStart=43494181991, SwapBuffers=43494280662, FrameCompleted=673736524847, DequeueBufferDuration=1556918, QueueBufferDuration=8884313, GpuCompleted=673736524847, SwapBuffersCompleted=43506479497, DisplayPresentTime=0, 
+12-27 21:30:18.003   509  2575 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-27 21:30:18.004  1477  1477 I GsaVoiceInteractionSrv: Handling ACTION_START_HOTWORD
+12-27 21:30:18.004  1477  1477 I GsaVoiceInteractionSrv: disregardVoiceMatch: false
+12-27 21:30:18.004   509  2575 W RemoteSmartspaceService: could not bind to Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } using flags 67112961
+12-27 21:30:18.004  1477  1477 I GsaVoiceInteractionSrv: Cannot start hotword, hotword has been explicitly disabled.
+12-27 21:30:18.005   509   509 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@1fc701b
+12-27 21:30:18.005   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fad63000 0x3fafdc000]
+12-27 21:30:18.006   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fafdc000 0x3fb255000]
+12-27 21:30:18.007   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fb255000 0x3fb4ce000]
+12-27 21:30:18.026  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():2002 
+12-27 21:30:18.027  1355  1355 I DeviceUnlockedTag: DeviceUnlockedTag.notifyDeviceLockStatusChanged():31 Notify device unlocked.
+12-27 21:30:18.114   331  9372 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:30:18.115   331  9372 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:30:19.110     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9493 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:19.154     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9500 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:30:19.169     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9503 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

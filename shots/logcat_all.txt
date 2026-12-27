@@ -1,0 +1,1169 @@
+--------- beginning of main
+12-27 21:25:24.588  8060  8060 V GraphicsEnvironment: ANGLE Developer option for 'com.android.chrome' set to: 'default'
+12-27 21:25:24.588  8060  8060 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 21:25:24.589  8060  8060 D NetworkSecurityConfig: Using Network Security Config from resource 0_resource_name_obfuscated debugBuild: false
+12-27 21:25:24.675  8060  8060 D NetworkSecurityConfig: Using Network Security Config from resource 0_resource_name_obfuscated debugBuild: false
+--------- beginning of system
+12-27 21:25:24.683   509   835 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity (has extras)} from uid 2000
+12-27 21:25:24.768   509   835 W ActivityTaskManager: Can't find TaskDisplayArea to determine support for multi window. Task id=14 attached=false
+12-27 21:25:24.783   509   835 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10145; state: DISABLED
+12-27 21:25:24.783   509   835 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10145; state: DISABLED
+12-27 21:25:24.783   509   835 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10145; state: DISABLED
+12-27 21:25:24.799   509   835 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10145; state: DISABLED
+12-27 21:25:24.830   761   828 D PhoneStartingWindowTypeAlgorithm: preferredStartingWindowType newTask:true taskSwitch:true processRunning:false allowTaskSnapshot:true activityCreated:false useEmptySplashScreen:true legacySplashScreen:false topIsHome:false
+12-27 21:25:24.831   761   828 D StartingSurfaceDrawer: addSplashScreen com.uruj.starripper.debug theme=7f0a0000 task=14 suggestType=3
+12-27 21:25:24.831   761   830 D StartingSurfaceDrawer: window attributes color: 0 icon null duration 0 brandImage null
+12-27 21:25:24.848   509   553 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10145; state: DISABLED
+12-27 21:25:24.853   761   830 D SplashScreenView: Build android.window.SplashScreenView{1d7d82d V.E...... ......ID 0,0-0,0}
+12-27 21:25:24.853   761   830 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-27 21:25:24.853   761   830 D SplashScreenView: Branding: view: android.view.View{c92f162 G.ED..... ......I. 0,0-0,0 #10204a6 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-27 21:25:24.853   761   830 D StartingSurfaceDrawer: fillViewWithIcon surfaceWindowView android.window.SplashScreenView{1d7d82d V.E...... ......ID 0,0-0,0}
+12-27 21:25:24.902   509   553 W ActivityManager: Slow operation: 55ms so far, now at startProcess: done starting proc!
+12-27 21:25:24.909   509   562 W ActivityManager: Slow operation: 61ms so far, now at startProcess: asking zygote to start proc
+12-27 21:25:24.912   509   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10145; state: ENABLED
+12-27 21:25:24.922   325   325 D Zygote  : Forked child process 8092
+12-27 21:25:24.923   509   562 W ActivityManager: Slow operation: 75ms so far, now at startProcess: returned from zygote!
+12-27 21:25:24.923   509  1226 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10060; state: DISABLED
+12-27 21:25:24.923   509  1226 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10060; state: DISABLED
+12-27 21:25:24.926   509  1226 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10060; state: DISABLED
+12-27 21:25:24.926   509  1226 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10060; state: ENABLED
+12-27 21:25:24.927   509  1226 I ActivityManager: Killing 5886:com.google.android.googlequicksearchbox/u0a101 (adj 975): empty #17
+12-27 21:25:24.928   509   562 W ActivityManager: Slow operation: 80ms so far, now at startProcess: done updating battery stats
+12-27 21:25:24.928   509   562 W ActivityManager: Slow operation: 80ms so far, now at startProcess: building log message
+12-27 21:25:24.928   509   562 I ActivityManager: Start proc 8092:com.uruj.starripper.debug/u0a145 for pre-top-activity {com.uruj.starripper.debug/com.uruj.starripper.android.StartActivity}
+12-27 21:25:24.928   509   562 W ActivityManager: Slow operation: 80ms so far, now at startProcess: starting to update pids map
+12-27 21:25:24.928   509   562 W ActivityManager: Slow operation: 80ms so far, now at startProcess: done updating pids map
+12-27 21:25:24.928   509   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10060; state: ENABLED
+12-27 21:25:24.930  8092  8092 I tarripper.debu: Late-enabling -Xcheck:jni
+--------- beginning of kernel
+12-27 21:25:25.217     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8090 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:24.945   325   325 D Zygote  : Forked child process 8093
+12-27 21:25:24.946   509   562 I ActivityManager: Start proc 8093:com.google.android.documentsui/u0a60 for broadcast {com.google.android.documentsui/com.android.documentsui.PackageReceiver}
+12-27 21:25:24.950  8092  8092 W tarripper.debu: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:25:24.953   424   444 I adbd    : jdwp connection from 8092
+12-27 21:25:24.959   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fb255000 0x3fb4ce000]
+12-27 21:25:24.962   325   325 I Zygote  : Process 5886 exited due to signal 9 (Killed)
+12-27 21:25:24.994   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fb4ce000 0x3fb747000]
+12-27 21:25:24.995   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fa463000 0x3fa6dc000]
+12-27 21:25:24.997   509   563 I libprocessgroup: Successfully killed process cgroup uid 10101 pid 5886 in 68ms
+12-27 21:25:25.000  8093  8093 W oid.documentsu: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:25:25.007   424   444 I adbd    : jdwp connection from 8093
+12-27 21:25:25.026   509   815 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10060; state: DISABLED
+12-27 21:25:25.029  8093  8093 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10060; state: DISABLED
+12-27 21:25:25.047  6221  6413 I FontLog : Updating from directory version 0 to 24 from disk [CONTEXT service_id=132 ]
+12-27 21:25:25.083  6221  6413 I FontLog : Received query Google Sans, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-27 21:25:25.084  6221  6413 I FontLog : Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-27 21:25:25.085  6221  6264 I FontLog : Using directory in FlatBuffer format [CONTEXT service_id=132 ]
+12-27 21:25:25.086  6221  6413 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-27 21:25:25.086  6221  6413 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-27 21:25:25.089  6221  6785 I FontLog : Pulling font file for id = 1, cache size = 1 [CONTEXT service_id=132 ]
+12-27 21:25:25.137   509   815 W ActivityManager: Slow operation: 55ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-27 21:25:25.142   509   815 W ActivityManager: Slow operation: 60ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-27 21:25:25.142   509   815 W ActivityManager: Slow operation: 61ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-27 21:25:25.143  6221  6785 I FontLog : Received query Google Sans:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-27 21:25:25.143  6221  6785 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-27 21:25:25.144  6221  6785 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-27 21:25:25.144  6221  6785 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-27 21:25:25.146  6221  6822 I FontLog : Pulling font file for id = 2, cache size = 2 [CONTEXT service_id=132 ]
+12-27 21:25:25.150  6221  6785 I FontLog : Received query Google Sans:700, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-27 21:25:25.150  6221  6785 I FontLog : Query [Google Sans:700] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-27 21:25:25.151  6221  6785 I FontLog : Fetch {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-27 21:25:25.169  6221  6244 I FontLog : Pulling font file for id = 3, cache size = 3 [CONTEXT service_id=132 ]
+12-27 21:25:25.223   509   815 W ActivityManager: Slow operation: 141ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-27 21:25:25.225   509   891 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-27 21:25:25.226   509   891 W RemoteSmartspaceService: could not bind to Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } using flags 67112961
+12-27 21:25:25.226   509   509 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@57e11a9
+12-27 21:25:25.254  8093  8093 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.documentsui' set to: 'default'
+12-27 21:25:25.254  8093  8093 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 21:25:25.255  8093  8093 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 21:25:25.256  8093  8093 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 21:25:25.271  8092  8092 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10145; state: ENABLED
+12-27 21:25:25.293  8093  8130 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-27 21:25:25.300   509  2325 I ActivityManager: Killing 4739:com.google.android.youtube/u0a123 (adj 975): empty #17
+12-27 21:25:25.301  8093  8093 D DocumentsApplication: OverlayManager.setEnabled() result: true
+12-27 21:25:25.306   509   563 I libprocessgroup: Successfully killed process cgroup uid 10123 pid 4739 in 0ms
+12-27 21:25:25.321   509  1226 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10123/4739, android.os.BinderProxy@19fe242)
+12-27 21:25:25.321   509  1226 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10123/4739, android.os.BinderProxy@90fa253)
+12-27 21:25:25.321   509  1226 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10123/4739, android.os.BinderProxy@e4f9790)
+12-27 21:25:25.321   509  1226 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10123/4739, android.os.BinderProxy@1719889)
+12-27 21:25:25.321   509   700 D ConnectivityService: releasing NetworkRequest [ REQUEST id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10123 RequestorUid: 10123 RequestorPkg: com.google.android.youtube] ] (release request)
+12-27 21:25:25.321   509   700 D ConnectivityService: releasing NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10123 RequestorUid: 10123 RequestorPkg: com.google.android.youtube] ] (release request)
+12-27 21:25:25.321   509   700 D ConnectivityService: releasing NetworkRequest [ REQUEST id=112, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10123 RequestorUid: 10123 RequestorPkg: com.google.android.youtube] ] (release request)
+12-27 21:25:25.322   325   325 I Zygote  : Process 4739 exited due to signal 9 (Killed)
+12-27 21:25:25.338  6276  8134 I PackageIntentOperation: Feature flags not enabled, skipping. [CONTEXT service_id=258 ]
+12-27 21:25:25.339  6221  8136 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_DATA_CLEARED [CONTEXT service_id=17 ]
+12-27 21:25:25.349  6276  6403 I Icing   : doRemovePackageData com.uruj.starripper.debug
+12-27 21:25:25.380  8092  8092 V GraphicsEnvironment: ANGLE Developer option for 'com.uruj.starripper.debug' set to: 'default'
+12-27 21:25:25.380  8092  8092 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 21:25:25.381  8092  8092 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 21:25:25.382  8092  8092 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 21:25:25.391  1477  1477 I GsaVoiceInteractionSrv: Handling ACTION_STOP_HOTWORD
+12-27 21:25:25.391  1477  1477 E HwDetectorWithState: a: 3
+12-27 21:25:25.392  1470  3246 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.uruj.starripper.debug flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-27 21:25:25.392  1470  3246 D MediaProvider: Deleted 0 Android/media items belonging to com.uruj.starripper.debug on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-27 21:25:25.392  1470  3246 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.uruj.starripper.debug flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-27 21:25:25.396  8092  8148 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-27 21:25:25.396   509   547 I ActivityTaskManager: START u0 {cmp=com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity (has extras)} from uid 10145
+12-27 21:25:25.399  8092  8148 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-27 21:25:25.400  8092  8148 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-27 21:25:25.440   509   547 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (380965)
+12-27 21:25:25.450  8092  8092 I StarRipper: SR step window
+12-27 21:25:25.474  8092  8092 D HostConnection: createUnique: call
+12-27 21:25:25.477  8092  8092 D HostConnection: HostConnection::get() New Host Connection established 0x7d217abd6c10, tid 8092
+12-27 21:25:25.481  8092  8092 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:25:25.483   177   177 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device VINTF manifest.
+12-27 21:25:25.493  8092  8092 I AndroidInput: sensor listener setup
+12-27 21:25:25.499   509  2325 W WindowManager: Failed looking up window session=Session{f8bdee 8092:u0a10145} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5599 com.android.server.wm.Session.insetsModified:629 android.view.IWindowSession$Stub.onTransact:1151 
+12-27 21:25:25.515  8092  8146 D HostConnection: createUnique: call
+12-27 21:25:25.515  8092  8146 D HostConnection: HostConnection::get() New Host Connection established 0x7d217abd6910, tid 8146
+12-27 21:25:25.533  8092  8146 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:25:25.567  8092  8146 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-27 21:25:25.568  8092  8146 D EGL_emulation: eglCreateContext: 0x7d217abd6610: maj 3 min 0 rcv 3
+12-27 21:25:25.582  8092  8146 D EGL_emulation: eglMakeCurrent: 0x7d217abd6610: ver 3 0 (tinfo 0x7d23943f6100) (first time)
+12-27 21:25:25.590  8092  8150 D HostConnection: createUnique: call
+12-27 21:25:25.590  8092  8150 D HostConnection: HostConnection::get() New Host Connection established 0x7d217abd3610, tid 8150
+12-27 21:25:25.595  8092  8150 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:25:25.595   406   418 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 4619827259835644672: Unsupported (8)
+12-27 21:25:25.596  8092  8150 W GL2JNIView: creating OpenGL ES 3.0 context
+12-27 21:25:25.596  8092  8150 D EGL_emulation: eglCreateContext: 0x7d217abd84d0: maj 3 min 0 rcv 3
+12-27 21:25:25.596  8092  8150 W GL2JNIView: Returning a GLES 3 context
+12-27 21:25:25.596   177   177 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 21:25:25.597  8092  8146 I Gralloc4: mapper 4.x is not supported
+12-27 21:25:25.597  8092  8146 D HostConnection: createUnique: call
+12-27 21:25:25.597  8092  8146 D HostConnection: HostConnection::get() New Host Connection established 0x7d217abd8ad0, tid 8146
+12-27 21:25:25.597  8092  8146 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-27 21:25:25.598  8092  8146 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f7ffe000 size 0x2000
+12-27 21:25:25.606   177   177 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+12-27 21:25:25.606  8092  8146 W Gralloc4: allocator 4.x is not supported
+12-27 21:25:25.621   358   358 D goldfish-address-space: claimShared: Ask to claim region [0x3f999b000 0x3f9c14000]
+12-27 21:25:25.622   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f9da9000 0x3fa022000]
+12-27 21:25:25.626  8092  8150 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:25:25.628  8092  8150 D EGL_emulation: eglMakeCurrent: 0x7d217abd84d0: ver 3 0 (tinfo 0x7d23943f6180) (first time)
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: OGL renderer: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: OGL vendor: Google (Google Inc.)
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: OGL version: OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: OGL extensions: GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: framebuffer: (8, 8, 8, 0)
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: depthbuffer: (24)
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: stencilbuffer: (8)
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: samples: (0)
+12-27 21:25:25.631  8092  8150 I AndroidGraphics: coverage sampling: (false)
+12-27 21:25:25.635  8092  8150 I AndroidGraphics: Managed meshes/app: { }
+12-27 21:25:25.635  8092  8150 I AndroidGraphics: Managed textures/app: { }
+12-27 21:25:25.635  8092  8150 I AndroidGraphics: Managed cubemap/app: { }
+12-27 21:25:25.635  8092  8150 I AndroidGraphics: Managed shaders/app: { }
+12-27 21:25:25.635  8092  8150 I AndroidGraphics: Managed buffers/app: { }
+12-27 21:25:25.655  8092  8150 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-27 21:25:25.674   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fad63000 0x3fafdc000]
+12-27 21:25:25.998  8092  8150 I StarRipper: SR step sound and title
+12-27 21:25:26.004   403  8049 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+12-27 21:25:26.004   403  8049 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1956
+12-27 21:25:26.005   403  8049 D AF::TrackHandle: OpPlayAudio: track:57 usage:14 not muted
+12-27 21:25:26.006  8092  8150 D AudioTrack: createTrack_l(892546608): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 1956 -> 1956
+12-27 21:25:26.018  8092  8150 I StarRipper: SR started 540x1200 scale=1.0 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=0 points=0 missions=0 runs=0 reached=0 met=0 asked=m0,m1,m2
+12-27 21:25:26.033   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8279000]
+12-27 21:25:26.161  8092  8150 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-27 21:25:26.162  8092  8150 I StarRipper: SR step first frame
+12-27 21:25:27.319     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8166 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:29.348     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8170 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:30.669  8092  8173 D ProfileInstaller: Installing profile for com.uruj.starripper.debug
+12-27 21:25:31.373     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8174 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:33.399     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8177 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:33.305   382   382 E android.hardware.power.stats@1.0-service-mock: Failed to getEnergyData
+12-27 21:25:34.632  6276  8181 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-27 21:25:34.653  6221  8121 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.CheckinService started execution. cause:4 exec_start_elapsed_seconds: 390 [CONTEXT service_id=218 ]
+12-27 21:25:34.656  6221  7822 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.CheckinService finished executing. cause:4 result: 3 elapsed_millis: 11 uptime_millis: 11 exec_start_elapsed_seconds: 390 [CONTEXT service_id=218 ]
+12-27 21:25:34.666  6221  8121 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 390 [CONTEXT service_id=218 ]
+12-27 21:25:34.720  2274  3943 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-27 21:25:34.720  2274  3943 W libc    : Access denied finding property "service.adb.tls.port"
+12-27 21:25:34.708  2274  2274 W Binder:2274_6: type=1400 audit(0.0:59): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=246 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-27 21:25:34.720  2274  2274 W Binder:2274_6: type=1400 audit(0.0:60): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=56 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-27 21:25:34.739   324  8185 D resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10102 0}
+12-27 21:25:34.739   324  8185 D resolv  : resolv_getaddrinfo: explore_fqdn(): ai_family=0 ai_socktype=1 ai_protocol=6
+12-27 21:25:34.739   324  8185 D resolv  : android_getaddrinfofornetcontext: explore_numeric: ai_family=10 ai_socktype=1 ai_protocol=6
+12-27 21:25:34.739   324  8185 D resolv  : explore_numeric_scope
+12-27 21:25:34.739   324  8185 D resolv  : android_getaddrinfofornetcontext: explore_numeric: ai_family=2 ai_socktype=1 ai_protocol=6
+12-27 21:25:34.739   324  8185 D resolv  : explore_numeric_scope
+12-27 21:25:34.739   324  8185 I ResolverController: No valid NAT64 prefix (101, <unspecified>/0)
+12-27 21:25:34.785  6221  6264 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-27 21:25:34.785  6221  6264 W GLSUser : java.io.IOException: Invalid device key response.
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at nnx.b(:com.google.android.gms@225014047@22.50.14 (190800-499278674):41)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at nnv.b(:com.google.android.gms@225014047@22.50.14 (190800-499278674):2)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at nnq.a(:com.google.android.gms@225014047@22.50.14 (190800-499278674):0)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at nnt.a(:com.google.android.gms@225014047@22.50.14 (190800-499278674):5)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at ldq.call(:com.google.android.gms@225014047@22.50.14 (190800-499278674):13)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at aalr.c(:com.google.android.gms@225014047@22.50.14 (190800-499278674):6)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at aalr.run(:com.google.android.gms@225014047@22.50.14 (190800-499278674):7)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at aaqv.run(:com.google.android.gms@225014047@22.50.14 (190800-499278674):0)
+12-27 21:25:34.785  6221  6264 W GLSUser : 	at java.lang.Thread.run(Thread.java:920)
+12-27 21:25:34.788  6221  7586 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 124 uptime_millis: 124 exec_start_elapsed_seconds: 390 [CONTEXT service_id=218 ]
+12-27 21:25:34.886   189  8057 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-27 21:25:35.425     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8186 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:37.450     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8189 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: Exception in upload method
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.q.d: Error code: 656394 | null
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.n.fZ(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.n.fZ(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.j.fZ(SourceFile:3)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.common.w.a.bv.run(SourceFile:6)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bt.b(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bw.run(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.ab.run(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.n.run(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.d.run(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:920)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.w.run(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.k.run(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.p(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.h.run(Unknown Source:4)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bt.b(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bw.run(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.r.run(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	... 5 more
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: Exception in upload method
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.q.d: Error code: 656394 | null
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.n.fZ(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.n.fZ(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.j.fZ(SourceFile:3)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.common.w.a.bv.run(SourceFile:6)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bt.b(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bw.run(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.ab.run(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.n.run(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.d.run(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:920)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.w.run(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.k.run(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.p(SourceFile:2)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.g.a.a.h.run(Unknown Source:4)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bt.b(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bw.run(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.g.r.run(SourceFile:1)
+12-27 21:25:37.554  1766  2049 E cr_CronetUrlRequestContext: 	... 5 more
+12-27 21:25:39.474     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8192 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:40.519  6276  6313 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-27 21:25:41.499     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8195 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:41.573  1313  6126 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-27 21:25:41.574  1313  1313 I Dialer  : RetryPolicy - Retry limit for com.android.voicemail.impl.ActivationTask@6f4965e reached
+12-27 21:25:41.574  1313  1313 I Dialer  : RetryPolicy - committing deferred status: configuration_state=4
+12-27 21:25:41.586  5134  5164 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-27 21:25:41.587  1313  1313 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-27 21:25:43.522     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8198 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:43.484   509   547 D WifiNl80211Manager: Scan result ready event
+12-27 21:25:43.484   509   547 D WifiNative: Scan result ready event
+12-27 21:25:45.545     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8201 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:46.620  1313  1313 I Dialer  : VvmTaskExecutor - Stopping service
+12-27 21:25:46.620  1313  1313 I Dialer  : VvmTaskExecutor - finishing Job
+12-27 21:25:46.620  1313  1313 I Dialer  : TaskSchedulerJobService - finishing job
+12-27 21:25:46.624  1313  1313 I Dialer  : JobFinishedPoller.run - Job finished
+12-27 21:25:46.624  1313  1313 I Dialer  : VvmTaskExecutor - terminated
+12-27 21:25:47.570     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8204 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:49.593     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8207 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:51.619     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8210 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:53.642     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8213 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:55.666     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8216 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:57.693     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8219 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:25:59.718     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8222 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:01.757     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8225 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:02.600   761   838 D EGL_emulation: app_time_stats: avg=50530.31ms min=50530.31ms max=50530.31ms count=1
+12-27 21:26:02.673   331  2129 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:26:02.673   331  2129 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:26:02.753   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(47)
+12-27 21:26:03.993     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8228 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:05.463  8092  8150 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-27 21:26:05.466   761   828 D StartingSurfaceDrawer: Task start finish, remove starting surface for task 14
+12-27 21:26:05.466   761   828 V StartingSurfaceDrawer: Removing splash screen window for task: 14
+12-27 21:26:05.469   509   550 I ActivityTaskManager: Displayed com.uruj.starripper.debug/com.uruj.starripper.android.MainActivity: +40s784ms
+12-27 21:26:05.497   509   554 D CompatibilityChangeReporter: Compat change id reported: 158002302; UID 10145; state: ENABLED
+12-27 21:26:05.500  8092  8146 D EGL_emulation: app_time_stats: avg=19906.78ms min=357.45ms max=39456.10ms count=2
+12-27 21:26:05.501   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fafdc000 0x3fb255000]
+12-27 21:26:05.516  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3420 
+12-27 21:26:05.516  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():2002 
+12-27 21:26:05.517  1355  1355 I DeviceUnlockedTag: DeviceUnlockedTag.notifyDeviceLockStatusChanged():31 Notify device unlocked.
+12-27 21:26:05.518   509   815 W InputManager-JNI: Input channel object 'dc60da Splash Screen com.uruj.starripper.debug (client)' was disposed without first being removed with the input manager!
+12-27 21:26:05.608   331  2129 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:26:05.608   331  2129 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:26:05.623   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fbaa4000 0x3fbd1d000]
+12-27 21:26:05.674   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(41)
+12-27 21:26:06.057     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8232 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:05.793   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(18)
+12-27 21:26:06.404   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(4)
+12-27 21:26:06.493   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(15)
+12-27 21:26:06.629  8092  8150 D EGL_emulation: app_time_stats: avg=74.63ms min=66.20ms max=114.09ms count=15
+12-27 21:26:06.913   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(5)
+12-27 21:26:06.924  8092  8150 I StarRipper: SR open and drawing
+12-27 21:26:07.002   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(22)
+12-27 21:26:08.083     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8235 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:08.446  8092  8150 D EGL_emulation: app_time_stats: avg=181.62ms min=69.01ms max=1150.67ms count=10
+12-27 21:26:08.874   331  2129 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:26:08.874   331  2129 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:26:08.909   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(22)
+12-27 21:26:09.503  8092  8150 D EGL_emulation: app_time_stats: avg=132.09ms min=121.71ms max=143.10ms count=8
+12-27 21:26:09.697   331  2129 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:26:09.697   331  2129 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:26:09.788   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(49)
+12-27 21:26:09.813   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(9)
+12-27 21:26:10.100   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(25)
+12-27 21:26:10.189   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(9)
+12-27 21:26:10.616  8092  8150 D EGL_emulation: app_time_stats: avg=123.66ms min=118.60ms max=131.65ms count=9
+12-27 21:26:10.919   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(4)
+12-27 21:26:11.058   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(19)
+12-27 21:26:11.626  8092  8150 D EGL_emulation: app_time_stats: avg=126.24ms min=116.69ms max=140.51ms count=8
+12-27 21:26:12.128     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8238 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:11.849   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(12)
+12-27 21:26:11.858   509   686 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+12-27 21:26:11.858   509   686 I PowerManagerService: Powering off display group due to sleep_button (groupId= 0, uid= 1000)...
+12-27 21:26:11.858   509   686 I PowerManagerService: Going to sleep due to sleep_button (uid 1000)...
+12-27 21:26:11.859   509   576 I PowerManagerService: Sleeping display group (groupId=0, uid=1000)...
+12-27 21:26:11.859   509   576 I PowerManagerService: Sleeping (uid 1000)...
+12-27 21:26:11.859   406   638 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 4619827259835644672: Unsupported (8)
+12-27 21:26:11.860   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fb255000 0x3fb4ce000]
+12-27 21:26:11.869   509   509 I ActivityManager: Killing 4139:com.google.android.calendar/u0a116 (adj 985): empty #17
+12-27 21:26:11.871  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3420 
+12-27 21:26:11.879   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fb4ce000 0x3fb747000]
+12-27 21:26:11.914   331  2129 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:26:11.914   331  2129 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:26:11.921   509   563 I libprocessgroup: Successfully killed process cgroup uid 10116 pid 4139 in 51ms
+12-27 21:26:11.945   509   576 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-27 21:26:11.945   509   576 E EGL_emulation: tid 576: eglQueryContext(2160): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-27 21:26:11.959   325   325 I Zygote  : Process 4139 exited due to signal 9 (Killed)
+12-27 21:26:11.981   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(25)
+12-27 21:26:12.200   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fa463000 0x3fa6dc000]
+12-27 21:26:12.253   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(10)
+12-27 21:26:12.383   331  2129 E android.hardware.audio@6.0-impl.ranchu: pcmWrite:203 pcm_write failed with  (-5)
+12-27 21:26:12.383   331  2129 E android.hardware.audio@6.0-impl.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmWrite:204 failure: false
+12-27 21:26:12.417   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3fa6dc000 0x3fa955000]
+12-27 21:26:12.515   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(55)
+12-27 21:26:12.621   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(22)
+12-27 21:26:12.621   509   741 E DisplayDeviceConfig: requesting nits when no mapping exists.
+12-27 21:26:12.621   509   741 E DisplayDeviceConfig: requesting nits when no mapping exists.
+12-27 21:26:12.621   509   576 I DisplayPowerController[0]: Blocking screen off
+12-27 21:26:12.622   509   561 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-27 21:26:12.623   509   561 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-27 21:26:12.624   509   576 I DisplayPowerController[0]: Unblocked screen off after 3 ms
+12-27 21:26:12.626   509   576 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP_SLEEPING
+12-27 21:26:12.643   761   761 D StatusBar: updateQsExpansionEnabled - QS Expand enabled: true
+12-27 21:26:12.677  8092  8150 D EGL_emulation: app_time_stats: avg=210.16ms min=146.93ms max=299.85ms count=5
+12-27 21:26:12.677   403   508 D AudioFlinger: mixer(0x7f071713ea70) throttle end: throttle time(27)
+12-27 21:26:12.678  8092  8092 I AndroidInput: sensor listener tear down
+12-27 21:26:12.678   509   576 E Surface : freeAllBuffers: 1 buffers were freed while being dequeued!
+12-27 21:26:12.678   509   576 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-27 21:26:12.679   761   838 D EGL_emulation: app_time_stats: avg=10078.19ms min=10078.19ms max=10078.19ms count=1
+12-27 21:26:12.679  8092  8150 I StarRipper: SR before mode=TITLE page=NONE
+12-27 21:26:12.679  8092  8150 I AndroidGraphics: paused
+12-27 21:26:12.680   509   576 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'manual'.
+12-27 21:26:12.681   406   406 D SurfaceFlinger: Setting power mode 0 on display 4619827259835644672
+12-27 21:26:12.681   406   406 D SurfaceFlinger: Finished setting power mode 0 on display 4619827259835644672
+12-27 21:26:12.682   509   553 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-27 21:26:12.684   509   553 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: false
+12-27 21:26:12.684  6221  6221 I NearbyDirect: FastPairDisplayObserver: STATE_ON -> STATE_OFF [CONTEXT service_id=49 ]
+12-27 21:26:12.686   509   628 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:12.686   509   628 I InputReader: Disabling virtio_input_multi_touch_1 (device 3) because the associated viewport is not active
+12-27 21:26:12.704   761   761 D StatusBar: updateQsExpansionEnabled - QS Expand enabled: true
+12-27 21:26:12.715  1355  1355 I DeviceStatusMonitor: DeviceStatusMonitor$1.onReceive():57 onReceive() : Action = android.intent.action.SCREEN_OFF
+12-27 21:26:12.715  1355  1355 I InputBundle: InputBundle.consumeEvent():944 Skip consuming an event as imeStatus is 0
+12-27 21:26:12.715  1355  1355 I DeviceStatusMonitor: DeviceStatusMonitor.updateCountryInfo():117 updateCountryInfo(), notifyAnyway = false
+12-27 21:26:12.730  6221  6264 I NearbySharing: Screen is locked [CONTEXT service_id=194 ]
+12-27 21:26:12.731  6221  6264 I NearbySharing: Stopping scanning because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:26:12.731  6221  6264 I NearbySharing: Failed to stop scanning because we're not scanning. [CONTEXT service_id=194 ]
+12-27 21:26:12.734  6221  6264 I NearbySharing: Can't stop advertising FastInitiation. Not advertising. [CONTEXT service_id=194 ]
+12-27 21:26:12.734  6221  6264 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-27 21:26:12.734  6221  6264 I NearbySharing: Stopping advertising because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:26:12.734  6221  6264 I NearbySharing: Stopping FastInitiation scanning because the screen is locked. [CONTEXT service_id=194 ]
+12-27 21:26:12.734  6221  6264 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:26:12.737   746  1125 E bt_btm  : system/bt/main/bte_logmsg.cc:191 LogMsg: BTM_BleObserve Observe not active
+12-27 21:26:12.738   746  1125 I bt_stack: [INFO:gatt_api.cc(1042)] GATT_Deregister gatt_if=6
+12-27 21:26:12.738  6221  6264 I NearbySharing: Stopped scanning for FastInitiation [CONTEXT service_id=194 ]
+12-27 21:26:12.738  6221  6264 I NearbySharing: Cancelling in use notification [CONTEXT service_id=194 ]
+12-27 21:26:12.738  6221  6264 I NearbySharing: Fast Initiation Scanning has stopped [CONTEXT service_id=194 ]
+12-27 21:26:12.738  6221  6264 I NearbySharing: Dismissing HUN as there's no device nearby. [CONTEXT service_id=194 ]
+12-27 21:26:12.738  6221  6264 I NearbySharing: Cancelling in use notification [CONTEXT service_id=194 ]
+12-27 21:26:14.625   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-27 21:26:14.625   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:26:14.890   509   686 I PowerManagerService: Powering on display group fromAsleep (groupId=0, uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:26:14.890   509   686 I PowerManagerService: Waking up from Asleep (uid=1000, reason=WAKE_REASON_WAKE_KEY, details=android.policy:KEY)...
+12-27 21:26:14.897   509   576 I DisplayPowerController[0]: Blocking screen on until initial contents have been drawn.
+12-27 21:26:14.897   509   576 D ActivityTaskManager: Top Process State changed to PROCESS_STATE_TOP
+12-27 21:26:14.899   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.android.chrome/org.chromium.chrome.browser.sharing.click_to_call.ClickToCallMessageHandler$PhoneUnlockedReceiver
+12-27 21:26:14.899   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.auth.setup.devicesignals.LockScreenReceiver
+12-27 21:26:14.899   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:26:14.900  1477  1477 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 }
+12-27 21:26:14.902  6221  6265 I NearbySharing: Screen is unlocked [CONTEXT service_id=194 ]
+12-27 21:26:14.906   761   761 D StatusBar: updateQsExpansionEnabled - QS Expand enabled: true
+12-27 21:26:14.907  6221  6265 I NearbySharing: Stopping scanning because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:26:14.907  6221  6265 I NearbySharing: Failed to stop scanning because we're not scanning. [CONTEXT service_id=194 ]
+12-27 21:26:14.907  6221  6265 I NearbySharing: Can't stop advertising FastInitiation. Not advertising. [CONTEXT service_id=194 ]
+12-27 21:26:14.907  6221  6265 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-27 21:26:14.908  6221  6265 I NearbySharing: Stopping advertising because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:26:14.908   509   576 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10145; state: DISABLED
+12-27 21:26:14.909   509   576 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10145; state: DISABLED
+12-27 21:26:14.909   509   576 V DisplayPowerController[0]: Brightness [0.39763778] reason changing to: 'manual', previous reason: 'screen_off'.
+12-27 21:26:14.911   406   406 D SurfaceFlinger: Setting power mode 2 on display 4619827259835644672
+12-27 21:26:14.911   406   406 D SurfaceFlinger: Finished setting power mode 2 on display 4619827259835644672
+12-27 21:26:14.912   509   576 I DisplayPowerController[0]: Unblocked screen on after 15 ms
+12-27 21:26:14.913   509   553 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-27 21:26:14.914   509   553 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-27 21:26:14.915   509   628 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 21:26:14.915   509   628 I InputReader: Device reconfigured: id=3, name='virtio_input_multi_touch_1', size 540x1200, orientation 0, mode 1, display id 0
+12-27 21:26:14.919   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:26:14.921  8092  8092 I AndroidInput: sensor listener setup
+12-27 21:26:14.924   509   741 E DisplayDeviceConfig: requesting nits when no mapping exists.
+12-27 21:26:14.924   509   741 E DisplayDeviceConfig: requesting nits when no mapping exists.
+12-27 21:26:14.924   509   561 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-27 21:26:14.926   509   561 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+12-27 21:26:14.927  6221  6265 I NearbySharing: Starting scanning for Fast Initiation. [CONTEXT service_id=194 ]
+12-27 21:26:14.927  6221  6265 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:26:14.930   746  1125 I bluetooth: system/bt/stack/gatt/gatt_api.cc:1019 GATT_Register: Allocated name:GattClient uuid:19f05f72-cd1d-d0c0-8001-053c2aac6241 gatt_if:6 eatt_support:0
+12-27 21:26:14.931  6221  6785 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=6 mScannerId=0
+12-27 21:26:14.933   761   838 D EGL_emulation: app_time_stats: avg=2254.50ms min=2254.50ms max=2254.50ms count=1
+12-27 21:26:14.935   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:26:14.936   761   838 D EGL_emulation: app_time_stats: avg=33244.86ms min=141.74ms max=66347.97ms count=2
+12-27 21:26:14.938  6276  6276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:26:14.938  6276  6276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:26:14.939   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8279000]
+12-27 21:26:14.945  8092  8150 W GL2JNIView: creating OpenGL ES 3.0 context
+12-27 21:26:14.946  8092  8150 D EGL_emulation: eglCreateContext: 0x7d217abd8350: maj 3 min 0 rcv 3
+12-27 21:26:14.946  8092  8150 W GL2JNIView: Returning a GLES 3 context
+12-27 21:26:14.946   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f999b000 0x3f9c14000]
+12-27 21:26:14.949  6221  6265 I NearbySharing: Started scanning for FastInitiation with mode: SCAN_MODE_OPPORTUNISTIC [CONTEXT service_id=194 ]
+12-27 21:26:14.951  8092  8150 I AndroidGraphics: framebuffer: (8, 8, 8, 0)
+12-27 21:26:14.951  8092  8150 I AndroidGraphics: depthbuffer: (24)
+12-27 21:26:14.952   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:26:14.952  8092  8150 I AndroidGraphics: stencilbuffer: (8)
+12-27 21:26:14.952  8092  8150 I AndroidGraphics: samples: (0)
+12-27 21:26:14.952  8092  8150 I AndroidGraphics: coverage sampling: (false)
+12-27 21:26:14.957  6221  6221 I NearbyDirect: FastPairDisplayObserver: STATE_OFF -> STATE_ON [CONTEXT service_id=49 ]
+12-27 21:26:14.960  6221  6371 I Nearby  : [MBleClient] Start ble scanning from NearbyDirect:BluetoothAdapterWrapper, context tag = nearby_messages [CONTEXT service_id=49 ]
+12-27 21:26:14.961  6221  6371 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:26:14.966   746  1125 E bt_btm  : system/bt/main/bte_logmsg.cc:191 LogMsg: BTM_BleObserve Observe not active
+12-27 21:26:14.967  6221  6264 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore default scan mode. [CONTEXT service_id=54 ]
+12-27 21:26:14.968   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:26:14.968  6221  6264 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore device name [CONTEXT service_id=54 ]
+12-27 21:26:14.969  6221  6265 I NearbySharing: Fast Initiation Scanning has started [CONTEXT service_id=194 ]
+12-27 21:26:14.971  6221  6265 I NearbySharing: Dismissing HUN as there's no device nearby. [CONTEXT service_id=194 ]
+12-27 21:26:14.971  6221  6265 I NearbySharing: Cancelling in use notification [CONTEXT service_id=194 ]
+12-27 21:26:14.972   746  1125 I bt_stack: [INFO:gatt_api.cc(1042)] GATT_Deregister gatt_if=5
+12-27 21:26:14.973   509   891 D WifiNl80211Manager: Scan result ready event
+12-27 21:26:14.973   509   891 D WifiNative: Scan result ready event
+12-27 21:26:14.974  6221  6221 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.cast.firstparty.START dat=chimera-action: cmp=com.google.android.gms/.chimera.CastPersistentBoundBrokerService }
+12-27 21:26:14.974  6221  6221 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.cast.firstparty.START dat=chimera-action: cmp=com.google.android.gms/.chimera.CastPersistentBoundBrokerService }
+12-27 21:26:14.975  6221  6371 I Nearby  : [MBleClient] M hardware scan: 1 clients, scanMode= LOW_LATENCY, filters size = 5 [CONTEXT service_id=49 ]
+12-27 21:26:14.978  6221  6371 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:26:14.979   746  1125 I bluetooth: system/bt/stack/gatt/gatt_api.cc:1019 GATT_Register: Allocated name:GattClient uuid:efdfc20e-7121-5c0a-2a83-b76fdeaed70e gatt_if:5 eatt_support:0
+12-27 21:26:14.979  6221  6785 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=5 mScannerId=0
+12-27 21:26:14.991  6221  6822 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-27 21:26:14.992  1355  1355 I DeviceStatusMonitor: DeviceStatusMonitor$1.onReceive():57 onReceive() : Action = android.intent.action.SCREEN_ON
+12-27 21:26:14.992  1355  1355 I DeviceStatusMonitor: DeviceStatusMonitor.updateCountryInfo():117 updateCountryInfo(), notifyAnyway = false
+12-27 21:26:15.298     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-27 21:26:15.013  6221  6265 I NearbySharing: Screen is unlocked [CONTEXT service_id=194 ]
+12-27 21:26:15.013  6221  6265 I NearbySharing: Stopping scanning because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:26:15.014  6221  6265 I NearbySharing: Failed to stop scanning because we're not scanning. [CONTEXT service_id=194 ]
+12-27 21:26:15.014  6221  6265 I NearbySharing: Can't stop advertising FastInitiation. Not advertising. [CONTEXT service_id=194 ]
+12-27 21:26:15.014  6221  6265 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-27 21:26:15.014  6221  6265 I NearbySharing: Stopping advertising because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-27 21:26:15.015  6221  6265 I NearbySharing: Failed to scan for fast initiation because we're already scanning with isHighPowerAllowed=false. [CONTEXT service_id=194 ]
+12-27 21:26:15.015  6221  6265 I NearbySharing: Dismissing HUN as there's no device nearby. [CONTEXT service_id=194 ]
+12-27 21:26:15.015  6221  6265 I NearbySharing: Cancelling in use notification [CONTEXT service_id=194 ]
+12-27 21:26:15.035   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:26:16.235     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8272 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:16.157   509  1873 W AppOps  : Noting op not finished: uid 10102 pkg com.google.android.gms code 113 startTime of in progress event=1798406483018
+12-27 21:26:16.158   509  1873 W AlarmManager: Window length 1152921504606846975ms too long; limiting to 1 day
+12-27 21:26:16.927   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-27 21:26:16.927   509   561 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 21:26:17.272     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8278 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:18.308     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8283 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:19.346     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8288 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:20.384     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8293 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:20.961  6221  6371 I Nearby  : [MBleClient] Start ble scanning from NearbyDirect:BluetoothAdapterWrapper, context tag = nearby_messages [CONTEXT service_id=49 ]
+12-27 21:26:20.961  6221  6371 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:26:20.965   746  1125 I bt_stack: [INFO:gatt_api.cc(1042)] GATT_Deregister gatt_if=5
+12-27 21:26:20.966  6221  6371 I Nearby  : [MBleClient] M hardware scan: 1 clients, scanMode= OPPORTUNISTIC, filters size = 5 [CONTEXT service_id=49 ]
+12-27 21:26:20.966  6221  6371 D BluetoothAdapter: isLeEnabled(): ON
+12-27 21:26:20.967   746  1125 I bluetooth: system/bt/stack/gatt/gatt_api.cc:1019 GATT_Register: Allocated name:GattClient uuid:d4992e33-60e0-331d-58d6-43e4c89979b8 gatt_if:5 eatt_support:0
+12-27 21:26:20.968  6221  6822 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=5 mScannerId=0
+12-27 21:26:20.970  6221  6265 I NearbySharing: FastInitiation warming period has ended [CONTEXT service_id=194 ]
+12-27 21:26:21.417     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8298 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:22.454     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8305 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:23.491     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8310 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:24.529     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8315 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:24.913  5068  5980 W System  : A resource failed to call response.body().close(). 
+12-27 21:26:24.913  5068  5980 W System  : A resource failed to call response.body().close(). 
+12-27 21:26:24.913  5068  5980 W System  : A resource failed to call response.body().close(). 
+12-27 21:26:24.913  5068  5980 W System  : A resource failed to call response.body().close(). 
+12-27 21:26:24.913  5068  5980 W System  : A resource failed to call response.body().close(). 
+12-27 21:26:24.913  5068  5980 W System  : A resource failed to call response.body().close(). 
+12-27 21:26:25.568     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8320 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:26.603     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8325 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:27.641     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8330 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:28.679     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8335 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:29.716     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8340 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:29.985  6221  6221 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.cast.firstparty.START dat=chimera-action: cmp=com.google.android.gms/.chimera.CastPersistentBoundBrokerService }
+12-27 21:26:30.036  6276  6276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:26:30.751     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8345 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:31.784     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8350 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:32.818     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8355 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:33.851     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8360 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:34.890     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8365 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:35.927     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8370 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:36.963     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8375 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:38.002     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8380 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:39.044     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8385 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:40.084     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8390 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:41.122     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8395 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:41.188  6276  8400 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-27 21:26:41.195  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task SEND_GSA_HOME_REQUEST.
+12-27 21:26:41.211  1766  1934 E ApplicationPropertiesBu: Date 2021-12-06T00:00:00Z is out of expected range.
+12-27 21:26:41.212  1766  1934 E ApplicationPropertiesBu: Date 2022-02-15T00:00:00Z is out of expected range.
+12-27 21:26:41.212  1766  1934 E ApplicationPropertiesBu: Date 2022-02-22T00:00:00Z is out of expected range.
+12-27 21:26:41.214   509   891 I SoundTriggerService: getModuleProperties()
+12-27 21:26:41.236  6221  6265 I bqwt    : Removed 0 invalid users [CONTEXT service_id=51 ]
+12-27 21:26:41.288  6221  6227 I .gms.persisten: Compiler allocated 7092KB to compile void bqwt.D(java.util.Set, java.util.List, dely, java.lang.String, boolean, dqfs, bqws, java.util.LinkedHashMap, czlq, boolean, dtvl)
+12-27 21:26:41.302  6221  6230 W System  : A resource failed to call close. 
+12-27 21:26:41.308  6221  6227 I .gms.persisten: Compiler allocated 6161KB to compile void bqwt.D(java.util.Set, java.util.List, dely, java.lang.String, boolean, dqfs, bqws, java.util.LinkedHashMap, czlq, boolean, dtvl)
+12-27 21:26:41.308   324  8406 D resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10102 0}
+12-27 21:26:41.308   324  8406 D resolv  : resolv_getaddrinfo: explore_fqdn(): ai_family=0 ai_socktype=1 ai_protocol=6
+12-27 21:26:41.309   324  8408 D resolv  : doQuery: (1, 1)
+12-27 21:26:41.309   324  8408 D resolv  : res_nmkquery: (QUERY, IN, A)
+12-27 21:26:41.309   324  8408 D resolv  : res_nsend
+12-27 21:26:41.309   324  8408 I resolv  : resolv_cache_lookup: lookup
+12-27 21:26:41.309   324  8408 I resolv  : resolv_cache_lookup: NOT IN CACHE (STALE ENTRY 0x77ddd157cb30DISCARDED)
+12-27 21:26:41.309   324  8408 I resolv  : _cache_remove_p: entry 56 removed (count=51)
+12-27 21:26:41.309   324  8408 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:26:41.311   324  8408 I resolv  : res_stats_usable_server: NS stats: S 64 + E 0 + T 0 + I 0 = 64, rtt = 10, min_samples = 8
+12-27 21:26:41.311   324  8408 I resolv  : res_stats_usable_server: success rate 100
+12-27 21:26:41.311   324  8408 D resolv  : res_nsend: Querying server (# 1) address = 10.0.2.3:53
+12-27 21:26:41.312   324  8408 D resolv  : send_dg: new DG socket
+12-27 21:26:41.312   324  8408 I resolv  : get_timeout: using timeout of 5000 msec
+12-27 21:26:41.312   324  8408 I resolv  : retrying_poll: 55 retrying_poll
+12-27 21:26:41.314   324  8408 I resolv  : retrying_poll: 55 retrying_poll returning 1
+12-27 21:26:41.314   324  8408 I resolv  : res_nsend: used send_dg 164 terrno: 0
+12-27 21:26:41.314   324  8408 I resolv  : res_stats_set_sample: rcode = 0, sec = 2
+12-27 21:26:41.314   324  8408 I resolv  : res_cache_add_stats_sample_locked: adding sample to stats, next = 0, count = 64
+12-27 21:26:41.314   324  8408 D resolv  : res_nsend: got answer:
+12-27 21:26:41.314   324  8408 I resolv  : answer_getTTL: TTL = 184
+12-27 21:26:41.314   324  8408 I resolv  : _cache_add_p: entry 65 added (count=52)
+12-27 21:26:41.314   324  8408 I resolv  : cache_dump_mru_locked: MRU LIST (52):  65 64 36 62 60 61 63 29 30 44 43 58 57 22 40 8 55 54 42 41 53 52 51 50 49 48 13 14 39 20 47 10 37 6 46 45 16 15 34 33 31 32 11 12 24 23 28 27 26 25 18 17
+12-27 21:26:41.314   324  8408 D resolv  : doQuery: rcode=0, ancount=8
+12-27 21:26:41.314   324  8407 D resolv  : doQuery: (1, 28)
+12-27 21:26:41.314   324  8407 D resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-27 21:26:41.314   324  8407 D resolv  : res_nsend
+12-27 21:26:41.315   324  8407 I resolv  : resolv_cache_lookup: lookup
+12-27 21:26:41.315   324  8407 I resolv  : resolv_cache_lookup: NOT IN CACHE (STALE ENTRY 0x77dde1582450DISCARDED)
+12-27 21:26:41.315   324  8407 I resolv  : _cache_remove_p: entry 22 removed (count=51)
+12-27 21:26:41.315   324  8407 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:26:41.315   324  8407 I resolv  : res_stats_usable_server: NS stats: S 64 + E 0 + T 0 + I 0 = 64, rtt = 10, min_samples = 8
+12-27 21:26:41.315   324  8407 I resolv  : res_stats_usable_server: success rate 100
+12-27 21:26:41.315   324  8407 D resolv  : res_nsend: Querying server (# 1) address = 10.0.2.3:53
+12-27 21:26:41.315   324  8407 D resolv  : send_dg: new DG socket
+12-27 21:26:41.315   324  8407 I resolv  : get_timeout: using timeout of 5000 msec
+12-27 21:26:41.315   324  8407 I resolv  : retrying_poll: 55 retrying_poll
+12-27 21:26:41.317   324  8407 I resolv  : retrying_poll: 55 retrying_poll returning 1
+12-27 21:26:41.317   324  8407 I resolv  : res_nsend: used send_dg 260 terrno: 0
+12-27 21:26:41.317   324  8407 I resolv  : res_stats_set_sample: rcode = 0, sec = 2
+12-27 21:26:41.317   324  8407 I resolv  : res_cache_add_stats_sample_locked: adding sample to stats, next = 1, count = 64
+12-27 21:26:41.317   324  8407 D resolv  : res_nsend: got answer:
+12-27 21:26:41.317   324  8407 I resolv  : answer_getTTL: TTL = 134
+12-27 21:26:41.317   324  8407 I resolv  : _cache_add_p: entry 66 added (count=52)
+12-27 21:26:41.317   324  8407 I resolv  : cache_dump_mru_locked: MRU LIST (52):  66 65 64 36 62 60 61 63 29 30 44 43 58 57 40 8 55 54 42 41 53 52 51 50 49 48 13 14 39 20 47 10 37 6 46 45 16 15 34 33 31 32 11 12 24 23 28 27 26 25 18 17
+12-27 21:26:41.317   324  8407 D resolv  : doQuery: rcode=0, ancount=8
+12-27 21:26:41.631  6221  6227 I .gms.persisten: Compiler allocated 4729KB to compile void bqwt.C(java.util.Set, long, demj, demk, java.util.List, java.util.LinkedHashMap, dqfs, bqws, boolean)
+12-27 21:26:41.670  6221  6227 I .gms.persisten: Compiler allocated 5897KB to compile void bqwt.C(java.util.Set, long, demj, demk, java.util.List, java.util.LinkedHashMap, dqfs, bqws, boolean)
+12-27 21:26:41.742  1766  1766 W A       : Received update for unknown package com.google.android.googlequicksearchbox; known packages [assistant_auto_tng_libraries_device#com.google.android.googlequicksearchbox, assistant_auto_tng_libraries_user#com.google.android.googlequicksearchbox, com.google.android.apps.search.assistant.verticals.memory#com.google.android.googlequicksearchbox, com.google.android.apps.search.assistant.device#com.google.android.googlequicksearchbox, com.google.android.apps.search.assistant.user#com.google.android.googlequicksearchbox, com.google.android.apps.search.faceviewer#com.google.android.googlequicksearchbox, com.google.android.libraries.search.googleapp.device#com.google.android.googlequicksearchbox, com.google.android.libraries.search.googleapp.user#com.google.android.googlequicksearchbox, com.google.android.apps.search.hsi.device#com.google.android.googlequicksearchbox, com.google.android.apps.gsa.pcp.device#com.google.android.googlequicksearchbox, com.google.android.apps.gsa.pcp.user#com.google.android.googlequicksearchbox, com.google.android.apps.podcasts_android.device#com.google.android.googlequicksearchbox, com.google.android.apps.podcasts_android.user#com.google.android.googlequicksearchbox, com.google.android.apps.search.pronunciationlearning#com.google.android.googlequicksearchbox, com.google.ar.sceneviewer.android.device#com.google.android.googlequicksearchbox, com.google.ar.sceneviewer.android.user#com.google.android.googlequicksearchbox, com.google.android.apps.search.soundsearch.device#com.google.android.googlequicksearchbox, com.google.android.apps.search.soundsearch.user#com.google.android.googlequicksearchbox, com.google.android.libraries.assistant.symbiote#com.google.android.googlequicksearchbox, com.google.android.libraries.search.device#com.google.android.googlequicksearchbox, com.google.android.libraries.search.user#com.google.android.googlequicksearchbox, com.google.android.apps.search.transcription.device#com.google.android.googlequicksearchbox, com.google.android.apps.search.transcription.uidevice#com.google.android.googlequicksearchbox]
+12-27 21:26:41.746  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-27 21:26:41.749  1766  1766 I Notifications: [ChimeBroadcastReceiver] Intent received for action [com.google.android.gms.phenotype.UPDATE] package [com.google.android.googlequicksearchbox].
+12-27 21:26:41.749  1766  1766 I Notifications: [ChimeBroadcastReceiver] Phenotype initialized.
+12-27 21:26:41.751  1766  1766 I Notifications: [ChimeBroadcastReceiver] Validation failed for action [com.google.android.gms.phenotype.UPDATE].
+12-27 21:26:41.751   509  1046 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10101; state: DISABLED
+12-27 21:26:41.752   509   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10101; state: ENABLED
+12-27 21:26:41.756   325   325 D Zygote  : Forked child process 8410
+12-27 21:26:41.757   509   562 I ActivityManager: Start proc 8410:com.google.android.googlequicksearchbox/u0a101 for broadcast {com.google.android.googlequicksearchbox/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+12-27 21:26:41.765  8410  8410 W equicksearchbo: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:26:41.775   424   444 I adbd    : jdwp connection from 8410
+12-27 21:26:41.791  8410  8410 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10101; state: DISABLED
+12-27 21:26:41.805  8410  8410 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/Velvet/lib/x86_64:/product/priv-app/Velvet/Velvet.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-27 21:26:41.812  8410  8410 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.googlequicksearchbox' set to: 'default'
+12-27 21:26:41.812  8410  8410 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 21:26:41.812  8410  8410 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-27 21:26:41.813  8410  8410 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-27 21:26:41.829  8410  8410 I MultiDex: VM with version 2.1.0 has multidex support
+12-27 21:26:41.829  8410  8410 I MultiDex: install
+12-27 21:26:41.829  8410  8410 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-27 21:26:41.838  1766  8402 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-27 21:26:41.840  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-27 21:26:41.841  1766  1894 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-27 21:26:41.854  1766  1934 I BlobLobber: Canceling downloads: []
+12-27 21:26:41.855  1766  1934 I ModelDownloadListener: Schdedule model download
+12-27 21:26:41.857  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task BLOBLOBBER_SYNC.
+12-27 21:26:41.865  1766  1902 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-27 21:26:41.865  1766  1902 I FedAssExpListener: Successfully processed experiments changed.
+12-27 21:26:41.866  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+12-27 21:26:41.869  1766  1934 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-27 21:26:41.877  1766  1934 I A       : NGA disabled due to not being eligible.
+12-27 21:26:42.172     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8424 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:41.881  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task ON_EXPERIMENTS_UPDATED.
+12-27 21:26:41.892  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.892  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.892  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.892  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.892  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.892  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.893  1766  8433 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
+12-27 21:26:41.893  1766  8433 I ModelDownloadController: #maybeDownloadHotwordModelWithMDD with locale: en-US, modelType: 2.
+12-27 21:26:41.897  1766  8433 I ModelDownloadController: Skipping MDD query because model was already downloaded for locale
+12-27 21:26:41.897  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.897  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.897  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.897  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.898  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.906  8410  8410 I DefaultInitializer: Initialized process com.google.android.googlequicksearchbox
+12-27 21:26:41.914  1766  2119 I SNBWorker: Updating bootstrap data
+12-27 21:26:41.914  1766  2119 I MonetActivityIntentUtil: Initialization data file not found
+12-27 21:26:41.915  1766  2119 W A       : Root proto not found when parsing Uri agsa:/data?type=searchnow.TYPE_SEARCHNOW
+12-27 21:26:41.915  1766  2119 W A       : Root proto not found in extras.
+12-27 21:26:41.923  6221  6228 I .gms.persisten: Background concurrent copying GC freed 423092(16MB) AllocSpace objects, 13(980KB) LOS objects, 49% free, 11MB/23MB, paused 11us,36us total 114.317ms
+12-27 21:26:41.937  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_LAUNCHER_SHORTCUT.
+12-27 21:26:41.938  1766  2119 I SNBWorker: Updating TNG bootstrap data
+12-27 21:26:41.939  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.939  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.939  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.939  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.939  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.939  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.939  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.944  6276  6400 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-27 21:26:41.948  6276  6398 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-27 21:26:41.962  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.962  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.962  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:41.963  1766  1902 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 359 seconds.
+12-27 21:26:41.968  1766  1783 I earchbox:searc: JIT allocated 51KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.aqr.l()
+12-27 21:26:41.982  6276  6276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:26:41.982  6276  6276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:26:41.984  1766  1784 W earchbox:searc: Suspending all threads took: 21.676ms
+12-27 21:26:41.985  1766  1902 I ModelDownloadListener: Schdedule model download
+12-27 21:26:41.988  1766  1894 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-27 21:26:41.988  1766  1894 I FedAssExpListener: Successfully processed experiments changed.
+12-27 21:26:41.989  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+12-27 21:26:42.005  6276  6398 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-27 21:26:42.005  6276  6313 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0
+12-27 21:26:42.013  1766  1902 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-27 21:26:42.014  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:42.014  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:42.014  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:42.014  1766  8430 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
+12-27 21:26:42.014  1766  8430 I ModelDownloadController: #maybeDownloadHotwordModelWithMDD with locale: en-US, modelType: 2.
+12-27 21:26:42.014  1766  8430 I ModelDownloadController: Skipping MDD query because model was already downloaded for locale
+12-27 21:26:42.016  6276  6313 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 21:26:42.017  1766  1894 I A       : NGA disabled due to not being eligible.
+12-27 21:26:42.027  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:42.027  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:42.027  1766  2119 W SearchServiceCore: Abort, client detached.
+12-27 21:26:42.042  6276  6398 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-27 21:26:42.043  6276  6398 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-27 21:26:42.044  6276  6313 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 21:26:42.049  8410  8410 I A       : Initializing GMS Compliance Client Library...
+12-27 21:26:42.050  8410  8410 I A       : Checking for device compliance...
+12-27 21:26:42.050  8410  8410 I A       : Feature is disabled!
+12-27 21:26:42.050  6276  6313 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 21:26:42.061  8410  8410 I A       : Completed library init.
+12-27 21:26:42.062  8410  8445 W equicksearchbo: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-27 21:26:42.062  8410  8445 W equicksearchbo: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-27 21:26:42.062  8410  8445 W equicksearchbo: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-27 21:26:42.067  6276  6313 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 21:26:42.074  1766  1783 I earchbox:searc: JIT allocated 51KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.aqr.n()
+12-27 21:26:42.083  8410  8448 I PhenotypeBackgroundRecv: Successfully stored update snapshot for com.google.android.googlequicksearchbox
+12-27 21:26:43.236     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8449 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:44.273     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8455 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:45.312     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8460 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:46.356     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8466 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:47.395     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8471 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:48.432     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8476 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:49.057  6276  6276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.mobstore.service.START pkg=com.google.android.gms }
+12-27 21:26:49.057  6276  6276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.mobstore.service.START pkg=com.google.android.gms }
+12-27 21:26:49.085  8410  8410 V ClearcutMetricXmitter: Transmission is done.
+12-27 21:26:49.471     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8487 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:49.977   509   842 D WifiNl80211Manager: Scan result ready event
+12-27 21:26:49.977   509   842 D WifiNative: Scan result ready event
+12-27 21:26:50.509     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8492 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:51.547     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8497 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:52.072   761   838 D EGL_emulation: app_time_stats: avg=37138.29ms min=37138.29ms max=37138.29ms count=1
+12-27 21:26:52.085   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:26:52.582     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8502 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:53.616     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8507 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:54.649     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8512 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:55.684     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8517 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:56.720     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8522 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:57.011   509  2325 I ActivityManager: Killing 4672:com.google.process.gapps/u0a102 (adj 975): empty #17
+12-27 21:26:57.016   509   563 I libprocessgroup: Successfully killed process cgroup uid 10102 pid 4672 in 0ms
+12-27 21:26:57.016  6276  6276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 21:26:57.020   325   325 I Zygote  : Process 4672 exited due to signal 9 (Killed)
+12-27 21:26:57.759     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8527 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:58.795     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8532 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:26:59.834     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8537 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:00.023   761   838 D EGL_emulation: app_time_stats: avg=7950.90ms min=7950.90ms max=7950.90ms count=1
+12-27 21:27:00.035   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:27:00.873     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8542 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:01.911     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8547 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:01.902  1766  2119 I WorkerManager: dispose()
+12-27 21:27:02.952     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8552 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:03.986     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8557 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:04.118  6276  6276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mobstore.service.START pkg=com.google.android.gms }
+12-27 21:27:05.019     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8562 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:06.052     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8567 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:07.088     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8572 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:08.127     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8577 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:09.166     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8582 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:10.202     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8587 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:11.237     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8592 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:12.275     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8597 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:13.316     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8602 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:14.352     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8607 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:15.298     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-27 21:27:15.387     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8612 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:16.423     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8617 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:17.461     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8622 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:18.498     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8627 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:19.535     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8632 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:20.569     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8637 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:21.607     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8642 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:22.071   761   838 D EGL_emulation: app_time_stats: avg=22047.17ms min=22047.17ms max=22047.17ms count=1
+12-27 21:27:22.085   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:27:22.648     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8647 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:23.685     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8652 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:24.722     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8657 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:25.763     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8662 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:26.799     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8667 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:27.835     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8672 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:28.874     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8677 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:29.911     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8682 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:30.027  6221  6373 I CastDatabase: Saving the database
+12-27 21:27:30.031  6221  6373 I SQLiteCastStore: [CastNetworkInfo] saved: 0, skipped: 0, [CastDeviceInfo]: saved 0, skipped 0, [Paired Guest Mode DeviceInfo] saved: 0, skipped: 0. [ProbedNetworks]: saved 0, skipped: 0, [ProbedSocketAddress]: saved 0, skipped: 0, [Network-Device pairs]: saved: 0
+12-27 21:27:30.947     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8687 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:31.992     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8692 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:33.029     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8697 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:33.305   382   382 E android.hardware.power.stats@1.0-service-mock: Failed to getEnergyData
+12-27 21:27:33.683   509   509 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10098; state: DISABLED
+12-27 21:27:33.683   509   509 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10098; state: DISABLED
+12-27 21:27:33.684   509   509 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10098; state: DISABLED
+12-27 21:27:33.684   509   509 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10098; state: ENABLED
+12-27 21:27:33.684   509   562 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10098; state: ENABLED
+12-27 21:27:33.688   325   325 D Zygote  : Forked child process 8702
+12-27 21:27:33.690   509   562 I ActivityManager: Start proc 8702:com.google.android.projection.gearhead:shared/u0a98 for service {com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.LauncherIconStateVerificationService}
+12-27 21:27:33.700  6276  8704 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-27 21:27:33.705  8702  8702 W gearhead:share: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 21:27:33.709   424   444 I adbd    : jdwp connection from 8702
+12-27 21:27:33.715   509  2325 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10098; state: DISABLED
+12-27 21:27:33.761  6276  8704 I GmsDebugLogger: [73] 1801
+12-27 21:27:33.762  6276  8704 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-27 21:27:33.763  6276  8704 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[MlkitOcrCommon.optional:225014100800],[TfliteDynamiteDynamite.integ:264010405100800]
+12-27 21:27:33.764  6276  8704 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-27 21:27:33.764  6276  8704 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-27 21:27:33.771  6276  8703 W Vision  : Request for optional module download of ocr failed. Request again.
+12-27 21:27:33.771  6276  8703 I Vision  : Schedule retrying download ocr at 509514 with backoff 320 seconds
+12-27 21:27:33.775  8702  8702 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10098; state: DISABLED
+12-27 21:27:33.794  8702  8702 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/AndroidAutoStubPrebuilt/lib/x86_64:/product/lib64:/system/product/lib64
+12-27 21:27:33.800  8702  8702 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.projection.gearhead' set to: 'default'
+12-27 21:27:33.800  8702  8702 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 21:27:34.090     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8719 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:33.804  8702  8702 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 21:27:33.804  8702  8702 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 21:27:33.822  8702  8702 I CAR.GH  : onCreate
+12-27 21:27:33.850  8702  8702 I GH.IconVerifyService: triggerSource = BOOT_COMPLETE, componentState = 2
+12-27 21:27:33.857  8702  8727 W gearhead:share: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-27 21:27:33.858  8702  8727 W gearhead:share: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-27 21:27:33.858  8702  8727 W gearhead:share: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-27 21:27:35.147     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8731 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:36.183     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8736 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:37.220     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8741 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:38.256     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8746 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:39.293     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8751 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:40.330     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8756 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:40.822   509  2003 I ActivityManager: Killing 6697:com.google.android.webview:webview_service/u0a108 (adj 975): empty #17
+12-27 21:27:40.825   509   563 I libprocessgroup: Successfully killed process cgroup uid 10108 pid 6697 in 0ms
+12-27 21:27:40.828   325   325 I Zygote  : Process 6697 exited due to signal 9 (Killed)
+12-27 21:27:41.365     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8761 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:42.402     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8766 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:43.442     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8771 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:44.479     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8776 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:45.515     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8781 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:46.554     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8786 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:47.591     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8791 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:48.627     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8796 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:49.662     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8801 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:50.695     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8806 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:51.733     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8811 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:52.774     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8816 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:53.809     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8821 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:54.845     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8826 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:55.884     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8831 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:56.918     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8836 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:57.955     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8841 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:58.992     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8846 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:00.028     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8851 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:27:59.929  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task INTERNAL_PERIODIC_TASK_SYNC.
+12-27 21:27:59.942  1766  2119 I MicroDetectionState: Should stop hotword detection immediately - true
+12-27 21:27:59.946  1766  1766 I BgTaskExecutorImpl: Starting PERIODIC background task OPA_ASSISTANT_LANGUAGE_TRANSITION_TASK.
+12-27 21:27:59.977   509   891 D WifiNl80211Manager: Scan result ready event
+12-27 21:27:59.977   509   891 D WifiNative: Scan result ready event
+12-27 21:28:00.023   761   838 D EGL_emulation: app_time_stats: avg=37951.91ms min=37951.91ms max=37951.91ms count=1
+12-27 21:28:00.035   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:28:01.065     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8860 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:02.103     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8865 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:03.142     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8870 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:04.178     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8875 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:05.214     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8880 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:06.250     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8885 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:07.286     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8890 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:08.323     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8895 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:09.362     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8900 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:10.400     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8905 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:11.440     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8910 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:12.480     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8915 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:13.516     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8920 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:14.549     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8925 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:15.298     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-27 21:28:15.586     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8930 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:16.622     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8935 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:17.659     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8940 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:18.697     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8945 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:19.734     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8950 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:20.773     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8955 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:21.811     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8960 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:22.850     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8965 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:23.887     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8970 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:24.929     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8975 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:25.966     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8980 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:27.005     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8985 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:28.038     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8990 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:29.077     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8995 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:30.112     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9000 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:31.154     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9005 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:32.191     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9010 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:33.229     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9015 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:34.267     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9020 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:35.306     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9025 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:36.341     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9030 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:37.378     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9035 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:38.417     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9040 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:39.455     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9045 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:40.494     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9050 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:41.534     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9055 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:42.571     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9060 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:43.610     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9065 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:44.647     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9070 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:45.685     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9075 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:46.722     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9080 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:47.757     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9085 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:48.793     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9090 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:49.830     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9095 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:50.865     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9100 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:51.904     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9105 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:52.942     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9110 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:53.978     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9115 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:55.016     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9120 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:56.056     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9125 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:57.093     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9130 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:58.134     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9135 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:28:59.175     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9140 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:00.215     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9145 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:00.022   761   838 D EGL_emulation: app_time_stats: avg=59999.76ms min=59999.76ms max=59999.76ms count=1
+12-27 21:29:00.035   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:29:01.254     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9150 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:02.292     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9155 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:02.070   761   838 D EGL_emulation: app_time_stats: avg=2046.97ms min=2046.97ms max=2046.97ms count=1
+12-27 21:29:02.085   359   369 W RanchuHwc: presentDisplay display has no layers to compose, flushing client target buffer.
+12-27 21:29:03.334     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9160 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:04.001  1766  1766 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-27 21:29:04.004  1766  9165 I NetworkRecognitionRnr: Using pair HTTP connection
+12-27 21:29:04.006  1766  2236 I A       : [Upload] Connected
+12-27 21:29:04.006  1766  4569 W LocationOracle: getBestLocation(): no location is available
+12-27 21:29:04.008  6221  6221 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.herrevad.services.LightweightNetworkQualityAndroidService.START pkg=com.google.android.gms }
+12-27 21:29:04.008  6221  6221 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.herrevad.services.LightweightNetworkQualityAndroidService.START pkg=com.google.android.gms }
+12-27 21:29:04.009  6221  6221 I BndSvcConfigHelper: No bound-service is registered for action: com.google.android.gms.herrevad.services.LightweightNetworkQualityAndroidService.START
+12-27 21:29:04.009  6221  6221 I BoundBrokerSvc: Bound service not available for: Intent { act=com.google.android.gms.herrevad.services.LightweightNetworkQualityAndroidService.START pkg=com.google.android.gms }
+12-27 21:29:04.009  6221  6246 I GmsApiChimeraSvc: Using MissingApiServiceBroker for com.google.android.gms.herrevad.services.LightweightNetworkQualityAndroidService.START due to missing BoundService implementation
+12-27 21:29:04.011  1766  2236 I NetworkRecognitionRnr: Using pair HTTP connection
+12-27 21:29:04.011  1766  1766 E A       : onError
+12-27 21:29:04.011  1766  1766 E A       : com.google.android.apps.gsa.shared.speech.a.n: errorCode: 65561, engine: 2
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.staticplugins.di.a.e.a(SourceFile:3)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.s3.n.gF(SourceFile:1)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.ce.g.a.f.f(SourceFile:2)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(SourceFile:21)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.jG(SourceFile:6)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.s3.o.d(SourceFile:15)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.s3.p.run(SourceFile:1)
+12-27 21:29:04.011  1766  1766 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-27 21:29:04.011  1766  1766 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(SourceFile:2)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ay.run(SourceFile:1)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ay.run(SourceFile:1)
+12-27 21:29:04.011  1766  1766 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 21:29:04.011  1766  1766 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 21:29:04.011  1766  1766 E A       : 	at java.lang.Thread.run(Thread.java:920)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.h.run(SourceFile:4)
+12-27 21:29:04.011  1766  1766 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.p: errorCode: 65586, engine: 2
+12-27 21:29:04.011  1766  1766 E A       : 	... 15 more
+12-27 21:29:04.011  1766  1766 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.l: errorCode: 401, engine: 2
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.assistant.shared.m.h.a(SourceFile:5)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.s3.producers.j.gX(SourceFile:2)
+12-27 21:29:04.011  1766  1766 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(SourceFile:15)
+12-27 21:29:04.011  1766  1766 E A       : 	... 12 more
+12-27 21:29:04.011  1766  2239 I A       : [Upload] Connected
+12-27 21:29:04.016  1766  1894 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-27 21:29:04.017  1766  1766 W A       : Failed to sync device settings.
+12-27 21:29:04.017  1766  1766 I A       : Retrying to sync device settings.
+12-27 21:29:04.018  1766  1934 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-27 21:29:04.371     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9169 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:05.408     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9174 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:06.052   509  1873 D ConnectivityService: requestNetwork for uid/pid:10101/1766 activeRequest: null callbackRequest: 147 [NetworkRequest [ REQUEST id=147, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10101 RequestorUid: 10101 RequestorPkg: com.google.android.googlequicksearchbox] ]] callback flags: 0 priority: 2147483647
+12-27 21:29:06.053   509   700 D ConnectivityService: NetReassign [147 : null → 100]
+12-27 21:29:06.055   324   341 I netd    : networkSetPermissionForNetwork(100, 0) <1.18ms>
+12-27 21:29:06.060   509   700 D ConnectivityService: reportNetworkConnectivity(101, false) by 10101
+12-27 21:29:06.060   509   700 D ConnectivityService: reportNetworkConnectivity(101, false) by 10101
+12-27 21:29:06.060   892  1962 D NetworkMonitor/101: Forcing reevaluation for UID 10101. Dns signal count: 0
+12-27 21:29:06.064   324  9182 D resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-27 21:29:06.064   324  9182 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.064   324  9182 D resolv  : res_nsend
+12-27 21:29:06.064   324  9182 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.064   324  9182 I resolv  : resolv_cache_lookup: NOT IN CACHE (STALE ENTRY 0x77dde1580a10DISCARDED)
+12-27 21:29:06.064   324  9182 I resolv  : _cache_remove_p: entry 61 removed (count=51)
+12-27 21:29:06.064   324  9182 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.064   324  9182 I resolv  : res_stats_usable_server: NS stats: S 64 + E 0 + T 0 + I 0 = 64, rtt = 9, min_samples = 8
+12-27 21:29:06.065   324  9182 I resolv  : res_stats_usable_server: success rate 100
+12-27 21:29:06.065   324  9182 D resolv  : res_nsend: Querying server (# 1) address = 10.0.2.3:53
+12-27 21:29:06.065   324  9182 D resolv  : send_dg: new DG socket
+12-27 21:29:06.065   324  9182 I resolv  : get_timeout: using timeout of 5000 msec
+12-27 21:29:06.065   324  9182 I resolv  : retrying_poll: 56 retrying_poll
+12-27 21:29:06.065   324  9183 D resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-27 21:29:06.066   324  9183 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.066   324  9183 D resolv  : res_nsend
+12-27 21:29:06.066   324  9183 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.066   324  9183 I resolv  : resolv_cache_lookup: NOT IN CACHE (STALE ENTRY 0x77ddb157eef0DISCARDED)
+12-27 21:29:06.066   324  9183 I resolv  : _cache_remove_p: entry 60 removed (count=50)
+12-27 21:29:06.066   324  9183 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.066   324  9183 I resolv  : res_stats_usable_server: NS stats: S 64 + E 0 + T 0 + I 0 = 64, rtt = 9, min_samples = 8
+12-27 21:29:06.066   324  9183 I resolv  : res_stats_usable_server: success rate 100
+12-27 21:29:06.066   324  9183 D resolv  : res_nsend: Querying server (# 1) address = 10.0.2.3:53
+12-27 21:29:06.066   324  9183 D resolv  : send_dg: new DG socket
+12-27 21:29:06.066   324  9183 I resolv  : get_timeout: using timeout of 5000 msec
+12-27 21:29:06.066   324  9183 I resolv  : retrying_poll: 59 retrying_poll
+12-27 21:29:06.067   324  9184 D resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-27 21:29:06.067   324  9184 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.067   324  9184 D resolv  : res_nsend
+12-27 21:29:06.067   324  9184 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.067   324  9184 I resolv  : resolv_cache_lookup: NOT IN CACHE (STALE ENTRY 0x77ddb157f0b0DISCARDED)
+12-27 21:29:06.067   324  9184 I resolv  : _cache_remove_p: entry 62 removed (count=49)
+12-27 21:29:06.068   324  9184 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.068   324  9184 I resolv  : res_stats_usable_server: NS stats: S 64 + E 0 + T 0 + I 0 = 64, rtt = 9, min_samples = 8
+12-27 21:29:06.068   324  9184 I resolv  : res_stats_usable_server: success rate 100
+12-27 21:29:06.068   324  9184 D resolv  : res_nsend: Querying server (# 1) address = 10.0.2.3:53
+12-27 21:29:06.068   324  9182 I resolv  : retrying_poll: 56 retrying_poll returning 1
+12-27 21:29:06.068   324  9182 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-27 21:29:06.068   324  9182 I resolv  : res_stats_set_sample: rcode = 0, sec = 3
+12-27 21:29:06.068   324  9182 I resolv  : res_cache_add_stats_sample_locked: adding sample to stats, next = 2, count = 64
+12-27 21:29:06.068   324  9182 D resolv  : res_nsend: got answer:
+12-27 21:29:06.068   324  9182 I resolv  : answer_getTTL: TTL = 174
+12-27 21:29:06.068   324  9182 I resolv  : _cache_add_p: entry 67 added (count=50)
+12-27 21:29:06.068   324  9182 I resolv  : cache_dump_mru_locked: MRU LIST (50):  67 66 65 64 36 63 29 30 44 43 58 57 40 8 55 54 42 41 53 52 51 50 49 48 13 14 39 20 47 10 37 6 46 45 16 15 34 33 31 32 11 12 24 23 28 27 26 25 18 17
+12-27 21:29:06.068   324  9184 D resolv  : send_dg: new DG socket
+12-27 21:29:06.068   324  9184 I resolv  : get_timeout: using timeout of 5000 msec
+12-27 21:29:06.068   324  9184 I resolv  : retrying_poll: 60 retrying_poll
+12-27 21:29:06.070   324  9185 D resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-27 21:29:06.070   324  9185 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.070   324  9185 D resolv  : res_nsend
+12-27 21:29:06.070   324  9185 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.070   324  9185 I resolv  : resolv_cache_lookup: NOT IN CACHE (STALE ENTRY 0x77ddc1585530DISCARDED)
+12-27 21:29:06.070   324  9185 I resolv  : _cache_remove_p: entry 63 removed (count=49)
+12-27 21:29:06.070   324  9185 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.070   324  9185 I resolv  : res_stats_usable_server: NS stats: S 64 + E 0 + T 0 + I 0 = 64, rtt = 9, min_samples = 8
+12-27 21:29:06.070   324  9185 I resolv  : res_stats_usable_server: success rate 100
+12-27 21:29:06.070   324  9185 D resolv  : res_nsend: Querying server (# 1) address = 10.0.2.3:53
+12-27 21:29:06.070   324  9185 D resolv  : send_dg: new DG socket
+12-27 21:29:06.070   324  9185 I resolv  : get_timeout: using timeout of 5000 msec
+12-27 21:29:06.070   324  9185 I resolv  : retrying_poll: 54 retrying_poll
+12-27 21:29:06.070   324  9183 I resolv  : retrying_poll: 59 retrying_poll returning 1
+12-27 21:29:06.070   324  9183 I resolv  : res_nsend: used send_dg 75 terrno: 0
+12-27 21:29:06.070   324  9183 I resolv  : res_stats_set_sample: rcode = 0, sec = 4
+12-27 21:29:06.070   324  9183 I resolv  : res_cache_add_stats_sample_locked: adding sample to stats, next = 3, count = 64
+12-27 21:29:06.070   324  9183 D resolv  : res_nsend: got answer:
+12-27 21:29:06.070   324  9183 I resolv  : answer_getTTL: TTL = 300
+12-27 21:29:06.070   324  9184 I resolv  : retrying_poll: 60 retrying_poll returning 1
+12-27 21:29:06.070   324  9183 I resolv  : _cache_add_p: entry 68 added (count=50)
+12-27 21:29:06.070   324  9184 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-27 21:29:06.070   324  9183 I resolv  : cache_dump_mru_locked: MRU LIST (50):  68 67 66 65 64 36 29 30 44 43 58 57 40 8 55 54 42 41 53 52 51 50 49 48 13 14 39 20 47 10 37 6 46 45 16 15 34 33 31 32 11 12 24 23 28 27 26 25 18 17
+12-27 21:29:06.070   324  9184 I resolv  : res_stats_set_sample: rcode = 0, sec = 2
+12-27 21:29:06.070   324  9184 I resolv  : res_cache_add_stats_sample_locked: adding sample to stats, next = 4, count = 64
+12-27 21:29:06.070   324  9184 D resolv  : res_nsend: got answer:
+12-27 21:29:06.070   324  9184 I resolv  : answer_getTTL: TTL = 88
+12-27 21:29:06.070   324  9184 I resolv  : _cache_add_p: entry 69 added (count=51)
+12-27 21:29:06.070   324  9184 I resolv  : cache_dump_mru_locked: MRU LIST (51):  69 68 67 66 65 64 36 29 30 44 43 58 57 40 8 55 54 42 41 53 52 51 50 49 48 13 14 39 20 47 10 37 6 46 45 16 15 34 33 31 32 11 12 24 23 28 27 26 25 18 17
+12-27 21:29:06.072   892  9181 D NetworkMonitor/101: PROBE_DNS connectivitycheck.gstatic.com 9ms OK 142.251.150.120,2001:4860:4826:7800::
+12-27 21:29:06.072   324  9185 I resolv  : retrying_poll: 54 retrying_poll returning 1
+12-27 21:29:06.072   324  9185 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-27 21:29:06.072   324  9185 I resolv  : res_stats_set_sample: rcode = 0, sec = 2
+12-27 21:29:06.072   324  9185 I resolv  : res_cache_add_stats_sample_locked: adding sample to stats, next = 5, count = 64
+12-27 21:29:06.072   324  9185 D resolv  : res_nsend: got answer:
+12-27 21:29:06.072   324  9185 I resolv  : answer_getTTL: TTL = 256
+12-27 21:29:06.072   324  9185 I resolv  : _cache_add_p: entry 70 added (count=52)
+12-27 21:29:06.072   324  9185 I resolv  : cache_dump_mru_locked: MRU LIST (52):  70 69 68 67 66 65 64 36 29 30 44 43 58 57 40 8 55 54 42 41 53 52 51 50 49 48 13 14 39 20 47 10 37 6 46 45 16 15 34 33 31 32 11 12 24 23 28 27 26 25 18 17
+12-27 21:29:06.076   892  9180 D NetworkMonitor/101: PROBE_DNS www.google.com 13ms OK 142.251.154.119,142.251.157.119,142.251.155.119,142.251.150.119,142.251.152.119,142.251.151.119,142.251.153.119,142.251.156.119,2001:4860:482b:7700::,2001:4860:482d:7700::,2001:4860:482a:7700::,2001:4860:482c:7700::,2001:4860:4827:7700::,2001:4860:4829:7700::,2001:4860:4826:7700::,2001:4860:4828:7700::
+12-27 21:29:06.076   324  9186 D resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-27 21:29:06.076   324  9186 D resolv  : resolv_getaddrinfo: explore_fqdn(): ai_family=0 ai_socktype=1 ai_protocol=6
+12-27 21:29:06.079   324  9187 D resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-27 21:29:06.079   324  9187 D resolv  : resolv_getaddrinfo: explore_fqdn(): ai_family=0 ai_socktype=1 ai_protocol=6
+12-27 21:29:06.079   324  9188 D resolv  : doQuery: (1, 28)
+12-27 21:29:06.079   324  9188 D resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-27 21:29:06.079   324  9188 D resolv  : res_nsend
+12-27 21:29:06.079   324  9188 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.079   324  9188 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ddb157eef0
+12-27 21:29:06.079   324  9188 D resolv  : doQuery: rcode=0, ancount=1
+12-27 21:29:06.079   324  9191 D resolv  : doQuery: (1, 1)
+12-27 21:29:06.079   324  9191 D resolv  : res_nmkquery: (QUERY, IN, A)
+12-27 21:29:06.079   324  9191 D resolv  : res_nsend
+12-27 21:29:06.079   324  9191 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.079   324  9191 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ddc1585530
+12-27 21:29:06.079   324  9191 D resolv  : doQuery: rcode=0, ancount=8
+12-27 21:29:06.079   324  9190 D resolv  : doQuery: (1, 28)
+12-27 21:29:06.079   324  9190 D resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-27 21:29:06.079   324  9190 D resolv  : res_nsend
+12-27 21:29:06.079   324  9190 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.079   324  9190 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77dde1580a10
+12-27 21:29:06.079   324  9190 D resolv  : doQuery: rcode=0, ancount=8
+12-27 21:29:06.080   324  9189 D resolv  : doQuery: (1, 1)
+12-27 21:29:06.080   324  9189 D resolv  : res_nmkquery: (QUERY, IN, A)
+12-27 21:29:06.080   324  9189 D resolv  : res_nsend
+12-27 21:29:06.080   324  9189 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.080   324  9189 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ddb157f0b0
+12-27 21:29:06.080   324  9189 D resolv  : doQuery: rcode=0, ancount=1
+12-27 21:29:06.092   892  9181 D NetworkMonitor/101: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=19ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sun, 27 Dec 2026 21:29:07 GMT], X-Android-Received-Millis=[1798406946091], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798406946086]}
+12-27 21:29:06.098   892  9180 D NetworkMonitor/101: PROBE_HTTPS https://www.google.com/generate_204 time=22ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sun, 27 Dec 2026 21:29:07 GMT], X-Android-Received-Millis=[1798406946097], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798406946093]}
+12-27 21:29:06.098   892  9179 D NetworkMonitor/101: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=36ms
+12-27 21:29:06.098   892  1962 D NetworkMonitor/101: Forcing reevaluation for UID 10101. Dns signal count: 0
+12-27 21:29:06.102   324  9195 D resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-27 21:29:06.102   324  9195 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.102   324  9195 D resolv  : res_nsend
+12-27 21:29:06.102   324  9195 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.102   324  9195 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77dde1580a10
+12-27 21:29:06.102   324  9196 D resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-27 21:29:06.102   324  9196 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.102   324  9196 D resolv  : res_nsend
+12-27 21:29:06.102   324  9196 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.103   324  9196 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ddb157eef0
+12-27 21:29:06.107   324  9197 D resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-27 21:29:06.107   324  9197 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.107   324  9197 D resolv  : res_nsend
+12-27 21:29:06.107   324  9197 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.107   324  9197 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ddc1585530
+12-27 21:29:06.107   324  9198 D resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-27 21:29:06.107   324  9198 I resolv  : resolv_populate_res_for_net: netid=101
+12-27 21:29:06.107   324  9198 D resolv  : res_nsend
+12-27 21:29:06.108   324  9198 I resolv  : resolv_cache_lookup: lookup
+12-27 21:29:06.108   324  9198 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ddb157f0b0
+12-27 21:29:06.109   892  9194 D NetworkMonitor/101: PROBE_DNS connectivitycheck.gstatic.com 8ms OK 142.251.150.120,2001:4860:4826:7800::
+12-27 21:29:06.113   892  9193 D NetworkMonitor/101: PROBE_DNS www.google.com 12ms OK 142.251.154.119,142.251.157.119,142.251.155.119,142.251.150.119,142.251.152.119,142.251.151.119,142.251.153.119,142.251.156.119,2001:4860:482b:7700::,2001:4860:482d:7700::,2001:4860:482a:7700::,2001:4860:482c:7700::,2001:4860:4827:7700::,2001:4860:4829:7700::,2001:4860:4826:7700::,2001:4860:4828:7700::
+12-27 21:29:06.120   892  9194 D NetworkMonitor/101: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=10ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sun, 27 Dec 2026 21:29:07 GMT], X-Android-Received-Millis=[1798406946120], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798406946114]}
+12-27 21:29:06.446     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9199 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:06.629   892  9193 D NetworkMonitor/101: PROBE_HTTPS https://www.google.com/generate_204 time=516ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sun, 27 Dec 2026 21:29:07 GMT], X-Android-Received-Millis=[1798406946628], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798406946618]}
+12-27 21:29:06.629   892  9192 D NetworkMonitor/101: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=529ms
+12-27 21:29:06.631   509   700 D ConnectivityService: [101 WIFI] validation passed
+12-27 21:29:07.487     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9204 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:08.523     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9209 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:09.559     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9214 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:10.601     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9219 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:11.642     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9224 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:12.679     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9229 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:13.715     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9234 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:14.754     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9239 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:15.298     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-27 21:29:15.793     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9244 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:16.832     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9249 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:17.871     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9254 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:18.914     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9259 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:19.955     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9264 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:20.995     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9269 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:22.036     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9274 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:23.096     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9281 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:22.861   358   432 D goldfish-address-space: claimShared: Ask to claim region [0x3f9da9000 0x3fa022000]
+12-27 21:29:22.867   177   177 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 21:29:22.867  9286  9287 I Gralloc4: mapper 4.x is not supported
+12-27 21:29:22.871  9286  9287 D HostConnection: createUnique: call
+12-27 21:29:22.872  9286  9287 D HostConnection: HostConnection::get() New Host Connection established 0x741fe3faca50, tid 9287
+12-27 21:29:22.872  9286  9287 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-27 21:29:22.873  9286  9287 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f7ffe000 size 0x2000
+12-27 21:29:22.890  9286  9287 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 21:29:23.245     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9288 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 21:29:23.263     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9291 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

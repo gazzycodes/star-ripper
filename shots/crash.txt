@@ -1,0 +1,17 @@
+--------- beginning of crash
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: FATAL EXCEPTION: GLThread 47
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: Process: com.uruj.starripper.debug, PID: 9337
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: java.lang.IllegalStateException: shader particle/particle: 
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.gfx.Gl.shader(Gl.kt:31)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.gfx.Particles.<init>(Particles.kt:47)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.gfx.Renderer.<init>(Renderer.kt:32)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.StarRipper.rebuildGraphics(StarRipper.kt:165)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.StarRipper.resume(StarRipper.kt:560)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.resume$lambda$0(MainActivity.kt:147)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.$r8$lambda$CXfF4Xt5_dQYfN_LbD11odXjMAw(Unknown Source:0)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.blind(MainActivity.kt:151)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.uruj.starripper.android.MainActivity$Loser.resume(MainActivity.kt:147)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at com.badlogic.gdx.backends.android.AndroidGraphics.onDrawFrame(AndroidGraphics.java:487)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1573)
+12-27 21:30:17.934  9337  9361 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)

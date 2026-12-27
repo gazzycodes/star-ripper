@@ -1,0 +1,9 @@
+plain menu: same as before
+plain guide: same as before
+plain tails: same as before
+plain map: same as before
+plain settings: same as before
+plain run: same as before
+plain paused: same as before
+plain replay: same as before
+plain result: same as before
