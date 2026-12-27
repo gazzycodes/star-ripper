@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.Mesh
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
-import com.badlogic.gdx.graphics.glutils.FrameBuffer
 import com.badlogic.gdx.utils.Disposable
 import com.uruj.starripper.sim.PathPoint
 import com.uruj.starripper.sim.Sim
@@ -24,7 +23,7 @@ class Painting(private val r: Renderer) : Disposable {
 
     private val shader = Gl.shader("paint", "paint")
     private val light = Gl.target(W, H)
-    private val film = FrameBuffer(Pixmap.Format.RGBA8888, W, H, false)
+    private val film = Gl.plain(W, H)
     private val bloom = Bloom(r.full).apply { resize(W, H, 6) }
     private val neb = Gl.target(W / 5, H / 5)
     private val sNeb = Gl.shader("full", "nebula"); private val sSky = Gl.shader("full", "sky")

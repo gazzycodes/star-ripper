@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.GL30
 import com.badlogic.gdx.graphics.Mesh
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
+import com.badlogic.gdx.graphics.TextureData
 import com.badlogic.gdx.graphics.VertexAttribute
 import com.badlogic.gdx.graphics.VertexAttributes.Usage
 import com.badlogic.gdx.graphics.glutils.FrameBuffer
@@ -47,11 +48,19 @@ object Gl {
                 fb.colorBufferTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear)
                 fb.colorBufferTexture.setWrap(Texture.TextureWrap.ClampToEdge, Texture.TextureWrap.ClampToEdge)
                 hdrFormat = f
-                return fb
+                return ours(fb)
             } catch (e: Throwable) { last = e }
         }
         throw IllegalStateException("no usable render target", last)
     }
+
+    /** A plain target in bytes, for pictures that are shown or saved. */
+    fun plain(w: Int, h: Int) = ours(FrameBuffer(Pixmap.Format.RGBA8888, w, h, false))
+    /**
+     * When Android hands out new graphics, libGDX makes every target again by itself. Each new one joins the end of the list it is working through,
+     * so it never finishes and the screen stays black. The game makes its own targets again, so they leave that list as soon as they exist.
+     */
+    private fun ours(b: FrameBuffer): FrameBuffer { GLFrameBuffer.clearAllFrameBuffers(Gdx.app); return b }
 
     fun attr(n: Int, name: String) = VertexAttribute(Usage.Generic, n, name)
 
@@ -61,6 +70,28 @@ object Gl {
     /** Start of a pass that paints every pixel. Saying so saves a phone from loading the old picture first. */
     fun fresh() { Gdx.gl.glClearColor(0f, 0f, 0f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT) }
     fun opaque() { Gdx.gl.glDisable(GL20.GL_BLEND) }
+}
+
+/**
+ * Knows when the phone has handed out new graphics. The number Android gives them can be the same as before, so that proves nothing.
+ * But libGDX then loads every picture again, and this one counts how often it was asked.
+ */
+class Witness : Disposable {
+    @Volatile var births = 0; private set
+    private val seen = Texture(object : TextureData {
+        override fun getType() = TextureData.TextureDataType.Custom
+        override fun isPrepared() = true
+        override fun prepare() {}
+        override fun consumePixmap(): Pixmap? = null
+        override fun disposePixmap() = false
+        override fun consumeCustomData(target: Int) { births++ }
+        override fun getWidth() = 1
+        override fun getHeight() = 1
+        override fun getFormat() = Pixmap.Format.RGBA8888
+        override fun useMipMaps() = false
+        override fun isManaged() = true
+    })
+    override fun dispose() = seen.dispose()
 }
 
 /** One triangle that covers the screen. */

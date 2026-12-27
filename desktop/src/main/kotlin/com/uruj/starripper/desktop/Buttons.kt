@@ -16,7 +16,8 @@ object Buttons {
         val out = a[0]; val w = a[1].toInt(); val h = a[2].toInt()
         System.setProperty("user.home", out)
         var bad = 0
-        Lwjgl3Application(object : StarRipper(DesktopPlatform(false)) {
+        val pf = DesktopPlatform(false)
+        Lwjgl3Application(object : StarRipper(pf) {
             var n = 0
             fun ok(what: String, v: Boolean) { println((if (v) "ok    " else "WRONG ") + what); if (!v) bad++ }
             fun run(sec: Float) { var t = 0f; while (t < sec) { t += 1 / 60f; frame(1 / 60f) } }
@@ -165,7 +166,8 @@ object Buttons {
                     if (r.nextFloat() < 0.002f && mode != Mode.TITLE) back()
                     if (r.nextFloat() < 0.002f) { pause(); resume() }
                     if (mode == Mode.PLAY && !sim.dead) { live++; if (button("PLAY AGAIN") != null) again++ }; if (mode == Mode.PLAY && was != null && was !== sim && !was!!.dead && !left) stolen++; was = if (mode == Mode.PLAY && tutor == null) sim else null; left = paused || tutor != null || pages.page != com.uruj.starripper.Pages.Page.NONE
-                    if (r.nextFloat() < 0.001f) rebuildGraphics()
+                    // the screen locked at any moment, with new graphics after it, in each of the ways a phone does it
+                    if (r.nextFloat() < 0.001f) { pause(); if (r.nextBoolean()) pf.handOut() else pf.graphics++; if (r.nextBoolean()) pf.dark { resume(); super.render() } else resume(); super.render() }
                     if (r.nextFloat() < 0.0004f && mode == Mode.PLAY && tutor == null) sim.routes = listOf(com.uruj.starripper.sim.Route(false, null), com.uruj.starripper.sim.Route(true, com.uruj.starripper.sim.Twist.values()[r.nextInt(8)]))
                     if (r.nextFloat() < 0.0006f && mode == Mode.PLAY && tutor == null) sim.offer = listOf(Power.CORE, Power.CALM, Power.BLAST)
                     if (r.nextFloat() < 0.01f && mode == Mode.TITLE && button("PLAY") != null) tap("PLAY")

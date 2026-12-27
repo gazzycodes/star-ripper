@@ -3,7 +3,6 @@ package com.uruj.starripper.gfx
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
-import com.badlogic.gdx.graphics.glutils.FrameBuffer
 import com.badlogic.gdx.utils.Disposable
 import com.uruj.starripper.meta.Look
 import com.uruj.starripper.sim.Galaxies
@@ -20,7 +19,7 @@ import kotlin.math.sin
 class Gallery(private val r: Renderer, val cols: Int, val rows: Int, private val cw: Float, private val ch: Float, px: Int) : Disposable {
     private val W = cols * px; private val H = (rows * px * ch / cw).toInt()
     private val light = Gl.target(W, H); private val bent = Gl.target(W, H)
-    private val film = FrameBuffer(Pixmap.Format.RGBA8888, W, H, false)
+    private val film = Gl.plain(W, H)
     private val bloom = Bloom(r.full).apply { resize(W, H, 5) }
     val texture: Texture get() = film.colorBufferTexture
     private val s = Sim(Setup(1, training = true, first = Galaxies.training))

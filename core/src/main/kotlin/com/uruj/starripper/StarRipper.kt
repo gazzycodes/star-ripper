@@ -151,7 +151,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         phone.openAudio()?.let { audio = AudioEngine(it).apply { musicOn = save.music; soundOn = save.sound; start() } }
         Gdx.input.setCatchKey(Input.Keys.BACK, true)
         Gdx.input.inputProcessor = Touch()
-        contextId = phone.graphicsId()
+        contextId = phone.graphicsId(); witness = com.uruj.starripper.gfx.Witness(); born = witness.births
         toTitle()
         Gdx.app.log("StarRipper", "SR started ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} scale=${guard.scale} gl=${Gdx.graphics.glVersion.rendererString} best=${save.best} points=${progress.points} missions=${progress.missionsDone} runs=${save.runs} reached=${save.reached} met=${java.lang.Long.bitCount(save.met)} asked=${progress.active.joinToString(",") { it.id }}")
     }
@@ -160,28 +160,44 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     /** The graphics context died while the app was away: build the drawing side again, keep the run. */
     fun rebuildGraphics() {
-        val hold = painting != null
+        val hold = painting != null || paints; val was = pages.page; val old = fx
+        // the old things go first: their numbers may already belong to something new
+        if (!gone) { gone = true; paints = hold; sheet = was; try { pages.close(); painting?.dispose(); r.dispose(); ui.dispose() } catch (e: Throwable) { Gdx.app.log("StarRipper", "SR old graphics: $e") } }
         painting = null
-        val was = pages.page; pages.close(); r = Renderer(); if (phone.flightLog) r.clock = com.uruj.starripper.gfx.GpuClock.open(); ui = Ui(); listen(); flight?.note("GRAPHICS REBUILT")
-        if (was != Pages.Page.NONE) pages.open(was)
-        val old = fx; fx = Fx(r.particles); fx.shakeOn = save.shake; fx.look = look(); fx.reset(sim); fx.camX = old.camX; fx.camY = old.camY; fx.hole = old.hole; fx.disk = old.disk
-        resize(Gdx.graphics.width, Gdx.graphics.height)
+        r = Renderer(); if (phone.flightLog) r.clock = com.uruj.starripper.gfx.GpuClock.open(); ui = Ui(); listen()
+        fx = Fx(r.particles); fx.shakeOn = save.shake; fx.look = look(); fx.reset(sim); fx.camX = old.camX; fx.camY = old.camY; fx.hole = old.hole; fx.disk = old.disk
+        fit(Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
+        if (paints && mode == Mode.RESULT) painting = Painting(r).also { it.build(sim) }
+        if (sheet != Pages.Page.NONE) pages.open(sheet)
+        gone = false; paints = false; sheet = Pages.Page.NONE; flight?.note("GRAPHICS REBUILT"); Gdx.app.log("StarRipper", "SR graphics rebuilt")
         if (mode == Mode.REPLAY) finish()
-        if (hold && mode == Mode.RESULT) { painting = Painting(r).also { it.build(sim) } }
-        Gdx.app.log("StarRipper", "SR graphics rebuilt")
+    }
+    /** The old graphics are gone and the new ones are not all there yet, and what has to come back with them. */
+    private var gone = false; private var paints = false; private var sheet = Pages.Page.NONE
+    private lateinit var witness: com.uruj.starripper.gfx.Witness; private var born = 0
+    private var stale = false; private var tries = 0
+    /**
+     * Android may have thrown the graphics away while the screen was dark, and on the way back it can still have none for a moment. So nothing is
+     * made again at the moment of return: the next frame does it, and if that one has nothing to draw with either, the one after it.
+     */
+    private fun revive() {
+        val id = phone.graphicsId(); if (id == 0L && contextId != 0L && tries++ < PATIENCE) return
+        val birth = witness.births
+        try { if (id != contextId || birth != born || gone) { rebuildGraphics(); contextId = id; born = birth }; stale = false; tries = 0; resize(Gdx.graphics.width, Gdx.graphics.height) }
+        catch (e: Throwable) { if (tries++ > PATIENCE) throw e; if (tries < 3) Gdx.app.log("StarRipper", "SR graphics not ready: $e"); stale = true; Gdx.graphics.requestRendering() }
     }
 
     override fun resize(width: Int, height: Int) {
         val w = Gdx.graphics.backBufferWidth; val h = Gdx.graphics.backBufferHeight
-        if (w < 2 || h < 2) return
+        if (w < 2 || h < 2 || stale || gone || witness.births != born) return          // with nothing to draw with, the next frame that has something does it
         // Android calls this on every return to the game; the same size needs nothing new, so coming back is instant
         if (r.outW == w && r.outH == h) { guard.settle(); awake(); return }
-        r.resize(w, h, guard.scale)
-        ui.resize(w, h, Gdx.graphics.safeInsetTop, Gdx.graphics.safeInsetBottom)
-        guard.settle()
+        fit(w, h)
         Gdx.graphics.requestRendering()
         Gdx.app.log("StarRipper", "SR picture ${w}x$h light=0x${Integer.toHexString(com.uruj.starripper.gfx.Gl.hdrFormat)} screen=${phone.refresh}Hz")
     }
+
+    private fun fit(w: Int, h: Int) { r.resize(w, h, guard.scale); ui.resize(w, h, Gdx.graphics.safeInsetTop, Gdx.graphics.safeInsetBottom); guard.settle() }
 
     private inner class Touch : InputAdapter() {
         private fun fy(y: Int) = Gdx.graphics.backBufferHeight - y.toFloat() * Gdx.graphics.backBufferHeight / Gdx.graphics.height
@@ -557,8 +573,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     override fun pause() { if (mode == Mode.PLAY && tutor == null && !sim.dead) settle(); save.flush(); if (mode == Mode.PLAY && !sim.dead) setPaused(true); fingers.clear(); audio?.sleep(); flight?.note("APP LEFT"); shelve(); shelf.sync() }
     private var contextId = 0L
-    override fun resume() { if (phone.graphicsId() != contextId) { contextId = phone.graphicsId(); rebuildGraphics() }; audio?.wake(); fingers.clear(); guard.settle(); awake() }
-    override fun dispose() { audio?.close(); painting?.dispose(); r.dispose(); ui.dispose() }
+    override fun resume() { stale = true; audio?.wake(); fingers.clear(); guard.settle(); awake() }
+    override fun dispose() { audio?.close(); painting?.dispose(); r.dispose(); ui.dispose(); witness.dispose() }
 
     // ------------------------------------------------------------------ the frame
 
@@ -566,6 +582,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     /** Seconds since a finger or a change. A screen only rests once its last change has surely been drawn. */
     private var lively = 0f; private var since = 0
     override fun render() {
+        if (stale || witness.births != born) { revive(); if (stale || gone) return }
         if (drawn == 0) phone.step("first frame")
         val raw = Gdx.graphics.deltaTime
         val t0 = System.nanoTime()
@@ -1455,5 +1472,5 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     private fun tenths(s: Float) = "%.1f s".format(java.util.Locale.US, s)
     private fun num(n: Long) = "%,d".format(java.util.Locale.US, n)
-    private companion object { const val GO = "go on"; const val FIRST_LOOK = 0.34f; const val DOZE = 12f; const val BEHIND = "Behind the map no two journeys are alike" }
+    private companion object { const val GO = "go on"; const val FIRST_LOOK = 0.34f; const val DOZE = 12f; const val PATIENCE = 600; const val BEHIND = "Behind the map no two journeys are alike" }
 }
