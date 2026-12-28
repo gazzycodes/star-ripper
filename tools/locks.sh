@@ -14,7 +14,10 @@ bad() { echo "$L: $1" | tee -a shots/wrong.txt; BAD=1; }
 # the game draws again without long stops
 beats() { log | grep -c 'SR beat'; }
 steady() { for i in $(seq 1 60); do B=$(beats); sleep 3; [ $(($(beats) - B)) -ge 2 ] && return 0; adb shell pidof $P >/dev/null || return 1; done; }
+# a slow machine sometimes says that its own home screen hangs, and that box lies over the game and eats every touch
+calm() { adb shell dumpsys window 2>/dev/null | grep mCurrentFocus | grep -q "Not Responding" && { echo "$L: the home screen hung" | tee -a shots/calm.txt; adb shell am force-stop com.google.android.apps.nexuslauncher; sleep 2; }; }
 press() {
+  calm
   for i in $(seq 1 90); do
     AT=$(log | grep "SR buttons" | tail -1 | sed 's/.*SR buttons //' | tr ';' '\n' | grep -i "^$1" | tail -1 | sed 's/.*=//')
     [ -n "$AT" ] && { adb shell input tap ${AT%,*} ${AT#*,}; sleep 2; steady; return 0; }; sleep 1
