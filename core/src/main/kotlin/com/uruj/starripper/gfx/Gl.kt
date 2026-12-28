@@ -150,20 +150,28 @@ class Bloom(private val full: FullScreen) : Disposable {
 object Noise {
     const val N = 512
 
+    /** The finished picture, kept outside the game's own memory: after a screen lock it may be needed again, and working it out takes time and many times its size. */
+    private var kept: java.nio.ByteBuffer? = null
+
     fun fields(): Texture {
-        // four pictures at once, or a slow phone would wait for them
-        val all = arrayOfNulls<FloatArray>(4); val jobs = arrayOf({ fbm(4, 7, 11, false) }, { fbm(5, 6, 57, true) }, { fbm(4, 7, 93, false) }, { fbm(9, 5, 171, true) })
-        jobs.mapIndexed { i, j -> Thread { all[i] = j() }.apply { start() } }.forEach { it.join() }
-        val r = all[0]!!; val g = all[1]!!; val b = all[2]!!; val a = all[3]!!
-        val p = Pixmap(N, N, Pixmap.Format.RGBA8888)
-        val buf = p.pixels
-        for (i in 0 until N * N) { buf.put(byte(r[i])); buf.put(byte(g[i])); buf.put(byte(b[i])); buf.put(byte(a[i])) }
+        val p = Pixmap(N, N, Pixmap.Format.RGBA8888); val buf = p.pixels
+        val had = kept ?: java.nio.ByteBuffer.allocateDirect(N * N * 4).also { work(it); kept = it }
+        (had as java.nio.Buffer).position(0); buf.put(had)
         (buf as java.nio.Buffer).position(0)      // plain Buffer: older Androids lack the newer return type
         val t = Texture(p, true)
         t.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear)
         t.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat)
         p.dispose()
         return t
+    }
+
+    private fun work(to: java.nio.ByteBuffer) {
+        // four pictures at once, or a slow phone would wait for them
+        val all = arrayOfNulls<FloatArray>(4); val jobs = arrayOf({ fbm(4, 7, 11, false) }, { fbm(5, 6, 57, true) }, { fbm(4, 7, 93, false) }, { fbm(9, 5, 171, true) }); var fault: Throwable? = null
+        jobs.mapIndexed { i, j -> Thread { try { all[i] = j() } catch (e: Throwable) { fault = e } }.apply { start() } }.forEach { it.join() }
+        fault?.let { throw it }          // here somebody can try again; in its own thread it would close the game
+        val r = all[0]!!; val g = all[1]!!; val b = all[2]!!; val a = all[3]!!
+        for (i in 0 until N * N) { to.put(byte(r[i])); to.put(byte(g[i])); to.put(byte(b[i])); to.put(byte(a[i])) }
     }
 
     fun white(): Texture {
