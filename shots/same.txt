@@ -1,0 +1,9 @@
+blink menu: same as before
+blink guide: same as before
+blink tails: same as before
+blink map: same as before
+blink settings: same as before
+blink run: same as before
+blink paused: same as before
+blink replay: same as before
+blink result: same as before

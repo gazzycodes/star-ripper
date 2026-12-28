@@ -1,0 +1,3 @@
+      9 blink: dark is over
+     18 blink: graphics not ready: java.lang.IllegalStateException: shader particle/particle: 
+      9 blink: graphics rebuilt
