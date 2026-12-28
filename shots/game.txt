@@ -1,0 +1,247 @@
+12-28 07:15:46.531  2243  3064 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-28 07:15:46.749  2243  3064 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 07:15:46.749  2243  3064 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 07:15:46.750  2243  3064 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 07:15:50.007  4317  4353 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-28 07:15:50.018  4317  4353 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 07:15:50.019  4317  4353 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 07:15:50.019  4317  4353 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 07:15:50.072  4317  4317 I StarRipper: SR step window
+12-28 07:15:50.178  4215  4241 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-28 07:15:50.256  4215  4241 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 07:15:50.257  4215  4241 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 07:15:50.258  4215  4241 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 07:15:50.637  4317  4357 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-28 07:15:51.709  4317  4357 I StarRipper: SR step sound and title
+12-28 07:15:52.043  4317  4357 I StarRipper: SR started 540x1200 scale=1.0 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=0 points=0 missions=0 runs=0 reached=0 met=0 asked=m0,m1,m2
+12-28 07:15:52.638  4317  4357 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-28 07:15:52.638  4317  4357 I StarRipper: SR step first frame
+12-28 07:15:52.667  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;PLAY=270,993;settings=492,45
+12-28 07:15:52.669  4317  4357 I StarRipper: SR scene title
+12-28 07:17:00.881  4317  4357 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-28 07:17:01.119  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:17:01.374  4317  4357 I StarRipper: SR open and drawing
+12-28 07:17:02.175  4317  4328 I tarripper.debu: Compiler allocated 6243KB to compile void com.uruj.starripper.StarRipper.hud(float)
+12-28 07:17:02.628  4317  4328 I tarripper.debu: Compiler allocated 6263KB to compile void com.uruj.starripper.StarRipper.hud(float)
+12-28 07:17:05.960  5171  5208 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-28 07:17:06.057  5171  5208 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 07:17:06.202  5171  5208 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 07:17:06.318  5171  5208 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 07:17:15.379  4317  4357 I StarRipper: SR scene giant_1
+12-28 07:17:22.634  4317  4357 I StarRipper: SR buttons WIDE_MAW=270,499;DEEP_SENSE=287,660;COMET_FANG=345,821
+12-28 07:17:22.634  4317  4357 I StarRipper: SR scene gift_1
+12-28 07:17:27.199  4317  4357 I StarRipper: SR scene ways_1
+12-28 07:17:27.830  4317  4357 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-28 07:17:31.447  4317  4357 I StarRipper: SR scene galaxy_2
+12-28 07:17:31.566  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:17:37.569  4317  4357 I StarRipper: SR written points=129 best=122657 missions=3
+12-28 07:17:37.574  4317  4357 I StarRipper: SR run started depth=1 daily=false hard=false danger=2
+12-28 07:17:40.993  4633  6280 W dex2oat : Verification of void com.uruj.starripper.StarRipper$$ExternalSyntheticLambda5.<init>(java.util.Iterator, com.uruj.starripper.StarRipper) took 168.538ms
+12-28 07:17:41.076  4633  4633 W dex2oat : Verification of kotlin.enums.EnumEntries com.uruj.starripper.StarRipper$Mode.getEntries() took 102.611ms
+12-28 07:17:41.382  4633  6280 W dex2oat : Verification of void com.uruj.starripper.StarRipper.mastered(com.uruj.starripper.sim.Tutor, float) took 181.097ms
+12-28 07:17:43.032  4317  4357 I StarRipper: SR scene giant_2
+12-28 07:17:49.960  4317  4357 I StarRipper: SR buttons DEEP_SENSE=277,499;COMET_FANG=321,660;CHAIN_BLAST=350,821
+12-28 07:17:49.980  4317  4357 I StarRipper: SR scene gift_2
+12-28 07:17:54.459  4317  4357 I StarRipper: SR scene ways_2
+12-28 07:17:54.683  4317  4357 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-28 07:17:58.648  4317  4357 I StarRipper: SR scene galaxy_3
+12-28 07:17:58.899  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:17:59.175  6479  6506 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-28 07:17:59.431  6479  6506 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 07:17:59.456  6479  6506 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 07:17:59.547  6479  6506 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 07:18:04.920  4317  4357 I StarRipper: SR written points=258 best=122657 missions=5
+12-28 07:18:04.921  4317  4357 I StarRipper: SR run started depth=2 daily=false hard=false danger=4
+12-28 07:18:10.664  4317  4357 I StarRipper: SR scene giant_3
+12-28 07:18:23.623  4317  4357 I StarRipper: SR buttons LONG_REACH=282,499;CHAIN_BLAST=333,660;COMET_FANG=350,821
+12-28 07:18:23.796  4317  4357 I StarRipper: SR scene gift_3
+12-28 07:18:28.272  4317  4357 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-28 07:18:28.272  4317  4357 I StarRipper: SR scene ways_3
+12-28 07:18:32.583  4317  4357 I StarRipper: SR scene galaxy_4
+12-28 07:18:32.880  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:18:38.862  4317  4357 I StarRipper: SR written points=419 best=122657 missions=7
+12-28 07:18:38.863  4317  4357 I StarRipper: SR run started depth=3 daily=false hard=false danger=5
+12-28 07:18:43.081  4317  4357 I StarRipper: SR scene giant_4
+12-28 07:18:49.521  4317  4357 I StarRipper: SR buttons COMET_FANG=281,499;WIDE_MAW=332,660;LONG_REACH=350,821
+12-28 07:18:49.740  4317  4357 I StarRipper: SR scene gift_4
+12-28 07:18:54.057  4317  4357 I StarRipper: SR scene ways_4
+12-28 07:18:54.358  4317  4357 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-28 07:18:58.320  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:18:58.477  4317  4357 I StarRipper: SR scene galaxy_5
+12-28 07:19:04.623  4317  4357 I StarRipper: SR written points=563 best=207157 missions=9
+12-28 07:19:04.642  4317  4357 I StarRipper: SR run started depth=4 daily=false hard=false danger=7
+12-28 07:19:09.041  4317  4357 I StarRipper: SR scene giant_5
+12-28 07:19:15.470  4317  4357 I StarRipper: SR buttons LONG_REACH=275,499;COMET_FANG=316,660;IRON_CORE=350,821
+12-28 07:19:15.665  4317  4357 I StarRipper: SR scene gift_5
+12-28 07:19:19.921  4317  4357 I StarRipper: SR scene ways_5
+12-28 07:19:20.129  4317  4357 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-28 07:19:24.258  4317  4357 I StarRipper: SR scene galaxy_6
+12-28 07:19:24.522  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:19:30.538  4317  4357 I StarRipper: SR written points=676 best=207157 missions=10
+12-28 07:19:30.553  4317  4357 I StarRipper: SR run started depth=5 daily=false hard=false danger=9
+12-28 07:19:35.935  4317  4357 I StarRipper: SR scene giant_6
+12-28 07:19:42.506  4317  4357 I StarRipper: SR buttons 
+12-28 07:19:42.714  4317  4357 I StarRipper: SR scene finale
+12-28 07:19:48.160  4317  4357 I StarRipper: SR buttons FLY_ON=270,877;Land_here_and_keep_the_score=270,962
+12-28 07:19:50.839  4317  4357 I StarRipper: SR buttons SLOW_BURN=297,499;IRON_CORE=350,660;LONG_REACH=350,821
+12-28 07:19:50.839  4317  4357 I StarRipper: SR scene after_finale
+12-28 07:19:52.034  4317  4357 I StarRipper: SR scene gift_6
+12-28 07:19:56.599  4317  4357 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-28 07:19:56.599  4317  4357 I StarRipper: SR scene ways_6
+12-28 07:20:00.761  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:20:00.883  4317  4357 I StarRipper: SR scene galaxy_7
+12-28 07:20:07.049  4317  4357 I StarRipper: SR written points=756 best=461443 missions=10
+12-28 07:20:07.057  4317  4357 I StarRipper: SR run started depth=6 daily=false hard=false danger=10
+12-28 07:20:11.271  4317  4357 I StarRipper: SR scene giant_7
+12-28 07:20:17.445  4317  4357 I StarRipper: SR buttons CHAIN_BLAST=306,499;IRON_CORE=350,660;LONG_REACH=350,821
+12-28 07:20:17.948  4317  4357 I StarRipper: SR scene gift_7
+12-28 07:20:22.142  4317  4357 I StarRipper: SR scene ways_7
+12-28 07:20:22.389  4317  4357 I StarRipper: SR buttons THE_QUIET_WAY=270,636;THE_WILD_WAY=270,840
+12-28 07:20:26.449  4317  4357 I StarRipper: SR scene galaxy_8
+12-28 07:20:26.563  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:20:32.637  4317  4357 I StarRipper: SR written points=829 best=461443 missions=10
+12-28 07:20:32.655  4317  4357 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-28 07:20:33.320  4317  4357 I StarRipper: SR scene hunter
+12-28 07:20:36.727  4317  4357 I StarRipper: SR scene rare_starfall
+12-28 07:20:40.108  4317  4357 I StarRipper: SR scene rare_golden
+12-28 07:20:43.489  4317  4357 I StarRipper: SR scene rare_eclipse
+12-28 07:20:46.810  4317  4357 I StarRipper: SR scene rare_wormhole
+12-28 07:20:50.223  4317  4357 I StarRipper: SR scene danger_9
+12-28 07:20:56.528  4317  4357 I StarRipper: SR written points=870 best=461443 missions=11
+12-28 07:20:56.770  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:20:56.770  4317  4357 I StarRipper: SR scene title_again
+12-28 07:20:59.448  4317  4357 I StarRipper: SR buttons galaxy_1=292,801;galaxy_2=247,684;galaxy_3=292,567;galaxy_4=247,450;galaxy_5=292,333;galaxy_6=247,216;behind_the_map=378,98;Hard_mode=270,1000;START_HERE=270,1069;Back=270,1153
+12-28 07:20:59.448  4317  4357 I StarRipper: SR scene map
+12-28 07:21:02.501  4317  4357 I StarRipper: SR scene map_hard
+12-28 07:21:05.543  4317  4357 I StarRipper: SR run started depth=3 daily=false hard=true danger=7
+12-28 07:21:05.703  4317  4357 I StarRipper: SR buttons LONG_CHAIN=297,499;ECHO=350,660;WIDE_MAW=350,821
+12-28 07:21:05.925  4317  4357 I StarRipper: SR scene start_later
+12-28 07:21:09.250  4317  4357 I StarRipper: SR scene hard
+12-28 07:21:09.399  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:21:15.643  4317  4357 I StarRipper: SR written points=911 best=461443 missions=12
+12-28 07:21:15.798  4317  4357 I StarRipper: SR scene title_gate
+12-28 07:21:15.887  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:21:17.274  4317  4357 I StarRipper: SR buttons galaxy_1=292,801;galaxy_2=247,684;galaxy_3=292,567;galaxy_4=247,450;galaxy_5=292,333;galaxy_6=247,216;behind_the_map=378,98;Hard_mode=270,1000;START_HERE=270,1069;Back=270,1153
+12-28 07:21:17.274  4317  4357 I StarRipper: SR scene map_behind
+12-28 07:21:20.103  4317  4357 I StarRipper: SR run started depth=6 daily=false hard=false danger=10
+12-28 07:21:20.410  4317  4357 I StarRipper: SR scene gate
+12-28 07:21:20.488  4317  4357 I StarRipper: SR buttons DEEP_SENSE=270,499;CHAIN_BLAST=270,660;COMET_FANG=298,821
+12-28 07:21:21.732  4317  4357 I StarRipper: SR scene behind_1
+12-28 07:21:21.902  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:21:28.179  4317  4357 I StarRipper: SR guard scale=0.88 held=0
+12-28 07:21:28.771  4317  4357 I StarRipper: SR guard scale=0.94 held=0
+12-28 07:21:29.438  4317  4357 I StarRipper: SR scene behind_giant
+12-28 07:21:34.802  4317  4357 I StarRipper: SR written points=924 best=461443 missions=12
+12-28 07:21:35.006  4317  4357 I StarRipper: SR scene title_gate
+12-28 07:21:35.217  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:21:35.989  4317  4357 I StarRipper: SR buttons galaxy_1=292,801;galaxy_2=247,684;galaxy_3=292,567;galaxy_4=247,450;galaxy_5=292,333;galaxy_6=247,216;behind_the_map=378,98;Hard_mode=270,1000;START_HERE=270,1069;Back=270,1153
+12-28 07:21:36.021  4317  4357 I StarRipper: SR run started depth=6 daily=false hard=false danger=10
+12-28 07:21:36.618  4317  4357 I StarRipper: SR buttons ECHO=297,499;STEADY_HAND=350,660;DEEP_SENSE=350,821
+12-28 07:21:36.618  4317  4357 I StarRipper: SR scene gate
+12-28 07:21:37.769  4317  4357 I StarRipper: SR scene behind_2
+12-28 07:21:38.030  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:21:43.915  4317  4357 I StarRipper: SR written points=925 best=461443 missions=12
+12-28 07:21:44.135  4317  4357 I StarRipper: SR scene title_gate
+12-28 07:21:44.370  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:21:45.387  4317  4357 I StarRipper: SR run started depth=6 daily=false hard=false danger=10
+12-28 07:21:45.928  4317  4357 I StarRipper: SR buttons WIDE_MAW=297,499;LONG_CHAIN=350,660;STEADY_HAND=350,821
+12-28 07:21:45.928  4317  4357 I StarRipper: SR scene gate
+12-28 07:21:47.052  4317  4357 I StarRipper: SR scene behind_3
+12-28 07:21:47.380  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:21:53.181  4317  4357 I StarRipper: SR written points=926 best=461443 missions=12
+12-28 07:21:53.182  4317  4357 I StarRipper: SR run started depth=3 daily=false hard=false danger=5
+12-28 07:21:54.131  4317  4357 I StarRipper: SR guard scale=1.0 held=0
+12-28 07:21:57.034  4317  4357 I StarRipper: SR scene serpent
+12-28 07:21:59.228  4317  4357 I StarRipper: SR written points=941 best=461443 missions=12
+12-28 07:21:59.440  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:21:59.440  4317  4357 I StarRipper: SR scene title_week
+12-28 07:22:00.867  4317  4357 I StarRipper: SR buttons Swap=466,319;Swap=466,421;Swap=466,523;DONE=270,1150
+12-28 07:22:00.868  4317  4357 I StarRipper: SR scene missions
+12-28 07:22:02.872  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:22:03.000  4317  4357 I StarRipper: SR scene title_records
+12-28 07:22:04.517  4317  4357 I StarRipper: SR buttons DONE=270,1150
+12-28 07:22:04.517  4317  4357 I StarRipper: SR scene records
+12-28 07:22:07.365  4317  4357 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-28 07:22:07.735  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:22:07.735  4317  4357 I StarRipper: SR scene start
+12-28 07:22:11.808  4317  4357 I StarRipper: SR written points=941 best=461443 missions=12
+12-28 07:22:11.814  4317  4357 I StarRipper: SR tutorial started
+12-28 07:22:12.004  4317  4357 I StarRipper: SR scene tutorial
+12-28 07:22:12.107  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_tutorial=455,43
+12-28 07:22:12.958  4317  4357 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_tutorial=455,43
+12-28 07:22:15.108  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_tutorial=455,43
+12-28 07:22:17.422  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-28 07:22:20.022  4317  4357 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-28 07:22:20.447  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-28 07:22:20.953  4317  4357 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-28 07:22:21.138  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-28 07:22:22.028  4317  4357 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-28 07:22:22.199  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-28 07:22:22.659  4317  4357 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-28 07:22:22.803  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-28 07:22:24.256  4317  4357 I StarRipper: SR buttons go_on=270,1089;pause=44,43;Skip_lesson=455,43
+12-28 07:22:24.417  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-28 07:22:26.149  4317  4357 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Skip_lesson=455,43
+12-28 07:22:26.335  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-28 07:22:27.154  4317  4357 I StarRipper: SR buttons go_on=270,1089;pause=44,43;Skip_lesson=455,43
+12-28 07:22:27.364  4317  4357 I StarRipper: SR buttons pause=44,43;Skip_lesson=455,43
+12-28 07:22:28.209  4317  4357 I StarRipper: SR buttons 
+12-28 07:22:28.209  4317  4357 I StarRipper: SR scene tutorial_end
+12-28 07:22:30.610  4317  4357 I StarRipper: SR buttons START_A_RUN=270,704;Main_menu=270,790
+12-28 07:22:33.415  4317  4357 I StarRipper: SR scene title_third
+12-28 07:22:33.584  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:22:36.022  4317  4357 I StarRipper: SR buttons STARS=66,91;DANGERS=168,91;GIANTS=270,91;RARE=371,91;POWERS=473,91;try_STAR=468,149;try_ARMORED_STAR=468,289;try_TWIN_STARS=468,429;try_PULSAR=468,570;try_GHOST_STAR=468,710;try_BLACK_HOLE=468,851;DONE=270,1150
+12-28 07:22:36.022  4317  4357 I StarRipper: SR scene guide_try
+12-28 07:22:37.881  4317  4357 I StarRipper: SR practice started 1
+12-28 07:22:38.171  4317  4357 I StarRipper: SR buttons pause=44,43;Leave=455,43
+12-28 07:22:38.171  4317  4357 I StarRipper: SR scene practice
+12-28 07:22:39.033  4317  4357 I StarRipper: SR buttons go_on=270,1143;pause=44,43;Leave=455,43
+12-28 07:22:41.664  4317  4357 I StarRipper: SR buttons pause=44,43;Leave=455,43
+12-28 07:22:43.201  4317  4357 I StarRipper: SR lessons left entry=1 finished=false
+12-28 07:22:43.741  4317  4357 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:22:43.742  4317  4357 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-28 07:22:43.874  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:22:45.695  4317  4357 I StarRipper: SR first meeting 13 THE HUNTER
+12-28 07:22:46.117  4317  4357 I StarRipper: SR scene meeting
+12-28 07:22:47.061  4317  4357 I StarRipper: SR buttons go_on=270,951;pause=44,43
+12-28 07:22:48.319  4317  4357 I StarRipper: SR written points=949 best=461443 missions=12
+12-28 07:22:48.346  4317  4357 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-28 07:22:48.362  4317  4357 I StarRipper: SR buttons pause=44,43
+12-28 07:22:50.862  4317  4357 I StarRipper: SR written points=1022 best=461443 missions=12
+12-28 07:22:50.870  4317  4357 I StarRipper: SR buttons 
+12-28 07:22:51.204  4317  4357 I StarRipper: SR buttons PLAY_AGAIN=270,1075;Practice_this=154,1153;Skip=386,1153
+12-28 07:22:51.291  4317  4357 I StarRipper: SR scene replay
+12-28 07:22:52.662  4317  4357 I StarRipper: SR written points=1022 best=461443 missions=12
+12-28 07:22:52.668  4317  4357 I StarRipper: SR result score=7926 time=27.64133 ripped=13 cause=HEAVY giants=0 perfects=0 powers=[] danger=3 hunters=1/1 finished=false
+12-28 07:23:40.892  4317  4357 I StarRipper: SR buttons PLAY_AGAIN=270,1075;Something_odd?_Mark_it=397,42;Share_painting=154,1153;Main_menu=386,1153
+12-28 07:23:40.892  4317  4357 I StarRipper: SR scene result
+12-28 07:23:48.535  4317  4357 I StarRipper: SR scene all done
+12-28 07:23:50.148  8190  8212 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-28 07:23:50.186  8190  8212 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 07:23:50.186  8190  8212 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 07:23:50.187  8190  8212 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 07:23:50.275  8190  8190 I StarRipper: SR step window
+12-28 07:23:50.665  8190  8217 I StarRipper: SR step shaders on Android Emulator OpenGL ES Translator (Google SwiftShader), 3.0
+12-28 07:23:50.949  8190  8217 I StarRipper: SR step sound and title
+12-28 07:23:50.964  8190  8217 I StarRipper: SR started 540x1200 scale=1.0 gl=Android Emulator OpenGL ES Translator (Google SwiftShader) best=461443 points=1022 missions=12 runs=12 reached=7 met=1 asked=m10,m9,m45
+12-28 07:23:51.152  8190  8217 I StarRipper: SR picture 540x1200 light=0x8c3a screen=60.000004Hz
+12-28 07:23:51.152  8190  8217 I StarRipper: SR step first frame
+12-28 07:23:51.172  8190  8217 I StarRipper: SR buttons Tutorial=79,1154;Guide=206,1154;Missions=333,1154;Tails=460,1154;Daily_sky=270,1082;Journey_map=270,997;PLAY=270,904;Records=270,809;settings=492,45
+12-28 07:24:28.828  8190  8217 I StarRipper: SR run started depth=0 daily=false hard=false danger=1
+12-28 07:24:29.588  8190  8217 I StarRipper: SR buttons pause=44,43
+12-28 07:24:30.696  8190  8217 I StarRipper: SR open and drawing
+12-28 07:24:32.648  8190  8196 I tarripper.debu: Compiler allocated 6252KB to compile void com.uruj.starripper.StarRipper.hud(float)
+12-28 07:25:03.799  8190  8217 I StarRipper: SR guard scale=0.88 held=0
+12-28 07:25:37.583  8190  8217 I StarRipper: SR guard scale=0.76 held=0
+12-28 07:26:07.183  8190  8217 I StarRipper: SR guard scale=0.66 held=0
+12-28 07:26:19.177  8265  8265 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:26:19.207  8265  8265 I AndroidRuntime: Using default boot image
+12-28 07:26:19.207  8265  8265 I AndroidRuntime: Leaving lock profiling enabled
+12-28 07:26:19.719  8265  8265 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 07:26:19.822  8265  8265 D AndroidRuntime: Shutting down VM
+12-28 07:26:19.961  8190  8217 I StarRipper: SR written points=1118 best=461443 missions=13
+12-28 07:26:20.271  1910  8278 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-28 07:26:20.414  1910  8278 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 07:26:20.420  1910  8278 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 07:26:20.423  1910  8278 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 07:26:23.460  8190  8217 I StarRipper: SR buttons RESUME=270,492;Tutorial=185,579;Guide=355,579;Missions=185,648;Settings=355,648;Restart=185,717;Main_menu=355,717;Mark_an_odd_moment=270,786
