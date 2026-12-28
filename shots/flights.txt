@@ -1,0 +1,843 @@
+STAR RIPPER FLIGHTS 1
+build 0.1.13
+phone Google sdk_gphone64_x86_64, Android 14 (34), x86_64
+screen 540x1200 at 60 Hz
+player best 19803, runs 2, rank 2, reached 0, learned false, met 401020a2
+settings music=true sound=true buzz=true shake=true saver=false explain=true replay=true
+
+FLIGHT 5
+began 2026-12-28 07:21:10
+kind tutorial -1
+seed 617848109995
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 79
+over no
+marked false
+TOUCHES
+o27
+POSTS
+0 0 0 41600000
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.0 0 0.0 SLOW 115.7 ms, of which the game itself took 109.2
+0.1 7 0.1 SLOW 52.0 ms, of which the game itself took 40.9
+0.1 14 0.1 SLOW 58.3 ms, of which the game itself took 47.9
+0.2 21 0.2 SLOW 70.1 ms, of which the game itself took 60.1
+0.2 29 0.2 SLOW 54.0 ms, of which the game itself took 47.0
+0.3 35 0.3 SLOW 56.4 ms, of which the game itself took 50.0
+0.4 42 0.4 SLOW 56.9 ms, of which the game itself took 46.7
+0.4 49 0.4 SLOW 57.8 ms, of which the game itself took 48.7
+0.5 56 0.5 SLOW 58.6 ms, of which the game itself took 49.9
+0.5 63 0.5 SLOW 53.0 ms, of which the game itself took 43.3
+0.6 69 0.6 SLOW 53.1 ms, of which the game itself took 41.3
+0.6 72 0.6 SLOW 53.9 ms, of which the game itself took 42.2
+0.6 74 0.7 SLOW 57.4 ms, of which the game itself took 50.4
+0.6 75 0.7 SLOW 51.0 ms, of which the game itself took 45.8
+0.6 75 0.8 SLOW 57.2 ms, of which the game itself took 44.2
+0.6 76 0.9 SLOW 54.4 ms, of which the game itself took 41.5
+0.6 76 0.9 SLOW 56.2 ms, of which the game itself took 47.2
+0.6 77 1.0 SLOW 57.3 ms, of which the game itself took 42.1
+0.6 77 1.0 SLOW 54.3 ms, of which the game itself took 40.6
+0.6 77 1.1 SLOW 55.8 ms, of which the game itself took 49.5
+0.6 77 1.1 SLOW 57.8 ms, of which the game itself took 45.2
+0.7 78 1.2 SLOW 64.7 ms, of which the game itself took 62.8
+0.7 78 1.3 SLOW 60.6 ms, of which the game itself took 48.5
+0.7 78 1.3 SLOW 56.6 ms, of which the game itself took 46.5
+0.7 78 1.4 SLOW 55.8 ms, of which the game itself took 43.9
+0.7 79 1.4 SLOW 57.4 ms, of which the game itself took 48.1
+0.7 79 1.5 SLOW 56.6 ms, of which the game itself took 46.8
+0.7 79 1.5 SLOW 61.2 ms, of which the game itself took 51.1
+0.7 79 1.6 SLOW 58.5 ms, of which the game itself took 46.1
+0.7 79 1.7 SLOW 52.7 ms, of which the game itself took 45.4
+0.7 79 1.7 SLOW 56.4 ms, of which the game itself took 47.7
+0.7 79 1.8 SLOW 53.6 ms, of which the game itself took 49.3
+0.7 79 1.8 SLOW 60.4 ms, of which the game itself took 47.3
+0.7 79 1.9 SLOW 62.7 ms, of which the game itself took 47.5
+0.7 79 1.9 SLOW 59.6 ms, of which the game itself took 47.2
+0.7 79 2.0 SLOW 57.9 ms, of which the game itself took 54.9
+0.7 79 2.1 SLOW 56.2 ms, of which the game itself took 46.0
+0.7 79 2.1 SLOW 58.6 ms, of which the game itself took 48.2
+0.7 79 2.2 SLOW 60.4 ms, of which the game itself took 47.3
+0.7 79 2.2 SLOW 63.5 ms, of which the game itself took 55.8
+0.7 79 2.3 SLOW 59.7 ms, of which the game itself took 47.3
+0.7 79 2.4 SLOW 55.6 ms, of which the game itself took 51.6
+0.7 79 2.4 SLOW 55.5 ms, of which the game itself took 48.0
+0.7 79 2.5 SLOW 55.6 ms, of which the game itself took 45.9
+0.7 79 2.5 SLOW 52.6 ms, of which the game itself took 43.8
+0.7 79 2.6 SLOW 58.4 ms, of which the game itself took 46.7
+0.7 79 2.6 SLOW 57.6 ms, of which the game itself took 48.9
+0.7 79 2.7 SLOW 55.7 ms, of which the game itself took 50.2
+0.7 79 2.8 SLOW 57.2 ms, of which the game itself took 50.0
+0.7 79 2.8 SLOW 54.5 ms, of which the game itself took 50.5
+0.7 79 2.9 SLOW 59.3 ms, of which the game itself took 46.9
+0.7 79 2.9 SLOW 59.3 ms, of which the game itself took 51.5
+0.7 79 3.0 SLOW 61.2 ms, of which the game itself took 49.2
+0.7 79 3.0 SLOW 60.8 ms, of which the game itself took 49.8
+0.7 79 3.1 SLOW 58.4 ms, of which the game itself took 50.2
+0.7 79 3.2 SLOW 72.4 ms, of which the game itself took 63.1
+0.7 79 3.2 SLOW 67.0 ms, of which the game itself took 63.4
+0.7 79 3.3 SLOW 59.5 ms, of which the game itself took 54.3
+0.7 79 3.4 SLOW 52.4 ms, of which the game itself took 48.0
+0.7 79 3.4 SLOW 61.5 ms, of which the game itself took 50.6
+0.7 79 3.5 SLOW 67.9 ms, of which the game itself took 49.7
+0.7 79 3.5 SLOW 54.3 ms, of which the game itself took 48.1
+0.7 79 3.6 SLOW 61.9 ms, of which the game itself took 49.0
+0.7 79 3.6 SLOW 54.2 ms, of which the game itself took 40.5
+0.7 79 3.7 SLOW 53.9 ms, of which the game itself took 42.2
+0.7 79 3.8 SLOW 58.9 ms, of which the game itself took 42.5
+0.7 79 3.8 SLOW 49.5 ms, of which the game itself took 37.4
+0.7 79 3.9 SLOW 57.4 ms, of which the game itself took 50.7
+0.7 79 3.9 SLOW 59.9 ms, of which the game itself took 47.3
+0.7 79 4.0 SLOW 63.3 ms, of which the game itself took 53.0
+0.7 79 4.0 SLOW 57.6 ms, of which the game itself took 43.4
+0.7 79 4.1 SLOW 57.4 ms, of which the game itself took 45.7
+0.7 79 4.2 SLOW 54.2 ms, of which the game itself took 49.4
+0.7 79 4.2 SLOW 55.8 ms, of which the game itself took 49.6
+0.7 79 4.3 SLOW 64.2 ms, of which the game itself took 59.2
+0.7 79 4.3 SLOW 56.2 ms, of which the game itself took 45.2
+0.7 79 4.4 SLOW 53.1 ms, of which the game itself took 38.8
+0.7 79 4.4 SLOW 57.4 ms, of which the game itself took 45.5
+0.7 79 4.5 SLOW 57.7 ms, of which the game itself took 48.8
+0.7 79 4.6 SLOW 60.5 ms, of which the game itself took 46.1
+0.7 79 5.0 PACE 16 fps, slowest 72 ms, sharp 88%, screen 60 Hz, heat 0, 112 sparks, cpu 77.6 ms
+0.7 79 6.7 PAUSED
+0.7 79 6.7 BUTTON Back to my run
+END
+
+FLIGHT 4
+began 2026-12-28 07:19:34
+kind run 0
+seed 521798203627
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 1254
+steps 3924
+over no
+marked false
+TOUCHES
+o19 h30 o13l obw h2t ol h2u ow h3q o47 h3b od h1x oo h2f oo h2m ol h1z oi h1t og h1r o8 h2f o3j o7 c50 c50 ol h1q o14 o72 h2f
+POSTS
+0 0 0 41600000
+6o 410e30e3 c08e1379 41848d6c
+dc 4128c234 c22c99b7 41994f45
+k0 41479aa3 c29acc99 4199d269
+qo 416776a0 c2de04a9 41a19cb0
+xc 402f3564 c307b53d 41c7fd5d
+140 c1332343 c327681d 41de349a
+1ao c1bb6e43 c347eeaf 41cd7a8a
+1hc c20e2ef0 c3682fa8 41b5e349
+1o0 c2161e47 c3687751 41d6608d
+1uo c2184823 c3573389 41f49990
+21c c2876c3f c33bcb39 41f4a9c9
+280 c20f814e c343e90d 42023665
+2eo c21e7457 c35ea64e 4207d765
+2lc c22b3422 c382117b 420e9e11
+2s0 c26a3626 c39712a7 4211ba9b
+2yo c24e7e81 c3a1f4b3 41d35d23
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.0 0 0.0 SLOW 83.9 ms, of which the game itself took 81.5
+0.1 7 0.1 SLOW 63.5 ms, of which the game itself took 58.9
+0.1 15 0.1 SLOW 62.4 ms, of which the game itself took 60.3
+0.2 23 0.2 SLOW 64.4 ms, of which the game itself took 60.7
+0.3 30 0.3 SLOW 65.7 ms, of which the game itself took 57.3
+0.3 38 0.3 SLOW 60.4 ms, of which the game itself took 50.5
+0.4 45 5.1 PACE 13 fps, slowest 110 ms, sharp 88%, screen 60 Hz, heat 0, 145 sparks, cpu 62.3 ms
+0.4 45 10.1 PACE 14 fps, slowest 78 ms, sharp 88%, screen 60 Hz, heat 0, 132 sparks, cpu 61.6 ms
+0.4 45 14.7 PICTURE sharp 76%
+0.4 45 15.2 PACE 13 fps, slowest 85 ms, sharp 76%, screen 60 Hz, heat 0, 140 sparks, cpu 61.7 ms
+0.4 45 20.2 PACE 15 fps, slowest 70 ms, sharp 76%, screen 60 Hz, heat 0, 137 sparks, cpu 54.6 ms
+0.4 45 25.3 PACE 15 fps, slowest 70 ms, sharp 76%, screen 60 Hz, heat 0, 139 sparks, cpu 55.5 ms
+0.4 45 27.9 PICTURE sharp 66%
+0.4 45 30.3 PACE 16 fps, slowest 74 ms, sharp 66%, screen 60 Hz, heat 0, 138 sparks, cpu 53.0 ms
+0.4 45 35.3 PACE 17 fps, slowest 60 ms, sharp 66%, screen 60 Hz, heat 0, 131 sparks, cpu 49.6 ms
+0.4 45 40.3 PACE 17 fps, slowest 65 ms, sharp 66%, screen 60 Hz, heat 0, 134 sparks, cpu 49.9 ms
+0.4 45 45.3 PACE 16 fps, slowest 69 ms, sharp 66%, screen 60 Hz, heat 0, 132 sparks, cpu 50.6 ms
+0.4 45 49.1 FIRST TOUCH after 49.1 s
+0.4 52 49.1 SLOW 60.6 ms, of which the game itself took 53.1
+0.5 60 49.2 SLOW 62.0 ms, of which the game itself took 55.7
+0.6 67 49.2 SLOW 61.3 ms, of which the game itself took 51.8
+0.6 74 49.3 SLOW 64.0 ms, of which the game itself took 53.0
+0.7 82 49.4 SLOW 58.4 ms, of which the game itself took 52.7
+0.7 89 49.4 SLOW 54.9 ms, of which the game itself took 44.7
+0.8 96 49.5 SLOW 58.4 ms, of which the game itself took 45.2
+0.9 103 49.5 SLOW 58.1 ms, of which the game itself took 51.8
+0.9 110 49.6 SLOW 56.3 ms, of which the game itself took 50.8
+1.0 116 49.7 SLOW 60.6 ms, of which the game itself took 54.4
+1.0 124 49.7 SLOW 60.1 ms, of which the game itself took 55.8
+1.1 131 49.8 SLOW 66.1 ms, of which the game itself took 58.8
+1.2 139 49.8 SLOW 58.6 ms, of which the game itself took 46.5
+1.2 146 49.9 SLOW 61.0 ms, of which the game itself took 55.5
+1.3 153 50.0 SLOW 61.8 ms, of which the game itself took 50.6
+1.3 161 50.0 SLOW 66.1 ms, of which the game itself took 58.0
+1.4 169 50.1 SLOW 62.1 ms, of which the game itself took 56.8
+1.5 176 50.2 SLOW 61.3 ms, of which the game itself took 52.5
+1.5 183 50.2 SLOW 54.7 ms, of which the game itself took 42.9
+1.6 190 50.3 SLOW 55.6 ms, of which the game itself took 46.3
+1.6 197 50.3 SLOW 59.4 ms, of which the game itself took 50.8
+1.6 197 50.4 PACE 16 fps, slowest 66 ms, sharp 66%, screen 60 Hz, heat 0, 263 sparks, cpu 52.1 ms
+1.7 204 50.4 SLOW 58.3 ms, of which the game itself took 50.2
+1.8 211 50.4 SLOW 57.3 ms, of which the game itself took 46.4
+1.8 218 50.5 SLOW 60.9 ms, of which the game itself took 49.4
+1.9 225 50.6 SLOW 58.4 ms, of which the game itself took 50.7
+1.9 232 50.6 SLOW 60.5 ms, of which the game itself took 54.6
+2.0 239 50.7 SLOW 55.5 ms, of which the game itself took 52.3
+2.1 246 50.7 SLOW 62.5 ms, of which the game itself took 45.5
+2.1 253 50.8 SLOW 57.0 ms, of which the game itself took 52.6
+2.2 260 50.9 SLOW 57.0 ms, of which the game itself took 46.6
+2.2 267 50.9 SLOW 63.1 ms, of which the game itself took 51.4
+2.3 275 51.0 SLOW 63.5 ms, of which the game itself took 59.8
+2.4 282 51.0 SLOW 56.4 ms, of which the game itself took 48.2
+2.4 289 51.1 SLOW 56.3 ms, of which the game itself took 51.1
+2.5 296 51.2 SLOW 60.3 ms, of which the game itself took 47.1
+2.5 303 51.2 SLOW 57.1 ms, of which the game itself took 44.3
+2.6 310 51.3 SLOW 59.0 ms, of which the game itself took 54.5
+2.6 317 51.3 SLOW 59.1 ms, of which the game itself took 52.0
+2.7 324 51.4 SLOW 59.5 ms, of which the game itself took 46.5
+2.8 331 51.4 SLOW 59.5 ms, of which the game itself took 55.4
+2.8 338 51.5 SLOW 62.5 ms, of which the game itself took 51.9
+2.9 346 51.6 SLOW 58.1 ms, of which the game itself took 46.7
+2.9 353 51.6 SLOW 62.5 ms, of which the game itself took 58.0
+3.0 360 51.7 SLOW 65.3 ms, of which the game itself took 59.8
+3.1 368 51.8 SLOW 70.0 ms, of which the game itself took 64.5
+3.1 376 51.8 SLOW 61.7 ms, of which the game itself took 58.8
+3.2 383 51.9 SLOW 70.8 ms, of which the game itself took 63.8
+3.3 391 51.9 SLOW 69.4 ms, of which the game itself took 55.9
+3.3 399 52.0 SLOW 72.2 ms, of which the game itself took 58.6
+3.4 407 52.1 SLOW 64.1 ms, of which the game itself took 50.2
+3.5 415 52.1 SLOW 62.3 ms, of which the game itself took 54.3
+3.5 422 52.2 SLOW 60.8 ms, of which the game itself took 50.3
+3.6 430 52.3 SLOW 65.5 ms, of which the game itself took 52.3
+3.6 437 52.3 SLOW 65.3 ms, of which the game itself took 53.2
+3.7 445 52.4 SLOW 61.5 ms, of which the game itself took 55.2
+3.8 453 52.5 SLOW 61.2 ms, of which the game itself took 51.4
+3.8 460 52.5 SLOW 66.8 ms, of which the game itself took 62.6
+3.9 468 52.6 SLOW 60.6 ms, of which the game itself took 52.9
+4.0 475 52.6 SLOW 62.1 ms, of which the game itself took 53.1
+4.0 483 52.7 SLOW 61.3 ms, of which the game itself took 53.8
+4.1 490 52.8 SLOW 69.1 ms, of which the game itself took 57.9
+4.2 498 52.8 SLOW 58.8 ms, of which the game itself took 52.9
+4.2 505 52.9 SLOW 63.3 ms, of which the game itself took 51.3
+4.3 513 53.0 SLOW 56.0 ms, of which the game itself took 51.7
+4.3 519 53.0 SLOW 67.4 ms, of which the game itself took 57.2
+4.4 527 53.1 SLOW 58.9 ms, of which the game itself took 53.3
+4.5 534 53.1 SLOW 56.7 ms, of which the game itself took 52.3
+4.5 541 53.2 SLOW 55.9 ms, of which the game itself took 45.3
+4.6 548 53.3 SLOW 59.3 ms, of which the game itself took 55.8
+4.6 555 53.3 SLOW 57.3 ms, of which the game itself took 52.3
+4.7 562 53.4 SLOW 60.7 ms, of which the game itself took 52.2
+4.7 569 53.4 SLOW 60.0 ms, of which the game itself took 52.3
+4.8 576 53.5 SLOW 58.2 ms, of which the game itself took 48.2
+4.9 583 53.5 SLOW 60.7 ms, of which the game itself took 48.1
+6.7 803 55.4 PACE 15 fps, slowest 78 ms, sharp 66%, screen 60 Hz, heat 0, 140 sparks, cpu 53.2 ms
+9.2 1101 57.9 HIT n2 SUN by STAR mass 22.3
+9.6 1153 58.4 GRAZE SUN mass 24.1
+10.3 1239 59.2 GRAZE SUN mass 26.5
+11.6 1390 60.5 PACE 13 fps, slowest 91 ms, sharp 66%, screen 60 Hz, heat 0, 136 sparks, cpu 65.3 ms
+13.2 1578 62.0 PAUSED
+13.2 1578 62.0 NOBODY THERE
+13.2 1578 62.0 BUTTON RESUME
+13.2 1578 62.0 RESUMED
+16.4 1965 65.5 PACE 14 fps, slowest 80 ms, sharp 66%, screen 60 Hz, heat 0, 129 sparks, cpu 60.1 ms
+16.7 2002 65.7 HIT n2 SUN by STAR mass 22.8
+17.5 2097 66.7 BURST 2.4 n1 SUN mass 27.0
+21.2 2539 70.5 PACE 13 fps, slowest 93 ms, sharp 66%, screen 60 Hz, heat 0, 167 sparks, cpu 75.7 ms
+21.6 2586 70.8 PICTURE sharp 88%
+22.2 2665 71.5 BURST 1.6 n1 SUN mass 31.7
+24.7 2963 74.1 BURST 1.7 n2 SUN mass 35.2
+25.7 3079 75.2 BURST 2.9 n3 SUN mass 34.6
+25.9 3105 75.5 PACE 7 fps, slowest 147 ms, sharp 88%, screen 60 Hz, heat 0, 613 sparks, cpu 106.0 ms
+26.5 3178 76.1 DANGER 2.0 mass 34.7
+27.0 3238 76.6 HUNTER mass 34.4
+28.8 3453 78.3 PAUSED
+28.8 3453 78.3 BUTTON Tutorial
+28.8 3453 78.3 LEFT for lessons
+28.8 3453 78.3 NOW PLAY
+28.8 3453 78.3 BUTTON RESUME
+28.8 3453 78.3 RESUMED
+28.8 3460 78.5 words: THE HUNTER
+28.8 3460 81.0 TOUCH while words wait
+28.8 3460 81.0 read for 2.6 s
+29.1 3489 81.7 PACE 10 fps, slowest 99 ms, sharp 88%, screen 60 Hz, heat 0, 101 sparks, cpu 75.7 ms
+29.9 3583 82.4 PAUSED
+29.9 3583 82.4 APP LEFT
+29.9 3583 82.4 BUTTON RESUME
+29.9 3583 82.4 RESUMED
+31.5 3775 84.3 HIT 9.5 SUN armored by STAR mass 26.2
+32.7 3924 85.7 PAUSED
+32.7 3924 85.7 APP LEFT
+END
+
+FLIGHT 3
+began 2026-12-28 07:18:14
+kind practice 0
+seed 441261647045
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 270
+over no
+marked false
+TOUCHES
+o28 c50 op h1i o33
+POSTS
+0 0 0 41600000
+6o c0abe28f 420cf42a 41600000
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.0 0 0.0 SLOW 55.6 ms, of which the game itself took 50.9
+0.1 6 0.1 SLOW 62.6 ms, of which the game itself took 56.3
+0.1 14 0.1 SLOW 57.1 ms, of which the game itself took 45.5
+0.2 21 0.2 SLOW 57.7 ms, of which the game itself took 49.6
+0.2 27 0.2 SLOW 53.2 ms, of which the game itself took 42.9
+0.3 34 0.3 SLOW 59.3 ms, of which the game itself took 58.6
+0.3 41 0.3 SLOW 68.3 ms, of which the game itself took 52.8
+0.4 49 0.4 SLOW 57.1 ms, of which the game itself took 49.7
+0.5 56 0.5 SLOW 60.5 ms, of which the game itself took 48.0
+0.5 63 0.5 SLOW 57.3 ms, of which the game itself took 45.4
+0.6 70 0.6 SLOW 71.1 ms, of which the game itself took 57.9
+0.6 74 0.7 SLOW 60.7 ms, of which the game itself took 52.0
+0.6 75 0.7 SLOW 57.4 ms, of which the game itself took 47.1
+0.6 76 0.8 SLOW 58.4 ms, of which the game itself took 49.7
+0.6 77 0.8 SLOW 58.1 ms, of which the game itself took 48.3
+0.6 77 0.9 SLOW 63.5 ms, of which the game itself took 53.1
+0.6 77 1.0 SLOW 61.5 ms, of which the game itself took 50.6
+0.7 78 1.0 SLOW 61.3 ms, of which the game itself took 55.2
+0.7 78 1.1 SLOW 62.5 ms, of which the game itself took 51.6
+0.7 78 1.1 SLOW 66.9 ms, of which the game itself took 54.6
+0.7 79 1.2 SLOW 64.8 ms, of which the game itself took 55.4
+0.7 79 1.3 SLOW 66.1 ms, of which the game itself took 52.1
+0.7 79 1.3 SLOW 64.5 ms, of which the game itself took 49.6
+0.7 79 1.4 SLOW 57.4 ms, of which the game itself took 44.4
+0.7 80 1.5 SLOW 58.0 ms, of which the game itself took 48.7
+0.7 80 1.5 SLOW 58.8 ms, of which the game itself took 45.8
+0.7 80 1.6 SLOW 59.9 ms, of which the game itself took 47.2
+0.7 80 1.6 SLOW 60.0 ms, of which the game itself took 44.3
+0.7 80 1.7 SLOW 55.3 ms, of which the game itself took 39.2
+0.7 80 1.7 SLOW 69.9 ms, of which the game itself took 56.5
+0.7 80 1.8 SLOW 60.2 ms, of which the game itself took 50.2
+0.7 80 1.9 SLOW 57.2 ms, of which the game itself took 50.5
+0.7 80 1.9 SLOW 61.4 ms, of which the game itself took 51.9
+0.7 80 2.0 SLOW 57.5 ms, of which the game itself took 49.9
+0.7 80 2.0 SLOW 60.3 ms, of which the game itself took 56.8
+0.7 80 2.1 SLOW 58.9 ms, of which the game itself took 56.3
+0.7 80 2.2 SLOW 56.5 ms, of which the game itself took 44.5
+0.7 80 2.2 SLOW 58.6 ms, of which the game itself took 54.8
+0.7 80 2.3 SLOW 59.6 ms, of which the game itself took 48.1
+0.7 80 2.3 SLOW 60.1 ms, of which the game itself took 54.0
+0.7 80 2.4 SLOW 60.2 ms, of which the game itself took 45.6
+0.7 80 2.5 SLOW 65.3 ms, of which the game itself took 57.2
+0.7 80 2.5 SLOW 61.7 ms, of which the game itself took 49.8
+0.7 80 2.6 SLOW 59.6 ms, of which the game itself took 55.8
+0.7 80 2.6 SLOW 61.4 ms, of which the game itself took 50.6
+0.7 80 2.7 SLOW 59.7 ms, of which the game itself took 50.4
+0.7 80 2.8 SLOW 57.1 ms, of which the game itself took 47.6
+0.7 80 2.8 SLOW 60.7 ms, of which the game itself took 48.0
+0.7 80 2.9 SLOW 63.7 ms, of which the game itself took 51.8
+0.7 80 3.0 SLOW 58.0 ms, of which the game itself took 51.2
+0.7 80 3.0 SLOW 62.6 ms, of which the game itself took 53.1
+0.7 80 3.1 SLOW 59.0 ms, of which the game itself took 48.5
+0.7 80 3.1 SLOW 57.9 ms, of which the game itself took 54.6
+0.7 80 3.2 SLOW 61.3 ms, of which the game itself took 48.2
+0.7 80 3.3 SLOW 58.9 ms, of which the game itself took 55.4
+0.7 80 3.3 SLOW 68.6 ms, of which the game itself took 54.0
+0.7 80 3.4 SLOW 59.0 ms, of which the game itself took 46.9
+0.7 80 3.4 SLOW 59.2 ms, of which the game itself took 48.8
+0.7 80 3.5 SLOW 63.4 ms, of which the game itself took 50.6
+0.7 80 3.6 SLOW 67.2 ms, of which the game itself took 57.9
+0.7 80 3.6 SLOW 63.7 ms, of which the game itself took 49.4
+0.7 80 3.7 SLOW 56.5 ms, of which the game itself took 50.3
+0.7 80 3.7 SLOW 61.3 ms, of which the game itself took 51.8
+0.7 80 3.8 SLOW 60.4 ms, of which the game itself took 52.5
+0.7 80 3.9 SLOW 62.7 ms, of which the game itself took 55.1
+0.7 80 3.9 SLOW 61.3 ms, of which the game itself took 47.9
+0.7 80 4.0 SLOW 66.8 ms, of which the game itself took 59.5
+0.7 80 4.1 SLOW 60.6 ms, of which the game itself took 48.2
+0.7 80 4.1 SLOW 68.4 ms, of which the game itself took 59.2
+0.7 80 4.2 SLOW 63.4 ms, of which the game itself took 49.0
+0.7 80 4.2 SLOW 66.0 ms, of which the game itself took 51.9
+0.7 80 4.3 SLOW 62.4 ms, of which the game itself took 57.9
+0.7 80 4.4 SLOW 65.4 ms, of which the game itself took 59.5
+0.7 80 4.4 SLOW 69.8 ms, of which the game itself took 58.2
+0.7 80 4.5 SLOW 70.6 ms, of which the game itself took 58.4
+0.7 80 4.6 SLOW 62.8 ms, of which the game itself took 50.0
+0.7 80 4.6 SLOW 60.5 ms, of which the game itself took 54.2
+0.7 80 4.7 SLOW 57.5 ms, of which the game itself took 48.5
+0.7 80 4.8 SLOW 59.8 ms, of which the game itself took 52.6
+0.7 80 4.8 SLOW 63.6 ms, of which the game itself took 52.2
+0.7 80 5.0 TOUCH while words wait
+0.7 80 5.0 read for 4.5 s
+0.7 80 5.1 PACE 15 fps, slowest 70 ms, sharp 88%, screen 60 Hz, heat 0, 112 sparks, cpu 51.4 ms
+2.3 270 6.9 BUTTON Leave
+END
+
+FLIGHT 2
+began 2026-12-28 07:13:05
+kind run 0
+seed 132740524859
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle true
+score 19803
+steps 9356
+over CINDER
+marked false
+TOUCHES
+o1b h3q ow h3j of h3b oa h1t o8 h1z og h1g of h1k of h1r o6 h1y o8 h27 o2 h1t o8 h1y oe h2e o13 c50 oa c50 ol h1q o1z h3z os h32 o1c h2e oq h22 o14 h2j
+o1j h1l o7 h1h o4 c50 o8 c50 ol h1q o1c h2r o13 h33 os h2u o10 h30 o1a h2d o19 h2h o14 h2m ov h30 ol c50 o9 c50 ol hn o13 h2s o1a h3x o1h h30 o1a h1h
+o12 h3b o1j h1s oe h2r o13 h3b o8 c50 oa c50 ol h1i o1j h30 o16 h33 o1b h33 o1k h3a o1k h3j o1b h2j o1j h1s o1l h3i o1s h1r oi h3k o20 h3t o1k h2k o3
+c50 o9 c50 ol h1j o1j h2c o10 h32 o1b h2e oy h3i o1k h46 o1r h3c oq h2s os h2s o1r h32 o1d h3j o1j h3z o1z h3j o1j h2i o19 h2s o18 h3i o1r h2s
+POSTS
+0 0 0 41600000
+6o c0c90225 414a04cc 418e3f92
+dc c0950976 41d0caf1 41b22211
+k0 c12b4819 422171dc 41cb3d91
+qo c1a5ce31 42664c04 41e98c45
+xc c1d88041 426c6aec 41fa3e76
+140 c147386e 428b38ce 420fe7ba
+1ao c11405bc 42567413 421c2a96
+1hc 41745121 42796497 4214057e
+1o0 c1684eb5 4267540e 4221d49f
+1uo 40327142 424f1855 4257926f
+21c c09047f4 42a3de79 4271744d
+280 41b28584 42957469 4293aa1c
+2eo 42065bc4 42377db8 42a38b30
+2lc 425a4ab0 422d3f17 42a52287
+2s0 41eb1dcd 422b91bf 42ac17a1
+2yo c12cdd05 4214283c 42b01ad7
+35c c114ac59 41d62f4c 42bb0309
+3c0 c1fa82d6 426d81a1 42b5b3aa
+3io c1ee105f 4275fe2f 42d08bbd
+3pc c20233e9 421ed7ee 42ce1c6b
+3w0 3fef2cf7 4228c5c8 42c47124
+42o c14922e6 428a1077 42bcc273
+49c c1eb3bbe 4231e273 42b20a01
+4g0 c0f907b4 413578fa 42b434c9
+4mo c17ad5b7 c1ee2cda 42aa2de5
+4tc c257b480 c1a85419 4298170f
+500 c2ab4a55 c23a451a 4299490d
+56o c288a972 c145e27f 42a17b70
+5dc c2a3db87 3e8f0d04 426dbe37
+5k0 c2a1f959 4200f440 4236543e
+5qo c2e77a5a 41e30724 4240d666
+5xc c2da9f83 4256eec5 423647f7
+640 c2ea72b1 4225e3a0 421f8c96
+6ao c2f3566f 4252a4d7 41f23480
+6hc c2ab38e6 421b942e 41ed409f
+6o0 c2de846e 417b8df5 41dd9f96
+6uo c300f189 4228ad2b 419867fe
+71c c30cf458 4248793d 41108ddb
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.4 47 3.0 FIRST TOUCH after 3.0 s
+2.4 292 5.0 PACE 11 fps, slowest 94 ms, sharp 100%, screen 60 Hz, heat 0, 163 sparks, cpu 81.1 ms
+4.0 475 6.5 BURST 2.2 n1 SUN mass 22.3
+5.6 676 8.2 BURST 2.4 n2 SUN mass 26.0
+5.6 677 8.3 CLUNG 1.0 mass 26.0
+7.0 838 9.7 BURST 2.4 n3 SUN mass 29.9
+7.0 839 9.8 CLUNG 2.0 mass 29.9
+7.2 858 10.0 PACE 5 fps, slowest 192 ms, sharp 100%, screen 60 Hz, heat 0, 611 sparks, cpu 141.4 ms
+8.4 1002 11.2 BURST 1.6 n4 SUN mass 31.0
+8.4 1003 11.2 CLUNG 3.0 mass 31.0
+9.5 1142 12.5 BURST 1.5 n5 SUN mass 32.1
+9.5 1143 12.5 CLUNG 4.0 mass 32.1
+10.8 1292 13.8 words: ARMORED STAR
+10.8 1292 13.8 TOUCH while words wait
+10.9 1302 14.8 PICTURE sharp 88%
+10.9 1302 15.0 TOUCH while words wait
+10.9 1302 15.0 PACE 7 fps, slowest 152 ms, sharp 88%, screen 60 Hz, heat 0, 244 sparks, cpu 148.8 ms
+10.9 1302 16.3 TOUCH while words wait
+10.9 1302 17.6 TOUCH while words wait
+10.9 1302 18.9 TOUCH while words wait
+10.9 1302 20.1 PACE 8 fps, slowest 132 ms, sharp 88%, screen 60 Hz, heat 0, 244 sparks, cpu 115.8 ms
+10.9 1302 20.3 TOUCH while words wait
+10.9 1302 20.3 read for 6.6 s
+13.0 1556 22.8 DANGER 2.0 mass 37.5
+13.3 1601 23.2 BURST 2.7 n1 SUN mass 40.4
+13.5 1616 23.4 HUNTER mass 40.1
+15.1 1809 25.1 PACE 8 fps, slowest 125 ms, sharp 88%, screen 60 Hz, heat 0, 227 sparks, cpu 105.2 ms
+15.5 1858 25.5 HUNTER_AIMS mass 44.6
+15.5 1858 25.5 BURST 1.6 n2 SUN mass 44.6
+15.7 1889 25.8 HIT 9.1 SUN by STAR mass 36.4
+15.9 1910 26.2 HUNTER_LOCKS mass 37.0
+16.5 1980 26.9 HUNTER_LUNGES mass 39.3
+16.7 2008 27.1 GRAZE SUN mass 40.6
+17.0 2038 27.3 BURST 1.4 n1 SUN mass 41.8
+17.9 2142 28.3 WONDER mass 40.3
+18.0 2159 28.4 WARN 1.0 SUN armored mass 40.5
+18.0 2163 28.4 WARN 2.0 SUN armored mass 40.5
+18.2 2185 28.8 PICTURE sharp 76%
+18.2 2188 28.8 WARN 3.0 SUN armored mass 40.7
+18.5 2215 29.4 TIMED 2.0 SUN armored mass 47.6
+18.5 2215 29.4 EVOLVE 47.6 mass 47.6
+18.5 2223 29.8 WARN 1.0 SUN armored mass 47.7
+18.7 2238 30.1 PACE 7 fps, slowest 154 ms, sharp 76%, screen 60 Hz, heat 0, 720 sparks, cpu 121.0 ms
+18.8 2257 30.4 WARN 2.0 SUN armored mass 47.8
+19.0 2275 30.8 TIMED 1.0 SUN armored mass 51.0
+19.0 2278 30.8 words: YOU ARE A BLACK HOLE
+19.0 2284 31.2 TOUCH while words wait
+19.1 2286 32.6 TOUCH while words wait
+19.1 2286 32.6 read for 1.9 s
+19.8 2372 33.7 HUNTER_AIMS mass 51.8
+20.2 2424 34.1 HUNTER_LOCKS mass 56.1
+20.4 2442 34.3 BURST 4.2 n2 SUN mass 57.6
+20.4 2443 34.3 CLUNG 5.0 mass 57.6
+20.4 2449 34.3 SPARK SUN mass 58.6
+20.8 2494 34.8 HUNTER_LUNGES mass 57.5
+21.0 2523 35.1 PACE 7 fps, slowest 134 ms, sharp 76%, screen 60 Hz, heat 0, 529 sparks, cpu 108.3 ms
+21.2 2546 35.2 SPARK SUN mass 57.5
+21.5 2576 35.5 SPARK SUN mass 57.9
+22.0 2635 36.0 DANGER 3.0 mass 60.0
+22.2 2659 36.2 BURST 2.2 n3 SUN mass 61.7
+22.6 2717 36.8 SPARK SUN mass 61.5
+22.9 2742 37.0 SPARK SUN mass 62.0
+22.9 2747 37.0 SPARK SUN mass 63.1
+23.2 2785 37.4 SPARK SUN mass 64.9
+23.3 2793 37.4 BURST 2.6 n4 SUN mass 65.3
+23.5 2821 37.8 SPARK SUN mass 65.8
+23.8 2861 38.1 SPARK SUN mass 69.9
+23.9 2867 38.1 SPARK SUN mass 71.6
+24.0 2876 38.2 SPARK SUN mass 73.5
+24.3 2918 38.5 HUNTER_AIMS mass 76.9
+24.3 2920 38.6 BURST 3.4 n5 SUN mass 77.0
+24.7 2965 39.1 HUNTER_LOCKS mass 75.6
+25.2 3023 39.5 SPARK SUN mass 77.1
+25.3 3034 39.7 HUNTER_LUNGES mass 78.0
+25.5 3054 39.8 BURST 1.7 n6 SUN mass 79.8
+25.6 3077 40.1 SPARK SUN mass 80.4
+25.7 3078 40.1 PACE 7 fps, slowest 147 ms, sharp 76%, screen 60 Hz, heat 0, 742 sparks, cpu 120.7 ms
+26.0 3114 40.4 SPARK SUN mass 80.6
+26.0 3117 40.5 SPARK SUN mass 81.9
+26.1 3126 40.5 SPARK SUN mass 82.9
+26.5 3177 40.9 SPARK SUN mass 84.0
+26.7 3200 41.1 BURST 1.5 n7 SUN mass 86.7
+26.7 3200 41.1 GIANT_WAKES 11.9 GIANT mass 86.7
+26.7 3201 41.1 WONDER_ENDS mass 86.9
+26.7 3202 41.1 HIT 13.9 SUN by STAR mass 73.2
+27.7 3321 42.4 WARN 3.0 SUN mass 77.0
+27.8 3339 42.6 PICTURE sharp 66%
+27.9 3353 42.8 SWALLOW 1.1 SUN mass 82.7
+27.9 3353 42.8 BURST 1.7 n1 SUN mass 82.7
+28.4 3411 43.4 SPARK SUN mass 82.6
+28.5 3414 43.4 SPARK SUN mass 83.9
+28.8 3451 43.8 CRUMBLE 2.7 n1 SUN mass 85.5
+28.8 3452 43.8 CRUMBLE 2.7 n1 SUN mass 85.6
+28.8 3453 43.8 CRUMBLE 2.7 n1 SUN mass 87.1
+28.8 3453 43.8 SPARK SUN mass 87.1
+28.8 3454 43.8 CRUMBLE 2.7 n1 SUN mass 87.1
+28.8 3455 43.8 CRUMBLE 2.7 n1 SUN mass 87.2
+28.8 3456 43.8 CRUMBLE 2.7 n1 SUN mass 87.3
+28.9 3465 43.9 BURST 1.7 n2 SUN mass 87.9
+29.0 3483 44.1 CRUMBLE 0.5 n1 SUN mass 87.5
+29.0 3484 44.1 CRUMBLE 0.5 n1 SUN mass 87.4
+29.0 3485 44.2 CRUMBLE 0.5 n1 SUN mass 87.4
+29.1 3486 44.2 CRUMBLE 0.5 n1 SUN mass 87.4
+29.1 3487 44.2 CRUMBLE 0.5 n1 SUN mass 87.4
+29.1 3488 44.2 CRUMBLE 0.5 n1 SUN mass 87.3
+29.1 3489 44.2 CRUMBLE 0.5 n1 SUN mass 87.3
+29.1 3490 44.2 CRUMBLE 0.5 n1 SUN mass 87.3
+29.1 3491 44.2 CRUMBLE 0.5 n1 SUN mass 87.3
+29.1 3492 44.2 CRUMBLE 0.5 n1 SUN mass 87.2
+29.2 3499 44.2 words: STARS DRIFT NOW
+29.2 3503 44.4 CRUMBLE 3.0 n1 SUN mass 87.0
+29.2 3503 44.4 TOUCH while words wait
+29.2 3504 44.4 CRUMBLE 3.0 n1 SUN mass 87.0
+29.2 3508 45.1 CRUMBLE 0.4 n1 SUN mass 87.0
+29.2 3508 45.1 PACE 7 fps, slowest 152 ms, sharp 66%, screen 60 Hz, heat 0, 2593 sparks, cpu 112.2 ms
+29.2 3508 45.5 TOUCH while words wait
+29.2 3508 46.6 TOUCH while words wait
+29.2 3508 47.7 TOUCH while words wait
+29.2 3508 48.8 TOUCH while words wait
+29.2 3508 49.8 TOUCH while words wait
+29.2 3508 50.2 PACE 6 fps, slowest 179 ms, sharp 66%, screen 60 Hz, heat 0, 3731 sparks, cpu 148.9 ms
+29.2 3508 50.8 TOUCH while words wait
+29.2 3508 50.8 read for 6.7 s
+29.2 3509 51.0 CRUMBLE 0.4 n1 SUN mass 87.0
+29.3 3510 51.0 CRUMBLE 0.4 n1 SUN mass 87.0
+29.3 3511 51.1 CRUMBLE 0.4 n1 SUN mass 87.0
+29.3 3512 51.2 CRUMBLE 0.4 n1 SUN mass 87.0
+29.3 3513 51.2 CRUMBLE 0.4 n1 SUN mass 87.0
+29.3 3514 51.2 CRUMBLE 0.4 n1 SUN mass 87.0
+29.3 3515 51.2 CRUMBLE 0.4 n1 SUN mass 87.0
+29.3 3516 51.2 CRUMBLE 0.4 n1 SUN mass 87.0
+29.3 3516 51.2 CRUMBLE 0.5 n1 SUN mass 87.0
+29.4 3530 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.4 3531 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.4 3532 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.4 3533 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3534 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3535 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3535 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3536 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3536 51.4 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3537 51.5 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3537 51.5 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3538 51.5 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3538 51.5 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3539 51.5 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3539 51.5 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3540 51.5 CRUMBLE 0.4 n1 SUN mass 87.0
+29.5 3540 51.5 CRUMBLE 0.4 n1 SUN mass 87.0
+29.7 3562 51.7 CRUMBLE 0.4 n1 SUN mass 87.0
+29.7 3563 51.7 CRUMBLE 0.4 n1 SUN mass 87.0
+29.7 3564 51.7 CRUMBLE 0.4 n1 SUN mass 87.0
+29.7 3564 51.7 CRUMBLE 0.5 n1 SUN mass 87.0
+30.6 3668 52.5 BURST 1.5 n3 SUN mass 87.7
+30.9 3713 53.0 CRUMBLE 2.3 n1 SUN mass 86.5
+31.0 3714 53.0 CRUMBLE 2.3 n1 SUN mass 86.4
+31.0 3715 53.1 CRUMBLE 2.3 n1 SUN mass 86.4
+31.0 3716 53.1 CRUMBLE 2.3 n1 SUN mass 86.4
+31.0 3717 53.1 CRUMBLE 2.3 n1 SUN mass 86.4
+31.0 3718 53.1 CRUMBLE 2.3 n1 SUN mass 86.3
+31.0 3719 53.1 CRUMBLE 2.3 n1 SUN mass 86.3
+31.0 3720 53.1 CRUMBLE 2.3 n1 SUN mass 86.3
+32.1 3857 54.3 BURST 2.5 n4 SUN mass 89.7
+33.0 3955 55.2 PACE 8 fps, slowest 129 ms, sharp 66%, screen 60 Hz, heat 0, 386 sparks, cpu 117.3 ms
+33.5 4017 55.6 BURST 2.5 n5 SUN mass 92.6
+33.8 4056 56.1 CRUMBLE 2.0 n1 SUN mass 93.3
+34.1 4087 56.4 WARN 3.0 SUN mass 93.3
+34.5 4141 57.2 BURST 1.4 n6 SUN mass 95.1
+36.3 4351 59.1 WARN 1.0 SUN armored mass 90.1
+36.3 4353 59.1 WARN 2.0 SUN armored mass 90.1
+36.5 4376 59.5 WARN 3.0 SUN armored mass 90.3
+36.8 4412 60.1 BURST 3.5 n7 SUN mass 92.7
+36.8 4414 60.2 PACE 8 fps, slowest 128 ms, sharp 66%, screen 60 Hz, heat 0, 655 sparks, cpu 98.5 ms
+36.8 4415 60.2 TIMED 3.0 SUN armored mass 104.1
+37.4 4488 61.1 DANGER 4.0 mass 104.2
+37.4 4488 61.1 CRUMBLE 3.8 n1 SUN armored mass 104.2
+37.6 4515 61.2 WARN 1.0 SUN armored mass 104.2
+38.9 4665 62.5 WARN 1.0 SUN armored mass 104.3
+39.1 4693 62.7 words: DEAD STAR
+39.2 4700 63.1 TOUCH while words wait
+39.2 4703 64.6 TOUCH while words wait
+39.2 4703 64.6 read for 2.0 s
+39.4 4724 65.2 PACE 8 fps, slowest 128 ms, sharp 66%, screen 60 Hz, heat 0, 169 sparks, cpu 102.6 ms
+40.3 4836 66.1 CRUMBLE 4.2 n1 SUN armored mass 102.0
+40.7 4887 66.5 CRUMBLE 3.4 n1 SUN armored mass 100.8
+40.7 4888 66.5 CRUMBLE 3.4 n1 SUN armored mass 100.8
+40.7 4889 66.5 CRUMBLE 3.4 n1 SUN armored mass 100.7
+40.8 4890 66.6 CRUMBLE 3.4 n1 SUN armored mass 100.7
+40.8 4891 66.6 CRUMBLE 3.4 n1 SUN armored mass 100.7
+40.8 4892 66.6 CRUMBLE 3.4 n1 SUN armored mass 100.7
+40.8 4893 66.6 CRUMBLE 3.4 n1 SUN armored mass 100.7
+40.8 4894 66.6 CRUMBLE 3.4 n1 SUN armored mass 100.7
+40.8 4895 66.6 CRUMBLE 3.4 n1 SUN armored mass 100.7
+40.8 4896 66.6 CRUMBLE 3.4 n1 SUN armored mass 100.7
+40.9 4911 66.7 WARN 1.0 GIANT mass 100.6
+42.4 5083 68.2 WARN 1.0 GIANT mass 97.9
+43.7 5247 69.6 WARN 1.0 GIANT mass 94.8
+44.3 5316 70.2 PACE 7 fps, slowest 140 ms, sharp 66%, screen 60 Hz, heat 0, 195 sparks, cpu 104.8 ms
+45.2 5421 71.1 WARN 1.0 GIANT mass 91.2
+46.6 5594 72.5 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.6 5595 72.5 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.6 5595 72.5 WARN 1.0 GIANT mass 87.8
+46.6 5596 72.5 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.6 5597 72.5 CRUMBLE 2.6 n1 SUN mass 87.8
+46.6 5597 72.5 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.7 5598 72.5 CRUMBLE 2.6 n1 SUN mass 87.8
+46.7 5598 72.5 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.7 5599 72.5 CRUMBLE 2.6 n1 SUN mass 87.8
+46.7 5599 72.5 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.7 5600 72.5 CRUMBLE 2.6 n1 SUN mass 87.8
+46.7 5600 72.5 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.7 5601 72.5 CRUMBLE 2.6 n1 SUN mass 87.8
+46.7 5601 72.5 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.7 5602 72.6 CRUMBLE 2.6 n1 SUN mass 87.8
+46.7 5602 72.6 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.7 5603 72.6 CRUMBLE 2.6 n1 SUN mass 87.8
+46.7 5603 72.6 CRUMBLE 3.9 n1 SUN armored mass 87.8
+46.7 5604 72.6 CRUMBLE 2.6 n1 SUN mass 87.8
+46.7 5604 72.6 CRUMBLE 3.9 n1 SUN armored mass 87.8
+47.3 5677 73.2 BURST 1.5 n1 SUN mass 89.7
+48.4 5803 74.4 WARN 3.0 CINDER mass 89.0
+48.8 5855 75.2 PACE 8 fps, slowest 127 ms, sharp 66%, screen 60 Hz, heat 0, 185 sparks, cpu 100.7 ms
+49.6 5955 76.2 CRUMBLE 3.0 n1 SUN mass 84.8
+49.6 5956 76.2 CRUMBLE 3.0 n1 SUN mass 84.8
+49.6 5957 76.2 CRUMBLE 3.0 n1 SUN mass 84.8
+49.7 5958 76.2 CRUMBLE 3.0 n1 SUN mass 84.8
+49.7 5959 76.2 CRUMBLE 3.0 n1 SUN mass 84.7
+49.7 5960 76.2 CRUMBLE 2.6 n1 SUN mass 84.7
+49.7 5960 76.2 CRUMBLE 3.0 n1 SUN mass 84.7
+49.7 5961 76.2 CRUMBLE 2.6 n1 SUN mass 84.7
+49.7 5961 76.2 CRUMBLE 3.0 n1 SUN mass 84.7
+49.7 5962 76.2 CRUMBLE 2.6 n1 SUN mass 84.7
+49.7 5962 76.2 CRUMBLE 3.0 n1 SUN mass 84.7
+49.7 5963 76.3 CRUMBLE 2.6 n1 SUN mass 84.6
+49.7 5963 76.3 CRUMBLE 3.0 n1 SUN mass 84.6
+49.7 5964 76.3 CRUMBLE 2.6 n1 SUN mass 84.6
+49.7 5964 76.3 CRUMBLE 3.0 n1 SUN mass 84.6
+51.0 6115 77.6 WARN 3.0 CINDER mass 88.3
+51.5 6177 78.6 HIT 14.4 CINDER by CINDER mass 75.7
+52.5 6303 79.9 WARN 1.0 SUN armored mass 76.0
+52.6 6308 80.0 CRUMBLE 3.4 n1 SUN mass 76.1
+52.6 6309 80.0 CRUMBLE 3.4 n1 SUN mass 76.1
+52.6 6310 80.0 CRUMBLE 3.4 n1 SUN mass 76.1
+52.6 6311 80.0 CRUMBLE 3.4 n1 SUN mass 76.1
+52.6 6312 80.0 CRUMBLE 3.4 n1 SUN mass 76.1
+52.7 6321 80.1 CRUMBLE 2.6 n1 SUN mass 76.1
+52.7 6322 80.1 CRUMBLE 2.6 n1 SUN mass 76.1
+52.7 6323 80.1 CRUMBLE 2.6 n1 SUN mass 76.1
+52.7 6324 80.1 CRUMBLE 2.6 n1 SUN mass 76.1
+52.7 6327 80.1 CRUMBLE 3.1 n1 CINDER mass 76.1
+52.7 6328 80.1 CRUMBLE 3.1 n1 CINDER mass 76.1
+52.7 6329 80.1 CRUMBLE 3.1 n1 CINDER mass 76.1
+52.8 6330 80.1 CRUMBLE 3.1 n1 CINDER mass 76.1
+52.8 6331 80.2 CRUMBLE 3.1 n1 CINDER mass 76.1
+52.8 6332 80.2 CRUMBLE 3.1 n1 CINDER mass 76.1
+52.8 6333 80.2 CRUMBLE 3.1 n1 CINDER mass 76.1
+52.8 6334 80.2 CRUMBLE 3.1 n1 CINDER mass 76.1
+52.8 6335 80.2 CRUMBLE 3.1 n1 CINDER mass 76.0
+52.8 6336 80.2 CRUMBLE 3.1 n1 CINDER mass 76.0
+52.8 6338 80.3 PACE 9 fps, slowest 115 ms, sharp 66%, screen 60 Hz, heat 0, 1976 sparks, cpu 89.1 ms
+54.3 6521 81.8 BURST 3.2 n1 SUN mass 80.6
+54.6 6547 82.0 CRUMBLE 4.5 n1 SUN armored mass 79.9
+54.6 6548 82.0 CRUMBLE 4.5 n1 SUN armored mass 79.9
+54.6 6549 82.0 CRUMBLE 4.5 n1 SUN armored mass 79.9
+54.6 6550 82.1 CRUMBLE 4.5 n1 SUN armored mass 79.8
+54.6 6551 82.1 CRUMBLE 4.5 n1 SUN armored mass 79.8
+54.6 6552 82.1 CRUMBLE 4.5 n1 SUN armored mass 79.8
+55.2 6627 82.7 WARN 1.0 GIANT mass 78.4
+55.6 6667 83.1 WARN 2.0 GIANT mass 78.4
+55.7 6680 83.4 TIMED 1.0 GIANT mass 80.7
+55.7 6682 83.4 words: THE GIANT
+55.7 6689 83.8 TOUCH while words wait
+55.8 6691 85.2 TOUCH while words wait
+55.8 6691 85.2 read for 1.9 s
+55.8 6691 85.3 PACE 8 fps, slowest 122 ms, sharp 66%, screen 60 Hz, heat 0, 520 sparks, cpu 100.8 ms
+56.9 6823 86.7 WARN 3.0 SUN armored mass 78.7
+57.5 6896 87.3 HIT 18.5 SUN armored by STAR mass 59.2
+57.8 6932 87.8 CRUMBLE 4.0 n1 SUN armored mass 59.4
+57.8 6933 87.8 CRUMBLE 4.0 n1 SUN armored mass 59.4
+57.8 6934 87.8 CRUMBLE 4.0 n1 SUN armored mass 59.4
+57.8 6935 87.8 CRUMBLE 4.0 n1 SUN armored mass 59.4
+57.8 6936 87.9 CRUMBLE 4.0 n1 SUN armored mass 59.4
+58.4 7005 88.5 WARN 1.0 SUN armored mass 59.4
+58.5 7016 88.6 WARN 2.0 SUN armored mass 59.4
+58.7 7040 88.8 WARN 3.0 SUN armored mass 59.4
+59.2 7101 89.3 WARN 3.0 SUN armored mass 58.3
+59.7 7166 89.8 HIT 14.1 SUN armored by STAR mass 45.2
+59.9 7187 90.2 DANGER 5.0 mass 45.6
+59.9 7191 90.3 PACE 7 fps, slowest 139 ms, sharp 66%, screen 60 Hz, heat 0, 475 sparks, cpu 108.1 ms
+60.4 7253 90.8 CRUMBLE 4.5 n1 SUN armored mass 45.6
+60.5 7254 90.8 CRUMBLE 4.5 n1 SUN armored mass 45.6
+60.5 7255 90.8 CRUMBLE 4.5 n1 SUN armored mass 45.6
+60.5 7256 90.8 CRUMBLE 4.5 n1 SUN armored mass 45.6
+60.5 7257 90.8 CRUMBLE 4.5 n1 SUN armored mass 45.6
+60.5 7258 90.8 CRUMBLE 4.5 n1 SUN armored mass 45.6
+60.5 7259 90.9 CRUMBLE 4.5 n1 SUN armored mass 45.6
+60.5 7260 90.9 CRUMBLE 4.5 n1 SUN armored mass 45.6
+60.7 7281 91.0 WARN 1.0 SUN armored mass 45.6
+61.0 7317 91.3 WARN 2.0 SUN armored mass 45.7
+61.2 7342 91.5 WARN 3.0 SUN armored mass 46.0
+61.2 7346 91.6 TIMED 1.0 SUN armored mass 49.3
+61.4 7369 91.7 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.4 7370 91.8 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.4 7371 91.8 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.4 7372 91.8 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.4 7373 91.8 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.5 7374 91.8 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.5 7375 91.8 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.5 7376 91.8 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.5 7377 91.8 CRUMBLE 4.2 n1 SUN armored mass 49.4
+61.5 7378 91.9 CRUMBLE 4.2 n1 SUN armored mass 49.3
+61.5 7379 91.9 CRUMBLE 4.2 n1 SUN armored mass 49.3
+61.5 7380 91.9 CRUMBLE 4.2 n1 SUN armored mass 49.3
+63.5 7615 93.9 WARN 1.0 SUN armored mass 45.1
+63.7 7641 94.1 WARN 2.0 SUN armored mass 45.1
+63.9 7664 94.2 WARN 3.0 SUN armored mass 45.3
+64.4 7733 94.8 HIT 23.6 SUN armored by HEAVY mass 23.4
+64.4 7733 94.8 WIND 3.0 mass 23.4
+64.4 7733 94.8 DEVOLVE 23.4 mass 23.4
+64.7 7760 95.3 PACE 8 fps, slowest 144 ms, sharp 66%, screen 60 Hz, heat 0, 539 sparks, cpu 93.3 ms
+65.3 7840 96.0 GRAZE SUN armored mass 26.2
+65.4 7843 96.0 WARN 3.0 SUN armored mass 26.3
+65.5 7861 96.2 TIMED 3.0 SUN armored mass 38.9
+65.8 7893 96.6 CRUMBLE 1.7 n1 CINDER mass 39.8
+65.8 7894 96.6 CRUMBLE 1.7 n1 CINDER mass 39.8
+65.8 7895 96.6 CRUMBLE 1.7 n1 CINDER mass 39.8
+65.8 7896 96.6 CRUMBLE 1.7 n1 CINDER mass 39.8
+66.2 7941 97.0 WARN 1.0 SUN armored mass 39.9
+66.5 7975 97.3 WARN 2.0 SUN armored mass 40.1
+66.6 7989 97.4 TIMED 1.0 SUN armored mass 43.3
+67.1 8053 97.9 WARN 3.0 SUN armored mass 43.5
+67.9 8145 98.7 HIT 13.8 SUN armored by STAR mass 30.0
+68.3 8194 99.3 CRUMBLE 3.9 n1 SUN armored mass 30.3
+68.3 8195 99.3 CRUMBLE 3.9 n1 SUN armored mass 30.3
+68.3 8196 99.4 CRUMBLE 3.9 n1 SUN armored mass 30.3
+68.9 8268 100.0 CRUMBLE 3.7 n1 SUN armored mass 30.3
+69.2 8305 100.3 PACE 7 fps, slowest 166 ms, sharp 66%, screen 60 Hz, heat 0, 440 sparks, cpu 107.4 ms
+69.4 8323 100.5 WARN 1.0 GIANT mass 30.2
+69.6 8351 100.7 CRUMBLE 2.3 n1 SUN mass 30.3
+69.6 8352 100.7 CRUMBLE 2.3 n1 SUN mass 30.3
+70.9 8505 102.0 WARN 1.0 GIANT mass 28.7
+72.0 8643 103.1 CRUMBLE 4.2 n1 SUN armored mass 27.7
+72.0 8644 103.1 CRUMBLE 4.2 n1 SUN armored mass 27.7
+72.0 8645 103.1 CRUMBLE 4.2 n1 SUN armored mass 27.6
+72.1 8646 103.1 CRUMBLE 4.2 n1 SUN armored mass 27.6
+72.1 8647 103.2 CRUMBLE 4.2 n1 SUN armored mass 27.6
+72.1 8648 103.2 CRUMBLE 4.2 n1 SUN armored mass 27.6
+72.1 8649 103.2 CRUMBLE 4.2 n1 SUN armored mass 27.6
+72.1 8650 103.2 CRUMBLE 4.2 n1 SUN armored mass 27.6
+72.1 8651 103.2 CRUMBLE 4.2 n1 SUN armored mass 27.6
+72.1 8652 103.2 CRUMBLE 4.2 n1 SUN armored mass 27.5
+73.2 8789 104.3 WARN 3.0 SUN armored mass 26.3
+73.7 8844 104.7 HIT 8.3 SUN armored by STAR mass 18.1
+73.9 8863 105.1 GRAZE SUN armored mass 18.7
+74.0 8878 105.3 PACE 8 fps, slowest 124 ms, sharp 66%, screen 60 Hz, heat 0, 447 sparks, cpu 94.3 ms
+74.6 8953 105.9 WARN 3.0 SUN armored mass 21.3
+75.1 9011 106.5 HIT 14.7 SUN armored by HEAVY mass 8.7
+75.8 9095 107.4 CRUMBLE 3.3 n1 SUN armored mass 9.0
+75.8 9096 107.4 CRUMBLE 3.3 n1 SUN armored mass 9.0
+76.6 9193 108.2 WARN 1.0 SUN armored mass 8.7
+76.9 9224 108.4 CRUMBLE 4.1 n1 SUN armored mass 8.5
+76.9 9225 108.5 CRUMBLE 4.1 n1 SUN armored mass 8.5
+76.9 9226 108.5 CRUMBLE 4.1 n1 SUN armored mass 8.5
+76.9 9227 108.5 CRUMBLE 4.1 n1 SUN armored mass 8.5
+76.9 9228 108.5 CRUMBLE 4.1 n1 SUN armored mass 8.4
+77.1 9257 108.8 WARN 3.0 CINDER mass 8.2
+77.3 9273 108.9 CRUMBLE 3.8 n1 SUN armored mass 8.1
+77.3 9274 108.9 CRUMBLE 3.8 n1 SUN armored mass 8.1
+77.3 9275 108.9 CRUMBLE 3.8 n1 SUN armored mass 8.1
+77.3 9276 108.9 CRUMBLE 3.8 n1 SUN armored mass 8.1
+78.0 9356 109.6 DEATH by CINDER mass 3.6
+78.0 9356 109.6 NOW DYING
+78.0 9356 110.8 NOW REPLAY
+78.0 9356 110.8 RESULT 19803, 10 fps   slowest 111 ms   sharp 66%   screen 60 Hz
+END
+
+FLIGHT 1
+began 2026-12-28 07:12:43
+kind tutorial -1
+seed 110808069424
+depth 0
+pool MAW REACH CORE FANG CALM BLAST SENSE SPARE
+hard false
+gentle false
+score 0
+steps 80
+over no
+marked false
+TOUCHES
+o28
+POSTS
+0 0 0 41600000
+DIARY
+0.0 0 0.0 SCREEN 540x1200, 60 Hz
+0.0 0 0.0 NOW PLAY
+0.7 80 5.0 PACE 12 fps, slowest 87 ms, sharp 100%, screen 60 Hz, heat 0, 114 sparks, cpu 66.4 ms
+0.7 80 7.6 PAUSED
+0.7 80 7.6 BUTTON Leave tutorial
+END
