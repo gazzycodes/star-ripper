@@ -274,7 +274,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         record(if (t.entry < 0) "tutorial" else "practice", t.entry.toLong())
         fx.reset(sim); floaters.clear(); toasts.clear(); bannerTime = 9f; chase = null
         go(Mode.PLAY); paused = false; settings = false; pages.close(); lesson = 99; later = null; last = null; hitGlow = 0f; offerAge = 0f
-        guard.fresh(); phone.wantFps(if (save.saver || guard.capped) 60 else 0); audio?.play("tap", 0.5f)
+        guard.fresh(); phone.wantFps(if (save.saver) 60 else guard.cap); audio?.play("tap", 0.5f)
         Gdx.app.log("StarRipper", if (t.entry < 0) "SR tutorial started" else "SR practice started ${t.entry}")
     }
     private fun unlearn(finished: Boolean) {
@@ -318,7 +318,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         lesson = if (save.runs < 2 && !save.learned && save.best < 9000) 0 else 99; lessonTime = 0f
         chainPop = 0f; newBest = false; offerAge = 0f; later = null; last = null; shortTaps = 0; hitGlow = 0f
         guard.fresh()
-        phone.wantFps(if (save.saver || guard.capped) 60 else 0)
+        phone.wantFps(if (save.saver) 60 else guard.cap)
         audio?.play("tap", 0.5f)
         if (dailySky) { val t = Galaxies.dailyTwist(day); say(t.title, t.line, 2.8f) }
         else if (depth > 0) say(name(depth), sim.galaxy.danger, 2.8f)
@@ -578,7 +578,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     // ------------------------------------------------------------------ the frame
 
-    private var drawn = 0; private var mapIn = 0f
+    private var drawn = 0; private var mapIn = 0f; private var pace = 0
     /** Seconds since a finger or a change. A screen only rests once its last change has surely been drawn. */
     private var lively = 0f; private var since = 0
     override fun render() {
@@ -600,9 +600,9 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (guard.frame(raw, phone.refresh, mode == Mode.PLAY && !paused, quiet = sim.waiting || sim.tether == null, hot = phone.heat >= 2)) {
             save.sharp = (guard.scale * 100).toInt()
             r.resize(r.outW, r.outH, guard.scale)
-            if (guard.capped) phone.wantFps(60)
-            flight?.note("PICTURE sharp ${(guard.scale * 100).toInt()}%" + (if (guard.capped) ", held at 60" else ""))
-            Gdx.app.log("StarRipper", "SR guard scale=${guard.scale} capped=${guard.capped}")
+            if (guard.cap != pace) { pace = guard.cap; if (!save.saver) phone.wantFps(pace) }
+            flight?.note("PICTURE sharp ${(guard.scale * 100).toInt()}%" + (if (guard.capped) ", held at ${guard.cap}" else ""))
+            Gdx.app.log("StarRipper", "SR guard scale=${guard.scale} held=${guard.cap}")
         }
         if (mode == Mode.RESULT) result(real)
         else if (mode == Mode.REPLAY) replay(real)
@@ -1337,7 +1337,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (ui.toggle("Sound effects", "", save.sound, rx, y, rw, rh)) { save.sound = !save.sound; audio?.soundOn = save.sound; click() }; y -= rh + gap
         if (ui.toggle("Vibration", "", save.buzz, rx, y, rw, rh)) { save.buzz = !save.buzz; click(); buzz(30, 0.8f) }; y -= rh + gap
         if (ui.toggle("Screen shake", "", save.shake, rx, y, rw, rh)) { save.shake = !save.shake; fx.shakeOn = save.shake; click() }; y -= rh + gap
-        if (ui.toggle("Battery saver", "Keeps the game at 60 frames a second", save.saver, rx, y, rw, rh)) { save.saver = !save.saver; if (mode == Mode.PLAY) phone.wantFps(if (save.saver) 60 else 0); click() }; y -= rh + gap
+        if (ui.toggle("Battery saver", "Keeps the game at 60 frames a second", save.saver, rx, y, rw, rh)) { save.saver = !save.saver; if (mode == Mode.PLAY) phone.wantFps(if (save.saver) 60 else guard.cap); click() }; y -= rh + gap
         if (ui.toggle("Explain new things", "The first time something shows up", save.hints, rx, y, rw, rh)) { save.hints = !save.hints; click() }; y -= rh + gap
         if (ui.toggle("Show your last moment", "A short replay of what hit you", save.replay, rx, y, rw, rh)) { save.replay = !save.replay; if (!save.replay) echo = null; click() }; y -= rh + gap
         if (ui.toggle("Show frame rate", "", save.fps, rx, y, rw, rh)) { save.fps = !save.fps; click() }
@@ -1351,7 +1351,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     private var alight = false
     private var eatenTold: com.uruj.starripper.sim.Star? = null; private var quickTold = 0
     private var lastPlay = ""; private var busySum = 0.0; private var busyN = 0
-    private fun pace() = "${guard.fps.toInt()} fps   slowest ${guard.worst.toInt()} ms   sharp ${(guard.scale * 100).toInt()}%   screen ${phone.refresh.toInt()} Hz" + (if (guard.capped) "   held at 60" else "")
+    private fun pace() = "${guard.fps.toInt()} fps   slowest ${guard.worst.toInt()} ms   sharp ${(guard.scale * 100).toInt()}%   screen ${phone.refresh.toInt()} Hz" + (if (guard.capped) "   held at ${guard.cap}" else "")
     private fun readout() {
         val u = ui.u; val live = mode == Mode.PLAY && !paused
         // menus and the painting rest at 60 on purpose, so there it shows what the last flight ran at

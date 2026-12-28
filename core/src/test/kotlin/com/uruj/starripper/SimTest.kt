@@ -147,7 +147,7 @@ class SimTest {
             while (!s.dead && s.time < 120f && !s.waiting) {
                 s.step(b.press(s)); val named = s.events.mapNotNull { it.star }; val jump = s.events.any { it.type == Ev.WARP || it.type == Ev.JUMP || it.type == Ev.OFFER }; s.events.clear()
                 val now = java.util.IdentityHashMap<Star, FloatArray>(); val near = Tuning.viewWidth(s.mass) * 0.42f
-                for (o in s.stars) if (o.kind == Kind.SUN && o.orbit == 0f && o.host == null && o.r > 1f && o.delay <= 0f && !o.golden) { val old = was[o]; now[o] = floatArrayOf(o.x, o.y)
+                for (o in s.stars) if (o.kind == Kind.SUN && !o.dead && o.orbit == 0f && o.host == null && o.r > 1f && o.delay <= 0f && !o.golden) { val old = was[o]; now[o] = floatArrayOf(o.x, o.y)
                     if (old != null && hypot(o.x - s.x, o.y - s.y) < near && hypot(o.x - old[0] - o.vx / 120f, o.y - old[1] - o.vy / 120f) > 0.05f) jumps++ }
                 if (!jump && !s.dead) for ((o, at) in was) if (o !in now && o.orbit == 0f && !o.dead && o !in named && hypot(at[0] - s.x, at[1] - s.y) < near && s.stars.none { it === o }) gone++
                 was.clear(); was.putAll(now)
@@ -195,6 +195,26 @@ class SimTest {
     }
     @Test fun theSharpnessDoesNotSwingUpAndDown() {
         val g = FrameGuard(0.8f, 0.8f); var turns = 0; var was = g.scale; real(g, 300f) { s -> if (g.scale != was) { turns++; was = g.scale }; 2.5f + 10.5f * s * s / 0.64f }; assertTrue("$turns changes, ${g.scale}", turns <= 14)
+    }
+    /** Plays on a screen that follows the pace asked for. [work] is what a frame takes at the design. Returns every change of pace, and the frames a second of the last 40 s. */
+    private fun paced(secs: Float, hot: (Float) -> Boolean = { false }, work: (Float) -> Float): Pair<List<String>, Float> {
+        val g = FrameGuard(0.79f, 0.79f); val r = java.util.Random(9); var t = 0f; var k = 0; val said = ArrayList<String>(); var was = 0; var n = 0; var sum = 0f
+        while (t < secs) {
+            val hz = if (g.cap == 0) 120f else g.cap.toFloat(); val part = (0.34f + 0.66f * g.scale * g.scale) / (0.34f + 0.66f * 0.6241f)
+            val x = (work(t) * part * (1f + 0.07f * r.nextGaussian().toFloat())).coerceAtLeast(1000f / hz) / 1000f
+            g.frame(x, hz, true, k++ % 200 < 60, hot(t)); t += x; if (g.cap != was) { was = g.cap; said += "%.0f s: %d at %.2f".format(t, was, g.scale) }; if (t > secs - 40f) { n++; sum += x }
+        }
+        return said to n / sum
+    }
+    /** His Moto in build 11: warm, and the end of a giant is too much for a moment. That used to hold the rest of the run at 60. */
+    @Test fun oneBusyMomentDoesNotSlowTheRestOfTheRun() {
+        val (said, fps) = paced(180f, { it > 40f }) { t -> if (t < 40f) 9f else if (t < 57f) 12f else if (t < 61f) 17f else 10.2f }
+        assertTrue("$said, then $fps", fps > 85f && said.none { ": 60" in it })
+        val (cool, fast) = paced(180f) { t -> if (t < 40f) 9f else if (t < 57f) 12f else if (t < 64f) 19f else 8f }; assertTrue("$cool, then $fast", fast > 100f)
+    }
+    @Test fun aWeakPhoneFindsItsPaceAndKeepsIt() {
+        for (ms in listOf(12.5f, 14f, 15.5f)) { val (said, fps) = paced(400f, { true }) { ms }; assertTrue("$ms: $said, then $fps", fps > 57f && said.size <= 7) }
+        val (said, fps) = paced(400f) { 15.5f }; assertTrue("$said, then $fps", fps > 57f && said.size <= 8)
     }
     @Test fun menusNeverCount() { val g = FrameGuard(0.8f, 0.8f); phone(g, 60f, playing = false) { _, _ -> 50f }; assertEquals(0.8f, g.scale, 0f) }
 
