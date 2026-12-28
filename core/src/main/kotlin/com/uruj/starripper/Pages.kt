@@ -122,7 +122,7 @@ class Pages(private val save: Save, private val progress: Progress, val chart: C
         val u = ui.u; val w = ui.w; var y = head(ui, "MISSIONS"); val m = 48f * u; val bw = w - 2 * m
         y -= 84f * u; rankBar(ui, m, y, bw); y -= 34f * u
         y = weekly(ui, m, y, bw) - 20f * u
-        val h = 172f * u
+        val h = 188f * u
         for (q in progress.active) {
             y -= h
             ui.panel(m, y, bw, h, 34f * u, 0.085f, 0.055f, 0.165f, 1f, 1f, 0.62f, 0.30f, 0.55f, 2f * u)

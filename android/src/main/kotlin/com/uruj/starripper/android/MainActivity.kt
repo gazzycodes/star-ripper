@@ -12,6 +12,7 @@ import android.opengl.GLSurfaceView
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.Looper
 import android.os.PowerManager
 import android.os.VibrationEffect
@@ -71,7 +72,9 @@ class MainActivity : AndroidApplication(), Platform {
         override fun onDisplayRemoved(id: Int) {}
         override fun onDisplayChanged(id: Int) { hz = currentHz() }
     }
-    override fun onDestroy() { (getSystemService(DISPLAY_SERVICE) as DisplayManager).unregisterDisplayListener(paces); super.onDestroy() }
+    override fun onDestroy() { (getSystemService(DISPLAY_SERVICE) as DisplayManager).unregisterDisplayListener(paces); aside.quitSafely(); super.onDestroy() }
+    override fun onResume() { super.onResume(); later.removeCallbacks(feel); later.post(feel) }
+    override fun onPause() { later.removeCallbacks(feel); super.onPause() }
 
     /** Debug builds only: plays by itself so an emulator can show real play. */
     private class AutoPlay(p: Platform, private val depth: Int) : StarRipper(p) {
@@ -191,10 +194,15 @@ class MainActivity : AndroidApplication(), Platform {
     override val versionName: String get() = BuildConfig.VERSION_NAME
     override fun graphicsId() = if (pretend != 0L) pretend else try { EGL14.eglGetCurrentContext().nativeHandle } catch (_: Throwable) { 0L }
 
-    override fun buzz(millis: Int, strength: Float) {
+    /** Asking the system for anything can take longer than a frame, so what the game asks for while it plays never waits on the thread that draws. */
+    private val aside = HandlerThread("aside").apply { start() }; private val later = Handler(aside.looper)
+    private val fine by lazy { vibrator?.hasAmplitudeControl() == true }
+
+    override fun buzz(millis: Int, strength: Float) { later.post { shake(millis, strength) } }
+    private fun shake(millis: Int, strength: Float) {
         val v = vibrator ?: return
         try {
-            val a: Int = if (v.hasAmplitudeControl()) (strength * 255).toInt().coerceIn(1, 255) else VibrationEffect.DEFAULT_AMPLITUDE
+            val a: Int = if (fine) (strength * 255).toInt().coerceIn(1, 255) else VibrationEffect.DEFAULT_AMPLITUDE
             if (a == VibrationEffect.DEFAULT_AMPLITUDE && strength < 0.5f) return     // a weak motor can't whisper, so stay quiet
             v.vibrate(VibrationEffect.createOneShot(millis.toLong(), a))
         } catch (e: Exception) { Log.w("StarRipper", "vibration: $e") }
@@ -213,7 +221,8 @@ class MainActivity : AndroidApplication(), Platform {
     override val flightLog get() = BuildConfig.FLIGHT_LOG
     override val device: String get() = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}), ${Build.SUPPORTED_ABIS.firstOrNull()}"
     private val power by lazy { getSystemService(POWER_SERVICE) as PowerManager }
-    override val heat: Int get() = try { if (Build.VERSION.SDK_INT >= 29) power.currentThermalStatus else -1 } catch (_: Exception) { -1 }
+    @Volatile override var heat = -1; private set
+    private val feel = object : Runnable { override fun run() { heat = try { if (Build.VERSION.SDK_INT >= 29) power.currentThermalStatus else -1 } catch (_: Exception) { -1 }; later.postDelayed(this, 2000) } }
 
     override fun shareFlights(file: FileHandle) = runOnUiThread {
         val uri = PaintingProvider.uri(this, PaintingProvider.LOG)

@@ -19,12 +19,13 @@ void main() {
         col /= sum;
     } else col = texture(u_tex, v_uv).rgb;
     vec3 b = texture(u_bloom, v_uv).rgb;
-    if (u_dark.z > 0.0) {     // glow must not fog the one thing that is truly black
+    float flash = u_flash;
+    if (u_dark.z > 0.0) {     // glow and flashes must not fog the one thing that is truly black
         float q = length((v_uv - u_dark.xy) * vec2(u_dark.w, 1.0)) / u_dark.z;
-        b *= mix(0.06, 1.0, smoothstep(0.86, 1.25, q));
+        float open = smoothstep(0.86, 1.25, q); b *= mix(0.06, 1.0, open); flash *= mix(0.08, 1.0, open);
     }
     col += b * u_bloomAmt;
-    col += u_flashColor * u_flash;
+    col += u_flashColor * flash;
     col *= 1.0 - 0.55 * smoothstep(0.25, 0.80, away);
     col += vec3(0.85, 0.03, 0.02) * u_danger * smoothstep(0.24, 0.61, away);
     // quiet strips where the numbers sit

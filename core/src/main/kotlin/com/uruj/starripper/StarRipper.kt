@@ -89,7 +89,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
     var flight: Flight? = null; private set
     lateinit var shelf: Shelf; protected set
     protected val phoneLog get() = phone.flightLog
-    private fun record(kind: String, extra: Long) { if (!phone.flightLog) return; flight = Flight(sim, kind, extra, java.time.LocalDateTime.now().withNano(0).toString().replace('T', ' ')); paceIn = 5f; flight!!.note("SCREEN ${ui.w.toInt()}x${ui.h.toInt()}, ${phone.refresh.toInt()} Hz") }
+    private fun record(kind: String, extra: Long) { if (!phone.flightLog) return; flight = Flight(sim, kind, extra, java.time.LocalDateTime.now().withNano(0).toString().replace('T', ' ')); slow = 0; paceIn = 5f; flight!!.note("SCREEN ${ui.w.toInt()}x${ui.h.toInt()}, ${phone.refresh.toInt()} Hz") }
     private fun shelve() { flight?.let { shelf.put(it) } }
     private var paceIn = 5f
     private fun logs(): String = "STAR RIPPER FLIGHTS 1\nbuild ${phone.versionName}\nphone ${phone.device}\nscreen ${ui.w.toInt()}x${ui.h.toInt()} at ${phone.refresh.toInt()} Hz\nplayer best ${save.best}, runs ${save.runs}, rank ${progress.rank}, reached ${save.reached}, learned ${save.learned}, met ${java.lang.Long.toHexString(save.met)}\n" +
@@ -578,7 +578,7 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
 
     // ------------------------------------------------------------------ the frame
 
-    private var drawn = 0; private var mapIn = 0f; private var pace = 0
+    private var drawn = 0; private var mapIn = 0f; private var pace = 0; private var lastBusy = 0.0; private var slow = 0          // slow frames written down in this flight
     /** Seconds since a finger or a change. A screen only rests once its last change has surely been drawn. */
     private var lively = 0f; private var since = 0
     override fun render() {
@@ -586,7 +586,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         if (drawn == 0) phone.step("first frame")
         val raw = Gdx.graphics.deltaTime
         val t0 = System.nanoTime()
-        try { frame(raw); if (mode == Mode.PLAY && !paused) { busySum += (System.nanoTime() - t0) / 1e6; busyN++ } } catch (e: Throwable) { flight?.let { it.note("CRASH $e at ${e.stackTrace.take(4).joinToString(" < ")}"); it.marked = true }; shelve(); shelf.sync(); throw e }
+        if (raw > 0.030f && raw < 1f && mode == Mode.PLAY && !paused && !waits && slow < 80) flight?.let { slow++; it.note("SLOW ${Flight.tenths(raw * 1000f)} ms, of which the game itself took ${Flight.tenths(lastBusy.toFloat())}") }
+        try { frame(raw); lastBusy = (System.nanoTime() - t0) / 1e6; if (mode == Mode.PLAY && !paused) { busySum += lastBusy; busyN++ } } catch (e: Throwable) { flight?.let { it.note("CRASH $e at ${e.stackTrace.take(4).joinToString(" < ")}"); it.marked = true }; shelve(); shelf.sync(); throw e }
         if (drawn < 20 && ++drawn == 20) phone.step("")
     }
 
@@ -957,7 +958,8 @@ open class StarRipper(private val phone: Platform) : ApplicationAdapter() {
         }
         val lessonNow = tutor
         if (gone > 0f && lessonNow == null) {
-            ui.center(num(sim.score.toLong()), ui.huge, top - 4f * u, 1f, 0.97f, 0.93f, gone)
+            val points = num(sim.score.toLong()); val free = w - 2f * (min(230f * u, w / 2 - 270f * u).coerceAtLeast(150f * u) + 48f * u)          // a million and more must not run into what stands beside it
+            ui.center(points, ui.huge, top - 4f * u, 1f, 0.97f, 0.93f, gone, min(1f, free / (ui.width(points, ui.huge) + 1f)))
             // how close the giant is
             val q = sim.galaxy.quota; val bw = 420f * u; val by = top - 128f * u; val bx = (w - bw) / 2
             val giant = sim.giant
