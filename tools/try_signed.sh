@@ -59,6 +59,10 @@ log | grep -q "SR result" && press PLAY_AGAIN; hold 1500; sleep 2
 adb shell input keyevent BACK; sleep 2; shot 7_paused
 if press Tutorial; then sleep 2; shot 8_tutorial_from_run; waitfor "tutorial started" "NO TUTORIAL"; adb shell input keyevent BACK; sleep 3; press Back_to; sleep 1; shot 9_run_waits; press RESUME; fi
 hold 1500
+# the screen is locked in the middle of the run and opened again
+adb shell input keyevent 223; sleep 4; adb shell input keyevent 224; sleep 1; adb shell wm dismiss-keyguard; sleep 6; alive "after the lock"; shot 9_after_lock
+log | grep "SR buttons" | tail -1 | grep -q RESUME || log | grep "SR buttons" | tail -1 | grep -q PLAY_AGAIN || bad "NOT WAITING AFTER THE LOCK"
+log | grep "SR buttons" | tail -1 | grep -q RESUME && press RESUME; alive "going on after the lock"; hold 1500
 # Android throws the game out of memory while it is in the background
 adb shell input keyevent HOME; sleep 3; WAS=$(log | grep "SR written" | tail -1 | sed 's/.*points=\([0-9]*\) .*/\1/')
 adb shell am kill $P; sleep 2; adb shell pidof $P >/dev/null && adb shell am force-stop $P; adb logcat -d >> shots/logcat.txt; adb logcat -c
