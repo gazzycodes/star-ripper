@@ -1,9 +1,11 @@
 // Bends light. Shock waves push it, and near you a real black hole traces it:
-// each pixel's ray is marched through curved space, may cross the glowing disk, may never come back.
+// each pixel's ray goes its curved way, may cross the glowing disk, may never come back.
 in vec2 v_uv;
 out vec4 o;
 uniform sampler2D u_scene;
 uniform sampler2D u_noise;
+uniform highp sampler2D u_ways;   // where each ray crosses which direction, see Rays
+uniform highp sampler2D u_ends;   // and where it ends
 uniform vec2 u_view;      // world size of the screen
 uniform vec2 u_you;       // your place on screen, world units from the centre
 uniform float u_rs;       // horizon radius in world units (0 when there is none)
@@ -17,6 +19,7 @@ uniform float u_fine;     // how many points of the noise one pixel covers, one 
 uniform vec4 u_well[3];    // rogue holes: x, y, radius, 1 when there is one
 uniform vec4 u_shock[4];  // x, y, radius, strength (world units)
 
+const float KNEE = 0.15;
 vec3 diskLight(vec3 h, float r, vec3 rayDir) {
     float inner = 2.2, outer = 8.4;
     float x = (r - inner) / (outer - inner);
@@ -43,7 +46,9 @@ vec3 diskLight(vec3 h, float r, vec3 rayDir) {
     float hot = pow(1.0 - x, 2.4);
     vec3 c = mix(u_color * u_color * 1.2 + u_color * 0.15, mix(u_color, vec3(1.0, 0.84, 0.62), 0.55), clamp(hot * 1.1, 0.0, 1.0));
     c = mix(c, vec3(0.85, 0.93, 1.0), clamp((dop - 1.15) * 0.9, 0.0, 0.7) * hot);
-    return c * dens * dop * dop * dop * (0.9 + 2.3 * hot);
+    // the side that races toward you may blind, but not so much that its fire drowns in white: the glow is held back, the pattern in it is not
+    float glow = dop * dop * dop * (0.9 + 2.3 * hot);
+    return c * dens * glow / (1.0 + KNEE * max(glow - 1.6, 0.0));
 }
 
 void main() {
@@ -75,32 +80,21 @@ void main() {
         float weak = u_bend * 2.0 / max(b, 1.2) * (1.0 - smoothstep(9.0, 26.0, b));
         vec2 bend = -dir * weak * u_rs;
         if (b < 10.0) {
-            vec3 p = vec3(d / u_rs, 11.0), v = vec3(0.0, 0.0, -1.0);
-            vec3 L = cross(p, v); float h2 = dot(L, L);
-            float side = dot(p, u_normal);
-            bool fell = false; int seen = 0;
-            for (int i = 0; i < 44; i++) {
-                float r2 = dot(p, p), r = sqrt(r2);
-                if (r < 1.0) { fell = true; break; }
-                if (p.z < -9.0 || r > 15.0) break;
-                float st = clamp(r * 0.17, 0.09, 1.4);
-                vec3 acc = -1.5 * h2 * p / (r2 * r2 * r);
-                v += acc * st;
-                vec3 np = p + v * st;
-                float ns = dot(np, u_normal);
-                if (side * ns < 0.0 && seen < 2) {          // the light of later turns is a line thinner than a pixel, and only glitters
-                    seen++;
-                    vec3 hit = mix(p, np, side / (side - ns));
-                    vec3 e = diskLight(hit, length(hit), normalize(v)) * u_disk;
-                    if (seen > 1) e *= smoothstep(2.62, 3.0, b);          // so close to the shadow the light of a second turn is thinner than a pixel and only leaves beads: the ring drawn below stands for it
-                    light += e * through;
-                    through *= 1.0 - clamp(dot(e, vec3(0.33)) * 0.55, 0.0, 0.88);
-                }
-                side = ns; p = np;
+            // the way of every ray is known beforehand: it stays in the plane of the hole, the pixel and you, and crosses the disk where that plane meets it
+            float away = b - 2.598, t = 0.5 + 0.5 * sign(away) * pow(abs(away) / (away < 0.0 ? 2.598 : 7.402), 0.4);
+            float turn = atan(-dot(u_normal.xy, dir) / u_normal.z); if (turn > atan(11.0 / b)) turn -= 3.14159265;
+            for (int i = 0; i < 2; i++) {          // the light of later turns is a line thinner than a pixel, and only glitters
+                vec3 q = textureLod(u_ways, vec2(t, (turn + 5.5) / 7.1), 0.0).xyz; float r = 1.0 / q.x;
+                vec3 e = diskLight(vec3(dir * cos(turn), sin(turn)) * r, r, normalize(vec3(dir * q.y, q.z))) * u_disk;
+                if (i > 0) e *= smoothstep(2.62, 3.0, b);          // so close to the shadow the light of a second turn is thinner than a pixel and only leaves beads: the ring drawn below stands for it
+                light += e * through;
+                through *= 1.0 - clamp(dot(e, vec3(0.33)) * 0.55, 0.0, 0.88);
+                turn -= 3.14159265;
             }
-            if (fell) { through = 0.0; }
+            vec4 end = textureLod(u_ends, vec2(t, 0.5), 0.0);
+            if (end.w > 0.5) through = 0.0;
             else {
-                vec2 ex = (p.xy + v.xy / max(-v.z, 0.12) * max(p.z + 9.0 + max(u_bend - 3.0, 0.5), 0.0)) * u_rs - d;          // measured from one plane for every ray, or the sky behind would break where rays need a step more
+                vec2 ex = dir * (end.x + end.z * max(end.y + 9.0 + max(u_bend - 3.0, 0.5), 0.0) - b) * u_rs;          // measured from one plane for every ray, or the sky behind would break
                 float pb = u_fine * 1.5708 / NOISE;
                 through *= smoothstep(2.598, 2.598 + 2.0 * pb, b);          // the rim of the shadow, soft over two pixels
                 bend = mix(ex, bend, smoothstep(6.0, 10.0, b));

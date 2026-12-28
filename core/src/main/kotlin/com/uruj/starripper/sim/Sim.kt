@@ -435,7 +435,7 @@ class Sim(val setup: Setup) {
             if (s.kind == Kind.GIANT) { chase(s, dt); fight(s, dt) }
             if (s.fuse < 90f && s !== tether && (s.fuse > Heat.FUSE_WARN || s.shown > 0f) && hypot(s.x - x, s.y - y) < 19f) { s.fuse -= dt; if (s.fuse <= 0f && !s.dead) burnt += s }
             if (s.ghost) { s.ghostClock += dt; if (s.ghostClock > Tuning.GHOST_ROUND) s.ghostClock -= Tuning.GHOST_ROUND }
-            if (s.eaten > 0f) { pulled(s, dt); continue }
+            if (s.eaten > 0f) { if (!s.dead) pulled(s, dt); continue }
             if (s.delay > 0f) { s.delay -= dt; giant?.let { g -> if (!g.dead) { val a = atan2(s.vy, s.vx); s.x = g.x + cos(a) * (g.r + s.r * 0.4f); s.y = g.y + sin(a) * (g.r + s.r * 0.4f) } }; continue }
             if (h != null) {
                 if (h.dead) free(s) else { s.phase += s.turn * dt; s.cx = h.x; s.cy = h.y; place(s) }
