@@ -53,7 +53,7 @@ class Renderer : Disposable {
     private val sHead = Gl.shader("sun", "head")
     private val sHunt = Gl.shader("sun", "hunter")
     private val sSnake = Gl.shader("sun", "serpent")
-    private val sLens = Gl.shader("full", "lens")
+    private val sLens = Gl.shader("full", "lens"); private val rays = Rays()
     val sFinal = Gl.shader("full", "final")
     private val sGalaxy = Gl.shader("full", "galaxy")
 
@@ -133,11 +133,11 @@ class Renderer : Disposable {
         sSky.setUniformi("u_neb", 0); sSky.setUniformi("u_white", 1)
         sSky.setUniformf("u_cam", cx, cy); sSky.setUniformf("u_view", vw, vh); sSky.setUniformf("u_time", t); sSky.setUniformf("u_eclipse", fx.eclipse); sSky.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark))
         sSky.setUniformf("u_px", vw / (outW * 0.8f), vh / (outH * 0.8f))
-        val stars = if (fx.eclipse > 0.002f || slowSky) -1 else cells(cx, cy, vw, vh); sSky.setUniformf("u_split", if (stars < 0) 0f else 1f)
+        val stars = if (slowSky) -1 else cells(cx, cy, vw, vh); sSky.setUniformf("u_split", if (stars < 0) 0f else 1f)
         full.draw(sSky)
         if (stars > 0) {
             Gl.additive(); far.setInstanceData(farV, 0, stars); sFar.bind(); white.bind(0)
-            sFar.setUniformi("u_white", 0); sFar.setUniformf("u_cam", cx, cy); sFar.setUniformf("u_view", vw, vh); sFar.setUniformf("u_time", t); sFar.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark)); sFar.setUniformf("u_pixel", vw / (outW * 0.8f))
+            sFar.setUniformi("u_white", 0); sFar.setUniformf("u_eclipse", fx.eclipse); sFar.setUniformf("u_cam", cx, cy); sFar.setUniformf("u_view", vw, vh); sFar.setUniformf("u_time", t); sFar.setUniformf("u_dim", fx.sky * (1f - 0.72f * fx.dark)); sFar.setUniformf("u_pixel", vw / (outW * 0.8f))
             far.render(sFar, GL20.GL_TRIANGLE_STRIP, 0, 4)
         }
         mark?.invoke("sky")
@@ -175,7 +175,7 @@ class Renderer : Disposable {
         if (!still) {
         Gl.opaque()
         clock?.from(2); bent.begin(); Gl.fresh()
-        sLens.bind(); noise.bind(1); scene.colorBufferTexture.bind(0)
+        sLens.bind(); rays.ways.bind(2); rays.ends.bind(3); sLens.setUniformi("u_ways", 2); sLens.setUniformi("u_ends", 3); noise.bind(1); scene.colorBufferTexture.bind(0)
         sLens.setUniformi("u_scene", 0); sLens.setUniformi("u_noise", 1)
         sLens.setUniformf("u_view", vw, vh); sLens.setUniformf("u_you", ex - cx, ey - cy)
         sLens.setUniformf("u_rs", if (rs > 0.02f) rs else 0f)
@@ -387,6 +387,8 @@ class Renderer : Disposable {
             val wide = fx.tw[i] * (0.55f + 0.95f * sqrt(age)) * (1f - 0.35f * age) * 1.5f
             val x = if (k == 0) ex else fx.tx[i]; val y = if (k == 0) ey else fx.ty[i]
             val c = Looks.color(fx.look, age, fx.tl[i], fx.time, fx.tr[i], fx.tg[i], fx.tb[i])
+            // a black hole shows what lies right behind it as a ring, and there a tail that starts with an edge would tear it: so it swells up out of nothing, a little ahead of you
+            if (k == 0 && fx.hole > 0.01f) for (j in 8 downTo 1) { val q = 1f - j / 8f; val ahead = fx.holeRadius(s) * 1.5f * j / 8f; ribbons.point(x + tx * ahead, y + ty * ahead, -ty, tx, wide, fx.tl[i] + ahead, age, fx.tk[i] * fx.presence * q * q * (3f - 2f * q), c[0], c[1], c[2]) }
             ribbons.point(x, y, -ty, tx, wide, fx.tl[i], age, fx.tk[i] * fx.presence, c[0], c[1], c[2])
             k += step
         }
@@ -394,6 +396,7 @@ class Renderer : Disposable {
     }
 
     private fun tornMatter(s: Sim, fx: Fx, ex: Float, ey: Float) {
+        val soft = fx.holeRadius(s) * 1.5f        // a strand that ends with an edge behind a black hole would show as an edge in its ring
         for (i in s.stars.indices) {
             val t = s.stars[i]
             if (t.tear < 0.03f || t.dead) continue
@@ -410,7 +413,8 @@ class Renderer : Disposable {
                     val l = hypot(tx, ty) + 1e-4f; tx /= l; ty /= l
                     val w = t.r * 0.62f * p * p + s.radius * 0.75f * q + 0.12f
                     val r = t.color.r + (s.cr - t.color.r) * q * 0.4f; val g = t.color.g + (s.cg - t.color.g) * q * 0.4f; val b = t.color.b + (s.cb - t.color.b) * q * 0.4f
-                    ribbons.point(x, y, -ty, tx, w, q * 9f + strand * 31f, 0.12f, t.tear * (if (strand == 0) 1.25f else 0.8f) * min(1f, q * 5f).let { it * it * (3f - 2f * it) }, r, g, b)
+                    val near = if (fx.hole > 0.01f) min(1f, hypot(x - ex, y - ey) / soft).let { 1f - fx.hole.coerceAtMost(1f) * (1f - it * it * (3f - 2f * it)) } else 1f
+                    ribbons.point(x, y, -ty, tx, w, q * 9f + strand * 31f, 0.12f, t.tear * (if (strand == 0) 1.25f else 0.8f) * min(1f, q * 5f).let { it * it * (3f - 2f * it) } * near, r, g, b)
                 }
                 ribbons.end()
             }
@@ -611,7 +615,7 @@ class Renderer : Disposable {
         var done = light
         if (hole != null || wells(s, cx, cy, hw, hh) > 0) {
             wells(s, cx, cy, hw, hh)
-            Gl.opaque(); bent.begin(); Gl.fresh(); sLens.bind(); noise.bind(1); light.colorBufferTexture.bind(0)
+            Gl.opaque(); bent.begin(); Gl.fresh(); sLens.bind(); rays.ways.bind(2); rays.ends.bind(3); sLens.setUniformi("u_ways", 2); sLens.setUniformi("u_ends", 3); noise.bind(1); light.colorBufferTexture.bind(0)
             sLens.setUniformi("u_scene", 0); sLens.setUniformi("u_noise", 1); sLens.setUniformf("u_view", hw * 2f, hh * 2f)
             sLens.setUniformf("u_you", (hole?.first ?: 0f) - cx, (hole?.second ?: 0f) - cy); sLens.setUniformf("u_rs", if (hole != null) 0.78f else 0f)
             sLens.setUniformf("u_bend", 3.4f); sLens.setUniformf("u_disk", 1f); sLens.setUniformf("u_color", 1.0f, 0.55f, 0.25f)
@@ -677,6 +681,6 @@ class Renderer : Disposable {
 
     override fun dispose() {
         neb?.dispose(); scene?.dispose(); bent?.dispose()
-        listOf(full, noise, white, particles, ribbons, bloom, sNeb, sSky, sFar, far, sSun, sHead, sHunt, sSnake, beasts, sLens, sFinal, sGalaxy, suns, heads).forEach { (it as Disposable).dispose() }
+        listOf(full, noise, white, particles, ribbons, bloom, sNeb, sSky, sFar, far, sSun, sHead, sHunt, sSnake, beasts, sLens, rays, sFinal, sGalaxy, suns, heads).forEach { (it as Disposable).dispose() }
     }
 }

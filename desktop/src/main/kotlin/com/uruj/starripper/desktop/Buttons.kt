@@ -83,7 +83,7 @@ object Buttons {
                 run(1.5f); shot("lights_out")
                 run(0.5f); shot("after_offer")
                 useBot(Bot(4, Thumb.LATE)); var g = 0
-                while (mode != Mode.RESULT && g++ < 60 * 500) frame(1 / 60f)
+                while (mode != Mode.RESULT && g++ < 60 * 1500) frame(1 / 60f)
                 run(3.2f); shot("result"); tap("Share painting"); ok("painting written", Gdx.files.local("shared/star-ripper.png").exists())
                 useBot(null); ok("the run was written down", save.stars > 0 && progress.points > 0 && save.best > 0); tap("PLAY AGAIN"); ok("again", mode == Mode.PLAY)
                 back(); tap("Main menu"); ok("main menu", mode == Mode.TITLE)

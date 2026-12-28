@@ -4,7 +4,7 @@ in vec3 i_cell;          // which cell of the endless sky, and which of the thre
 uniform sampler2D u_white;
 uniform vec2 u_cam, u_view;
 uniform float u_time, u_dim, u_pixel;
-out vec2 v_d; flat out vec3 v_col; flat out float v_r2;
+out vec2 v_d, v_at; flat out vec3 v_col; flat out float v_r2;
 void main() {
     int l = int(i_cell.z + 0.5);
     float par = l == 0 ? 0.16 : l == 1 ? 0.26 : 0.42, cell = l == 0 ? 1.55 : l == 1 ? 2.9 : 6.1, size = u_pixel * (l == 0 ? 0.85 : l == 1 ? 1.15 : 1.7), seed = l == 0 ? 3.1 : l == 1 ? 11.7 : 29.3, k0 = l == 0 ? 0.8 : l == 1 ? 1.1 : 1.7;
@@ -15,5 +15,6 @@ void main() {
     v_r2 = r * r;
     v_d = a_corner * r * 4.45 * step(0.30, k.z);          // past this distance it adds nothing
     vec2 s = (vec2(id) + 0.18 + 0.64 * h.xy - seed) * cell - u_cam * par + v_d;
+    v_at = (s / u_view + vec2(0.0, -0.10)) * vec2(1.0, u_view.y / u_view.x) * 2.0;      // from the middle of the black sun, as in sky.frag
     gl_Position = vec4(s / u_view * 2.0, 0.0, 1.0);
 }
